@@ -1,0 +1,12 @@
+# fps_test run 4, 2026-11-09 19:45
+# Board 1, OV3660, same environment as run 1-3. YUV422 vs RGB565 at 240x176, XCLK set to 24 MHz.
+19:45:23.062 -> 
+19:45:23.062 -> === YUV422 HQVGA 240x176, XCLK 24 MHz ===
+19:45:23.062 -> Frame: 240x176, 84480 bytes
+19:45:23.062 -> 29.6 fps, max gap 33.8 ms, 0 grab fails
+19:45:23.062 -> 
+19:45:23.062 -> === RGB565 HQVGA 240x176, XCLK 24 MHz ===
+19:45:23.062 -> Frame: 240x176, 84480 bytes
+19:45:32.973 -> 29.6 fps, max gap 33.8 ms, 0 grab fails
+19:45:33.451 -> 
+19:45:33.451 -> Done. Press R to run again.

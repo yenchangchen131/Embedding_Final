@@ -1,0 +1,19 @@
+# fps_test run 1, 2026-11-09 14:33
+# Board 1, OV3660, Arduino IDE 1.8 + esp32 core 2.0.14, PSRAM OPI
+# QVGA, XCLK 20 MHz, fb_count 2, GRAB_LATEST, fb in PSRAM, no Wi-Fi, 10 s each, lab indoor lighting
+# Heatsink on the back thermal pad. Serial output as received:
+14:33:14.572 -> PSRAM: yes, 8386295 bytes free
+14:33:14.572 -> 
+14:33:14.572 -> === RGB565, QVGA ===
+14:33:14.572 -> Sensor PID: 0x3660
+14:33:14.572 -> Frame: 320x240, 153600 bytes
+14:33:14.572 -> Frames: 112 in 10.1 s -> 11.1 fps
+14:33:14.572 -> Avg size: 153600 bytes, max gap: 90.1 ms
+14:33:14.572 -> 
+14:33:14.572 -> === JPEG, QVGA ===
+14:33:14.572 -> Sensor PID: 0x3660
+14:33:14.572 -> Frame: 320x240, 4805 bytes
+14:33:20.435 -> Frames: 278 in 10.0 s -> 27.8 fps
+14:33:20.435 -> Avg size: 4606 bytes, max gap: 36.1 ms
+14:33:20.906 -> 
+14:33:20.906 -> Done. Press R to run again.

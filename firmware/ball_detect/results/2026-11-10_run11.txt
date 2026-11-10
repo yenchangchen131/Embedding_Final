@@ -1,0 +1,130 @@
+# ball_detect run 11, 2026-11-10 20:52, at home, orange ball thrown straight up 3 times.
+# Following-track build (FOLLOW_PX 20, FOLLOW_MIN_PX 2, TRACK_FRAMES 5, STILL_FRAMES 8), n 3.
+# fps 21.7-27.6 instead of 29.6: probably auto exposure after the reflash ('e' is not saved).
+# Throws 867-884, 965-982, 1054-1072: reported from the third frame through the apex to the
+# last blob; frames marked * with r0/r1 are the track following the ball. Ball held in the hand
+# (815-829, 1036-1043) not reported. Each throw ends with the ball still fairly high (v 67-92).
+20:52:03.866 -> 24.7 fps, find 5.56 ms (max 6.09), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:52:04.881 -> 25.7 fps, find 5.63 ms (max 6.08), seen 0/26, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 11 fps
+20:52:05.890 -> 25.7 fps, find 5.63 ms (max 6.20), seen 0/26, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:52:06.934 -> 22.9 fps, find 5.61 ms (max 6.18), seen 0/24, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 11 fps
+20:52:07.349 -> T 815 | 53,166 2 r0
+20:52:07.416 -> T 817 | 155,112 2 r0 | 53,162 2 r0
+20:52:07.454 -> T 818 | 53,158 4 r0
+20:52:07.529 -> T 819 | 53,154 10 r0
+20:52:07.529 -> T 820 | 52,152 6 r0
+20:52:07.641 -> T 822 | 52,146 14 r0
+20:52:07.679 -> T 823 | 51,145 8 r0
+20:52:07.715 -> T 824 | 52,144 18 r0
+20:52:07.753 -> T 825 | 51,143 6 r0
+20:52:07.791 -> T 826 | 139,112 2 r1 | 52,141 18 r0
+20:52:07.827 -> T 827 | 53,140 14 r0
+20:52:07.864 -> T 828 | 54,139 8 r0
+20:52:07.902 -> T 829 | 53,138 14 r0
+20:52:07.940 -> T 830 | 135,112 2 r1
+20:52:07.940 -> 24.6 fps, find 5.84 ms (max 6.74), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 14, static cells 1, view 11 fps
+20:52:08.010 -> T 831 | 135,112 2 r0
+20:52:08.048 -> T 832 | 135,112 2 r0
+20:52:08.158 -> T 834 | 135,112 2 r0
+20:52:08.562 -> T 845 | 139,112 2 r0
+20:52:08.597 -> T 846 | 139,114 4 r0
+20:52:08.743 -> T 850 | 141,112 2 r0
+20:52:08.854 -> T 854 | 52,155 12 r0
+20:52:08.959 -> 25.7 fps, find 5.72 ms (max 6.66), seen 0/26, last u 0.0 v 0.0 px 0, frames with blobs 7, static cells 2, view 10 fps
+20:52:09.217 -> T 863 | 43,174 2 r0
+20:52:09.402 -> T 867 | 63,107 42 r0 | 149,114 2 r0
+20:52:09.439 -> T 868 | 69,97 26 r1
+20:52:09.475 -> T 869 | *73,88 20 r2
+20:52:09.509 -> T 870 | *76,80 12 r3
+20:52:09.581 -> T 871 | *83,69 10 r4
+20:52:09.615 -> T 872 | *83,66 6 r0
+20:52:09.649 -> T 873 | *85,62 10 r0
+20:52:09.685 -> T 874 | *85,60 2 r0
+20:52:09.753 -> T 876 | *87,57 4 r0
+20:52:09.791 -> T 877 | *88,58 12 r0
+20:52:09.828 -> T 878 | *86,59 6 r0
+20:52:09.828 -> T 879 | *84,60 8 r0
+20:52:09.863 -> T 880 | *81,62 14 r0
+20:52:09.938 -> T 881 | *74,68 16 r1
+20:52:09.973 -> T 882 | *70,71 12 r0
+20:52:09.973 -> 25.6 fps, find 6.05 ms (max 6.78), seen 13/26, last u 70.3 v 71.0 px 12, frames with blobs 16, static cells 0, view 11 fps
+20:52:10.046 -> T 883 | *62,84 6 r1
+20:52:10.080 -> T 884 | *56,92 12 r2
+20:52:10.980 -> 25.7 fps, find 5.64 ms (max 6.66), seen 2/26, last u 56.3 v 91.7 px 12, frames with blobs 2, static cells 0, view 10 fps
+20:52:11.990 -> 21.7 fps, find 5.61 ms (max 6.11), seen 0/22, last u 56.3 v 91.7 px 12, frames with blobs 0, static cells 0, view 11 fps
+20:52:12.648 -> T 944 | 53,164 2 r0
+20:52:12.795 -> T 948 | 51,162 2 r0
+20:52:12.832 -> T 949 | 54,163 8 r0
+20:52:12.832 -> T 950 | 55,166 2 r0
+20:52:12.866 -> T 951 | 53,166 6 r0
+20:52:12.972 -> T 953 | 149,114 2 r0 | 51,176 2 r0
+20:52:13.010 -> T 954 | 149,114 2 r0
+20:52:13.010 -> 23.7 fps, find 5.89 ms (max 6.70), seen 0/24, last u 56.3 v 91.7 px 12, frames with blobs 7, static cells 0, view 11 fps
+20:52:13.267 -> T 961 | 149,114 2 r0
+20:52:13.300 -> T 962 | 149,116 2 r0
+20:52:13.444 -> T 965 | 58,119 18 r0
+20:52:13.476 -> T 966 | 63,105 28 r1
+20:52:13.509 -> T 967 | *71,94 10 r2
+20:52:13.547 -> T 968 | *77,84 4 r3
+20:52:13.585 -> T 969 | *78,78 6 r0
+20:52:13.623 -> T 970 | *82,72 4 r1
+20:52:13.656 -> T 971 | *83,66 12 r2
+20:52:13.692 -> T 972 | *84,61 12 r3
+20:52:13.729 -> T 973 | *87,58 4 r4
+20:52:13.763 -> T 974 | *86,56 6 r5
+20:52:13.837 -> T 975 | *84,54 12 r6
+20:52:13.872 -> T 976 | *82,54 10 r7
+20:52:13.948 -> T 977 | *80,56 8 r8
+20:52:13.948 -> T 978 | *76,57 6 r9
+20:52:13.986 -> T 979 | *72,61 12 r10
+20:52:14.020 -> T 980 | *67,64 22 r11
+20:52:14.020 -> 25.6 fps, find 6.01 ms (max 6.94), seen 14/26, last u 67.0 v 64.4 px 22, frames with blobs 18, static cells 0, view 11 fps
+20:52:14.091 -> T 981 | *58,74 22 r0
+20:52:14.125 -> T 982 | *50,82 14 r1
+20:52:14.527 -> T 992 | 143,114 2 r0
+20:52:15.061 -> 21.7 fps, find 5.54 ms (max 6.67), seen 2/22, last u 50.1 v 82.2 px 14, frames with blobs 3, static cells 0, view 10 fps
+20:52:15.811 -> T 1022 | 119,134 2 r0
+20:52:16.066 -> 24.7 fps, find 5.68 ms (max 6.11), seen 0/25, last u 50.1 v 82.2 px 14, frames with blobs 1, static cells 0, view 10 fps
+20:52:16.249 -> T 1032 | 139,112 2 r0 | 43,176 2 r0
+20:52:16.287 -> T 1033 | 45,170 2 r1
+20:52:16.321 -> T 1034 | 143,114 2 r0
+20:52:16.396 -> T 1036 | 145,112 2 r0 | 51,155 4 r0
+20:52:16.464 -> T 1037 | 52,150 20 r0
+20:52:16.502 -> T 1038 | 53,146 10 r0
+20:52:16.577 -> T 1039 | 54,146 16 r0
+20:52:16.613 -> T 1040 | 53,148 28 r0
+20:52:16.647 -> T 1041 | 51,150 14 r0
+20:52:16.684 -> T 1042 | 50,154 16 r0
+20:52:16.719 -> T 1043 | 49,160 6 r1
+20:52:16.754 -> T 1044 | 147,114 2 r0
+20:52:16.791 -> T 1045 | 43,174 2 r0
+20:52:17.087 -> 24.6 fps, find 5.87 ms (max 6.82), seen 0/25, last u 50.1 v 82.2 px 14, frames with blobs 13, static cells 0, view 11 fps
+20:52:17.162 -> T 1054 | 43,142 2 r0
+20:52:17.197 -> T 1055 | 50,124 22 r1
+20:52:17.231 -> T 1056 | *58,109 30 r2
+20:52:17.342 -> T 1058 | *72,75 14 r0
+20:52:17.413 -> T 1059 | *78,60 22 r1
+20:52:17.451 -> T 1060 | *82,54 16 r0
+20:52:17.555 -> T 1062 | *83,44 8 r0
+20:52:17.624 -> T 1063 | *84,41 8 r0
+20:52:17.662 -> T 1064 | *85,41 4 r0
+20:52:17.662 -> T 1065 | *79,40 4 r1
+20:52:17.698 -> T 1066 | *78,40 8 r0
+20:52:17.731 -> T 1067 | *75,42 10 r0
+20:52:17.767 -> T 1068 | *73,42 2 r0
+20:52:17.804 -> T 1069 | *71,50 2 r1
+20:52:17.842 -> T 1070 | *65,50 2 r0
+20:52:17.916 -> T 1071 | *53,60 2 r1
+20:52:17.954 -> T 1072 | *45,67 6 r0
+20:52:18.134 -> 22.0 fps, find 5.99 ms (max 6.74), seen 15/23, last u 45.0 v 66.8 px 6, frames with blobs 17, static cells 0, view 10 fps
+20:52:18.348 -> T 1082 | 143,114 2 r0
+20:52:19.105 -> T 1098 | 145,118 6 r0
+20:52:19.139 -> 23.7 fps, find 5.64 ms (max 6.31), seen 0/24, last u 45.0 v 66.8 px 6, frames with blobs 2, static cells 0, view 11 fps
+20:52:19.175 -> T 1100 | 149,120 2 r0
+20:52:19.574 -> T 1109 | 193,136 2 r0
+20:52:20.153 -> 24.6 fps, find 5.63 ms (max 6.43), seen 0/25, last u 45.0 v 66.8 px 6, frames with blobs 2, static cells 0, view 11 fps
+20:52:21.166 -> 22.7 fps, find 5.61 ms (max 6.11), seen 0/23, last u 45.0 v 66.8 px 6, frames with blobs 0, static cells 0, view 11 fps
+20:52:22.188 -> 23.8 fps, find 5.58 ms (max 6.09), seen 0/24, last u 45.0 v 66.8 px 6, frames with blobs 0, static cells 0, view 10 fps
+20:52:23.180 -> 23.6 fps, find 5.61 ms (max 6.11), seen 0/24, last u 45.0 v 66.8 px 6, frames with blobs 0, static cells 0, view 11 fps
+20:52:24.212 -> 27.6 fps, find 5.61 ms (max 6.10), seen 0/28, last u 45.0 v 66.8 px 6, frames with blobs 0, static cells 0, view 10 fps
+20:52:25.209 -> 23.8 fps, find 5.60 ms (max 6.23), seen 0/24, last u 45.0 v 66.8 px 6, frames with blobs 0, static cells 0, view 10 fps

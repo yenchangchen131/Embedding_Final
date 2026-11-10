@@ -1,0 +1,578 @@
+<title>自動接垃圾桶藍圖</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: a drawing set. Title block up top, figure sheets on a faint drafting grid, then tables; one column, max 1080px */
+:root {
+  --paper: #f3f5f7;
+  --sheet: #ffffff;
+  --fill: #edf1f5;
+  --carfill: #dbe6f5;
+  --ink: #17222d;
+  --muted: #536170;
+  --line: #d2d9e0;
+  --grid: #eaeef2;
+  --blue: #2255a2;
+  --ball: #dc6610;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e141a; --sheet: #141c24; --fill: #1a2430; --carfill: #1f3048;
+    --ink: #dce4eb; --muted: #9aa9b7; --line: #2a3744; --grid: #19222b;
+    --blue: #84acea; --ball: #f2903e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e141a; --sheet: #141c24; --fill: #1a2430; --carfill: #1f3048;
+  --ink: #dce4eb; --muted: #9aa9b7; --line: #2a3744; --grid: #19222b;
+  --blue: #84acea; --ball: #f2903e; color-scheme: dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.page { max-width: 1080px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.3; }
+h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 700; letter-spacing: .02em; }
+h2 { font-size: 23px; font-weight: 700; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; }
+b { font-weight: 700; }
+.num, td.n, th.n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+code { font-family: var(--font-mono); font-size: .9em; }
+
+/* header and title block */
+.top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: end; border-bottom: 2px solid var(--ink); padding-bottom: 28px; }
+.intro { display: grid; gap: 14px; min-width: 0; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; color: var(--muted); }
+.lede { font-size: 17px; max-width: 38em; }
+.spec { margin: 0; border: 1.5px solid var(--ink); display: grid; font-size: 14px; background: var(--sheet); min-width: 0; }
+.spec div { display: grid; grid-template-columns: 64px minmax(0, 1fr); border-top: 1px solid var(--line); }
+.spec div:first-child { border-top: 0; }
+.spec dt { padding: 7px 10px; color: var(--muted); border-right: 1px solid var(--line); font-size: 13px; letter-spacing: .06em; }
+.spec dd { margin: 0; padding: 7px 10px; line-height: 1.55; }
+
+section { display: grid; gap: 18px; min-width: 0; }
+section > p, .prose { max-width: 46em; }
+.sub { color: var(--muted); font-size: 15px; }
+
+/* figures */
+.fig-pair { display: grid; grid-template-columns: minmax(0, 600fr) minmax(0, 480fr); gap: 20px; align-items: start; }
+.sheet {
+  margin: 0; min-width: 0;
+  background-color: var(--sheet);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 1px solid var(--line);
+}
+.scroll { overflow-x: auto; padding: 14px 14px 4px; }
+.drawing { display: block; width: 100%; height: auto; color: var(--ink); }
+.side { min-width: 540px; }
+.plan { min-width: 430px; }
+.time { min-width: 640px; }
+.blocks { min-width: 720px; }
+figcaption { padding: 10px 16px 14px; font-size: 14px; line-height: 1.65; color: var(--muted); background: var(--sheet); border-top: 1px solid var(--line); }
+figcaption b { color: var(--ink); }
+
+/* svg parts */
+.drawing text { fill: currentColor; font-family: var(--font-body); font-size: 12px; }
+.drawing .note { fill: var(--muted); font-size: 11px; }
+.drawing .lbl { font-size: 13px; font-weight: 700; }
+.drawing .dim-text { fill: var(--blue); font-family: var(--font-mono); font-size: 12px; }
+.drawing .row { font-size: 12.5px; font-weight: 700; }
+.drawing .el { font-size: 11px; }
+.drawing .bt { font-size: 13px; font-weight: 700; }
+.drawing .bs { fill: var(--muted); font-size: 11px; }
+.drawing .bar-text { font-size: 12px; }
+.part { fill: var(--fill); stroke: currentColor; stroke-width: 1.4; }
+.solid { fill: currentColor; }
+.ground { stroke: currentColor; stroke-width: 1.6; }
+.rim { stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.wheel { fill: var(--sheet); stroke: currentColor; stroke-width: 2; }
+.hub { fill: currentColor; }
+.hidden { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 5 4; opacity: .75; }
+.funnel { fill: none; stroke: var(--blue); stroke-width: 1.4; stroke-dasharray: 10 5; }
+.fov { fill: var(--blue); fill-opacity: .1; }
+.fov-edge { stroke: var(--blue); stroke-width: 1; stroke-opacity: .6; }
+.axis-line { stroke: var(--blue); stroke-width: 1; stroke-dasharray: 6 4; }
+.ref-line { stroke: var(--blue); stroke-width: 1; stroke-dasharray: 2 3; }
+.dim-line { stroke: var(--blue); stroke-width: 1; fill: none; }
+.ext { stroke: var(--blue); stroke-width: .8; }
+.m-dim { fill: var(--blue); }
+.m-ink { fill: currentColor; }
+.leader { stroke: var(--muted); stroke-width: .9; }
+.arrow { stroke: currentColor; stroke-width: 1.4; }
+.ball { fill: var(--ball); }
+.ball-path { fill: none; stroke: var(--ball); stroke-width: 1.6; stroke-dasharray: 4 4; }
+.ball-bar { stroke: var(--ball); stroke-width: 6; stroke-linecap: round; }
+.guide { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.ticks { stroke: currentColor; stroke-width: 1.6; fill: none; }
+.dot { fill: var(--blue); }
+.dot-open { fill: var(--sheet); stroke: var(--blue); stroke-width: 1.4; }
+.car-bar { fill: var(--carfill); stroke: var(--blue); stroke-width: 1.2; }
+.idle { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.axis { stroke: currentColor; stroke-width: 1.2; fill: none; }
+.box { fill: var(--fill); stroke: currentColor; stroke-width: 1.2; }
+.box.ghost { fill: var(--sheet); stroke-dasharray: 5 4; }
+.sig { stroke: currentColor; stroke-width: 1.4; fill: none; }
+.pwr { stroke: currentColor; stroke-width: 3.2; fill: none; }
+.air { stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
+
+/* lists and tables */
+.notes { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 52em; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--sheet); border: 1px solid var(--line); padding: 16px 18px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card .tag { font-family: var(--font-mono); font-size: 12px; color: var(--blue); }
+.card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 15px; line-height: 1.65; }
+.table-wrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.55; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .04em; border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.now td { font-weight: 700; }
+tr.total td { border-top: 1.5px solid var(--ink); font-weight: 700; }
+.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; max-width: 50em; }
+.steps li::marker { font-family: var(--font-mono); color: var(--blue); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.two > div { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 980px) {
+  .top, .fig-pair, .two { grid-template-columns: minmax(0, 1fr); }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<div class="page">
+
+<header class="top">
+  <div class="intro">
+    <p class="eyebrow">嵌入式系統設計　期末專題</p>
+    <h1>自動接垃圾桶藍圖</h1>
+    <p class="lede">丟的人站在桶子前方約 2 m，把橘色樂樂棒球丟向桶子。桶口的兩台攝影機拍下球的路徑，車上的主控在球落下前算出落點，四個麥克納姆輪把桶子移過去接。所有東西都裝在桶子上，場地不用另外架設備。</p>
+  </div>
+  <dl class="spec">
+    <div><dt>接住率</dt><dd>半徑 30 cm 內 98～100%<br>目前的設計 30–40 cm 98%、40–50 cm 83%（模擬，用到貨鏡頭的實測值）</dd></div>
+    <div><dt>時間</dt><dd>出手後約 0.11 s 第一次預測，約 0.8 s 落地</dd></div>
+    <div><dt>車重</dt><dd>約 2.0～2.2 kg，門檻 2.5 kg</dd></div>
+    <div><dt>花費</dt><dd>實付 <span class="num">NT$4,689</span>（含運），加桶子和棋盤格約 <span class="num">NT$4,750</span></dd></div>
+    <div><dt>版次</dt><dd><span class="num">2026-11-09</span></dd></div>
+  </dl>
+</header>
+
+<section>
+  <h2>外觀</h2>
+  <div class="fig-pair">
+    <figure class="sheet">
+      <div class="scroll">
+        <svg class="drawing side" viewBox="0 0 600 440" role="img" aria-label="側視圖：塑膠桶鎖在 30 公分見方的 5 毫米合板底板上，下面是 80 毫米麥克納姆輪；桶口前緣的橫條上裝攝影機，往上傾 40 度，看得到仰角 6 到 74 度；馬達、電池和電路在底板下方；丟的人在右邊約 2 公尺外。">
+          <defs>
+            <marker id="sv-dim" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m-dim" d="M0,1.5 L10,5 L0,8.5 z"/></marker>
+          </defs>
+          <polygon class="fov" points="324,143 622.4,111.6 406.7,-145.4"/>
+          <line class="fov-edge" x1="324" y1="143" x2="622.4" y2="111.6"/>
+          <line class="fov-edge" x1="324" y1="143" x2="406.7" y2="-145.4"/>
+          <line class="axis-line" x1="324" y1="143" x2="477" y2="14.4"/>
+          <line class="ref-line" x1="324" y1="143" x2="384" y2="143"/>
+          <path class="dim-line" d="M358,143 A34,34 0 0 0 350,121.1"/>
+          <text class="dim-text" x="364" y="124">40°</text>
+          <text class="note" x="395" y="98">視野仰角 6°～74°</text>
+
+          <path class="ball-path" d="M590,70 Q330,-60 212,160"/>
+          <circle class="ball" cx="469" cy="27" r="21.5"/>
+          <text class="note" x="486" y="69" text-anchor="middle">樂樂棒球，直徑 8.6 cm</text>
+
+          <line class="ground" x1="20" y1="400" x2="330" y2="400"/>
+          <rect class="part" x="178" y="374" width="64" height="18" rx="2"/>
+          <rect class="part" x="135" y="366" width="150" height="5"/>
+          <path class="part" d="M140,366 L110,166 L310,166 L280,366 Z"/>
+          <line class="rim" x1="106" y1="166" x2="314" y2="166"/>
+          <circle class="wheel" cx="155" cy="380" r="20"/>
+          <circle class="hub" cx="155" cy="380" r="4"/>
+          <circle class="wheel" cx="265" cy="380" r="20"/>
+          <circle class="hub" cx="265" cy="380" r="4"/>
+          <rect class="solid" x="304" y="156" width="10" height="10"/>
+          <rect class="solid" x="311" y="144" width="14" height="8" rx="1" transform="rotate(-40 318 148)"/>
+
+          <line class="ext" x1="104" y1="166" x2="80" y2="166"/>
+          <line class="ext" x1="132" y1="366" x2="80" y2="366"/>
+          <line class="dim-line" x1="88" y1="166" x2="88" y2="366" marker-start="url(#sv-dim)" marker-end="url(#sv-dim)"/>
+          <text class="dim-text" x="80" y="270" text-anchor="end">約 40 cm</text>
+
+          <text class="lbl" x="210" y="262" text-anchor="middle">塑膠桶</text>
+          <text class="note" x="210" y="281" text-anchor="middle">桶口 35～45 cm</text>
+          <text class="note" x="210" y="298" text-anchor="middle">約 400～500 g</text>
+
+          <line class="leader" x1="342" y1="186" x2="321" y2="151"/>
+          <text class="lbl" x="346" y="190">XIAO ESP32S3 Sense ×2</text>
+          <text class="note" x="346" y="207">左右相距 30 cm，往上傾 40°</text>
+          <line class="leader" x1="342" y1="236" x2="314" y2="164"/>
+          <text class="note" x="346" y="240">橫條：木條或鋁條，鎖在桶口前緣</text>
+          <text class="note" x="590" y="300" text-anchor="end">前方約 2 m 是丟的人 →</text>
+          <line class="leader" x1="342" y1="348" x2="286" y2="368"/>
+          <text class="note" x="346" y="352">底板：5 mm 椴木合板，30×30 cm</text>
+          <line class="leader" x1="342" y1="392" x2="284" y2="386"/>
+          <text class="note" x="346" y="396">80 mm 麥克納姆輪 ×4，橡膠滾子</text>
+          <line class="leader" x1="210" y1="411" x2="210" y2="393"/>
+          <text class="note" x="210" y="425" text-anchor="middle">底板下方：馬達、電池盒、洞洞板、行動電源</text>
+        </svg>
+      </div>
+      <figcaption><b>圖 1　側視。</b>桶子鎖在底板上，攝影機裝在桶口前緣，往上傾 40°。馬達、電池、電路都在底板下方，重心低。尺寸照比例畫，球的路徑只是示意。</figcaption>
+    </figure>
+
+    <figure class="sheet">
+      <div class="scroll">
+        <svg class="drawing plan" viewBox="0 0 480 400" role="img" aria-label="俯視圖：桶口直徑 35 到 45 公分；前緣橫條上的兩台攝影機相距 30 公分，都朝丟的人；虛線是桶子下方 30 公分見方的底板和四個輪子；外圈虛線是選配的紙板漏斗，外徑約 50 公分。">
+          <defs>
+            <marker id="tv-arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ink" d="M0,1 L10,5 L0,9 z"/></marker>
+            <marker id="tv-dim" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m-dim" d="M0,1.5 L10,5 L0,8.5 z"/></marker>
+          </defs>
+          <polygon class="fov" points="165,116 109.1,30 220.9,30"/>
+          <polygon class="fov" points="315,116 259.1,30 370.9,30"/>
+          <line class="fov-edge" x1="165" y1="116" x2="109.1" y2="30"/>
+          <line class="fov-edge" x1="165" y1="116" x2="220.9" y2="30"/>
+          <line class="fov-edge" x1="315" y1="116" x2="259.1" y2="30"/>
+          <line class="fov-edge" x1="315" y1="116" x2="370.9" y2="30"/>
+          <line class="arrow" x1="240" y1="82" x2="240" y2="26" marker-end="url(#tv-arr)"/>
+          <text class="note" x="250" y="18">丟的人：前方約 2 m，左右 ±30° 內</text>
+
+          <circle class="funnel" cx="240" cy="235" r="125"/>
+          <circle class="part" cx="240" cy="235" r="100" stroke-width="2.6"/>
+          <rect class="hidden" x="165" y="160" width="150" height="150"/>
+          <rect class="hidden" x="147" y="168" width="18" height="40"/>
+          <rect class="hidden" x="315" y="168" width="18" height="40"/>
+          <rect class="hidden" x="147" y="262" width="18" height="40"/>
+          <rect class="hidden" x="315" y="262" width="18" height="40"/>
+          <rect class="solid" x="140" y="126" width="200" height="8"/>
+          <rect class="solid" x="158" y="116" width="14" height="10"/>
+          <rect class="solid" x="308" y="116" width="14" height="10"/>
+
+          <line class="ext" x1="165" y1="112" x2="165" y2="97"/>
+          <line class="ext" x1="315" y1="112" x2="315" y2="97"/>
+          <line class="dim-line" x1="165" y1="104" x2="315" y2="104" marker-start="url(#tv-dim)" marker-end="url(#tv-dim)"/>
+          <text class="dim-text" x="240" y="98" text-anchor="middle">30 cm</text>
+
+          <text class="lbl" x="240" y="222" text-anchor="middle">桶口 Ø35～45 cm</text>
+          <text class="note" x="240" y="282" text-anchor="middle">底板 30×30 cm</text>
+          <text class="note" x="240" y="297" text-anchor="middle">虛線在桶子下方</text>
+          <text class="note" x="350" y="134">橫條 約 40 cm</text>
+          <text class="note" x="20" y="125">XIAO ×2</text>
+          <line class="leader" x1="70" y1="121" x2="157" y2="121"/>
+          <line class="leader" x1="240" y1="370" x2="240" y2="361"/>
+          <text class="note" x="240" y="384" text-anchor="middle">紙板漏斗（選配）外徑約 50 cm</text>
+        </svg>
+      </div>
+      <figcaption><b>圖 2　俯視。</b>兩台攝影機相距 30 cm、一樣高，都朝丟的人，不往內斜。虛線是從上面看不到的底板和輪子。加漏斗時，橫條改鎖在漏斗外緣。</figcaption>
+    </figure>
+  </div>
+  <ul class="notes">
+    <li>底板：買 45×60 cm 的椴木板切出 30×30 cm，印 1:1 孔位圖自己鑽；剩料做攝影機橫條和座。</li>
+    <li>桶子：桶底鑽孔，用 M4 螺絲加大墊片鎖在底板上。</li>
+    <li>攝影機座：剩料切兩片直角三角形側板（底 25 mm、高 30 mm）加一片面板，面板和地面夾 50°，XIAO 貼上去鏡頭就往上 40°。</li>
+    <li>馬達：新永泰 JGA25-370 1285 款 12 V，用 L 型馬達座鎖在底板下；訂 399 轉（1:21.3），賣家已確認，下單時在備註寫需求。</li>
+    <li>輪子要橡膠滾子。組好放在地上檢查四輪都著地，不平就在馬達座下墊片。</li>
+    <li>電路：主控插在排母上，和兩塊 TB6612 一起裝在兩塊 5×7 cm 洞洞板上，用 M3 尼龍柱架高。</li>
+    <li>漏斗（選配）：手邊的紙板捲成外徑約 50 cm 的圓錐，套在桶口。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>一次接球的過程</h2>
+  <figure class="sheet">
+    <div class="scroll">
+      <svg class="drawing time" viewBox="0 0 680 236" role="img" aria-label="時間軸：球飛約 0.8 秒；兩台攝影機各自約每 34 毫秒拍一張、互不同步；主控在約 0.11 秒算出第一次落點，車子同時出發，之後每收到一張就重算；0.5 秒時預測誤差收斂到 5 公分內；0.8 秒球落到桶口高度。">
+        <defs>
+          <marker id="tl-arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path class="m-dim" d="M0,1 L10,5 L0,9 z"/></marker>
+        </defs>
+        <line class="guide" x1="174" y1="20" x2="174" y2="200"/>
+        <line class="guide" x1="410" y1="36" x2="410" y2="200"/>
+        <line class="guide" x1="590" y1="20" x2="590" y2="200"/>
+        <text class="note" x="178" y="15">0.11 s：第一次預測，車子出發</text>
+        <text class="note" x="414" y="31">0.5 s：誤差 &lt; 5 cm</text>
+        <text class="note" x="586" y="15" text-anchor="end">0.8 s：落到桶口高度</text>
+
+        <text class="row" x="100" y="58" text-anchor="end">球</text>
+        <line class="ball-bar" x1="113" y1="54" x2="587" y2="54"/>
+        <text class="note" x="300" y="45" text-anchor="middle">飛行約 0.75～0.95 s</text>
+
+        <text class="row" x="100" y="88" text-anchor="end">左攝影機</text>
+        <path class="ticks" d="M117.2,76v14M137.5,76v14M157.7,76v14M178.0,76v14M198.3,76v14M218.6,76v14M238.8,76v14M259.1,76v14M279.4,76v14M299.6,76v14M319.9,76v14M340.2,76v14M360.4,76v14M380.7,76v14M401.0,76v14M421.3,76v14M441.5,76v14M461.8,76v14M482.1,76v14M502.3,76v14M522.6,76v14M542.9,76v14M563.1,76v14M583.4,76v14"/>
+        <text class="row" x="100" y="114" text-anchor="end">右攝影機</text>
+        <path class="ticks" d="M128.6,102v14M148.9,102v14M169.1,102v14M189.4,102v14M209.7,102v14M230.0,102v14M250.2,102v14M270.5,102v14M290.8,102v14M311.0,102v14M331.3,102v14M351.6,102v14M371.8,102v14M392.1,102v14M412.4,102v14M432.7,102v14M452.9,102v14M473.2,102v14M493.5,102v14M513.7,102v14M534.0,102v14M554.3,102v14M574.5,102v14"/>
+
+        <line class="dim-line" x1="128.6" y1="117" x2="153.7" y2="139.6" marker-end="url(#tl-arr)"/>
+        <text class="dim-text" x="160" y="131" style="font-size:11px">42 ms</text>
+
+        <text class="row" x="100" y="148" text-anchor="end">主控</text>
+        <g>
+          <circle class="dot-open" cx="142.3" cy="144" r="2.8"/><circle class="dot-open" cx="153.7" cy="144" r="2.8"/><circle class="dot-open" cx="162.5" cy="144" r="2.8"/><circle class="dot" cx="173.9" cy="144" r="2.8"/><circle class="dot" cx="182.8" cy="144" r="2.8"/><circle class="dot" cx="194.2" cy="144" r="2.8"/><circle class="dot" cx="203.1" cy="144" r="2.8"/><circle class="dot" cx="214.5" cy="144" r="2.8"/><circle class="dot" cx="223.4" cy="144" r="2.8"/><circle class="dot" cx="234.8" cy="144" r="2.8"/><circle class="dot" cx="243.6" cy="144" r="2.8"/><circle class="dot" cx="255.0" cy="144" r="2.8"/><circle class="dot" cx="263.9" cy="144" r="2.8"/><circle class="dot" cx="275.3" cy="144" r="2.8"/><circle class="dot" cx="284.2" cy="144" r="2.8"/><circle class="dot" cx="295.6" cy="144" r="2.8"/><circle class="dot" cx="304.4" cy="144" r="2.8"/><circle class="dot" cx="315.8" cy="144" r="2.8"/><circle class="dot" cx="324.7" cy="144" r="2.8"/><circle class="dot" cx="336.1" cy="144" r="2.8"/><circle class="dot" cx="345.0" cy="144" r="2.8"/><circle class="dot" cx="356.4" cy="144" r="2.8"/><circle class="dot" cx="365.2" cy="144" r="2.8"/><circle class="dot" cx="376.6" cy="144" r="2.8"/><circle class="dot" cx="385.5" cy="144" r="2.8"/><circle class="dot" cx="396.9" cy="144" r="2.8"/><circle class="dot" cx="405.8" cy="144" r="2.8"/><circle class="dot" cx="417.2" cy="144" r="2.8"/><circle class="dot" cx="426.1" cy="144" r="2.8"/><circle class="dot" cx="437.5" cy="144" r="2.8"/><circle class="dot" cx="446.3" cy="144" r="2.8"/><circle class="dot" cx="457.7" cy="144" r="2.8"/><circle class="dot" cx="466.6" cy="144" r="2.8"/><circle class="dot" cx="478.0" cy="144" r="2.8"/><circle class="dot" cx="486.9" cy="144" r="2.8"/><circle class="dot" cx="498.3" cy="144" r="2.8"/><circle class="dot" cx="507.1" cy="144" r="2.8"/><circle class="dot" cx="518.5" cy="144" r="2.8"/><circle class="dot" cx="527.4" cy="144" r="2.8"/><circle class="dot" cx="538.8" cy="144" r="2.8"/><circle class="dot" cx="547.7" cy="144" r="2.8"/><circle class="dot" cx="559.1" cy="144" r="2.8"/><circle class="dot" cx="567.9" cy="144" r="2.8"/><circle class="dot" cx="579.3" cy="144" r="2.8"/><circle class="dot" cx="588.2" cy="144" r="2.8"/>
+        </g>
+
+        <text class="row" x="100" y="181" text-anchor="end">車子</text>
+        <line class="idle" x1="112" y1="177" x2="172" y2="177"/>
+        <text class="note" x="143" y="171" text-anchor="middle">停在原位</text>
+        <rect class="car-bar" x="174" y="166" width="416" height="22" rx="3"/>
+        <text class="bar-text" x="382" y="181" text-anchor="middle">追最新的落點移動（每輪速度 PID，1 kHz）</text>
+
+        <path class="axis" d="M110,204H650M110,204v5M170,204v5M230,204v5M290,204v5M350,204v5M410,204v5M470,204v5M530,204v5M590,204v5M650,204v5"/>
+        <g class="num">
+          <text class="note" x="110" y="223" text-anchor="middle">0</text>
+          <text class="note" x="170" y="223" text-anchor="middle">0.1</text>
+          <text class="note" x="230" y="223" text-anchor="middle">0.2</text>
+          <text class="note" x="290" y="223" text-anchor="middle">0.3</text>
+          <text class="note" x="350" y="223" text-anchor="middle">0.4</text>
+          <text class="note" x="410" y="223" text-anchor="middle">0.5</text>
+          <text class="note" x="470" y="223" text-anchor="middle">0.6</text>
+          <text class="note" x="530" y="223" text-anchor="middle">0.7</text>
+          <text class="note" x="590" y="223" text-anchor="middle">0.8</text>
+          <text class="note" x="650" y="223" text-anchor="middle">0.9 s</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><b>圖 3　時間軸</b>（落點在 30–50 cm 的丟擲，模擬的中位數）。兩台攝影機各自約每 34 ms 拍一張（實測 29.6 fps），互相不對時；每拍一張就送一個影格脈衝，主控用自己的時鐘記下時間。一張畫面拍下後約 42 ms 才進主控（估計）。兩台合計 4 張就算第一次落點。空心點是還在收集，實心點是每收到一張就重算一次落點。</figcaption>
+  </figure>
+  <p>40–50 cm 接得少，主要是車子來不及：第一次預測出來時只剩約 0.6 s，從靜止斜走 45 cm 要約 0.69 s。預測不準的影響比較小，就算第一次預測就給正確落點，40–50 cm 也只從 38% 升到 46%。</p>
+</section>
+
+<section>
+  <h2>電路</h2>
+  <figure class="sheet">
+    <div class="scroll">
+      <svg class="drawing blocks" viewBox="0 0 800 390" role="img" aria-label="電路方塊圖：兩台攝影機各用 UART 和影格脈衝接到主控；主控用 PWM 控制兩塊 TB6612，驅動四顆馬達，編碼器回到主控；陀螺儀先不裝，預留 I2C；除錯時用 USB 接筆電；18650 電池經保險絲和開關供電給驅動板，行動電源供 5 伏給三片板子。">
+        <defs>
+          <marker id="bd-arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m-ink" d="M0,1 L10,5 L0,9 z"/></marker>
+          <marker id="bd-arr-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ink" d="M0,0.5 L10,5 L0,9.5 z"/></marker>
+        </defs>
+
+        <rect class="box" x="20" y="20" width="150" height="60" rx="4"/>
+        <text class="bt" x="95" y="45" text-anchor="middle">左攝影機</text>
+        <text class="bs" x="95" y="65" text-anchor="middle">XIAO ESP32S3 Sense</text>
+        <rect class="box" x="20" y="100" width="150" height="60" rx="4"/>
+        <text class="bt" x="95" y="125" text-anchor="middle">右攝影機</text>
+        <text class="bs" x="95" y="145" text-anchor="middle">XIAO ESP32S3 Sense</text>
+        <rect class="box" x="20" y="190" width="150" height="60" rx="4"/>
+        <text class="bt" x="95" y="215" text-anchor="middle">行動電源</text>
+        <text class="bs" x="95" y="235" text-anchor="middle">5 V，手邊有</text>
+        <rect class="box" x="20" y="290" width="150" height="60" rx="4"/>
+        <text class="bt" x="95" y="315" text-anchor="middle">18650 ×3 串聯</text>
+        <text class="bs" x="95" y="335" text-anchor="middle">11.1 V，充飽 12.6 V</text>
+
+        <rect class="box" x="250" y="20" width="180" height="140" rx="4"/>
+        <text class="bt" x="340" y="44" text-anchor="middle">主控</text>
+        <text class="bs" x="340" y="62" text-anchor="middle">ESP32-S3-DevKitM-1</text>
+        <text class="el" x="340" y="84" text-anchor="middle">記下每張的拍照時間</text>
+        <text class="el" x="340" y="100" text-anchor="middle">擬合拋物線、算落點</text>
+        <text class="el" x="340" y="116" text-anchor="middle">運動學、4 輪 PID</text>
+        <text class="el" x="340" y="132" text-anchor="middle">量電池電壓（ADC）</text>
+        <text class="el" x="340" y="148" text-anchor="middle">BOOT 鍵、板上 RGB 燈</text>
+        <rect class="box ghost" x="250" y="190" width="180" height="60" rx="4"/>
+        <text class="bt" x="340" y="215" text-anchor="middle">陀螺儀（先不裝）</text>
+        <text class="bs" x="340" y="235" text-anchor="middle">車頭偏太多再加 MPU6050</text>
+        <rect class="box" x="250" y="290" width="180" height="60" rx="4"/>
+        <text class="bt" x="340" y="315" text-anchor="middle">保險絲 7.5 A、開關</text>
+        <text class="bs" x="340" y="335" text-anchor="middle">3S 保護板接在負極</text>
+
+        <rect class="box ghost" x="540" y="20" width="200" height="60" rx="4"/>
+        <text class="bt" x="640" y="45" text-anchor="middle">筆電（除錯時才接）</text>
+        <text class="bs" x="640" y="65" text-anchor="middle">看預測落點、接住次數、電壓</text>
+        <rect class="box" x="540" y="100" width="200" height="60" rx="4"/>
+        <text class="bt" x="640" y="125" text-anchor="middle">TB6612 ×2</text>
+        <text class="bs" x="640" y="145" text-anchor="middle">每塊帶 2 顆；VM 旁 330 µF ×2</text>
+        <rect class="box" x="540" y="190" width="200" height="60" rx="4"/>
+        <text class="bt" x="640" y="215" text-anchor="middle">JGA25-370 ×4</text>
+        <text class="bs" x="640" y="235" text-anchor="middle">霍爾編碼器；兩極焊 0.1 µF</text>
+
+        <line class="sig" x1="170" y1="50" x2="249" y2="50" marker-end="url(#bd-arr)"/>
+        <text class="el" x="210" y="43" text-anchor="middle">UART、脈衝</text>
+        <line class="sig" x1="170" y1="130" x2="249" y2="130" marker-end="url(#bd-arr)"/>
+        <text class="el" x="210" y="123" text-anchor="middle">UART、脈衝</text>
+        <line class="air" x1="431" y1="50" x2="539" y2="50" marker-start="url(#bd-arr)" marker-end="url(#bd-arr)"/>
+        <text class="el" x="485" y="43" text-anchor="middle">USB 序列埠</text>
+        <line class="sig" x1="430" y1="130" x2="539" y2="130" marker-end="url(#bd-arr)"/>
+        <text class="el" x="485" y="123" text-anchor="middle">PWM ×8</text>
+        <path class="sig" d="M540,220 H470 V148 H431" marker-end="url(#bd-arr)"/>
+        <text class="el" x="476" y="198">編碼器 ×4</text>
+        <line class="air" x1="340" y1="161" x2="340" y2="189" marker-start="url(#bd-arr)" marker-end="url(#bd-arr)"/>
+        <text class="el" x="348" y="179">I2C</text>
+
+        <line class="pwr" x1="640" y1="160" x2="640" y2="189" marker-end="url(#bd-arr-p)"/>
+        <text class="el" x="650" y="179">馬達電源</text>
+        <path class="pwr" d="M170,220 H215 V152 H249" marker-end="url(#bd-arr-p)"/>
+        <text class="el" x="192" y="212" text-anchor="middle">5 V</text>
+        <path class="pwr" d="M20,220 H8 V50 H19" marker-end="url(#bd-arr-p)"/>
+        <path class="pwr" d="M8,130 H19" marker-end="url(#bd-arr-p)"/>
+        <text class="el" x="14" y="180">5 V</text>
+        <line class="pwr" x1="170" y1="320" x2="249" y2="320" marker-end="url(#bd-arr-p)"/>
+        <text class="el" x="210" y="312" text-anchor="middle">11.1 V</text>
+        <path class="pwr" d="M430,320 H765 V130 H741" marker-end="url(#bd-arr-p)"/>
+        <text class="el" x="600" y="312" text-anchor="middle">到驅動板 VM</text>
+
+        <line class="sig" x1="250" y1="372" x2="282" y2="372"/>
+        <text class="el" x="290" y="376">訊號</text>
+        <line class="pwr" x1="340" y1="372" x2="372" y2="372"/>
+        <text class="el" x="380" y="376">電源</text>
+        <line class="air" x1="430" y1="372" x2="462" y2="372"/>
+        <text class="el" x="470" y="376">先不裝、除錯時才接</text>
+      </svg>
+    </div>
+    <figcaption><b>圖 4　電路方塊圖。</b>馬達和板子分開供電：馬達用 3 顆 18650，三片板子用行動電源，兩邊共地。電池電壓經 100 kΩ／20 kΩ 分壓接主控的 ADC，低於 9.9 V 就停車。電源線用 18 AWG 矽膠線和 KF301 端子，訊號線用杜邦線。</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>各片板子做什麼</h2>
+  <div class="cols">
+    <div class="card">
+      <span class="tag">GRAFCET G1</span>
+      <h3>左右攝影機（XIAO）</h3>
+      <ul>
+        <li>240×176、YUV422、XCLK 24 MHz（實測 29.6 fps），固定短曝光，減少動態模糊。</li>
+        <li>拍到一張就送一個 10 µs 的影格脈衝。</li>
+        <li>只看 U、V 有沒有落在球的顏色範圍，算出質心。</li>
+        <li>每張用 UART 送一包 BLOB（序號、u、v、像素數），沒看到也送。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">GRAFCET G0、G2、G3、G4</span>
+      <h3>主控（DevKitM-1）</h3>
+      <ul>
+        <li>脈衝中斷用 <code>esp_timer</code> 記下每張的時間，兩台攝影機不用對時。</li>
+        <li>每 1 ms 記一次車子的位置，留最近 1 秒。</li>
+        <li>每個觀測換成一條射線，扣掉車子當時的位移，兩台一起擬合 3D 拋物線（加權最小平方法），解出落到桶口高度的位置。</li>
+        <li>拍到 4 張就出發，之後每張重算；目標速度依剩下的距離和加速度上限 2.5 m/s² 決定。</li>
+        <li>麥克納姆運動學換成 4 輪轉速，每輪跑速度 PID；車頭角度先用編碼器算，偏太多再加陀螺儀。依電池電壓補償 PWM。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">GRAFCET G5（在主控上）</span>
+      <h3>操作方式（不用控制台）</h3>
+      <ul>
+        <li>主控板上的 BOOT 鍵：短按切換待機和接球，長按回原位。</li>
+        <li>板上的 RGB LED 用顏色表示待機、接球中、電量低。</li>
+        <li>校正和統計：筆電接主控的 USB 看序列埠；顏色門檻用 XIAO 自己的 USB 調。</li>
+        <li>選配：主控開 Wi-Fi 網頁，用手機看接住率、切模式。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>接住率</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>設定</th><th class="n">0–10 cm</th><th class="n">10–20 cm</th><th class="n">20–30 cm</th><th class="n">30–40 cm</th><th class="n">40–50 cm</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>242 轉（原本的清單）</td><td class="n">100%</td><td class="n">100%</td><td class="n">98%</td><td class="n">82%</td><td class="n">38%</td></tr>
+        <tr><td>399 轉（要訂的馬達）</td><td class="n">100%</td><td class="n">100%</td><td class="n">99%</td><td class="n">88%</td><td class="n">59%</td></tr>
+        <tr><td>加紙板漏斗（開口 45 cm）</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">94%</td><td class="n">62%</td></tr>
+        <tr><td>399 轉＋漏斗</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">96%</td><td class="n">77%</td></tr>
+        <tr><td>再換 60 fps 鏡頭（OV5640，多 NT$858）</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">90%</td></tr>
+        <tr class="now"><td>目前的設計：399 轉＋漏斗＋拍到 4 張就出發、樂樂棒球、往上 40°、OV3660 實測</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">98%</td><td class="n">83%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="notes sub">
+    <li>距離是球落到桶口高度時，離桶子原位的水平距離。每格模擬 600 次，每列用同一批丟擲。</li>
+    <li>前五列用 7 cm 的球、攝影機往上 45°、OV2640 的假設（320×240、25 fps）。最後一列是 11-09 用到貨的 OV3660 實測值（240×176、29.6 fps、視角約 85°×68°）重算。改成往上 40°，30–40 cm 約多 6 個百分點；改丟樂樂棒球約少 2 個百分點。</li>
+    <li>模擬沒有算動態模糊、背景誤判、球從桶裡彈出來，實際會低一些。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>零件與花費</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>類別</th><th>內容</th><th class="n">NT$</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>馬達與驅動</td><td>編碼器減速馬達 ×4（1,464）、80 mm 麥克納姆輪 ×4（600）、TB6612 ×2、馬達座 ×4、電容</td><td class="n">2,217</td></tr>
+        <tr><td>運算與感測</td><td>XIAO ESP32S3 Sense ×2（924）、校正棋盤格</td><td class="n">934</td></tr>
+        <tr><td>電源</td><td>NCR18650GA ×3（495）、2 槽充電器（189）、3S 保護板、電池盒、7.5 A 保險絲、開關、18 AWG 線、端子</td><td class="n">780</td></tr>
+        <tr><td>機構</td><td>椴木板 45×60 cm（141）、桶子、螺絲、M3 尼龍柱</td><td class="n">257</td></tr>
+        <tr><td>線材與電路</td><td>洞洞板 ×2、排母、杜邦線</td><td class="n">40</td></tr>
+        <tr><td>運費（估）</td><td>5 家網購，每家約 60</td><td class="n">300</td></tr>
+        <tr class="total"><td>合計</td><td></td><td class="n">4,528</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sub">課堂或手邊已有，不用買：DevKitM-1（主控）、行動電源、Type-C 線、樂樂棒球、紙板。陀螺儀先不裝，第 4 週測試不行再買 MPU6050 模組；VL53L0X 做到階段 3 再買。每一項的賣場連結和下單前要問的事在 <code>shopping_list_final.xlsx</code>。</p>
+</section>
+
+<section>
+  <h2>時程</h2>
+  <p class="sub">假設 2027 年 1 月初 demo，期限還沒確認。每一關沒過就不往下做。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>週</th><th>日期</th><th>要做的事</th><th>過關條件</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="num">11/2–11/8</td><td>下單；寫幀率和色塊測試程式；IDEF0 A-0、A0</td><td></td></tr>
+        <tr><td class="num">2</td><td class="num">11/9–11/15</td><td>組車、秤重、測編碼器、單輪 PID；量幀率、曝光、延遲</td><td>幀率 ≥ 25 fps、延遲 ≤ 60 ms、車重 ≤ 2.5 kg</td></tr>
+        <tr><td class="num">3</td><td class="num">11/16–11/22</td><td>4 輪 PID；鏡頭校正、影格脈衝配對時間</td><td>從靜止移動 30 cm ≤ 0.55 s；實測值填回模擬</td></tr>
+        <tr><td class="num">4</td><td class="num">11/23–11/29</td><td>錄軌跡離線驗證落點；麥克納姆運動學，車頭偏超過 5° 就加陀螺儀</td><td>離手 0.35 s 時落點誤差 ≤ 10 cm</td></tr>
+        <tr><td class="num">5</td><td class="num">11/30–12/6</td><td>即時擬合；跟隨目標、回原位；吊球測試</td><td>階段 1：只走前後接得到</td></tr>
+        <tr><td class="num">6</td><td class="num">12/7–12/13</td><td>出發條件、調參；滿度、電壓補償</td><td>階段 2：平面移動，統計接住率</td></tr>
+        <tr><td class="num">7</td><td class="num">12/14–12/20</td><td>程式照 GRAFCET 改成高階合成寫法</td><td>GRAFCET 定稿</td></tr>
+        <tr><td class="num">8</td><td class="num">12/21–12/27</td><td>階段 3（滿度、統計、自動回原位）</td><td>緩衝</td></tr>
+        <tr><td class="num">9</td><td class="num">12/28–1/3</td><td>報告、拍 demo 影片</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>接不住時的退路</h2>
+  <p class="sub">由上往下試，越下面改得越多。</p>
+  <ol class="steps">
+    <li>縮小範圍、請丟的人拋高：半徑 30 cm 內模擬 98～100%；拋高一點，球飛得久，車子比較來得及。</li>
+    <li>退回階段 1，只走前後。</li>
+    <li>車子沒接到，也展示預測：主控把預測落點印到筆電上，和球實際落下的位置對照。</li>
+    <li>改成手機遙控車：零件都用得上，主控開 Wi-Fi 網頁搖桿，XIAO 可以把畫面傳到手機。但題目變了，要先問老師，GRAFCET 也只剩收指令、移動、停止幾步。</li>
+  </ol>
+  <p class="sub">手機遙控可以先做成一個模式，測試和搬車都方便。用手機開過去接球來不及，球只飛約 0.8 s。</p>
+</section>
+
+<section class="two">
+  <div>
+    <h2>沒採用的做法</h2>
+    <ul class="plain">
+      <li>控制台：拿掉，改用主控板上的 BOOT 鍵和 RGB LED，要看統計就接筆電。</li>
+      <li>舵輪：30–40 cm 90%，但要多做 4 組轉向機構；紙板漏斗 94%，不用花錢。</li>
+      <li>1 台朝上的魚眼（HTX Studio 的擺法）：30–40 cm 約 62%，兩台一般鏡頭 85%（樂樂棒球、往上 40°）。</li>
+      <li>樹莓派加魚眼相機：約 NT$4,000～7,200；兩片 XIAO 是 924。</li>
+      <li>壓克力底板：同尺寸約 535 g，合板約 225 g，鎖螺絲處也容易裂。</li>
+      <li>賣場常見的 280 轉（1260 款）和更快的 885 轉：扭力不夠。標 400 轉的馬達，12 V 堵轉扭力要 2 kg·cm 以上。</li>
+      <li>現成麥克納姆車架：馬達都太慢，底板也放不下 35 cm 以上的桶子。</li>
+    </ul>
+  </div>
+  <div>
+    <h2>還沒定的事</h2>
+    <ul class="plain">
+      <li>陀螺儀：第 4 週運動學測試，車頭偏超過 5° 再加。</li>
+      <li>樂樂棒球的重量、直徑，是不是低彈跳款。</li>
+      <li>繳交期限和形式、兩人怎麼分工。</li>
+      <li>零件到貨後，把馬達、車重、幀率的實測值填回模擬重跑。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>整理自 <code>feasibility_and_design.md</code> 和 <code>shopping_list_final.xlsx</code>（2026-11-04）。接住率來自 <code>sim/</code> 的模擬，零件到貨實測後會再更新。</footer>
+
+</div>

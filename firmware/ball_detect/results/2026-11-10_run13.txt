@@ -1,0 +1,77 @@
+# ball_detect run 13, 2026-11-10 20:58, at home (Wi-Fi TOTOLINK_X5000R), night mode off at boot.
+# fps 29.6 with no browser, with 'e 150 12', and with 'N 0' / 'N 1'. Browser opened at ~20:59:27
+# (view 5 -> 10 fps): fps 21.8-29.6, find 4.74 -> 5.6 ms. N 0 / N 1 while viewing: no change.
+# So the drop in runs 11-12 came from the Wi-Fi view, not from night mode or auto exposure.
+# Boot: EV-EOF-OVF / EV-VSYNC-OVF and 6 driver logs (FB-SIZE) while joining Wi-Fi.
+20:58:48.389 -> color U 80-135 V 140-255 hue 15 Ymin 30 minPixels 3, saturation 2
+20:58:48.389 -> could not join TOTOLINK_X5000R, starting own access point
+20:58:48.389 -> Wi-Fi view: join BinCam-7403 (password bincam123), open http://192.168.4.1/
+20:58:48.389 -> 30.0 fps, find 4.74 ms (max 4.88), seen 0/31, last u 0.029.6 fps, find 4.74 ms (max 4.82), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:58:49.575 -> 29.6 fps, find 4.74 ms (max 4.78), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:58:50.577 -> 29.6 fps, find 4.75 ms (max 4.92), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:58:51.595 -> 29.6 fps, find 4.74 ms (max 4.76), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:58:52.628 -> 29.6 fps, find 4.74 ms (max 4.78), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:58:53.611 -> 29.6 fps, find 4.75 ms (max 4.81), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:58:54.650 -> 29.6 fps, find 4.74 ms (max 4.77), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:58:55.637 -> 29.6 fps, find 4.88 ms (max 5.20), seen 6/30, last u 43.2 v 32.0 px 176, frames with blobs 17, static cells 23, view 0 fps
+20:58:56.659 -> 29.6 fps, find 4.75 ms (max 4.82), seen 0/30, last u 43.2 v 32.0 px 176, frames with blobs 0, static cells 0, view 0 fps
+20:58:59.794 -> color U 80-135 V 140-255 hue 15 Ymin 30 minPixels 3, saturation 2
+20:59:01.878 -> cam_hal: EV-EOF-OVF
+20:59:01.878 -> cam_hal: EV-VSYNC-OVF
+20:59:02.134 -> Wi-Fi view: on TOTOLINK_X5000R, open http://192.168.0.155/
+20:59:03.160 -> 30.8 fps, find 4.74 ms (max 4.85), seen 0/31, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps, 6 driver logs, last "FB-SIZE: %u != %u"
+20:59:04.176 -> 29.6 fps, find 4.74 ms (max 4.78), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:05.192 -> 29.6 fps, find 4.74 ms (max 4.78), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:06.177 -> 29.6 fps, find 4.74 ms (max 4.78), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:07.222 -> 29.6 fps, find 4.74 ms (max 4.77), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:08.212 -> 29.6 fps, find 4.74 ms (max 4.95), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:09.219 -> 29.6 fps, find 4.74 ms (max 4.77), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:10.252 -> 29.6 fps, find 4.74 ms (max 4.77), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:11.242 -> 29.6 fps, find 4.74 ms (max 4.77), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:11.312 -> exposure 150 gain 12
+20:59:12.262 -> 29.6 fps, find 4.75 ms (max 4.81), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:13.294 -> 29.6 fps, find 4.74 ms (max 4.77), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:14.281 -> 29.6 fps, find 4.74 ms (max 4.78), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:15.310 -> 29.6 fps, find 4.74 ms (max 4.79), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:16.320 -> 29.6 fps, find 4.74 ms (max 4.76), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:16.879 -> night mode 0
+20:59:17.347 -> 29.6 fps, find 4.75 ms (max 4.79), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:18.352 -> 29.6 fps, find 4.74 ms (max 4.77), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:19.361 -> 29.6 fps, find 4.74 ms (max 4.77), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:20.360 -> 29.6 fps, find 4.74 ms (max 4.79), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:21.371 -> 29.6 fps, find 4.74 ms (max 4.78), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:21.658 -> night mode 1
+20:59:22.410 -> 29.6 fps, find 4.74 ms (max 4.78), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:23.411 -> 29.6 fps, find 4.74 ms (max 4.79), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:24.425 -> 29.6 fps, find 4.74 ms (max 4.79), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:25.456 -> 29.6 fps, find 4.74 ms (max 4.79), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:26.468 -> 29.6 fps, find 4.74 ms (max 4.77), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+20:59:27.475 -> 27.6 fps, find 5.31 ms (max 6.11), seen 0/28, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 5 fps
+20:59:28.474 -> 24.7 fps, find 5.60 ms (max 6.09), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:29.500 -> 24.7 fps, find 5.55 ms (max 6.08), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:30.518 -> 28.6 fps, find 5.62 ms (max 6.08), seen 0/29, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:31.524 -> 24.7 fps, find 5.55 ms (max 6.09), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:32.164 -> night mode 0
+20:59:32.537 -> 24.7 fps, find 5.65 ms (max 6.21), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 11 fps
+20:59:33.561 -> 26.5 fps, find 5.60 ms (max 6.10), seen 0/27, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:34.551 -> 27.7 fps, find 5.61 ms (max 6.07), seen 0/28, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 11 fps
+20:59:35.560 -> 27.6 fps, find 5.61 ms (max 6.08), seen 0/28, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:36.586 -> 21.8 fps, find 5.60 ms (max 6.17), seen 0/22, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:37.596 -> 26.6 fps, find 5.60 ms (max 6.09), seen 0/27, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 11 fps
+20:59:38.629 -> 24.8 fps, find 5.67 ms (max 6.24), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:39.640 -> 25.7 fps, find 5.58 ms (max 6.08), seen 0/26, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:40.655 -> 26.6 fps, find 5.63 ms (max 6.33), seen 0/27, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 11 fps
+20:59:41.640 -> 29.6 fps, find 5.62 ms (max 6.08), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:42.665 -> 24.7 fps, find 5.57 ms (max 6.20), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:43.430 -> night mode 1
+20:59:43.679 -> 24.7 fps, find 5.62 ms (max 6.10), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:44.699 -> 26.6 fps, find 5.67 ms (max 6.11), seen 0/27, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 11 fps
+20:59:45.698 -> 27.7 fps, find 5.65 ms (max 6.07), seen 0/28, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:46.699 -> 25.7 fps, find 5.57 ms (max 6.11), seen 0/26, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:47.751 -> 26.7 fps, find 5.65 ms (max 6.09), seen 0/28, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:48.766 -> 24.6 fps, find 5.55 ms (max 6.24), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 11 fps
+20:59:49.639 -> night mode 0
+20:59:49.783 -> 26.7 fps, find 5.62 ms (max 6.13), seen 0/27, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:50.797 -> 27.6 fps, find 5.71 ms (max 6.41), seen 0/28, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps
+20:59:51.819 -> 26.7 fps, find 5.66 ms (max 6.09), seen 0/27, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 11 fps
+20:59:52.845 -> 23.6 fps, find 5.58 ms (max 6.23), seen 0/24, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 10 fps

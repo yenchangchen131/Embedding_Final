@@ -1,0 +1,36 @@
+# fps_test run 2, 2026-11-09 14:36
+# Board 1, OV3660, same environment as run 1. fb_count 2, GRAB_LATEST, fb in PSRAM, no Wi-Fi, 5 s each.
+# Decode = jpg2rgb565() in the same loop as esp_camera_fb_get().
+14:36:32.805 -> === RGB565 QVGA, XCLK 10 MHz ===
+14:36:37.625 -> Frame: 320x240, 153600 bytes
+14:36:42.479 -> 5.6 fps, max gap 180.1 ms
+14:36:43.001 -> 
+14:36:43.001 -> === RGB565 QVGA, XCLK 20 MHz ===
+14:36:45.526 -> Frame: 320x240, 153600 bytes
+14:36:50.500 -> 11.1 fps, max gap 90.1 ms
+14:36:51.009 -> 
+14:36:51.009 -> === RGB565 QVGA, XCLK 24 MHz ===
+14:36:52.880 -> Frame: 320x240, 153600 bytes
+14:36:57.888 -> 14.8 fps, max gap 67.5 ms
+14:36:58.389 -> 
+14:36:58.389 -> === RGB565 HQVGA 240x176, XCLK 20 MHz ===
+14:36:59.837 -> Frame: 240x176, 84480 bytes
+14:37:04.848 -> 22.2 fps, max gap 45.0 ms
+14:37:05.350 -> 
+14:37:05.350 -> === RGB565 QQVGA 160x120, XCLK 20 MHz ===
+14:37:06.798 -> Frame: 160x120, 38400 bytes
+14:37:11.779 -> 22.2 fps, max gap 45.0 ms
+14:37:12.291 -> 
+14:37:12.291 -> === JPEG QVGA, no decode, XCLK 20 MHz ===
+14:37:13.513 -> Frame: 320x240, 4955 bytes
+14:37:18.469 -> 27.8 fps, max gap 36.3 ms
+14:37:18.971 -> 
+14:37:18.971 -> === JPEG QVGA + decode 320x240, XCLK 20 MHz ===
+14:37:20.206 -> Frame: 320x240, 3865 bytes
+14:37:25.183 -> 18.4 fps, max gap 55.7 ms, decode 52.0 ms/frame, 0 fails
+14:37:25.686 -> 
+14:37:25.686 -> === JPEG QVGA + decode 160x120, XCLK 20 MHz ===
+14:37:26.918 -> Frame: 320x240, 3881 bytes
+14:37:31.862 -> 16.6 fps, max gap 67.1 ms, decode 56.1 ms/frame, 0 fails
+14:37:32.396 -> 
+14:37:32.396 -> Done. Press R to run again.

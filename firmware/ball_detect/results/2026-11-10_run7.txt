@@ -1,0 +1,31 @@
+# ball_detect run 7, 2026-11-10 20:25, at home
+# Motion-gated build (pairing with the previous frame within 40 px, 2 steps of >= 4 px), range
+# U 80-135 V 140-255 hue 15, saturation 2. The user threw the orange ball (not the can) up past
+# the camera several times. Screenshot of the ball held still (blue = static), fingers and ear
+# partly matched: photos/2026-11-10_orange_ball_static_blue.jpg
+# Only 1-4 frames reported per second with throws. Suspected cause: thrown close to the camera
+# the ball moved more than 40 px a frame, so the pairing failed and the run never reached 2;
+# changed to pairing around the predicted position (JUMP_PX 100 for the first step) and added
+# the 't' trace. "blobs" is the count in the last frame of each second only.
+# The first line's timestamp was cut off in the paste.
+0:25:55.011 -> 29.6 fps, find 5.38 ms (max 5.86), seen 2/30, last u 163.7 v 137.0 px 24, blobs 0, static cells 6, view 10 fps
+20:25:55.993 -> 29.6 fps, find 5.40 ms (max 5.87), seen 0/30, last u 163.7 v 137.0 px 24, blobs 0, static cells 7, view 10 fps
+20:25:57.015 -> 28.6 fps, find 5.38 ms (max 6.00), seen 0/29, last u 163.7 v 137.0 px 24, blobs 0, static cells 7, view 11 fps
+20:25:58.030 -> 29.6 fps, find 5.41 ms (max 5.82), seen 0/30, last u 163.7 v 137.0 px 24, blobs 0, static cells 6, view 10 fps
+20:25:59.040 -> 29.6 fps, find 5.40 ms (max 5.90), seen 2/30, last u 139.9 v 134.5 px 164, blobs 1, static cells 0, view 10 fps
+20:26:00.060 -> 29.6 fps, find 5.47 ms (max 5.93), seen 1/30, last u 141.9 v 110.1 px 28, blobs 0, static cells 29, view 10 fps
+20:26:01.074 -> 29.6 fps, find 5.44 ms (max 5.89), seen 0/30, last u 141.9 v 110.1 px 28, blobs 0, static cells 21, view 10 fps
+20:26:02.089 -> 29.6 fps, find 5.44 ms (max 5.88), seen 0/30, last u 141.9 v 110.1 px 28, blobs 0, static cells 18, view 10 fps
+20:26:03.105 -> 29.6 fps, find 5.44 ms (max 5.90), seen 0/30, last u 141.9 v 110.1 px 28, blobs 0, static cells 20, view 10 fps
+20:26:04.123 -> 29.6 fps, find 5.41 ms (max 6.13), seen 0/30, last u 141.9 v 110.1 px 28, blobs 0, static cells 14, view 10 fps
+20:26:05.139 -> 29.6 fps, find 5.36 ms (max 5.94), seen 0/30, last u 141.9 v 110.1 px 28, blobs 0, static cells 0, view 10 fps
+20:26:06.154 -> 29.6 fps, find 5.37 ms (max 5.82), seen 0/30, last u 141.9 v 110.1 px 28, blobs 2, static cells 1, view 10 fps
+20:26:07.139 -> 29.6 fps, find 5.39 ms (max 5.84), seen 1/30, last u 119.7 v 121.0 px 12, blobs 1, static cells 0, view 10 fps
+20:26:08.155 -> 29.6 fps, find 5.40 ms (max 5.84), seen 1/30, last u 117.8 v 146.7 px 10, blobs 1, static cells 0, view 10 fps
+20:26:09.173 -> 29.6 fps, find 5.39 ms (max 5.88), seen 2/30, last u 95.2 v 119.4 px 20, blobs 0, static cells 1, view 10 fps
+20:26:10.191 -> 29.6 fps, find 5.42 ms (max 5.82), seen 0/30, last u 95.2 v 119.4 px 20, blobs 0, static cells 0, view 10 fps
+20:26:11.207 -> 29.6 fps, find 5.39 ms (max 5.96), seen 1/30, last u 82.3 v 65.8 px 6, blobs 1, static cells 1, view 10 fps
+20:26:12.223 -> 29.6 fps, find 5.40 ms (max 5.84), seen 0/30, last u 82.3 v 65.8 px 6, blobs 1, static cells 0, view 10 fps
+20:26:13.239 -> 29.6 fps, find 5.40 ms (max 5.84), seen 0/30, last u 82.3 v 65.8 px 6, blobs 0, static cells 0, view 10 fps
+20:26:14.258 -> 29.6 fps, find 5.41 ms (max 6.01), seen 0/30, last u 82.3 v 65.8 px 6, blobs 2, static cells 0, view 10 fps
+20:26:15.276 -> 28.6 fps, find 5.39 ms (max 5.88), seen 4/29, last u 135.7 v 85.8 px 6, blobs 1, static cells 10, view 10 fps

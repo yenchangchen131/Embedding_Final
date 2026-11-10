@@ -1,0 +1,26 @@
+# ball_detect run 6, 2026-11-10 20:03-20:06, at home (different room from the lab)
+# Blob + static-mask build, saturation 2. Screenshot of the can held still turning blue:
+# photos/2026-11-10_static_mask_can_in_hand.jpg
+# 20:03 with ignore static off ('b'), default range U 80-135 V 140-255 hue 15:
+20:03:47.992 -> 29.6 fps, find 6.17 ms (max 6.70), seen 30/30, last u 118.2 v 88.2 px 74, blobs 1, static cells 10, view 10 fps
+20:03:49.015 -> 29.6 fps, find 6.30 ms (max 7.24), seen 30/30, last u 116.9 v 88.4 px 76, blobs 1, static cells 11, view 11 fps
+20:03:49.617 -> center raw 138 122 140 138 | Y 116 U 115 V 161 (5x5 avg)
+# 20:06 after 'c 80 135 134 255' and 'h 12' (state of 'b' not recorded). User: the hand is now
+# also matched, less strongly than the can, and the centroid stays on the can. The first line's
+# timestamp was cut off in the paste.
+0:06:30.084 -> 29.6 fps, find 6.30 ms (max 6.83), seen 30/30, last u 146.9 v 132.6 px 372, blobs 4, static cells 40, view 10 fps
+20:06:31.109 -> 29.6 fps, find 6.27 ms (max 6.83), seen 30/30, last u 148.1 v 118.8 px 136, blobs 3, static cells 39, view 10 fps
+20:06:32.134 -> 28.6 fps, find 6.38 ms (max 7.32), seen 29/29, last u 152.0 v 116.4 px 212, blobs 3, static cells 34, view 11 fps
+20:06:33.128 -> 29.6 fps, find 6.26 ms (max 6.81), seen 30/30, last u 155.8 v 125.1 px 120, blobs 4, static cells 34, view 10 fps
+20:06:34.135 -> 29.6 fps, find 6.43 ms (max 7.37), seen 30/30, last u 144.0 v 132.2 px 432, blobs 2, static cells 32, view 10 fps
+20:06:35.152 -> 29.5 fps, find 6.30 ms (max 6.91), seen 30/30, last u 161.4 v 121.2 px 130, blobs 2, static cells 42, view 11 fps
+20:06:36.169 -> 29.7 fps, find 6.25 ms (max 7.01), seen 22/30, last u 123.0 v 147.0 px 8, blobs 1, static cells 6, view 10 fps
+20:06:37.184 -> 29.6 fps, find 6.26 ms (max 7.06), seen 26/30, last u 148.8 v 137.3 px 122, blobs 2, static cells 5, view 10 fps
+20:06:38.195 -> 29.6 fps, find 6.18 ms (max 6.74), seen 28/30, last u 124.6 v 158.3 px 10, blobs 1, static cells 10, view 10 fps
+20:06:39.219 -> 29.6 fps, find 6.14 ms (max 6.71), seen 14/30, last u 125.7 v 145.5 px 6, blobs 2, static cells 3, view 10 fps
+20:06:40.224 -> 29.6 fps, find 6.20 ms (max 6.96), seen 20/30, last u 136.6 v 156.9 px 10, blobs 2, static cells 4, view 11 fps
+20:06:41.250 -> 28.6 fps, find 6.14 ms (max 6.83), seen 19/29, last u 165.6 v 111.1 px 152, blobs 3, static cells 3, view 10 fps
+20:06:42.249 -> 29.6 fps, find 6.12 ms (max 6.72), seen 6/30, last u 129.7 v 148.8 px 6, blobs 2, static cells 3, view 10 fps
+20:06:43.279 -> 29.6 fps, find 6.15 ms (max 6.71), seen 23/30, last u 139.5 v 160.2 px 8, blobs 2, static cells 6, view 10 fps
+20:06:44.265 -> 29.6 fps, find 6.15 ms (max 6.73), seen 9/30, last u 127.4 v 157.7 px 10, blobs 1, static cells 2, view 10 fps
+20:06:45.278 -> 29.6 fps, find 6.14 ms (max 6.73), seen 26/30, last u 126.2 v 154.6 px 20, blobs 2, static cells 2, view

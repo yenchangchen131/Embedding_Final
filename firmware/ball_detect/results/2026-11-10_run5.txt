@@ -1,0 +1,9 @@
+# ball_detect run 5, 2026-11-10 15:00
+# Board 1, Coke can held up against the ceiling (backlit by fluorescent lights), auto exposure,
+# default red range (U 80-125, V 165-255). Log-counting build. Only the lines pasted by the user.
+# Screenshots: photos/2026-11-10_can_backlit_near.jpg (15:00:14), photos/2026-11-10_can_backlit_far.jpg (15:00:52)
+15:00:13.259 -> 26.7 fps, find 2.82 ms (max 3.08), seen 27/27, last u 122.5 v 92.0 px 8, view 10 fps
+15:00:14.212 -> center raw 76 120 76 156 | Y 75 U 119 V 155 (5x5 avg)
+15:00:50.771 -> 22.7 fps, find 2.76 ms (max 3.22), seen 0/23, last u 115.0 v 92.5 px 6, view 10 fps
+15:00:51.788 -> 19.7 fps, find 2.76 ms (max 3.41), seen 0/20, last u 115.0 v 92.5 px 6, view 10 fps
+15:00:52.417 -> center raw 94 122 88 148 | Y 84 U 122 V 146 (5x5 avg)

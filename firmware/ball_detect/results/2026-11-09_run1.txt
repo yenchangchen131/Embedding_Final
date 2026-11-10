@@ -1,0 +1,5 @@
+# ball_detect run 1, 2026-11-09 21:44
+# Board 1, OV3660, 240x176 YUV422, XCLK 24 MHz, auto exposure, default color range
+# (U 60-120, V 150-220, Ymin 40, minPixels 6). Then 'p' at the frame center.
+21:44:38.897 -> 29.6 fps, find 2.31 ms (max 2.32), seen 0/30, last u 44.1 v 73.2 px 1944
+21:44:39.752 -> center raw 178 125 178 130 | Y 177 U 124 V 129 (5x5 avg)

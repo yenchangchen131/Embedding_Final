@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Arduino build output
+build/
+*.bin
+*.elf
+*.map
+
+# Editor
+.vscode/
+*.swp
+
+# Office lock files
+~$*
+
+# Wi-Fi credentials
+secrets.h

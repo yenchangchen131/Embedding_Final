@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" aria-label="Core 1 只跑 1 kHz 控制；收資料、擬合、狀態機都在 Core 0" font-family="'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs><marker id="arr-edge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="arr-pi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><marker id="arr-esp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="arr-sensor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="arr-power" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="900" height="640" fill="#ffffff"/>
+<text x="28.0" y="36.0" font-size="17" font-weight="700" fill="#1f2937" text-anchor="start">Core 1 只跑 1 kHz 控制；收資料、擬合、狀態機都在 Core 0</text>
+<text x="28.0" y="58.0" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">圖 6 · 主控 FreeRTOS 任務、共享資料與周邊</text>
+<rect x="520.0" y="70.0" width="150.0" height="40.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="595.0" y="94.5" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">XIAO A</text>
+<rect x="700.0" y="70.0" width="150.0" height="40.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="775.0" y="94.5" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">XIAO B</text>
+<rect x="24" y="136" width="290" height="336" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="38.0" y="160.0" font-size="14" font-weight="700" fill="#2563eb" text-anchor="start">Core 1</text>
+<text x="95.0" y="160.0" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">只跑控制</text>
+<rect x="40.0" y="172.0" width="258.0" height="284.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="52.0" y="236.4" font-size="14" font-weight="700" fill="#1f2937" text-anchor="start">control_task</text>
+<text x="52.0" y="252.9" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">1 kHz · 最高優先權（vTaskDelayUntil）</text>
+<text x="52.0" y="269.4" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">① 讀 PCNT ×4，視窗法估轉速</text>
+<text x="52.0" y="285.9" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">② 讀目標信箱、軌跡規劃</text>
+<text x="52.0" y="302.4" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">③ 麥克納姆逆運動學</text>
+<text x="52.0" y="318.9" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">④ 4 輪 PID＋前饋</text>
+<text x="52.0" y="335.4" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">⑤ PWM 上限、電壓補償</text>
+<text x="52.0" y="351.9" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">⑥ 寫 MCPWM（IN1、IN2）</text>
+<text x="52.0" y="368.4" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">⑦ 堵轉偵測</text>
+<text x="52.0" y="384.9" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">⑧ 里程計 → 位置歷史</text>
+<text x="52.0" y="401.4" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">⑨ 餵看門狗</text>
+<rect x="330.0" y="196.0" width="176.0" height="50.0" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+<text x="418.0" y="217.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">目標信箱</text>
+<text x="418.0" y="233.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">落點、落地時間</text>
+<rect x="330.0" y="264.0" width="176.0" height="50.0" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+<text x="418.0" y="285.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">位置歷史</text>
+<text x="418.0" y="301.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">環形 1,000 筆、spinlock</text>
+<rect x="330.0" y="400.0" width="176.0" height="50.0" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+<text x="418.0" y="421.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">脈衝時間佇列 ×2</text>
+<text x="418.0" y="437.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">ISR 寫、cam_rx 讀</text>
+<rect x="330.0" y="332.0" width="176.0" height="50.0" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+<text x="418.0" y="353.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">系統旗標</text>
+<text x="418.0" y="369.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">STOP、電量、模式</text>
+<rect x="520" y="136" width="356" height="336" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+<text x="534.0" y="160.0" font-size="14" font-weight="700" fill="#64748b" text-anchor="start">Core 0</text>
+<rect x="536.0" y="172.0" width="324.0" height="58.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="698.0" y="189.6" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">cam_rx_task</text>
+<text x="698.0" y="205.6" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">UART1、UART2 收 BLOB、驗 CRC</text>
+<text x="698.0" y="221.6" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">用序號配對脈衝 → 拍照時間</text>
+<rect x="536.0" y="244.0" width="324.0" height="76.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="698.0" y="262.6" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">fit_task（G2）</text>
+<text x="698.0" y="278.6" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">像素 → 射線、扣車子位移</text>
+<text x="698.0" y="294.6" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">加權最小平方、算落點</text>
+<text x="698.0" y="310.6" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">寫目標信箱</text>
+<rect x="536.0" y="334.0" width="324.0" height="122.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="698.0" y="359.6" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">supervisor_task（G0、G4）</text>
+<text x="698.0" y="375.6" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">50 Hz</text>
+<text x="698.0" y="391.6" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">主狀態機、BOOT 短按／長按</text>
+<text x="698.0" y="407.6" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">RGB LED、ADC 電壓（10 Hz）</text>
+<text x="698.0" y="423.6" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">心跳逾時、看門狗</text>
+<text x="698.0" y="439.6" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">序列埠輸出給筆電</text>
+<path d="M595.0 110.0 L595.0 172.0" fill="none" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr-pi)"/>
+<path d="M775.0 110.0 L775.0 172.0" fill="none" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr-pi)"/>
+<rect x="599.0" y="129.0" width="38.8" height="16.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="603.0" y="140.0" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">UART1</text>
+<rect x="779.0" y="129.0" width="38.8" height="16.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="783.0" y="140.0" font-size="11" font-weight="400" fill="#6b7280" text-anchor="start">UART2</text>
+<path d="M698.0 230.0 L698.0 244.0" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr-edge)"/>
+<path d="M536.0 221.0 L506.0 221.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<path d="M330.0 221.0 L298.0 221.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<path d="M298.0 289.0 L330.0 289.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<path d="M506.0 289.0 L536.0 289.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<path d="M506.0 425.0 L520.0 425.0 L520.0 200.0 L536.0 200.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<path d="M536.0 357.0 L506.0 357.0" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr-danger)"/>
+<path d="M330.0 357.0 L298.0 357.0" fill="none" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr-danger)"/>
+<rect x="330.0" y="498.0" width="176.0" height="44.0" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="418.0" y="516.5" font-size="12" font-weight="700" fill="#1f2937" text-anchor="middle">GPIO 中斷 ×2</text>
+<text x="418.0" y="532.0" font-size="10.5" font-weight="400" fill="#6b7280" text-anchor="middle">影格脈衝上升緣</text>
+<path d="M418.0 498.0 L418.0 450.0" fill="none" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr-pi)"/>
+<rect x="24.0" y="572.0" width="92.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="70.0" y="596.0" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle">PCNT ×4</text>
+<rect x="126.0" y="572.0" width="92.0" height="40.0" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+<text x="172.0" y="596.0" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle">MCPWM ×8</text>
+<rect x="228.0" y="572.0" width="92.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="274.0" y="596.0" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle">I²C（預留）</text>
+<rect x="536.0" y="572.0" width="100.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="586.0" y="596.0" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle">ADC1 GPIO1</text>
+<rect x="646.0" y="572.0" width="100.0" height="40.0" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+<text x="696.0" y="596.0" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle">GPIO0 BOOT</text>
+<rect x="756.0" y="572.0" width="104.0" height="40.0" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+<text x="808.0" y="596.0" font-size="11.5" font-weight="700" fill="#1f2937" text-anchor="middle">GPIO48 RGB</text>
+<path d="M70.0 572.0 L70.0 456.0" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#arr-sensor)"/>
+<path d="M172.0 456.0 L172.0 572.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<path d="M274.0 572.0 L274.0 456.0" fill="none" stroke="#059669" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#arr-sensor)"/>
+<path d="M586.0 572.0 L586.0 456.0" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#arr-sensor)"/>
+<path d="M696.0 572.0 L696.0 456.0" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#arr-sensor)"/>
+<path d="M808.0 456.0 L808.0 572.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<text x="28.0" y="632.0" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">ISR 只記 esp_timer 時間就返回；擬合、印 log 都不在 ISR 和 control_task 裡做。</text>
+</svg>

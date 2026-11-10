@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700" role="img" aria-label="每張觀測變成一條帶時間的射線，主控一起擬合，再交給 1 kHz 控制迴圈" font-family="'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<defs><marker id="arr-edge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker><marker id="arr-pi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><marker id="arr-esp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="arr-sensor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#059669"/></marker><marker id="arr-power" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="arr-danger" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker></defs>
+<rect width="900" height="700" fill="#ffffff"/>
+<text x="28.0" y="36.0" font-size="17" font-weight="700" fill="#1f2937" text-anchor="start">每張觀測變成一條帶時間的射線，主控一起擬合，再交給 1 kHz 控制迴圈</text>
+<text x="28.0" y="58.0" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">圖 5 · 軟體資料流</text>
+<rect x="18" y="76" width="864" height="130" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="32.0" y="100.0" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="start">XIAO A／XIAO B</text>
+<text x="150.1" y="100.0" font-size="12" font-weight="400" fill="#6b7280" text-anchor="start">同一份程式，每張（約 30 fps）</text>
+<rect x="31.0" y="110.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="95.0" y="133.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">1 擷取</text>
+<text x="95.0" y="149.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">240×176 YUV422</text>
+<text x="95.0" y="165.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">固定短曝光</text>
+<path d="M159.0 145.0 L173.0 145.0" fill="none" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr-pi)"/>
+<rect x="173.0" y="110.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="237.0" y="133.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">2 影格脈衝</text>
+<text x="237.0" y="149.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">拿到影像就</text>
+<text x="237.0" y="165.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">拉高 10 µs</text>
+<path d="M301.0 145.0 L315.0 145.0" fill="none" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr-pi)"/>
+<rect x="315.0" y="110.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="379.0" y="133.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">3 色塊</text>
+<text x="379.0" y="149.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">U、V 門檻</text>
+<text x="379.0" y="165.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">超過 N 點算質心</text>
+<path d="M443.0 145.0 L457.0 145.0" fill="none" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr-pi)"/>
+<rect x="457.0" y="110.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="521.0" y="133.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">4 質心</text>
+<text x="521.0" y="149.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">u、v（1/16 px）</text>
+<text x="521.0" y="165.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">像素數</text>
+<path d="M585.0 145.0 L599.0 145.0" fill="none" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr-pi)"/>
+<rect x="599.0" y="110.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="663.0" y="133.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">5 BLOB</text>
+<text x="663.0" y="149.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">序號、u、v、旗標</text>
+<text x="663.0" y="165.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">沒看到也送</text>
+<rect x="741.0" y="110.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="805.0" y="133.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">6 心跳</text>
+<text x="805.0" y="149.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">CAM_STATUS</text>
+<text x="805.0" y="165.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">1 Hz：fps、曝光</text>
+<rect x="18" y="256" width="864" height="420" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="32.0" y="280.0" font-size="14" font-weight="700" fill="#2563eb" text-anchor="start">ESP32-S3 主控</text>
+<text x="870.0" y="282.0" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="end">Core 0 · 每收到一筆</text>
+<rect x="31.0" y="296.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="95.0" y="319.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">a 記時間</text>
+<text x="95.0" y="335.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">GPIO 中斷</text>
+<text x="95.0" y="351.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">esp_timer → t_p</text>
+<path d="M159.0 331.0 L173.0 331.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<rect x="173.0" y="296.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="237.0" y="319.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">b 配對</text>
+<text x="237.0" y="335.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">序號 ↔ 脈衝</text>
+<text x="237.0" y="351.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">t = t_p − Δ</text>
+<path d="M301.0 331.0 L315.0 331.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<rect x="315.0" y="296.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="379.0" y="319.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">c 像素→射線</text>
+<text x="379.0" y="335.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">去畸變、內參</text>
+<text x="379.0" y="351.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">相機外參</text>
+<path d="M443.0 331.0 L457.0 331.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<rect x="457.0" y="296.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="521.0" y="319.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">d 扣車子位移</text>
+<text x="521.0" y="335.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">位置歷史內插</text>
+<text x="521.0" y="351.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">(x, y, θ) at t</text>
+<path d="M585.0 331.0 L599.0 331.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<rect x="599.0" y="296.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="663.0" y="319.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">e 加權最小平方</text>
+<text x="663.0" y="335.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">6 個未知數</text>
+<text x="663.0" y="351.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">近的權重大</text>
+<path d="M727.0 331.0 L741.0 331.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<rect x="741.0" y="296.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="805.0" y="319.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">f 落點與出發</text>
+<text x="805.0" y="335.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">≥4 張就出發</text>
+<text x="805.0" y="351.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">限制目標跳動</text>
+<path d="M237.0 180.0 L237.0 222.0 L151.0 222.0 L151.0 296.0" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-pi)"/>
+<rect x="173.5" y="205.0" width="41.0" height="16.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="194.0" y="216.0" font-size="11" font-weight="400" fill="#1f2937" text-anchor="middle">脈衝線</text>
+<path d="M663.0 180.0 L663.0 236.0 L257.0 236.0 L257.0 296.0" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr-pi)"/>
+<rect x="386.8" y="219.0" width="166.4" height="16.0" fill="#ffffff" fill-opacity="0.92"/>
+<text x="470.0" y="230.0" font-size="11" font-weight="400" fill="#1f2937" text-anchor="middle">UART 921600 bps（每台一組）</text>
+<text x="40.0" y="470.0" font-size="12.5" font-weight="700" fill="#2563eb" text-anchor="start">Core 1 · 1 kHz</text>
+<rect x="31.0" y="482.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="95.0" y="505.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">l 位置歷史</text>
+<text x="95.0" y="521.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">每 1 ms 一筆</text>
+<text x="95.0" y="537.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">留 1 秒、16 KB</text>
+<rect x="173.0" y="482.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="237.0" y="505.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">k 里程計</text>
+<text x="237.0" y="521.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">4 輪累積</text>
+<text x="237.0" y="537.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">回原位歸零</text>
+<path d="M173.0 517.0 L159.0 517.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<rect x="315.0" y="482.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="379.0" y="505.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">j PWM 輸出</text>
+<text x="379.0" y="521.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">上限隨轉速放寬</text>
+<text x="379.0" y="537.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">依電壓補償</text>
+<path d="M315.0 517.0 L301.0 517.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<rect x="457.0" y="482.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="521.0" y="505.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">i 4 輪速度 PID</text>
+<text x="521.0" y="521.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">PID＋前饋</text>
+<text x="521.0" y="537.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">IN1、IN2</text>
+<path d="M457.0 517.0 L443.0 517.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<rect x="599.0" y="482.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="663.0" y="505.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">h 逆運動學</text>
+<text x="663.0" y="521.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">(vx, vy, ω)</text>
+<text x="663.0" y="537.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">→ 4 輪轉速</text>
+<path d="M599.0 517.0 L585.0 517.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<rect x="741.0" y="482.0" width="128.0" height="70.0" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+<text x="805.0" y="505.4" font-size="12.5" font-weight="700" fill="#1f2937" text-anchor="middle">g 讀編碼器＋規劃</text>
+<text x="805.0" y="521.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">PCNT ×4</text>
+<text x="805.0" y="537.4" font-size="11" font-weight="400" fill="#6b7280" text-anchor="middle">a ≤ 2.5 m/s²</text>
+<path d="M741.0 517.0 L727.0 517.0" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-esp)"/>
+<path d="M805.0 366.0 L805.0 482.0" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-esp)"/>
+<rect x="666.5" y="412.5" width="134.5" height="16.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="797.0" y="424.0" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="end">目標信箱（落點、時間）</text>
+<path d="M151.0 482.0 L151.0 420.0 L501.0 420.0 L501.0 366.0" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arr-esp)"/>
+<rect x="247.0" y="400.5" width="158.0" height="16.5" fill="#ffffff" fill-opacity="0.92"/>
+<text x="326.0" y="412.0" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="middle">位置歷史（spinlock 保護）</text>
+<text x="40.0" y="590.0" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">e 的方程式：未知數是 t₀ 時球的位置 p₀ 和速度 v₀（重力已知）。每條射線（相機中心 c、方向 d）給兩條線性方程：</text>
+<text x="40.0" y="610.0" font-size="11.5" font-weight="400" fill="#1f2937" text-anchor="start">eₖ ·（p₀ ＋ v₀τ ＋ ½gτ² − c）＝ 0，k = 1, 2，e₁、e₂ 是和 d 垂直的兩個單位向量，τ = t − t₀。</text>
+<text x="40.0" y="630.0" font-size="11.5" font-weight="400" fill="#6b7280" text-anchor="start">累加成 6×6 正規方程解出 p₀、v₀，再解 z(t) ＝ 桶口高度，得到落點 (x, y) 和落地時間。</text>
+<text x="40.0" y="656.0" font-size="11.5" font-weight="400" fill="#b91c1c" text-anchor="start">（建議）j 的 PWM 上限：duty ≤ ω/ω₀ ＋ I_lim·R/V，起步時限電流、轉起來後放寬，最高速才不會被一起壓住。</text>
+</svg>
