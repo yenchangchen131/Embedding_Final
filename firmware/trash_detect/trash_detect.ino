@@ -10,6 +10,7 @@
 // Detected pixels are tinted (see drawOverlay), the white box is where 'p' reads, the white
 // cross is the reported centroid. The stream is JPEG-encoded on core 0, but at home on 11-10 it
 // still cost 2-8 fps; 'i' stops it, and WIFI_VIEW 0 removes Wi-Fi for timing tests.
+// http://<address>/snap returns one raw grayscale frame for calibration (tools/calib_capture.py).
 //
 // USB serial commands (end with Enter):
 //   p              print Y, U, V inside the white box at the frame center (to tune the color)
@@ -118,6 +119,10 @@ static volatile uint32_t viewSeq = 0, viewSent = 0;
 static volatile int viewClients = 0;
 static SemaphoreHandle_t viewLock;
 static bool overlay = true;
+// /snap (calibration): the handler asks, loop() copies the Y plane of the next frame.
+static uint8_t *snapBuf;
+static volatile bool snapWant = false, snapReady = false;
+static volatile uint16_t snapSeq = 0;
 #endif
 
 // ---- camera ----
@@ -529,6 +534,25 @@ static esp_err_t indexHandler(httpd_req_t *req) {
   return httpd_resp_send(req, html, sizeof html - 1);
 }
 
+// /snap: the next frame's brightness (Y) as a PGM, 240x176, no overlay and no JPEG loss, for
+// checkerboard calibration (tools/calib_capture.py). The comment line carries the frame number.
+static esp_err_t snapHandler(httpd_req_t *req) {
+  snapReady = false;
+  snapWant = true;
+  for (int i = 0; i < 100 && !snapReady; i++) vTaskDelay(pdMS_TO_TICKS(5));
+  if (!snapReady) {
+    snapWant = false;
+    httpd_resp_send_err(req, HTTPD_500_INTERNAL_SERVER_ERROR, "no frame");
+    return ESP_FAIL;
+  }
+  char head[48];
+  int n = snprintf(head, sizeof head, "P5\n# frame %u\n%d %d\n255\n", snapSeq, W, H);
+  httpd_resp_set_type(req, "image/x-portable-graymap");
+  httpd_resp_send_chunk(req, head, n);
+  httpd_resp_send_chunk(req, (const char *)snapBuf, W * H);
+  return httpd_resp_send_chunk(req, NULL, 0);
+}
+
 // MJPEG on its own server (port 81): a stream never returns, and each server runs one
 // request at a time.
 static esp_err_t streamHandler(httpd_req_t *req) {
@@ -560,7 +584,8 @@ static esp_err_t streamHandler(httpd_req_t *req) {
   return res;
 }
 
-static void startServer(uint16_t port, const char *uri, esp_err_t (*handler)(httpd_req_t *)) {
+static void startServer(uint16_t port, const char *uri, esp_err_t (*handler)(httpd_req_t *),
+                        const char *uri2 = nullptr, esp_err_t (*handler2)(httpd_req_t *) = nullptr) {
   httpd_config_t cfg = HTTPD_DEFAULT_CONFIG();
   cfg.server_port = port;
   cfg.ctrl_port = 32768 + port;
@@ -568,8 +593,13 @@ static void startServer(uint16_t port, const char *uri, esp_err_t (*handler)(htt
   cfg.stack_size = 8192;
   httpd_handle_t h = NULL;
   httpd_uri_t u = {uri, HTTP_GET, handler, NULL};
-  if (httpd_start(&h, &cfg) == ESP_OK) httpd_register_uri_handler(h, &u);
-  else Serial.printf("HTTP server on port %u failed\n", port);
+  if (httpd_start(&h, &cfg) == ESP_OK) {
+    httpd_register_uri_handler(h, &u);
+    httpd_uri_t u2 = {uri2, HTTP_GET, handler2, NULL};
+    if (uri2) httpd_register_uri_handler(h, &u2);
+  } else {
+    Serial.printf("HTTP server on port %u failed\n", port);
+  }
 }
 
 static String wifiSsid, wifiPass;
@@ -580,6 +610,7 @@ static void startView() {
   viewHits = (uint8_t *)ps_malloc(W / 2 * H);
   workHits = (uint8_t *)ps_malloc(W / 2 * H);
   viewLock = xSemaphoreCreateMutex();
+  snapBuf = (uint8_t *)ps_malloc(W * H);
   Preferences w;
   w.begin("wifi", true);
   wifiSsid = w.getString("ssid", "");
@@ -594,7 +625,7 @@ static void startView() {
   WiFi.setSleep(false);  // power save delays packets by up to ~100 ms
   WiFi.begin(wifiSsid.c_str(), wifiPass.c_str());
   Serial.printf("Wi-Fi view: joining %s\n", wifiSsid.c_str());
-  startServer(80, "/", indexHandler);
+  startServer(80, "/", indexHandler, "/snap", snapHandler);
   startServer(81, "/stream", streamHandler);
 }
 
@@ -839,6 +870,12 @@ void loop() {
   pending = 0;
 #if WIFI_VIEW
   offerView(fb->buf, b);
+  if (snapWant) {
+    for (int i = 0; i < W * H; i++) snapBuf[i] = fb->buf[i * 2];  // YUYV: Y at even bytes
+    snapSeq = frameSeq;
+    snapWant = false;
+    snapReady = true;
+  }
 #endif
   esp_camera_fb_return(fb);
 

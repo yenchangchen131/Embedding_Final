@@ -1,0 +1,97 @@
+"""Capture checkerboard images from the XIAOs over Wi-Fi for calibration (design doc 3.3).
+
+Polls http://<address>/snap (trash_detect: one raw 240x176 grayscale frame) from each camera,
+shows them side by side with the corners it finds, and saves a set when Space is pressed. With
+two cameras both are fetched together, so hold the board still while saving a stereo pair.
+
+    uv run --no-project --with opencv-python --with numpy python tools/calib_capture.py \
+        --cam A=192.168.10.53 --cam B=192.168.10.45 [--board 9x6] [--out calibration/images/<date>]
+
+Keys: Space save, q quit. Images go to <out>/<cam>/NNN.png (the same NNN for one set). A frame
+is saved even when no corners are found; calib_intrinsics.py skips those.
+"""
+
+import argparse
+import datetime
+import re
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def snap(addr):
+    """One frame as (gray image, frame number), or (None, None)."""
+    try:
+        data = urllib.request.urlopen(f"http://{addr}/snap", timeout=2).read()
+    except OSError:
+        return None, None
+    m = re.match(rb"P5\n# frame (\d+)\n(\d+) (\d+)\n255\n", data)
+    if not m:
+        return None, None
+    w, h = int(m[2]), int(m[3])
+    img = np.frombuffer(data[m.end():m.end() + w * h], np.uint8).reshape(h, w)
+    return img, int(m[1])
+
+
+def find(img, board):
+    flags = cv2.CALIB_CB_ADAPTIVE_THRESH | cv2.CALIB_CB_NORMALIZE_IMAGE
+    ok, corners = cv2.findChessboardCorners(img, board, flags=flags)
+    return corners if ok else None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cam", action="append", required=True, help="NAME=address, e.g. A=192.168.10.53")
+    ap.add_argument("--board", default="9x6", help="squares, columns x rows (default 9x6)")
+    ap.add_argument("--out", default=f"calibration/images/{datetime.date.today()}")
+    args = ap.parse_args()
+
+    cams = dict(c.split("=", 1) for c in args.cam)
+    cols, rows = map(int, args.board.split("x"))
+    board = (cols - 1, rows - 1)  # inner corners
+    out = ROOT / args.out
+    for name in cams:
+        (out / name).mkdir(parents=True, exist_ok=True)
+    n = len(list((out / next(iter(cams))).glob("*.png")))
+    print(f"saving to {out}, starting at {n:03d}; Space save, q quit")
+
+    pool = ThreadPoolExecutor(len(cams))
+    while True:
+        shots = dict(zip(cams, pool.map(snap, cams.values())))
+        tiles = []
+        for name, (img, frame) in shots.items():
+            if img is None:
+                tile = np.zeros((176, 240, 3), np.uint8)
+                cv2.putText(tile, f"{name}: no frame", (10, 90), 0, 0.6, (0, 0, 255), 1)
+            else:
+                tile = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+                corners = find(img, board)
+                if corners is not None:
+                    cv2.drawChessboardCorners(tile, board, corners, True)
+                label = f"{name} #{frame} {'OK' if corners is not None else '--'}"
+                cv2.putText(tile, label, (5, 15), 0, 0.45, (0, 255, 0), 1)
+            tiles.append(cv2.resize(tile, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST))
+        cv2.imshow("calib_capture", np.hstack(tiles))
+        key = cv2.waitKey(30) & 0xFF
+        if key == ord("q"):
+            break
+        if key == ord(" "):
+            if any(img is None for img, _ in shots.values()):
+                print("not saved: a camera gave no frame")
+                continue
+            for name, (img, frame) in shots.items():
+                cv2.imwrite(str(out / name / f"{n:03d}.png"), img)
+            found = {k: find(v[0], board) is not None for k, v in shots.items()}
+            frames = {k: v[1] for k, v in shots.items()}
+            print(f"{n:03d} saved, corners {found}, frames {frames}")
+            n += 1
+    cv2.destroyAllWindows()
+
+
+if __name__ == "__main__":
+    main()
