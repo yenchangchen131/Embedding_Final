@@ -1,0 +1,141 @@
+# latency_test run 3, 2026-11-11 12:3x, at home, camera A only, onboard RGB LED (RGB_RED 20 at
+# boot), about 20-25 cm from the XIAO; XIAO ball_detect color mode with 'v' and 'b' off.
+# Starts at trial 24 (the board was running before the monitor opened). The hand was in view
+# during trials 1-50 (one miss, a 314 ms outlier), so use trials 51-100: 50 seen, 0 missed,
+# blob 10-62 px except two partly exposed frames (2 and 4 px).
+#   trials 51-100, blob >= 10 px: total 28.5-61.0 ms (mean 45.4), pulse 19.2-51.8 ms,
+#   rx 7.4-9.6 ms (two groups, about 7.5 and 9.2).
+# The pulse spread (32.6 ms) is one frame (33.8 ms): every trial was found in the first frame
+# that could show the LED. Capture to received = about 19 + 8.6 = 28 ms, under the 60 ms gate.
+# The "camera A: 30 pulses, 29 BLOBs" lines alternate 29/30 and add up: the second boundary
+# falls between a pulse and its BLOB, not a lost packet.
+trial 24 | A total 31.7 pulse 22.5 rx 9.2 frame 1 px 34
+trial 25 | A total 29.9 pulse 22.4 rx 7.5 frame 1 px 32
+trial 26 | A total 58.1 pulse 48.8 rx 9.3 frame 2 px 58
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 27 | A total 39.2 pulse 30.1 rx 9.1 frame 1 px 54
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 28 | A total 41.3 pulse 33.8 rx 7.5 frame 2 px 52
+trial 29 | A total 41.8 pulse 32.6 rx 9.2 frame 1 px 46
+trial 30 | A total 59.1 pulse 51.5 rx 7.5 frame 2 px 42
+trial 31 | A total 40.7 pulse 31.6 rx 9.1 frame 1 px 42
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 32 | A total 33.5 pulse 25.7 rx 7.7 frame 1 px 48
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 33 | A total 37.3 pulse 28.1 rx 9.2 frame 1 px 54
+trial 34 | A total 33.7 pulse 24.2 rx 9.5 frame 1 px 4
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 29 fps
+trial 35 | A total 44.0 pulse 34.9 rx 9.1 frame 2 px 22
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 36 | A total 34.1 pulse 25.0 rx 9.1 frame 1 px 58
+trial 37 | A total 36.0 pulse 26.7 rx 9.2 frame 1 px 68
+trial 38 | A total 49.2 pulse 40.1 rx 9.1 frame 2 px 60
+trial 39 | A total 33.9 pulse 24.6 rx 9.3 frame 1 px 50
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 40 | A total 44.7 pulse 35.5 rx 9.2 frame 2 px 52
+camera A: 28 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 41 | A total 50.2 pulse 40.9 rx 9.3 frame 2 px 46
+trial 42 | A total 35.3 pulse 27.9 rx 7.4 frame 1 px 40
+trial 43 | A total 36.7 pulse 27.7 rx 9.1 frame 1 px 44
+trial 44 | A total 54.3 pulse 45.1 rx 9.2 frame 2 px 44
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 45 | A total 50.6 pulse 41.4 rx 9.2 frame 2 px 40
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 46 | A total 46.7 pulse 37.5 rx 9.2 frame 2 px 22
+trial 47 | A total 54.8 pulse 45.6 rx 9.1 frame 2 px 26
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 48 | A total 60.8 pulse 51.5 rx 9.2 frame 2 px 24
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 49 | A total 57.7 pulse 50.3 rx 7.5 frame 2 px 44
+trial 50 | A total 30.8 pulse 21.6 rx 9.2 frame 1 px 6
+== 50 trials
+A: seen 49, missed 1
+  total min 29.9 mean 50.8 max 314.0 ms
+  pulse min 21.6 mean 42.0 max 304.9 ms
+  rx    min 7.4 mean 8.8 max 9.6 ms
+trial 51 | A total 44.1 pulse 35.0 rx 9.1 frame 2 px 48
+trial 52 | A total 31.2 pulse 23.7 rx 7.5 frame 1 px 44
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 53 | A total 23.7 pulse 14.3 rx 9.4 frame 1 px 2
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 54 | A total 57.0 pulse 47.8 rx 9.2 frame 2 px 32
+trial 55 | A total 33.2 pulse 25.6 rx 7.6 frame 1 px 46
+trial 56 | A total 49.2 pulse 40.0 rx 9.3 frame 2 px 50
+trial 57 | A total 34.4 pulse 26.9 rx 7.5 frame 1 px 54
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 58 | A total 31.9 pulse 24.5 rx 7.4 frame 1 px 62
+trial 59 | A total 44.6 pulse 35.5 rx 9.2 frame 2 px 54
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 60 | A total 42.1 pulse 32.9 rx 9.2 frame 1 px 46
+trial 61 | A total 59.1 pulse 49.9 rx 9.2 frame 2 px 48
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 62 | A total 28.5 pulse 19.2 rx 9.4 frame 1 px 42
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 63 | A total 57.4 pulse 48.1 rx 9.3 frame 2 px 52
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 64 | A total 46.9 pulse 39.5 rx 7.4 frame 2 px 56
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 65 | A total 56.6 pulse 47.5 rx 9.1 frame 2 px 58
+trial 66 | A total 33.4 pulse 25.9 rx 7.4 frame 1 px 52
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 67 | A total 42.3 pulse 34.9 rx 7.4 frame 2 px 50
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 68 | A total 47.9 pulse 38.5 rx 9.4 frame 2 px 48
+trial 69 | A total 55.7 pulse 46.2 rx 9.6 frame 2 px 48
+trial 70 | A total 57.4 pulse 48.2 rx 9.1 frame 2 px 46
+trial 71 | A total 43.6 pulse 36.1 rx 7.5 frame 2 px 54
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 72 | A total 30.7 pulse 21.5 rx 9.3 frame 1 px 36
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 73 | A total 39.1 pulse 31.7 rx 7.5 frame 1 px 48
+trial 74 | A total 54.3 pulse 46.9 rx 7.4 frame 2 px 46
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 75 | A total 53.4 pulse 44.0 rx 9.4 frame 2 px 48
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 76 | A total 44.0 pulse 34.8 rx 9.2 frame 2 px 50
+trial 77 | A total 47.3 pulse 38.1 rx 9.2 frame 2 px 48
+trial 78 | A total 61.0 pulse 51.8 rx 9.2 frame 2 px 46
+trial 79 | A total 45.0 pulse 37.5 rx 7.5 frame 2 px 50
+trial 80 | A total 56.2 pulse 46.6 rx 9.5 frame 2 px 48
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 81 | A total 38.4 pulse 29.2 rx 9.1 frame 1 px 48
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 82 | A total 38.4 pulse 29.1 rx 9.3 frame 1 px 44
+trial 83 | A total 30.1 pulse 20.9 rx 9.1 frame 1 px 30
+trial 84 | A total 38.7 pulse 29.5 rx 9.2 frame 1 px 46
+trial 85 | A total 53.8 pulse 44.4 rx 9.4 frame 2 px 48
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 86 | A total 42.8 pulse 35.4 rx 7.4 frame 2 px 52
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 87 | A total 42.1 pulse 32.8 rx 9.4 frame 1 px 50
+trial 88 | A total 59.8 pulse 50.3 rx 9.5 frame 2 px 50
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 89 | A total 59.9 pulse 50.7 rx 9.2 frame 2 px 52
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 90 | A total 44.1 pulse 36.6 rx 7.5 frame 2 px 46
+trial 91 | A total 56.7 pulse 49.2 rx 7.5 frame 2 px 50
+trial 92 | A total 28.7 pulse 19.5 rx 9.2 frame 1 px 10
+trial 93 | A total 56.8 pulse 49.4 rx 7.4 frame 2 px 50
+trial 94 | A total 32.8 pulse 23.5 rx 9.3 frame 1 px 48
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 95 | A total 49.4 pulse 41.9 rx 7.5 frame 2 px 52
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 96 | A total 31.0 pulse 23.5 rx 7.5 frame 1 px 48
+trial 97 | A total 28.0 pulse 18.8 rx 9.2 frame 1 px 4
+trial 98 | A total 44.9 pulse 35.7 rx 9.2 frame 2 px 50
+trial 99 | A total 59.0 pulse 51.4 rx 7.5 frame 2 px 48
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 100 | A total 45.0 pulse 35.5 rx 9.5 frame 2 px 48
+== 100 trials
+A: seen 50, missed 0
+  total min 23.7 mean 44.6 max 61.0 ms
+  pulse min 14.3 mean 36.0 max 51.8 ms
+  rx    min 7.4 mean 8.6 max 9.6 ms
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 101 | A total 93.5 pulse 84.2 rx 9.3 frame 2 px 50
+trial 102 | A total 44.2 pulse 34.8 rx 9.3 frame 2 px 48
+camera A: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 29 fps
+LED held on
+camera A: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 30 pulses, 3 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A lost
