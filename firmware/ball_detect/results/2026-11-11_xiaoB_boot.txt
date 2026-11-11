@@ -1,0 +1,18 @@
+# ball_detect on XIAO B (the second board), first boot, 2026-11-11, at home. Flashed with
+# f6861a8 (prints the sensor PID). Fresh NVS, so the color settings are the code defaults.
+# Sensor is OV3660 (PID 0x3660), the same as XIAO A. Wi-Fi view on but no browser open.
+# Captured by resetting over USB and reading 12 s (no timestamps).
+camera sensor PID 0x3660
+detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 12
+Wi-Fi view: joining KsLab-2.4G
+29.9 fps, find 6.45 ms (max 9.38), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+Wi-Fi view: on KsLab-2.4G, open http://192.168.10.45/
+28.7 fps, find 6.34 ms (max 6.41), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+28.6 fps, find 6.34 ms (max 6.40), seen 0/29, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+29.6 fps, find 6.34 ms (max 6.41), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+28.6 fps, find 6.34 ms (max 6.40), seen 0/29, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+28.6 fps, find 6.34 ms (max 6.40), seen 0/29, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+24.7 fps, find 6.33 ms (max 6.35), seen 0/25, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+28.6 fps, find 6.34 ms (max 6.40), seen 0/29, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+28.6 fps, find 6.37 ms (max 6.66), seen 0/29, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
+27.6 fps, find 6.34 ms (max 6.42), seen 0/28, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, view 0 fps
