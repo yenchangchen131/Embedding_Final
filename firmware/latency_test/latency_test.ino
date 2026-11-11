@@ -9,6 +9,7 @@
 //   pulse    LED on -> rising edge of that frame's pulse
 //   rx       that pulse -> its BLOB received
 //   frame    how many frame pulses after LED on (1 = the first frame that could see it)
+//   px       size of the reported blob (the XIAO drops blobs over 150 px)
 // The LED can turn on at any point of a frame, so "total" spreads over one frame period
 // (about 34 ms); its minimum is when the LED came on just as the frame was being captured, which
 // is the latency the gate means. A summary is printed every TRIALS trials.
@@ -27,7 +28,9 @@
 #define LED_EXTERNAL 0
 #define PIN_LED_EXT 2
 #define PIN_LED_RGB 48
-#define RGB_RED 40       // 0-255; lower it if the XIAO sees the LED white (overexposed)
+// 0-255. At 40 the glow was 166-236 px on 11-11 (20-25 cm away), over the XIAO's 150 px limit,
+// so the lit LED was dropped; lower it if the glow is too big or white.
+#define RGB_RED 10
 #define PIN_RX_A 33
 #define PIN_TX_A 34
 #define PIN_RX_B 35
@@ -65,6 +68,7 @@ struct Cam {
   bool done;
   int64_t tRx, tPulse;
   uint32_t frame;
+  uint16_t px;
   // results
   uint32_t hits, misses;
   float sumTotal, minTotal, maxTotal, sumPulse, minPulse, maxPulse, sumRx, minRx, maxRx;
@@ -121,8 +125,10 @@ static void onBlob(Cam &c, const uint8_t *p, int64_t now) {
   int64_t pulse = c.lastPulse;
   uint32_t pulses = c.pulses;
   interrupts();
+  if (pulse < tOn) return;  // captured before the LED came on, or no pulse at all
   c.done = true;
   c.tRx = now;
+  c.px = p[6] | p[7] << 8;
   c.tPulse = pulse;
   c.frame = pulses - c.pulsesAtOn;
 }
@@ -151,7 +157,8 @@ static void addResult(Cam &c) {
   c.sumTotal += total; c.minTotal = min(c.minTotal, total); c.maxTotal = max(c.maxTotal, total);
   c.sumPulse += pulse; c.minPulse = min(c.minPulse, pulse); c.maxPulse = max(c.maxPulse, pulse);
   c.sumRx += rx; c.minRx = min(c.minRx, rx); c.maxRx = max(c.maxRx, rx);
-  Serial.printf(" | %s total %.1f pulse %.1f rx %.1f frame %u", c.name, total, pulse, rx, c.frame);
+  Serial.printf(" | %s total %.1f pulse %.1f rx %.1f frame %u px %u", c.name, total, pulse, rx,
+                c.frame, c.px);
 }
 
 static void printSummary() {
