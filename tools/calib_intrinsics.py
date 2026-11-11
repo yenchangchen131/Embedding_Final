@@ -56,7 +56,8 @@ def main():
     print("\nper image (px):")
     for name, o, i, r, t in zip(names, objs, imgs, rvecs, tvecs):
         proj, _ = cv2.projectPoints(o, r, t, K, dist)
-        err = np.sqrt(np.mean(np.sum((proj - i) ** 2, axis=2)))
+        # corners may come back as (N, 2) or (N, 1, 2); compare them flat
+        err = np.sqrt(np.mean(np.sum((proj.reshape(-1, 2) - i.reshape(-1, 2)) ** 2, axis=1)))
         print(f"  {name}  {err:.3f}  distance {np.linalg.norm(t) / 10:.0f} cm")
 
     out = folder.parent / f"{folder.name}_intrinsics.json"

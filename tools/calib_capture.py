@@ -7,8 +7,9 @@ two cameras both are fetched together, so hold the board still while saving a st
     uv run --no-project --with opencv-python --with numpy python tools/calib_capture.py \
         --cam A=192.168.10.53 --cam B=192.168.10.45 [--board 9x6] [--out calibration/images/<date>]
 
-Keys: Space save, q quit. Images go to <out>/<cam>/NNN.png (the same NNN for one set). A frame
-is saved even when no corners are found; calib_intrinsics.py skips those.
+Keys: Space save, q quit. The outlines of the boards already saved are drawn in blue, to see which
+parts of the frame still need one. Images go to <out>/<cam>/NNN.png (the same NNN for one set).
+A frame is saved even when no corners are found; calib_intrinsics.py skips those.
 """
 
 import argparse
@@ -60,6 +61,7 @@ def main():
     n = len(list((out / next(iter(cams))).glob("*.png")))
     print(f"saving to {out}, starting at {n:03d}; Space save, q quit")
 
+    saved = {name: [] for name in cams}  # outlines of the boards saved so far, drawn on the preview
     pool = ThreadPoolExecutor(len(cams))
     while True:
         shots = dict(zip(cams, pool.map(snap, cams.values())))
@@ -70,6 +72,8 @@ def main():
                 cv2.putText(tile, f"{name}: no frame", (10, 90), 0, 0.6, (0, 0, 255), 1)
             else:
                 tile = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+                for quad in saved[name]:
+                    cv2.polylines(tile, [quad], True, (255, 160, 0), 1)
                 corners = find(img, board)
                 if corners is not None:
                     cv2.drawChessboardCorners(tile, board, corners, True)
@@ -86,7 +90,14 @@ def main():
                 continue
             for name, (img, frame) in shots.items():
                 cv2.imwrite(str(out / name / f"{n:03d}.png"), img)
-            found = {k: find(v[0], board) is not None for k, v in shots.items()}
+            found = {}
+            for k, (img, _) in shots.items():
+                c = find(img, board)
+                found[k] = c is not None
+                if c is not None:
+                    c = c.reshape(-1, 2)
+                    ends = [0, board[0] - 1, len(c) - 1, len(c) - board[0]]
+                    saved[k].append(c[ends].astype(np.int32))
             frames = {k: v[1] for k, v in shots.items()}
             print(f"{n:03d} saved, corners {found}, frames {frames}")
             n += 1
