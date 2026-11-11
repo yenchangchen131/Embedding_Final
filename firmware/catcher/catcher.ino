@@ -9,7 +9,8 @@
 // A throw starts at the first "seen" BLOB after 0.3 s with nothing seen, and ends when neither
 // camera has seen anything for 0.2 s or 1.5 s have passed. From the time both cameras have
 // reported and there are 4 observations, every new one refits and prints the landing point
-// (cm, world: origin at the bin center at rim height, x toward the thrower, y left).
+// (cm, world: origin at the bin center at rim height, x toward the thrower, y left), and the
+// fitted p0, v0 (m, m/s, at the throw's first capture) for tools/catch_view.py.
 // At the end it prints every observation as "obs,cam,t_ms,u,v" lines, which can be replayed on
 // the desktop with test/fit_test.cpp.
 //
@@ -121,8 +122,10 @@ static void onSeen(int ci, int64_t captureUs, float u, float v) {
   uint32_t us = micros() - t0;
   if (!r.ok) return;
   lastFit = r;
-  Serial.printf("t %4.0f ms  n %2d  land x %6.1f y %6.1f cm at %4.0f ms  rms %4.1f mm  (%u us)\n",
-                t * 1000, pf.size(), r.xLand * 100, r.yLand * 100, r.tLand * 1000, r.rmsMm, us);
+  Serial.printf("t %4.0f ms  n %2d  land x %6.1f y %6.1f cm at %4.0f ms  rms %4.1f mm  (%u us)"
+                "  p0 %.3f %.3f %.3f v0 %.3f %.3f %.3f\n",
+                t * 1000, pf.size(), r.xLand * 100, r.yLand * 100, r.tLand * 1000, r.rmsMm, us,
+                r.p0.x, r.p0.y, r.p0.z, r.v0.x, r.v0.y, r.v0.z);
 }
 
 static void onBlob(int ci, const uint8_t *p) {
