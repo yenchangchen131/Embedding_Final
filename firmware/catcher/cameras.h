@@ -1,0 +1,44 @@
+// The two cameras' parameters (design doc 3.3, 5.1, 5.5).
+// Intrinsics: calibration/images/2026-11-11/{A,B}_intrinsics.json (E07), 240x176.
+// Pose: the design's nominal mounting until the stereo calibration replaces it: both on the bar
+// at the rim's front edge, 30 cm apart, 5 cm above the rim, tilted up 40 deg. Which camera sits
+// on which side is not fixed yet; A is put on the left (+y).
+// Delta: capture -> frame pulse, from the LED test (E06), measured with the LED mid-frame.
+#pragma once
+#include "stereo_fit.h"
+
+namespace camcfg {
+
+constexpr float BASELINE = 0.30f, TILT_DEG = 40.0f, X_BAR = 0.18f, Z_BAR = 0.05f;
+
+// Camera looking toward the thrower (+x), tilted up by tiltDeg, no roll.
+inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg) {
+  float a = tiltDeg * (float)M_PI / 180;
+  fit::Vec3 fwd = {cosf(a), 0, sinf(a)}, right = {0, -1, 0};
+  fit::Vec3 down = fit::cross(fwd, right);
+  fit::Vec3 col[3] = {right, down, fwd};
+  for (int j = 0; j < 3; j++) {
+    k.R[0][j] = col[j].x;
+    k.R[1][j] = col[j].y;
+    k.R[2][j] = col[j].z;
+  }
+  k.c = {x, y, z};
+}
+
+inline fit::Camera cameraA() {
+  fit::Camera k = {138.9326f, 136.3249f, 117.4450f, 83.8453f,
+                   -0.116818f, 0.148155f, -0.001784f, 0.003819f, -0.082783f};
+  setPose(k, X_BAR, BASELINE / 2, Z_BAR, TILT_DEG);
+  return k;
+}
+
+inline fit::Camera cameraB() {
+  fit::Camera k = {134.8461f, 132.0717f, 118.1006f, 81.8601f,
+                   -0.094376f, 0.074354f, -0.002350f, -0.002398f, -0.030995f};
+  setPose(k, X_BAR, -BASELINE / 2, Z_BAR, TILT_DEG);
+  return k;
+}
+
+constexpr float DELTA_A_S = 0.0192f, DELTA_B_S = 0.0199f;
+
+}  // namespace camcfg
