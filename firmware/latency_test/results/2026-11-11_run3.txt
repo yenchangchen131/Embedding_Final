@@ -1,5 +1,7 @@
 # latency_test run 3, 2026-11-11 around 12:20, at home, camera A only, onboard RGB LED (RGB_RED 20 at
 # boot), about 20-25 cm from the XIAO; XIAO ball_detect color mode with 'v' and 'b' off.
+# The Wi-Fi view page was open in a browser during the run (noted 11-11 afternoon; whether 'i' was
+# sent is not recorded). The camera still ran at 29-30 fps with no stalled frames.
 # Starts at trial 24 (the board was running before the monitor opened). The hand was in view
 # during trials 1-50 (one miss, a 314 ms outlier), so use trials 51-100: 50 seen, 0 missed,
 # blob 10-62 px except two partly exposed frames (2 and 4 px).
