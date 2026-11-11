@@ -130,7 +130,7 @@ def build(out_dir, pdf=None):
 <h1 class="part-title" id="appendix">附錄：討論紀錄與結論</h1>
 {appendix}
 </article>
-<footer>版次 2026-11-09。原始檔是 <code>feasibility_and_design.md</code> 和 <code>discussion_summary.md</code>，模擬程式在 <code>sim/</code>。</footer>
+<footer>版次 2026-11-11。原始檔是 <code>feasibility_and_design.md</code> 和 <code>discussion_summary.md</code>，模擬程式在 <code>sim/</code>。</footer>
 </div>
 """
     head = f'<title>{TITLE}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{fonts}\n<style>{style}{DOC_CSS}</style>\n'

@@ -317,4 +317,4 @@
 - **結論**：拍下到主控收到約 28 ms，過第 2 週 ≤ 60 ms 的門檻。模擬用的是一張的時間加 8 ms 處理（約 42 ms），比實測保守，不用重跑。
 - 做法：主控在隨機時間點亮板上的 RGB LED，記下 LED 亮、那一張的影格脈衝、收到「看到」的 `BLOB` 三個時間。50 次全部在第一張能拍到 LED 的影格認到；拍下到影格脈衝（Δ）約 19 ms，脈衝到收到 7.4～9.6 ms。
 - 只量了 XIAO A，LED 在畫面中間。捲簾快門讓畫面上下的 Δ 不同，XIAO B 要另外量。
-- 量測程式和原始輸出在 `firmware/latency_test/`，實驗頁在 vault `01 Projects/Embedding_Final/E06`。
+- 量測程式和原始輸出在 `firmware/latency_test/`。
