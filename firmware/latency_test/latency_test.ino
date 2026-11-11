@@ -17,7 +17,8 @@
 // XIAO side: ball_detect as is, red LED found in color mode. Before the test send 'v' and 'b'
 // over the XIAO's USB (a still LED must count, and must not be ignored as static) and 'i' (the
 // Wi-Fi stream costs fps). Send 'h' here to hold the LED on and check on the XIAO that it is
-// "seen" (6-150 px); 'h' again resumes the trials.
+// "seen" (6-150 px); 'h' again resumes the trials. 'r n' sets the LED brightness (0-255) until
+// the next boot.
 //
 // Wiring per camera (design doc 4.4, 4.5): XIAO D6 TX -> RX, D7 RX <- TX, D0 pulse -> pulse pin,
 // GND - GND. Camera B is optional; it is left out of the results while nothing arrives from it.
@@ -28,9 +29,10 @@
 #define LED_EXTERNAL 0
 #define PIN_LED_EXT 2
 #define PIN_LED_RGB 48
-// 0-255. At 40 the glow was 166-236 px on 11-11 (20-25 cm away), over the XIAO's 150 px limit,
-// so the lit LED was dropped; lower it if the glow is too big or white.
-#define RGB_RED 10
+// 0-255, changed with 'r'. On 11-11, 20-25 cm away: at 40 the glow was 166-236 px, over the
+// XIAO's 150 px limit, so the lit LED was dropped (run 1); at 10 it was 4-8 px, and mostly found
+// one frame late (run 2).
+#define RGB_RED 20
 #define PIN_RX_A 33
 #define PIN_TX_A 34
 #define PIN_RX_B 35
@@ -98,11 +100,13 @@ static void resetResults(Cam &c) {
   c.maxTotal = c.maxPulse = c.maxRx = 0;
 }
 
+static uint8_t ledRed = RGB_RED;
+
 static void setLed(bool on) {
 #if LED_EXTERNAL
   digitalWrite(PIN_LED_EXT, on);
 #else
-  neopixelWrite(PIN_LED_RGB, on ? RGB_RED : 0, 0, 0);
+  neopixelWrite(PIN_LED_RGB, on ? ledRed : 0, 0, 0);
 #endif
 }
 
@@ -193,7 +197,8 @@ void setup() {
   tOff = esp_timer_get_time();
   delay(500);
   Serial.printf("latency_test: LED on GPIO %d, camera A UART 33/34 pulse 37, B UART 35/36 pulse 38; "
-                "'h' holds the LED on\n", LED_EXTERNAL ? PIN_LED_EXT : PIN_LED_RGB);
+                "'h' holds the LED on, 'r n' sets its brightness (now %u)\n",
+                LED_EXTERNAL ? PIN_LED_EXT : PIN_LED_RGB, ledRed);
 }
 
 void loop() {
@@ -202,14 +207,30 @@ void loop() {
   int64_t now = esp_timer_get_time();
   for (Cam &c : cams) readCam(c);
 
+  static char line[16];
+  static size_t n = 0;
   while (Serial.available()) {
-    if (Serial.read() != 'h') continue;
-    hold = !hold;
-    setLed(hold);
-    Serial.println(hold ? "LED held on" : "trials resumed");
-    // a trial cut short by 'h' is dropped
-    phase = LED_OFF;
-    tOff = now;
+    char ch = Serial.read();
+    if (ch != '\n' && ch != '\r') {
+      if (n < sizeof line - 1) line[n++] = ch;
+      continue;
+    }
+    if (n == 0) continue;
+    line[n] = 0;
+    n = 0;
+    int v;
+    if (line[0] == 'h') {
+      hold = !hold;
+      setLed(hold);
+      Serial.println(hold ? "LED held on" : "trials resumed");
+      // a trial cut short by 'h' is dropped
+      phase = LED_OFF;
+      tOff = now;
+    } else if (line[0] == 'r' && sscanf(line + 1, "%d", &v) == 1) {
+      ledRed = constrain(v, 0, 255);
+      if (hold) setLed(true);
+      Serial.printf("LED brightness %u\n", ledRed);
+    }
   }
 
   if (hold) {
