@@ -14,7 +14,7 @@
 // (about 34 ms); its minimum is when the LED came on just as the frame was being captured, which
 // is the latency the gate means. A summary is printed every TRIALS trials.
 //
-// XIAO side: ball_detect as is, red LED found in color mode. Before the test send 'v' and 'b'
+// XIAO side: trash_detect as is, red LED found in color mode. Before the test send 'v' and 'b'
 // over the XIAO's USB (a still LED must count, and must not be ignored as static) and 'i' (the
 // Wi-Fi stream costs fps). Send 'h' here to hold the LED on and check on the XIAO that it is
 // "seen" (6-150 px); 'h' again resumes the trials. 'r n' sets the LED brightness (0-255) until
