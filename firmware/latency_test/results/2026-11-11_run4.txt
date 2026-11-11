@@ -6,7 +6,10 @@
 # Whether the LED was moved up before this run is not recorded.
 # NOT USABLE AS IS: the camera ran at 20-22 fps (29-30 fps before the run), and many trials
 # waited 80-330 ms for the next frame pulse while still counted as frame 1 (frames stalled, no
-# sequence jumps). Cause not found yet; to be rerun at full frame rate.
+# sequence jumps). B was later found with the Wi-Fi view streaming (view 10 fps) and "ignore
+# static" back on, so it had probably restarted and the page in the browser was still open.
+# Rerun as run 5 with the view off: 30 fps, no stalls. A at home with the page open (run 3) had no
+# stalls either, so the lab network may play a part; not checked further.
 camera B connected
 trial 1 | B total 48.9 pulse 41.7 rx 7.3 frame 2 px 54
 trial 2 | B total 105.7 pulse 98.7 rx 7.0 frame 1 px 54

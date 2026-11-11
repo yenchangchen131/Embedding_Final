@@ -1,0 +1,165 @@
+# latency_test run 5, 2026-11-11 around 15:20, in the lab. XIAO B only (same wiring as run 4),
+# onboard RGB LED brightness 20; ball_detect on B with 'v', 'b', 'i' off (checked on B: view 0 fps,
+# static cells 0, 29.6 fps). Browser page closed. LED at u 131-134, v 83-87 (A in run 3: v 75-80),
+# 38-48 px with 'h'. Main board reset (RST) right before the run.
+#   trials 1-100, blob >= 10 px (99; trial 51 was 8 px): total 26.8-59.4 ms (mean 41.9),
+#   pulse 19.9-52.5 ms, rx 6.9-7.0 ms (one group), 0 missed.
+# The pulse spread (32.6 ms) is one frame: every trial was found in the first frame that could
+# show the LED. Delta (capture to pulse) for B is about 19.9 ms, A was 19.2 ms; B captured to
+# received = about 19.9 + 6.9 = 27 ms.
+# rx has a single group here; in run 4 (Wi-Fi view streaming) it split into 7.0 and 8.7 ms, like
+# A's 7.5 / 9.2 in run 3 (page open): the second group is the view copy in loop().
+camera B connected
+trial 1 | B total 27.8 pulse 20.8 rx 7.0 frame 1 px 44
+trial 2 | B total 29.5 pulse 22.6 rx 6.9 frame 1 px 68
+trial 3 | B total 51.6 pulse 44.7 rx 6.9 frame 2 px 64
+trial 4 | B total 31.7 pulse 24.8 rx 6.9 frame 1 px 68
+trial 5 | B total 37.8 pulse 30.9 rx 6.9 frame 1 px 60
+trial 6 | B total 33.7 pulse 26.8 rx 6.9 frame 1 px 64
+trial 7 | B total 30.3 pulse 23.4 rx 6.9 frame 1 px 64
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 8 | B total 40.1 pulse 33.2 rx 6.9 frame 1 px 54
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 9 | B total 35.3 pulse 28.4 rx 6.9 frame 1 px 66
+trial 10 | B total 59.2 pulse 52.2 rx 7.0 frame 2 px 56
+trial 11 | B total 34.2 pulse 27.4 rx 6.9 frame 1 px 54
+trial 12 | B total 51.1 pulse 44.3 rx 6.9 frame 2 px 56
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 13 | B total 27.2 pulse 20.3 rx 6.9 frame 1 px 18
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 14 | B total 52.8 pulse 45.9 rx 6.9 frame 2 px 52
+trial 15 | B total 52.5 pulse 45.6 rx 6.9 frame 2 px 48
+camera B: 29 pulses, 28 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 16 | B total 58.1 pulse 51.2 rx 6.9 frame 2 px 46
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 29 fps
+trial 17 | B total 40.8 pulse 33.9 rx 6.9 frame 2 px 42
+trial 18 | B total 47.7 pulse 40.8 rx 6.9 frame 2 px 42
+trial 19 | B total 46.8 pulse 39.9 rx 6.9 frame 2 px 50
+trial 20 | B total 32.6 pulse 25.8 rx 6.9 frame 1 px 40
+trial 21 | B total 47.5 pulse 40.5 rx 7.0 frame 2 px 52
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 22 | B total 48.2 pulse 41.3 rx 6.9 frame 2 px 48
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 23 | B total 53.9 pulse 47.0 rx 6.9 frame 2 px 44
+trial 24 | B total 27.2 pulse 20.4 rx 6.9 frame 1 px 22
+trial 25 | B total 59.4 pulse 52.5 rx 6.9 frame 2 px 44
+trial 26 | B total 57.3 pulse 50.4 rx 6.9 frame 2 px 52
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 27 | B total 35.1 pulse 28.2 rx 6.9 frame 1 px 50
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 28 | B total 49.6 pulse 42.6 rx 7.0 frame 2 px 50
+trial 29 | B total 56.5 pulse 49.5 rx 7.0 frame 2 px 46
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 30 | B total 27.0 pulse 20.1 rx 6.9 frame 1 px 24
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 31 | B total 29.7 pulse 22.8 rx 6.9 frame 1 px 40
+trial 32 | B total 55.9 pulse 49.0 rx 6.9 frame 2 px 48
+trial 33 | B total 28.1 pulse 21.2 rx 6.9 frame 1 px 30
+trial 34 | B total 51.4 pulse 44.4 rx 7.0 frame 2 px 46
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 35 | B total 30.6 pulse 23.8 rx 6.9 frame 1 px 42
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 36 | B total 26.8 pulse 19.9 rx 6.9 frame 1 px 12
+trial 37 | B total 49.4 pulse 42.5 rx 6.9 frame 2 px 42
+trial 38 | B total 41.0 pulse 34.1 rx 6.9 frame 2 px 44
+trial 39 | B total 35.8 pulse 29.0 rx 6.9 frame 1 px 46
+trial 40 | B total 51.5 pulse 44.6 rx 6.9 frame 2 px 36
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 41 | B total 48.6 pulse 41.7 rx 6.9 frame 2 px 36
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 42 | B total 54.2 pulse 47.4 rx 6.9 frame 2 px 44
+trial 43 | B total 35.4 pulse 28.5 rx 6.9 frame 1 px 42
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 44 | B total 43.9 pulse 36.9 rx 7.0 frame 2 px 40
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 45 | B total 32.4 pulse 25.5 rx 6.9 frame 1 px 42
+trial 46 | B total 28.3 pulse 21.4 rx 6.9 frame 1 px 26
+trial 47 | B total 33.8 pulse 26.8 rx 7.0 frame 1 px 38
+trial 48 | B total 44.2 pulse 37.3 rx 6.9 frame 2 px 40
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 49 | B total 32.4 pulse 25.4 rx 7.0 frame 1 px 42
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 50 | B total 30.7 pulse 23.8 rx 6.9 frame 1 px 34
+== 50 trials
+B: seen 50, missed 0
+  total min 26.8 mean 41.3 max 59.4 ms
+  pulse min 19.9 mean 34.4 max 52.5 ms
+  rx    min 6.9 mean 6.9 max 7.0 ms
+trial 51 | B total 27.6 pulse 20.6 rx 6.9 frame 1 px 8
+trial 52 | B total 34.6 pulse 27.6 rx 7.0 frame 1 px 38
+trial 53 | B total 45.3 pulse 38.4 rx 6.9 frame 2 px 38
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 54 | B total 49.4 pulse 42.5 rx 6.9 frame 2 px 38
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 55 | B total 51.1 pulse 44.1 rx 6.9 frame 2 px 38
+trial 56 | B total 30.3 pulse 23.4 rx 6.9 frame 1 px 28
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 57 | B total 27.0 pulse 20.1 rx 6.9 frame 1 px 10
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 58 | B total 42.9 pulse 36.0 rx 6.9 frame 2 px 42
+trial 59 | B total 33.8 pulse 26.9 rx 6.9 frame 1 px 46
+trial 60 | B total 45.7 pulse 38.8 rx 6.9 frame 2 px 38
+trial 61 | B total 53.1 pulse 46.2 rx 6.9 frame 2 px 44
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 62 | B total 36.1 pulse 29.1 rx 7.0 frame 1 px 40
+trial 63 | B total 46.8 pulse 39.9 rx 6.9 frame 2 px 44
+camera B: 28 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 64 | B total 31.6 pulse 24.7 rx 6.9 frame 1 px 50
+trial 65 | B total 37.5 pulse 30.6 rx 6.9 frame 1 px 50
+trial 66 | B total 33.8 pulse 26.9 rx 6.9 frame 1 px 42
+trial 67 | B total 51.1 pulse 44.1 rx 6.9 frame 2 px 42
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 68 | B total 37.9 pulse 31.0 rx 6.9 frame 1 px 44
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 69 | B total 39.2 pulse 32.3 rx 6.9 frame 1 px 44
+trial 70 | B total 38.3 pulse 31.5 rx 6.9 frame 1 px 46
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 71 | B total 33.5 pulse 26.6 rx 6.9 frame 1 px 48
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 72 | B total 56.1 pulse 49.2 rx 6.9 frame 2 px 40
+trial 73 | B total 39.2 pulse 32.3 rx 6.9 frame 1 px 42
+trial 74 | B total 55.5 pulse 48.5 rx 6.9 frame 2 px 40
+trial 75 | B total 45.3 pulse 38.4 rx 6.9 frame 2 px 42
+trial 76 | B total 43.3 pulse 36.4 rx 6.9 frame 2 px 42
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 77 | B total 29.0 pulse 22.1 rx 6.9 frame 1 px 30
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 78 | B total 49.9 pulse 43.1 rx 6.9 frame 2 px 42
+trial 79 | B total 48.3 pulse 41.2 rx 7.0 frame 2 px 46
+trial 80 | B total 50.8 pulse 43.9 rx 6.9 frame 2 px 48
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 81 | B total 28.9 pulse 22.0 rx 6.9 frame 1 px 26
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 82 | B total 37.8 pulse 30.9 rx 6.9 frame 1 px 48
+trial 83 | B total 38.4 pulse 31.6 rx 6.9 frame 1 px 44
+trial 84 | B total 39.8 pulse 32.9 rx 6.9 frame 1 px 40
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 85 | B total 45.1 pulse 38.2 rx 6.9 frame 2 px 48
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 86 | B total 35.7 pulse 28.8 rx 6.9 frame 1 px 44
+trial 87 | B total 57.7 pulse 50.7 rx 7.0 frame 2 px 40
+trial 88 | B total 42.0 pulse 35.0 rx 7.0 frame 2 px 44
+trial 89 | B total 35.5 pulse 28.6 rx 6.9 frame 1 px 38
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 90 | B total 43.9 pulse 37.0 rx 6.9 frame 2 px 48
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 91 | B total 53.2 pulse 46.3 rx 6.9 frame 2 px 44
+trial 92 | B total 43.3 pulse 36.4 rx 6.9 frame 2 px 40
+trial 93 | B total 56.7 pulse 49.8 rx 6.9 frame 2 px 40
+trial 94 | B total 57.3 pulse 50.4 rx 6.9 frame 2 px 38
+trial 95 | B total 51.4 pulse 44.5 rx 6.9 frame 2 px 36
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 96 | B total 57.5 pulse 50.6 rx 6.9 frame 2 px 40
+camera B: 28 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 97 | B total 49.9 pulse 42.9 rx 7.0 frame 2 px 42
+trial 98 | B total 30.6 pulse 23.8 rx 6.9 frame 1 px 32
+camera B: 30 pulses, 29 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 99 | B total 35.7 pulse 28.8 rx 6.9 frame 1 px 32
+camera B: 29 pulses, 30 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+trial 100 | B total 27.2 pulse 20.3 rx 6.9 frame 1 px 10
+== 100 trials
+B: seen 50, missed 0
+  total min 27.0 mean 42.2 max 57.7 ms
+  pulse min 20.1 mean 35.3 max 50.7 ms
+  rx    min 6.9 mean 6.9 max 7.0 ms
+trial 101 | B total 36.8 pulse 30.0 rx 6.9 frame 1 px 38
