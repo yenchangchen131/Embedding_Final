@@ -1,0 +1,4 @@
+# Printed checkerboard, measured 2026-11-11
+checkerboard_A4_28mm.pdf printed on A4, scaled to about 96 % by the printer (not actual size).
+9 squares wide: 242 mm (should be 252); 6 squares high: about 161 mm (168 x 0.96); scale bar about 96 mm.
+Scaling is the same both ways, so it was kept: square = 242 / 9 = 26.9 mm (use --square 26.9).
