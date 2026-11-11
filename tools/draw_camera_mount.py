@@ -1,6 +1,7 @@
 """Assembly sketch of the camera bar and seats (design doc 3.3), to go with the cutting template.
 
-Top left: one seat as the thrower sees it, with its camera module, XIAO board and flex cable.
+Top left: one seat as the thrower sees it. The flex cable is only about 1 cm, so the XIAO board
+stands against the inner side plate, perpendicular to the panel, with the module near that edge.
 Top right: side view with the angles. Bottom: the whole bar from above, which camera goes where. Same dimensions as tools/make_camera_mount.py.
 
     uv run --no-project --with matplotlib --with numpy python tools/draw_camera_mount.py
@@ -34,23 +35,25 @@ def front_view(f):
     top = T + HEIGHT + N[1] * T
     f.add_patch(plt.Rectangle((cx - GAP / 2 - T, T), GAP + 2 * T, top - T, fc=PANEL, ec="k"))
     mz = T + HEIGHT / 2 + N[1] * T
-    f.add_patch(plt.Rectangle((cx - 4, mz - 4), 8, 8, fc=CAM, ec="k"))
-    f.add_patch(plt.Circle((cx, mz), 2.2, fc="#777", ec="k"))
-    bx = -42.0  # on the inner side, toward the bar's middle, as in the top view
-    f.add_patch(plt.Rectangle((bx - 9, T), 18, 4, fc=BOARD, ec="k"))
-    for x in (bx - 5, bx + 5):  # zip ties
-        f.add_patch(plt.Rectangle((x - 1, -1), 2, T + 6.5, fc="white", ec="k", lw=0.8))
-    t = np.linspace(0, 1, 40)
-    f.plot((1 - t) * (cx - 4) + t * (bx + 9), (1 - t) * (mz - 2) + t * (T + 3)
-           + 6 * np.sin(np.pi * t), color="orange", lw=3)
-    f.annotate("鏡頭模組：背面貼在面板上", (cx + 4, mz + 3), (14, 52),
+    f.add_patch(plt.Rectangle((cx - 13, mz - 4), 8, 8, fc=CAM, ec="k"))
+    f.add_patch(plt.Circle((cx - 9, mz), 2.2, fc="#777", ec="k"))
+    # The flex cable is only about 1 cm (photo 11-11), so the board stands right against the
+    # inner side plate, perpendicular to the panel, and the module sits near that edge.
+    bx0 = cx - GAP / 2 - T          # outer face of the inner side plate
+    f.add_patch(plt.Rectangle((bx0 - 4, T), 4, 17.5, fc=BOARD, ec="k"))
+    for z in (T + 3, T + 8, T + 13):  # header pins and the heat sink face outward
+        f.plot([bx0 - 4, bx0 - 10], [z, z], color="#999", lw=2)
+    f.plot([mx := cx - 9, bx0 + 1, bx0 - 2], [mz, mz + 2, T + 17.5], color="orange", lw=3)
+    f.annotate("鏡頭模組：背面貼在面板上，靠板子那一側", (cx - 5, mz + 3), (4, 52),
                arrowprops=dict(arrowstyle="->"), fontsize=10)
     f.annotate("面板（蓋住後面的兩片側板）", (cx + GAP / 2 + 3, T + 10), (24, 30),
                arrowprops=dict(arrowstyle="->"), fontsize=10)
-    f.annotate("軟排線，留鬆、不要折", (bx + 20, T + 10), (-70, 52),
+    f.annotate("排線只有約 1 cm，繞過面板邊緣，不要拉緊", (bx0, mz + 1), (-70, 52),
                arrowprops=dict(arrowstyle="->", color="darkorange"), fontsize=10, color="darkorange")
-    f.annotate("XIAO 板子平放，\n束帶（白）綁在橫條上", (bx, T + 4), (-70, 26),
+    f.annotate("XIAO 板子立著，貼在側板外面\n（熱熔膠或雙面膠）", (bx0 - 2, T + 10), (-70, 30),
                arrowprops=dict(arrowstyle="->", color=BOARD), fontsize=10, color=BOARD)
+    f.annotate("排針、散熱片朝外，不要壓到", (bx0 - 9, T + 3), (-70, 12),
+               arrowprops=dict(arrowstyle="->", color="#666"), fontsize=10, color="#666")
     f.annotate("橫條", (60, T / 2), (58, -12), arrowprops=dict(arrowstyle="->"), fontsize=10)
     f.text(0, -26, "鏡頭朝向畫面外、往上 40°（看右邊的側面圖）", ha="center", color="red")
     f.set_xlim(-72, 75)
@@ -67,9 +70,10 @@ def top_view(t):
     t.plot([0, 0], [-6, BAR_W + 6], "k:", lw=1)
     for name, cx in (("A", SPACING / 2), ("B", -SPACING / 2)):
         t.add_patch(plt.Rectangle((cx - GAP / 2 - T, 0), GAP + 2 * T, BASE, fc=PANEL, ec="k"))
-        t.add_patch(plt.Rectangle((cx - 4, 8), 8, 8, fc=CAM, ec="k"))
-        bx = cx - np.sign(cx) * 40
-        t.add_patch(plt.Rectangle((bx - 9, 14), 18, 21, fc=BOARD, ec="k"))
+        inner = -np.sign(cx)                     # toward the bar's middle
+        t.add_patch(plt.Rectangle((cx + inner * 9 - 4, 8), 8, 8, fc=CAM, ec="k"))
+        face = cx + inner * (GAP / 2 + T)        # outer face of the inner side plate
+        t.add_patch(plt.Rectangle((min(face, face + inner * 4), 2), 4, 21, fc=BOARD, ec="k"))
         t.text(cx, BAR_W + 10, f"鏡頭 {name}", ha="center", color="red", fontsize=12)
         t.plot([cx, cx], [-6, BAR_W + 4], "k-", lw=0.6)
     t.annotate("", (SPACING / 2, -14), (-SPACING / 2, -14),
@@ -78,7 +82,8 @@ def top_view(t):
     t.text(0, BAR_W + 22, f"橫條 {BAR_L:.0f} × {BAR_W:.0f} mm（從上往下看）", ha="center")
     t.annotate("", (60, -48), (60, -34), arrowprops=dict(arrowstyle="-|>", color="tab:blue", lw=2))
     t.text(70, -50, "丟的人在這邊", color="tab:blue")
-    t.text(-BAR_L / 2, -62, "A 在右、B 在左（丟的人面對橫條時看）。座的尖端貼齊靠丟的人那一邊。",
+    t.text(-BAR_L / 2, -62, "A 在右、B 在左（丟的人面對橫條時看）。座的尖端貼齊靠丟的人那一邊；"
+           "XIAO 板子（綠）立著貼在內側的側板外面。",
            fontsize=10)
     t.set_xlim(-210, 210)
     t.set_ylim(-70, 70)
@@ -96,6 +101,8 @@ def side_view(s):
     u = (p1 - p0) / np.linalg.norm(p1 - p0)
     s.add_patch(plt.Polygon([mid - u * 4, mid + u * 4, mid + u * 4 + N * 4, mid - u * 4 + N * 4],
                             fc=CAM, ec="k"))
+    s.add_patch(plt.Rectangle((3, T), 21, 17.5, fc=BOARD, ec="k", alpha=0.45))
+    s.text(5, T + 9, "XIAO（在側板旁）", fontsize=8, color="white")
     tip = mid + N * 4
     s.annotate("", tip + N * 30, tip, arrowprops=dict(arrowstyle="-|>", color="red", lw=2))
     s.plot([tip[0], tip[0] - 32], [tip[1], tip[1]], "k--", lw=0.8)
@@ -127,8 +134,8 @@ def main():
     front_view(fig.add_subplot(gs[0, 0]))
     side_view(fig.add_subplot(gs[0, 1]))
     top_view(fig.add_subplot(gs[1, :]))
-    fig.text(0.5, 0.015, "鏡頭接在軟排線上可以自己轉，所以把鏡頭模組貼在斜的面板上（薄雙面膠＋邊緣點熱熔膠）；"
-             "XIAO 板子另外用束帶綁在橫條上，排線留鬆、不要折。", ha="center", fontsize=12)
+    fig.text(0.5, 0.015, "鏡頭接在約 1 cm 的軟排線上，可以自己轉：鏡頭模組貼在斜的面板上（薄雙面膠＋邊緣點熱熔膠），"
+             "XIAO 板子立著貼在側板外面，排線不要拉緊。", ha="center", fontsize=12)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     OUT.mkdir(exist_ok=True)
     path = OUT / "camera_mount_assembly.png"

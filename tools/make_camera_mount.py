@@ -5,8 +5,8 @@ Each seat: two right-triangle side plates (base 25 mm, height 30 mm, so the long
 puts the panel between the plates; flush with the long side, its lower end would then stick out
 below the base, so it sits on top instead.) The OV3660 module hangs on a flex cable and turns
 freely (photo 11-11), so the module's back is stuck on the panel, which leans back 50 deg, and the
-camera looks up 40 deg. The XIAO board itself is tied to the bar; its underside has the heat sink
-and the header pins.
+camera looks up 40 deg. The flex is only about 1 cm, so the XIAO board stands against the inner
+side plate's outer face, with its header pins and heat sink facing out.
 All parts from the 5 mm basswood plywood left over from the base plate.
 
 Writes mechanical/camera_mount_template.pdf: one A4 page with the side plates and panels at
@@ -131,8 +131,8 @@ def main():
     text(c, 15, y - 6, f"面板 {PANEL_W:g} × {HYP:.0f} mm：蓋在兩片側板的斜邊上（側板間隔 {GAP:g} mm）。", 9)
     text(c, 15, y - 12, "組裝：兩片側板立在橫條上、間隔 24 mm，面板蓋在斜邊上，用木工膠或熱熔膠黏；乾了再黏到橫條上。", 9)
     text(c, 15, y - 18, "黏好用手機水平儀量面板：和桌面夾 50°（鏡頭朝上 40°），差 2～3° 沒關係。", 9)
-    text(c, 15, y - 24, "鏡頭模組（排線上那顆）背面用薄的雙面膠貼在面板中間，畫面要是橫的；XIAO 板子用束帶綁在橫條上，", 9)
-    text(c, 15, y - 30, "排線留一點鬆、不要折。校正後鏡頭不能再動，泡棉膠太軟，用薄雙面膠或邊緣點熱熔膠。", 9)
+    text(c, 15, y - 24, "鏡頭模組背面用薄雙面膠貼在面板上、靠內側；XIAO 板子立著貼在內側側板外面（排線只有約 1 cm），", 9)
+    text(c, 15, y - 30, "排針朝外；排線不要拉緊。校正後鏡頭不能再動，泡棉膠太軟，用薄雙面膠或邊緣點熱熔膠。組裝圖見 camera_mount_assembly.png。", 9)
 
     # bar, not to scale
     oy = y - 34
