@@ -1,0 +1,29 @@
+# fit_test on sim_throws.py, 2026-11-11, 1000 throws each (seed 1); stereo_fit.h as of 045dea3
+
+## --calib 0
+usage: sim_throws.py [-h] [--n N] [--calib CALIB] [--rs RS] [--seed SEED]
+sim_throws.py: error: unrecognized arguments: --calib 0
+landing error at 0.35 s            n 1000  median   7.7  p90  17.8  max   54.1 cm  <=10 cm  65.5%
+landing error, last estimate       n 1000  median   1.4  p90   5.8  max   18.4 cm  <=10 cm  97.3%
+first estimate at 0.158 s after release (median)
+
+## --calib 0.5
+usage: sim_throws.py [-h] [--n N] [--calib CALIB] [--rs RS] [--seed SEED]
+sim_throws.py: error: unrecognized arguments: --calib 0.5
+landing error at 0.35 s            n 1000  median   7.7  p90  17.8  max   54.1 cm  <=10 cm  65.5%
+landing error, last estimate       n 1000  median   1.4  p90   5.8  max   18.4 cm  <=10 cm  97.3%
+first estimate at 0.158 s after release (median)
+
+## --calib 1.0
+usage: sim_throws.py [-h] [--n N] [--calib CALIB] [--rs RS] [--seed SEED]
+sim_throws.py: error: unrecognized arguments: --calib 1.0
+landing error at 0.35 s            n 1000  median   7.7  p90  17.8  max   54.1 cm  <=10 cm  65.5%
+landing error, last estimate       n 1000  median   1.4  p90   5.8  max   18.4 cm  <=10 cm  97.3%
+first estimate at 0.158 s after release (median)
+
+## --calib 0.5 --rs 30
+usage: sim_throws.py [-h] [--n N] [--calib CALIB] [--rs RS] [--seed SEED]
+sim_throws.py: error: unrecognized arguments: --calib 0.5 --rs 30
+landing error at 0.35 s            n 1000  median   7.7  p90  17.8  max   54.1 cm  <=10 cm  65.5%
+landing error, last estimate       n 1000  median   1.4  p90   5.8  max   18.4 cm  <=10 cm  97.3%
+first estimate at 0.158 s after release (median)
