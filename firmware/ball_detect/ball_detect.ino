@@ -154,6 +154,8 @@ static bool initCamera() {
     Serial.printf("Camera init failed: 0x%x\n", err);
     return false;
   }
+  // 11-11: tells the two XIAOs apart at boot (OV3660 0x3660, OV2640 0x26).
+  Serial.printf("camera sensor PID 0x%x\n", esp_camera_sensor_get()->id.PID);
   setSaturation(saturation);
   // Fixed short exposure (11-10 at home): auto exposure blurred the falling ball away and in a
   // dark room lowered the frame rate; 150 8 was too dark for the color to register.
