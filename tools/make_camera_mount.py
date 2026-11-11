@@ -80,20 +80,17 @@ def main():
         c.line(x * mm, (H - 34) * mm, x * mm, (H - 30) * mm)
     text(c, 118, H - 33, "100 mm", 8)
 
-    # 1:1 parts
+    # 1:1 parts; the side view sits beside the panels to keep the page short
     text(c, 15, H - 45, "一、零件（1:1）：側板 4 片、面板 2 片", 11)
     y = H - 85
     for i in range(4):
         triangle(c, 20 + i * 40, y, f"側板{i + 1}")
-    for i in range(2):
-        panel(c, 20 + i * 40, y - 50, f"面板{i + 1}")
     y -= 50
-    text(c, 15, y - 20, f"側板斜邊和底邊夾 {ANGLE:.1f}°。4 片疊在一起夾緊後一起鋸、一起磨，角度才會一樣。", 9)
-    text(c, 15, y - 26, f"面板 {PANEL_W:g} × {HYP:.0f} mm：蓋在兩片側板的斜邊上（側板間隔 {GAP:g} mm，XIAO 寬 17.5、長 21 mm）。", 9)
+    for i in range(2):
+        panel(c, 20 + i * 40, y, f"面板{i + 1}")
 
     # side view of one seat, 1:1
-    text(c, 15, y - 36, "二、一個座的側視圖（1:1）", 11)
-    ox, oy = 75, y - 90
+    ox, oy = 150, y
     c.setDash(2, 2)
     c.rect((ox - 10) * mm, (oy - T) * mm, (BASE + 30) * mm, T * mm)   # bar, end-on
     c.setDash()
@@ -119,22 +116,25 @@ def main():
     # camera direction: along the outward normal, 40 deg above horizontal, toward the thrower (left)
     mx, my = (x0 + x1) / 2 + nx * T, (y0 + y1) / 2 + ny * T
     c.setLineWidth(1)
-    c.line(mx * mm, my * mm, (mx + nx * 28) * mm, (my + ny * 28) * mm)
+    c.line(mx * mm, my * mm, (mx + nx * 22) * mm, (my + ny * 22) * mm)
     c.setLineWidth(0.5)
-    text(c, mx + nx * 28 - 22, my + ny * 28 + 2, "鏡頭朝上 40°", 8)
-    text(c, ox - 45, oy - 3, "← 丟的人", 8)
-    text(c, ox - 8, oy - T - 5, "橫條（側看，虛線）", 7)
-    text(c, ox + BASE + 6, oy + 10, "側板", 8)
-    text(c, ox + 2, oy + HEIGHT + 4, "面板（灰）＋ XIAO 貼這面", 8)
-    text(c, 125, oy + 30, "兩片側板立在橫條上、間隔 24 mm，面板蓋在", 9)
-    text(c, 125, oy + 24, "斜邊上，用木工膠或熱熔膠黏；乾了再黏到橫條上。", 9)
-    text(c, 125, oy + 16, "黏好用手機水平儀量面板：和桌面夾 50°", 9)
-    text(c, 125, oy + 10, "（鏡頭朝上 40°），差 2～3° 沒關係。", 9)
+    text(c, mx + nx * 22 - 20, my + ny * 22 + 2, "鏡頭朝上 40°", 8)
+    text(c, ox - 34, oy - 3, "← 丟的人", 8)
+    text(c, ox + BASE + 3, oy + 10, "側板", 8)
+    text(c, ox + 6, oy + HEIGHT + 6, "面板（灰）", 8)
+    text(c, ox - 30, oy - T - 6, "二、一個座的側視圖（1:1），虛線是橫條", 8)
+
+    y -= 18
+    text(c, 15, y, f"側板斜邊和底邊夾 {ANGLE:.1f}°。4 片疊在一起夾緊後一起鋸、一起磨，角度才會一樣。", 9)
+    text(c, 15, y - 6, f"面板 {PANEL_W:g} × {HYP:.0f} mm：蓋在兩片側板的斜邊上（側板間隔 {GAP:g} mm，XIAO 寬 17.5、長 21 mm）。", 9)
+    text(c, 15, y - 12, "組裝：兩片側板立在橫條上、間隔 24 mm，面板蓋在斜邊上，用木工膠或熱熔膠黏；乾了再黏到橫條上。", 9)
+    text(c, 15, y - 18, "黏好用手機水平儀量面板：和桌面夾 50°（鏡頭朝上 40°），差 2～3° 沒關係。XIAO 貼在面板上。", 9)
 
     # bar, not to scale
-    text(c, 15, oy - 18, f"三、橫條（不是 1:1，用尺量）：{BAR_L:g} × {BAR_W:g} mm", 11)
+    oy = y - 22
+    text(c, 15, oy - 10, f"三、橫條（不是 1:1，用尺量）：{BAR_L:g} × {BAR_W:g} mm", 11)
     s = 0.42                                       # drawing scale
-    bx, by = 15 + (W - 30 - BAR_L * s) / 2, oy - 45
+    bx, by = 15 + (W - 30 - BAR_L * s) / 2, oy - 37
     c.rect(bx * mm, by * mm, BAR_L * s * mm, BAR_W * s * mm)
     cx = bx + BAR_L * s / 2
     c.setDash(1, 2)
