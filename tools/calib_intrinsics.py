@@ -1,7 +1,7 @@
 """Intrinsic calibration of one XIAO camera from images saved by calib_capture.py.
 
     uv run --no-project --with opencv-python --with numpy python tools/calib_intrinsics.py \
-        calibration/images/<date>/A --square 28.0 [--board 9x6]
+        calibration/images/<date>/A --square 28.0 [--board 9x6] [--skip 039.png ...]
 
 --square is the square size measured on the printed board, in mm. Prints the focal length,
 principal point, distortion and the RMS reprojection error, lists each image's error (retake
@@ -21,6 +21,7 @@ def main():
     ap.add_argument("folder")
     ap.add_argument("--square", type=float, required=True, help="measured square size, mm")
     ap.add_argument("--board", default="9x6", help="squares, columns x rows (default 9x6)")
+    ap.add_argument("--skip", nargs="*", default=[], help="images to leave out, e.g. 039.png")
     args = ap.parse_args()
 
     cols, rows = map(int, args.board.split("x"))
@@ -32,6 +33,9 @@ def main():
     names, objs, imgs, size = [], [], [], None
     crit = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.01)
     for p in sorted(folder.glob("*.png")):
+        if p.name in args.skip:
+            print(f"{p.name}: left out (--skip)")
+            continue
         img = cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)
         size = img.shape[::-1]
         flags = cv2.CALIB_CB_ADAPTIVE_THRESH | cv2.CALIB_CB_NORMALIZE_IMAGE
@@ -62,7 +66,8 @@ def main():
 
     out = folder.parent / f"{folder.name}_intrinsics.json"
     out.write_text(json.dumps({
-        "camera": folder.name, "images": names, "board": args.board, "square_mm": args.square,
+        "camera": folder.name, "images": names, "skipped": args.skip, "board": args.board,
+        "square_mm": args.square,
         "size": list(size), "rms_px": rms, "K": K.tolist(), "dist": dist.ravel().tolist(),
     }, indent=2))
     print(f"\nwrote {out}")
