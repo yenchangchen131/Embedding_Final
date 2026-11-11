@@ -25,17 +25,17 @@ inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg) {
   k.c = {x, y, z};
 }
 
-inline fit::Camera cameraA() {
+inline fit::Camera cameraA(float tiltDeg = TILT_DEG) {
   fit::Camera k = {138.9326f, 136.3249f, 117.4450f, 83.8453f,
                    -0.116818f, 0.148155f, -0.001784f, 0.003819f, -0.082783f};
-  setPose(k, X_BAR, BASELINE / 2, Z_BAR, TILT_DEG);
+  setPose(k, X_BAR, BASELINE / 2, Z_BAR, tiltDeg);
   return k;
 }
 
-inline fit::Camera cameraB() {
+inline fit::Camera cameraB(float tiltDeg = TILT_DEG) {
   fit::Camera k = {134.8461f, 132.0717f, 118.1006f, 81.8601f,
                    -0.094376f, 0.074354f, -0.002350f, -0.002398f, -0.030995f};
-  setPose(k, X_BAR, -BASELINE / 2, Z_BAR, TILT_DEG);
+  setPose(k, X_BAR, -BASELINE / 2, Z_BAR, tiltDeg);
   return k;
 }
 

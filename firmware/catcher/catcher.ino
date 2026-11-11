@@ -30,6 +30,9 @@
 #define QUIET_END_MS 200    // nothing seen this long ends the throw
 #define MAX_THROW_MS 1500
 #define MIN_OBS 4           // and both cameras (design doc 5.2)
+// Bench test before the bar exists (11-11): both XIAOs flat on the desk, 30 cm apart, facing the
+// thrower, so tilt 0 instead of the design's 40. Remove once the bar is on.
+#define BENCH_TILT_DEG 0.0f
 
 enum : uint8_t { T_BLOB = 0x31, T_CAM_STATUS = 0x32 };
 
@@ -159,8 +162,13 @@ static void readCam(int ci) {
 void setup() {
   Serial.begin(115200);
   Serial.setTxBufferSize(4096);
+#ifdef BENCH_TILT_DEG
+  cams[0].model = camcfg::cameraA(BENCH_TILT_DEG);
+  cams[1].model = camcfg::cameraB(BENCH_TILT_DEG);
+#else
   cams[0].model = camcfg::cameraA();
   cams[1].model = camcfg::cameraB();
+#endif
   for (Cam &c : cams) {
     c.uart.setRxBufferSize(1024);
     c.uart.begin(UART_BAUD, SERIAL_8N1, c.rxPin, c.txPin);
@@ -170,8 +178,13 @@ void setup() {
   attachInterrupt(PIN_PULSE_A, pulseA, RISING);
   attachInterrupt(PIN_PULSE_B, pulseB, RISING);
   delay(500);
-  Serial.println("catcher: camera A UART 33/34 pulse 37, B UART 35/36 pulse 38; "
-                 "nominal camera poses (no stereo calibration yet)");
+  Serial.printf("catcher: camera A UART 33/34 pulse 37, B UART 35/36 pulse 38; "
+                "nominal camera poses (no stereo calibration yet), tilt %.0f deg\n",
+#ifdef BENCH_TILT_DEG
+                BENCH_TILT_DEG);
+#else
+                camcfg::TILT_DEG);
+#endif
 }
 
 void loop() {
