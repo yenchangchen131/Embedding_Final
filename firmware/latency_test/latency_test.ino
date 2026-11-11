@@ -2,7 +2,7 @@
 // by the main board <= 60 ms".
 // Board: ESP32S3 Dev Module. Serial monitor 115200 (the USB-UART port, UART0).
 //
-// The LED on GPIO 2 sits in front of the camera(s). Each trial waits until the cameras report
+// The LED (the board's own RGB LED, lit red) sits in front of the camera(s). Each trial waits until the cameras report
 // nothing, turns the LED on at a random moment (so it lands anywhere within a frame), and logs
 // for each camera:
 //   total    LED on -> first BLOB with "seen" received
@@ -15,13 +15,19 @@
 //
 // XIAO side: ball_detect as is, red LED found in color mode. Before the test send 'v' and 'b'
 // over the XIAO's USB (a still LED must count, and must not be ignored as static) and 'i' (the
-// Wi-Fi stream costs fps). Check with 'p' or the stream that the lit LED is "seen".
+// Wi-Fi stream costs fps). Send 'h' here to hold the LED on and check on the XIAO that it is
+// "seen" (6-150 px); 'h' again resumes the trials.
 //
 // Wiring per camera (design doc 4.4, 4.5): XIAO D6 TX -> RX, D7 RX <- TX, D0 pulse -> pulse pin,
 // GND - GND. Camera B is optional; it is left out of the results while nothing arrives from it.
-// LED: GPIO 2 -> 330 ohm to 1 kohm -> LED -> GND.
+// LED: no red LED on hand (11-11), so the board's WS2812 on GPIO 48 is used. Its 24 bits take
+// about 30 us to send, which the timestamp ignores. LED_EXTERNAL 1 uses a plain LED on GPIO 2
+// (-> 330 ohm to 1 kohm -> LED -> GND) instead.
 
-#define PIN_LED 2
+#define LED_EXTERNAL 0
+#define PIN_LED_EXT 2
+#define PIN_LED_RGB 48
+#define RGB_RED 40       // 0-255; lower it if the XIAO sees the LED white (overexposed)
 #define PIN_RX_A 33
 #define PIN_TX_A 34
 #define PIN_RX_B 35
@@ -86,6 +92,14 @@ static void resetResults(Cam &c) {
   c.sumTotal = c.sumPulse = c.sumRx = 0;
   c.minTotal = c.minPulse = c.minRx = 1e9;
   c.maxTotal = c.maxPulse = c.maxRx = 0;
+}
+
+static void setLed(bool on) {
+#if LED_EXTERNAL
+  digitalWrite(PIN_LED_EXT, on);
+#else
+  neopixelWrite(PIN_LED_RGB, on ? RGB_RED : 0, 0, 0);
+#endif
 }
 
 static enum { LED_OFF, LED_ON } phase = LED_OFF;
@@ -156,8 +170,10 @@ static void printSummary() {
 void setup() {
   Serial.setTxBufferSize(2048);  // printing must not stall the loop that timestamps packets
   Serial.begin(115200);
-  pinMode(PIN_LED, OUTPUT);
-  digitalWrite(PIN_LED, LOW);
+#if LED_EXTERNAL
+  pinMode(PIN_LED_EXT, OUTPUT);
+#endif
+  setLed(false);  // also sets up the RMT channel, so later writes are quick
   for (Cam &c : cams) {
     c.uart.setRxBufferSize(1024);
     c.uart.begin(UART_BAUD, SERIAL_8N1, c.rxPin, c.txPin);
@@ -169,15 +185,29 @@ void setup() {
   attachInterrupt(PIN_PULSE_B, pulseB, RISING);
   tOff = esp_timer_get_time();
   delay(500);
-  Serial.println("latency_test: LED on GPIO 2, camera A UART 33/34 pulse 37, B UART 35/36 pulse 38");
+  Serial.printf("latency_test: LED on GPIO %d, camera A UART 33/34 pulse 37, B UART 35/36 pulse 38; "
+                "'h' holds the LED on\n", LED_EXTERNAL ? PIN_LED_EXT : PIN_LED_RGB);
 }
 
 void loop() {
   static int64_t statStart = esp_timer_get_time();
+  static bool hold = false;
   int64_t now = esp_timer_get_time();
   for (Cam &c : cams) readCam(c);
 
-  if (phase == LED_OFF) {
+  while (Serial.available()) {
+    if (Serial.read() != 'h') continue;
+    hold = !hold;
+    setLed(hold);
+    Serial.println(hold ? "LED held on" : "trials resumed");
+    // a trial cut short by 'h' is dropped
+    phase = LED_OFF;
+    tOff = now;
+  }
+
+  if (hold) {
+    // trials paused
+  } else if (phase == LED_OFF) {
     bool ready = (now - tOff) / 1000 >= offMs;
     bool any = false;
     for (Cam &c : cams) {
@@ -192,8 +222,8 @@ void loop() {
         interrupts();
         c.done = !c.alive;
       }
-      digitalWrite(PIN_LED, HIGH);
       tOn = esp_timer_get_time();
+      setLed(true);
       phase = LED_ON;
     }
   } else {
@@ -201,7 +231,7 @@ void loop() {
     for (Cam &c : cams) allDone &= c.done;
     bool timeout = (now - tOn) / 1000 >= TIMEOUT_MS;
     if ((allDone && (now - tOn) / 1000 >= ON_MS) || timeout) {
-      digitalWrite(PIN_LED, LOW);
+      setLed(false);
       tOff = esp_timer_get_time();
       offMs = OFF_MIN_MS + esp_random() % 300;  // random start, so the LED lands anywhere in a frame
       phase = LED_OFF;
