@@ -8,7 +8,8 @@
 # show the LED. Delta (capture to pulse) for B is about 19.9 ms, A was 19.2 ms; B captured to
 # received = about 19.9 + 6.9 = 27 ms.
 # rx has a single group here; in run 4 (Wi-Fi view streaming) it split into 7.0 and 8.7 ms, like
-# A's 7.5 / 9.2 in run 3 (page open): the second group is the view copy in loop().
+# A's 7.5 / 9.2 in run 3 (page open). Likely the stream: B's find time was 7.5-7.7 ms with the
+# view streaming and 6.4 ms with it off (JPEG encoding on core 0 competing for PSRAM); not proven.
 camera B connected
 trial 1 | B total 27.8 pulse 20.8 rx 7.0 frame 1 px 44
 trial 2 | B total 29.5 pulse 22.6 rx 6.9 frame 1 px 68
