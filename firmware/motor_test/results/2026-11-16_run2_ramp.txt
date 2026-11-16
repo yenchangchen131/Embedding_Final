@@ -1,0 +1,51 @@
+# 2026-11-16 18:42 motor_test, FL motor, wheel in the air, VM 12 V (meter), AO1-AO2 8.6 V at d 50 (meter, PWM)
+# 'r' with max 50 %, then 'm 100' and 'r'. Positive duty turns the shaft counterclockwise seen from its end,
+# and the count goes negative.
+18:42:45.976 -> ramp 0 -> 50 %, 5 % steps, 1 s each
+18:42:45.976 -> duty%  counts/s  rpm
+18:42:46.976 ->     0         0     0.0
+18:42:47.965 ->     5      -190   -12.2
+18:42:48.968 ->    10      -506   -32.4
+18:42:49.958 ->    15      -824   -52.8
+18:42:50.980 ->    20     -1150   -73.6
+18:42:51.989 ->    25     -1466   -93.9
+18:42:52.986 ->    30     -1780  -114.0
+18:42:53.964 ->    35     -2004  -128.3
+18:42:54.983 ->    40     -1796  -115.0
+18:42:55.966 ->    45     -1388   -88.9
+18:42:56.985 ->    50      -988   -63.3
+18:42:56.985 -> ramp done, braked
+18:42:56.985 ->   358331  duty     0  count  -142348    -1107 /s   -70.8 rpm
+18:42:57.171 ->   358531  duty     0  count  -142391     -215 /s   -13.8 rpm
+18:43:08.152 -> max duty 100 %
+18:43:09.774 -> ramp 0 -> 100 %, 5 % steps, 1 s each
+18:43:09.774 -> duty%  counts/s  rpm
+18:43:10.752 ->     0         0     0.0
+18:43:11.773 ->     5      -190   -12.2
+18:43:12.758 ->    10      -510   -32.7
+18:43:13.762 ->    15      -824   -52.8
+18:43:14.777 ->    20     -1148   -73.5
+18:43:15.773 ->    25     -1462   -93.6
+18:43:16.760 ->    30     -1782  -114.1
+18:43:17.776 ->    35     -2084  -133.4
+18:43:18.784 ->    40     -1856  -118.8
+18:43:19.763 ->    45     -1548   -99.1
+18:43:20.766 ->    50     -1074   -68.8
+18:43:21.750 ->    55      -544   -34.8
+18:43:22.774 ->    60       -26    -1.7
+18:43:23.756 ->    65         2     0.1
+18:43:24.778 ->    70        -2    -0.1
+18:43:25.753 ->    75         0     0.0
+18:43:26.751 ->    80         2     0.1
+18:43:27.756 ->    85         2     0.1
+18:43:28.775 ->    90        -2    -0.1
+18:43:29.764 ->    95         0     0.0
+18:43:30.758 ->   100       -10    -0.6
+18:43:30.758 -> ramp done, braked
+18:43:30.758 ->   392123  duty     0  count  -155419     -615 /s   -39.4 rpm
+18:43:30.974 ->   392323  duty     0  count  -155465     -230 /s   -14.7 rpm
+# Up to 35 % the speed is linear, about 3.8 rpm per % (380 rpm at 100 % extrapolated, rated 399).
+# Above 35 % the count falls and is about zero from 60 %, although the motor keeps speeding up;
+# right after braking it counts again (-1107 /s). So the encoder is lost while the motor runs fast,
+# not the motor slowing down. Suspects: brush noise into the 20k/40k divider inputs (no 0.1 uF across
+# the motor yet), counts cancelling up/down.

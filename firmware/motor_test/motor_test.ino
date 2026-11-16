@@ -27,6 +27,7 @@
 //   z              zero the count; then turn the wheel 10 turns by hand and divide by 10
 //   p              print the count once
 //   l              for 10 s, print the A and B pin levels each time they change (wiring check)
+//   f <0..1023>    encoder glitch filter in 12.5 ns cycles (starts at 100 = 1.25 us)
 // Every 200 ms while the motor runs: time, duty, count, counts/s, rpm of the output shaft.
 
 #include <driver/pcnt.h>
@@ -160,6 +161,13 @@ static void command(String line) {
     case 'z': total = 0; Serial.println("count zeroed"); break;
     case 'p': Serial.printf("count %lld = %.2f turns\n", total, total / countsPerRev); break;
     case 'l': levels(); break;
+    case 'f': {
+      int n = constrain((int)v, 0, 1023);
+      pcnt_set_filter_value(PCNT_UNIT, n);
+      if (n) pcnt_filter_enable(PCNT_UNIT); else pcnt_filter_disable(PCNT_UNIT);
+      Serial.printf("encoder filter %d cycles = %.2f us\n", n, n / 80.0f);
+      break;
+    }
     default: Serial.println("commands: d <duty>, s, r, m <max>, c <counts>, z, p");
   }
 }
