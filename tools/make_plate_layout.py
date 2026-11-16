@@ -54,8 +54,9 @@ PARTS += [
     ("保護板、\n保險絲、\nKF301", 85, -90, 63, 80, "under", "#f5e6b8"),
     ("開關", 100, -146, 21, 15, "top", "#e88"),
 ]
-# grams, estimated until weighed; parts not listed are symmetric about the centre
-MASS = {"行動電源": 400, "電池盒": 170, "洞洞板 1": 40, "洞洞板 2": 40, "保護板": 50, "開關": 5,
+# grams; power bank and battery box (with cells) weighed 11-16, the rest estimated;
+# parts not listed are symmetric about the centre
+MASS = {"行動電源": 400, "電池盒": 150, "洞洞板 1": 40, "洞洞板 2": 40, "保護板": 50, "開關": 5,
         "攝影機座": 15}
 SYMMETRIC = 105 * 4 + 340 + 225 + 460 + 40   # motors, wheels and couplers, plate, bin, mounts
 HOLES = [("XIAO 線孔", sx * 100, 135, 5) for sx in (1, -1)]
