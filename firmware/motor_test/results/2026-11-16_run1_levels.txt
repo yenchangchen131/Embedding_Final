@@ -1,0 +1,34 @@
+# 2026-11-16 18:37 motor_test (after turning off the pins' pull-ups, commit 9325228)
+# FL motor on a breadboard: TB6612 + 20k/40k dividers on A and B. 'l', then the wheel turned by hand.
+18:37:27.614 -> A B levels for 10 s; turn the wheel slowly by hand
+18:37:27.614 ->      0  A 0  B 1  count 0
+18:37:30.792 ->   3186  A 0  B 0  count 1
+18:37:31.515 ->   3909  A 1  B 0  count 2
+18:37:31.515 ->   3923  A 1  B 1  count 3
+18:37:31.515 ->   3933  A 0  B 1  count 4
+18:37:31.515 ->   3937  A 0  B 0  count 5
+18:37:31.550 ->   3945  A 1  B 0  count 6
+18:37:31.550 ->   3948  A 1  B 1  count 7
+18:37:31.550 ->   3955  A 0  B 1  count 8
+18:37:31.550 ->   3959  A 0  B 0  count 9
+18:37:31.550 ->   3967  A 1  B 0  count 10
+18:37:31.550 ->   3971  A 1  B 1  count 11
+18:37:31.585 ->   3978  A 0  B 1  count 12
+18:37:31.585 ->   3981  A 0  B 0  count 13
+18:37:31.585 ->   3989  A 1  B 0  count 14
+18:37:31.585 ->   3994  A 1  B 1  count 15
+18:37:31.585 ->   4003  A 0  B 1  count 16
+18:37:31.585 ->   4008  A 0  B 0  count 17
+18:37:31.620 ->   4021  A 1  B 0  count 18
+18:37:31.620 ->   4026  A 1  B 1  count 19
+18:37:31.620 ->   4037  A 0  B 1  count 20
+18:37:31.620 ->   4043  A 0  B 0  count 21
+18:37:31.658 ->   4064  A 1  B 0  count 22
+18:37:37.581 -> 23 changes
+18:37:37.581 ->    38951  duty     0  count       22        2 /s     0.1 rpm
+18:37:37.792 ->    39151  duty     0  count       38       80 /s     5.1 rpm
+18:37:38.198 ->    39551  duty     0  count       73      140 /s     9.0 rpm
+18:37:38.809 ->    40151  duty     0  count      155      145 /s     9.3 rpm
+18:37:39.409 ->    40751  duty     0  count      200        5 /s     0.3 rpm
+18:37:43.405 ->    44751  duty     0  count      375      160 /s    10.2 rpm
+18:37:45.382 ->    46751  duty     0  count      653      125 /s     8.0 rpm
