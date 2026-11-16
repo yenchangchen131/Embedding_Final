@@ -47,6 +47,11 @@ static const int PWM_MAX = (1 << PWM_BITS) - 1;
 static float maxDuty = 50, duty = 0, countsPerRev = 11 * 4 * 21.3f;
 static int64_t total = 0;    // counts since zero
 static bool braking = false;
+// Edges on each pin, counted by GPIO interrupts beside the PCNT: if these keep rising with speed
+// while the PCNT count falls, the decoding is at fault, not the signals.
+static volatile uint32_t edgesA = 0, edgesB = 0;
+static void IRAM_ATTR onA() { edgesA++; }
+static void IRAM_ATTR onB() { edgesB++; }
 
 static void encoderInit() {
   // quadrature x4: each channel counts both edges of its pin, direction from the other pin
@@ -104,25 +109,30 @@ static void brake() {
 static float rpm(float countsPerSec) { return countsPerSec / countsPerRev * 60; }
 
 // Run at duty d for ms, return the average counts/s over the second half (after it settles).
-static float holdAndMeasure(float d, uint32_t ms) {
+// Also returns the edges per second on A and B over the same half.
+static float holdAndMeasure(float d, uint32_t ms, float *ea = nullptr, float *eb = nullptr) {
   setDuty(d);
   uint32_t t0 = millis();
   int64_t c0 = 0;
-  uint32_t tHalf = 0;
+  uint32_t tHalf = 0, a0 = 0, b0 = 0;
   while (millis() - t0 < ms) {
     encoderPoll();
-    if (!tHalf && millis() - t0 >= ms / 2) { tHalf = millis(); c0 = total; }
+    if (!tHalf && millis() - t0 >= ms / 2) { tHalf = millis(); c0 = total; a0 = edgesA; b0 = edgesB; }
     delay(2);
   }
-  return (total - c0) * 1000.0f / (millis() - tHalf);
+  float dt = (millis() - tHalf) / 1000.0f;
+  if (ea) *ea = (edgesA - a0) / dt;
+  if (eb) *eb = (edgesB - b0) / dt;
+  return (total - c0) / dt;
 }
 
 static void ramp() {
   Serial.printf("ramp 0 -> %.0f %%, 5 %% steps, 1 s each\n", maxDuty);
-  Serial.println("duty%  counts/s  rpm");
+  Serial.println("duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges");
   for (float d = 0; d <= maxDuty + 0.01f; d += 5) {
-    float cps = holdAndMeasure(d, 1000);
-    Serial.printf("%5.0f  %8.0f  %6.1f\n", d, cps, rpm(cps));
+    float ea, eb;
+    float cps = holdAndMeasure(d, 1000, &ea, &eb);
+    Serial.printf("%5.0f  %8.0f  %6.1f  %9.0f  %9.0f  %6.1f\n", d, cps, rpm(cps), ea, eb, rpm(ea + eb));
     if (Serial.available()) break;   // any key stops it
   }
   brake();
@@ -180,6 +190,8 @@ void setup() {
   ledcAttachPin(PIN_IN2, CH_IN2);
   brake();
   encoderInit();
+  attachInterrupt(PIN_ENC_A, onA, CHANGE);
+  attachInterrupt(PIN_ENC_B, onB, CHANGE);
   delay(500);
   Serial.printf("motor_test: IN1 %d, IN2 %d, encoder A %d, B %d; max duty %.0f %%, %.1f counts/turn\n",
                 PIN_IN1, PIN_IN2, PIN_ENC_A, PIN_ENC_B, maxDuty, countsPerRev);

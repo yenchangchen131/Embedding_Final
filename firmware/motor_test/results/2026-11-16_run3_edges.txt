@@ -1,0 +1,25 @@
+# 2026-11-16 18:46-18:53 motor_test, FL motor, wheel in the air, 'm 100' then 'r'
+# 18:46 'f 1023' (12.8 us filter): no change, counts still fall above 35 % and are 0 from 60 %.
+# 18:50 edges on A and B counted by GPIO interrupts beside the PCNT (yellow -> A divider -> GPIO 8,
+#       green -> B divider -> GPIO 9):
+duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
+    5      -182   -11.7         92        304    25.4
+   20     -1130   -72.3        568       1490   131.8
+   35     -2028  -129.8       1046       1590   168.8
+   50      -768   -49.2       1524       2296   244.6
+   60         4     0.3       1842       2646   287.3
+   80         2     0.1       2474       3412   376.8
+  100         0     0.0       3132       3132   401.0
+# A is clean and linear: 3132 edges/s at 100 % = 401 rpm (rated 399), so the motor does reach full speed.
+# B has extra edges whenever the PWM switches (only at 100 % does it match A).
+# 18:52 yellow and green swapped on the breadboard (green -> A divider -> GPIO 8, yellow -> B divider -> GPIO 9):
+duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
+    5       182    11.7         92        340    27.7
+   20      1144    73.2        576       2604   203.6
+   35      2104   134.7       1056       5838   441.4
+   50       410    26.2       1542       7650   588.5
+   60         6     0.4       1860       5218   453.1
+   80         0     0.0       2478       5818   531.1
+  100         0     0.0       3128       3162   402.7
+# The extra edges stay on B: the fault is in the B divider, its breadboard rows or the GPIO 9 wire,
+# not in the encoder or its cable.
