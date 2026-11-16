@@ -9,7 +9,7 @@
 // Do this first with a multimeter, not this sketch: power the encoder from 5 V, turn the shaft
 // slowly by hand and read A and B against GND. If the high level is near 5 V, A and B must go
 // through the dividers (design doc 4.3) before they reach GPIO 8 and 9. If it is near 0 V or
-// nothing (open collector), connect them straight: the PCNT turns on the pins' pull-ups.
+// nothing (open collector), connect them straight and turn the pins' pull-ups back on.
 //
 // Wiring (design doc 4.4, 4.5; motor FL):
 //   TB6612 VM <- 3S battery + (through the fuse and switch), GND <- battery - and DevKitM-1 GND
@@ -26,6 +26,7 @@
 //   c <counts>     counts per output turn (starts at 937 = 11 pulses x 4 edges x 21.3, unverified)
 //   z              zero the count; then turn the wheel 10 turns by hand and divide by 10
 //   p              print the count once
+//   l              for 10 s, print the A and B pin levels each time they change (wiring check)
 // Every 200 ms while the motor runs: time, duty, count, counts/s, rpm of the output shaft.
 
 #include <driver/pcnt.h>
@@ -54,12 +55,18 @@ static void encoderInit() {
   ch0.pos_mode = PCNT_COUNT_DEC; ch0.neg_mode = PCNT_COUNT_INC;
   ch0.lctrl_mode = PCNT_MODE_REVERSE; ch0.hctrl_mode = PCNT_MODE_KEEP;
   ch0.counter_h_lim = 32000; ch0.counter_l_lim = -32000;
-  pcnt_unit_config(&ch0);   // also turns on the pins' pull-ups
+  pcnt_unit_config(&ch0);
   pcnt_config_t ch1 = ch0;
   ch1.pulse_gpio_num = PIN_ENC_B; ch1.ctrl_gpio_num = PIN_ENC_A;
   ch1.channel = PCNT_CHANNEL_1;
   ch1.pos_mode = PCNT_COUNT_INC; ch1.neg_mode = PCNT_COUNT_DEC;
   pcnt_unit_config(&ch1);
+  // pcnt_unit_config turns on the pins' pull-ups. With the 20k/40k divider in front, the pull-up
+  // (about 45k to 3.3 V) lifts a low A or B to about 0.8-0.9 V (measured 0.9 V on 11-16), above
+  // the ESP32-S3's 0.825 V low limit, and the pin stops seeing lows. The encoder board has its
+  // own 5.1k pull-ups, so turn them off.
+  gpio_pullup_dis((gpio_num_t)PIN_ENC_A);
+  gpio_pullup_dis((gpio_num_t)PIN_ENC_B);
   pcnt_set_filter_value(PCNT_UNIT, 100);   // ignore pulses under 1.25 us
   pcnt_filter_enable(PCNT_UNIT);
   pcnt_counter_pause(PCNT_UNIT);
@@ -121,6 +128,24 @@ static void ramp() {
   Serial.println("ramp done, braked");
 }
 
+// For checking the encoder wiring: for 10 s, print A and B (as the pins read them) each time
+// either changes. Turned slowly by hand, they should go 00 01 11 10 00 ... (or the reverse).
+static void levels() {
+  Serial.println("A B levels for 10 s; turn the wheel slowly by hand");
+  int lastA = -1, lastB = -1;
+  uint32_t t0 = millis(), changes = 0;
+  while (millis() - t0 < 10000) {
+    int a = gpio_get_level((gpio_num_t)PIN_ENC_A), b = gpio_get_level((gpio_num_t)PIN_ENC_B);
+    if (a != lastA || b != lastB) {
+      encoderPoll();
+      if (changes++ < 60) Serial.printf("%6lu  A %d  B %d  count %lld\n", millis() - t0, a, b, total);
+      lastA = a; lastB = b;
+    }
+    delay(1);
+  }
+  Serial.printf("%lu changes\n", changes);
+}
+
 static void command(String line) {
   line.trim();
   if (!line.length()) return;
@@ -134,6 +159,7 @@ static void command(String line) {
     case 'c': if (v > 0) countsPerRev = v; Serial.printf("counts per turn %.1f\n", countsPerRev); break;
     case 'z': total = 0; Serial.println("count zeroed"); break;
     case 'p': Serial.printf("count %lld = %.2f turns\n", total, total / countsPerRev); break;
+    case 'l': levels(); break;
     default: Serial.println("commands: d <duty>, s, r, m <max>, c <counts>, z, p");
   }
 }
