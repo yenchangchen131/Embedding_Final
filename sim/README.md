@@ -30,10 +30,13 @@ uv run --no-project --with numpy python <檔名>.py
 | `sim_fisheye.py` | 2026-11-04 用樂樂棒球、往上 40° 比較：2 台一般鏡頭、2 台魚眼、1 台魚眼朝丟的人、1 台魚眼朝上（1 台靠球的大小推距離）。預設每格 600 次 |
 | `sim_ov3660.py` | 2026-11-09 到貨的鏡頭是 OV3660：用實測的 240×176、29.6 fps、焦距 131.5 px（約 85°×68°）和原本假設的 OV2640（320×240、25 fps、246 px）比較，也拆開看幀率和鏡頭各自的影響、掃往上 30°～50°。設計用現行的：樂樂棒球、399 轉、漏斗、拍到 4 張就出發。預設每格 600 次 |
 | `sim_blind_end.py` | 2026-11-10 落地前最後一段沒有影格（實機上球往下掉最後 3～5 張糊掉、顏色抓不到）對接住率的影響：設計和丟擲同 `sim_ov3660.py`，最後 0、0.10、0.15、0.20、0.30 s 不拍，也印出最後一張影格離落地多久。`sim_e2e.py` 加了參數 `blind_last`（預設 0，不影響其他結果）。預設每格 600 次 |
+| `sim_plate_cam.py` | 2026-11-16 攝影機改裝在底板前面兩個角（相距 30 cm），比桶口低 22、27、37 cm，往上 40°、50°、60°，和裝在桶口比較。設計同 `sim_ov3660.py`，預設每格 600 次 |
+| `sim_miss_axis.py` | 2026-11-16 攝影機裝在底板（比桶口低 37 cm、往上 40°）時，車子停下的位置和球的落點差多少，拆成前後和左右 |
+| `sim_opening.py` | 2026-11-16 用 `sim_miss_axis.py` 的偏差算不同桶口的接住率：圓 26～45 cm、方 30、35 cm、長方 30×40、30×45 cm（長邊沿前後）。球的中心離桶口邊緣至少一個半徑才算接住 |
 | `car_step_test.py` | 只看車子：移動 30 cm（前、側、斜）要多久 |
 | `show_trial.py` | 跑一次丟擲，印出時間軸，存成動畫 `trial_<seed>.gif`。用法：`show_trial.py <落點x> <落點y> <seed>`，要加 `--with matplotlib` |
 
-`e2e_result.txt`、`physics_result.txt` 是 2026-11-02 用 `N=300` 跑出來的結果，`radius_result.txt` 用 `N=200`；`motor_choice_result.txt`、`feasibility_check_result.txt` 是 2026-11-03 用 `N=200` 跑的，`wheel_traction_result.txt` 是 11-04。`swerve_result.txt`、`one_camera_result.txt`、`bottleneck_result.txt`、`upgrades_result.txt`、`ball_result.txt`、`rpm_result.txt`、`rpm400_result.txt`、`mass_result.txt`、`tilt_result.txt`、`fisheye_result.txt` 是 11-04 用每格 600 次跑的（`drag_result.txt` 不是接住率，是預測誤差），每個設定用同一批丟擲，設定之間的差別比較準；`ov3660_result.txt` 是 11-09 用每格 600 次跑的，丟擲和 11-04 那批相同。`blind_end_result.txt` 是 11-10 用每格 600 次跑的，丟擲同一批。其他結果檔的設定之間丟擲不完全一樣，每格 200 次的誤差約 ±6 個百分點。
+`e2e_result.txt`、`physics_result.txt` 是 2026-11-02 用 `N=300` 跑出來的結果，`radius_result.txt` 用 `N=200`；`motor_choice_result.txt`、`feasibility_check_result.txt` 是 2026-11-03 用 `N=200` 跑的，`wheel_traction_result.txt` 是 11-04。`swerve_result.txt`、`one_camera_result.txt`、`bottleneck_result.txt`、`upgrades_result.txt`、`ball_result.txt`、`rpm_result.txt`、`rpm400_result.txt`、`mass_result.txt`、`tilt_result.txt`、`fisheye_result.txt` 是 11-04 用每格 600 次跑的（`drag_result.txt` 不是接住率，是預測誤差），每個設定用同一批丟擲，設定之間的差別比較準；`ov3660_result.txt` 是 11-09 用每格 600 次跑的，丟擲和 11-04 那批相同。`blind_end_result.txt` 是 11-10 用每格 600 次跑的，丟擲同一批。`plate_cam_result.txt`、`miss_axis_result.txt`（每格 400 次）、`opening_result.txt` 是 11-16 跑的，丟擲同一批。其他結果檔的設定之間丟擲不完全一樣，每格 200 次的誤差約 ±6 個百分點。
 
 共同假設：從 2 m 外（±0.3 m）丟，出手高度比桶口高 0.6 m，拋物線最高點比桶口高 1.1 m（±0.3 m）；桶口半徑 17.5 cm、球直徑 7 cm，落點離桶子中心 14 cm 內算接到。攝影機 320×240、焦距 160 px（水平視角約 90°），往上傾 45°（11-03 起多數模擬改用 XIAO 實際的焦距 246 px，水平約 66°；11-04 的 `sim_tilt.py` 顯示這個鏡頭往上 40° 比較好）。
 
