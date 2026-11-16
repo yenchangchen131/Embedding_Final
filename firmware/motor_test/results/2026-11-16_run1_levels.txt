@@ -32,3 +32,8 @@
 18:37:39.409 ->    40751  duty     0  count      200        5 /s     0.3 rpm
 18:37:43.405 ->    44751  duty     0  count      375      160 /s    10.2 rpm
 18:37:45.382 ->    46751  duty     0  count      653      125 /s     8.0 rpm
+
+# 'z', then 10 turns of the wheel by hand, then 'p'
+18:39:08.380 ->   129751  duty     0  count     9365       35 /s     2.2 rpm
+18:39:12.907 -> count 9365 = 9.99 turns
+# 936.5 counts per output turn; the assumed 11 pulses x 4 edges x 21.3 = 937.2 holds.
