@@ -1,0 +1,27 @@
+# 2026-11-17 motor 2 (another motor, same breadboard), 'm 100' then 'r'
+# 14:48, A on GPIO 8 via the 20k/40k divider, encoder at 5 V:
+duty%  counts/s  rpm     A edges/s  B edges/s
+    5       228    14.6        226        114
+   35      2108   135.0       2002       1058
+   65      3908   250.2       2690       1992
+   70      3836   245.6       2842       2148
+   80      2196   140.6       3264       2456
+  100       648    41.5       3230       3058
+# 14:55, A moved to GPIO 10 (firmware PIN_ENC_A 10), otherwise the same:
+    5       152     9.7        118         76
+   45      2740   175.4       1684       1380
+   50      1948   124.7       1974       1538
+   70        18     1.2       2510       2150
+  100        -2    -0.1       3112       3100
+# At 100 % A and B have the same edges but the count is 0: A's edges arrive late (about 0.23 ms
+# from where the count reaches 0 at 70 %), so the decoding cancels. Not the pin.
+# 15:00, encoder at 3.3 V, no dividers, yellow -> GPIO 10, green -> GPIO 9:
+duty%  counts/s  rpm     A edges/s  B edges/s
+    5      -192   -12.3        276         96
+   50     -3034  -194.2       3590       1522
+   60     -3664  -234.6       6986       1842
+   70     -4144  -265.3       9876       2154
+   90     -4196  -268.6      11888       2778
+  100     -4330  -277.2       9616       3118
+# The count stays right up to about 60 % but then stops at about 272 rpm while B says 400 rpm;
+# A picks up far more extra edges than at 5 V, even at 100 % with no PWM switching. 3.3 V is worse.
