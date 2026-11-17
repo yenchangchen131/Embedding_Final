@@ -25,3 +25,21 @@ duty%  counts/s  rpm     A edges/s  B edges/s
   100     -4330  -277.2       9616       3118
 # The count stays right up to about 60 % but then stops at about 272 rpm while B says 400 rpm;
 # A picks up far more extra edges than at 5 V, even at 100 % with no PWM switching. 3.3 V is worse.
+
+# 15:06, motor 2, encoder at 3.3 V, no dividers, yellow -> GPIO 8, green -> GPIO 9,
+# with new jumper wires on GPIO 8 and 9 (firmware back to PIN_ENC_A 8):
+15:06:49.849 -> duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
+15:06:51.832 ->     5       180    11.5         92         90    11.7
+15:06:52.854 ->    10       504    32.3        254        252    32.4
+15:06:54.846 ->    20      1128    72.2        566        566    72.5
+15:06:56.861 ->    30      1770   113.3        888        888   113.7
+15:06:58.849 ->    40      2396   153.4       1202       1204   154.0
+15:07:00.853 ->    50      3024   193.6       1518       1518   194.4
+15:07:02.859 ->    60      3660   234.3       1838       1836   235.2
+15:07:04.855 ->    70      4284   274.3       2150       2152   275.4
+15:07:06.865 ->    80      4912   314.5       2466       2466   315.7
+15:07:08.853 ->    90      5530   354.0       2776       2778   355.6
+15:07:10.839 ->   100      6204   397.2       3114       3114   398.7
+# Clean: A and B edges equal at every step, count = A + B, 397 rpm at 100 %.
+# So the extra edges and the late A were the jumper wires (bad contact), not the encoder or the pins.
+# The encoder works at 3.3 V, and then needs no dividers.
