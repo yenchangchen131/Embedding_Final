@@ -11,4 +11,4 @@
 15:15:33.444 ->    80      4846   310.2       2434       2434   311.7
 15:15:35.432 ->    90      5478   350.7       2750       2752   352.2
 15:15:37.453 ->   100      6132   392.6       3078       3080   394.2
-# Clean, 393 rpm at 100 %. Does not start at 5 % (the others did): a little more static friction.
+# Clean, 393 rpm at 100 %. The 0 at 5 % was a loose contact (the user, 11-17), not the motor.
