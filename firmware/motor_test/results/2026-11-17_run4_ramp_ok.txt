@@ -40,3 +40,14 @@ duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
 # A's extra edges drop from about 2x to 1.2-1.4x: the old jumper wire was part of the problem.
 # 400 rpm at 100 %. The count is positive this time (the earlier run at 14:38 was negative):
 # check which wire is on GPIO 8.
+
+# 14:41 with a 0.1 uF ceramic capacitor (104) between AO1 and AO2; 'r' again
+duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
+    5       248    15.9        194        124    20.4
+   20      1208    77.3        912        606    97.2
+   50      3118   199.6       2378       1566   252.5
+   80      4984   319.1       3084       2504   357.7
+  100      6244   399.7       3138       3138   401.8
+# The capacitor does not remove A's extra edges (still about 1.5x). The count is right anyway:
+# counts/s = 2 x B edges/s at every step (3118 vs 3132 at 50 %), so the extra A edges come in
+# pairs and cancel. 400 rpm at 100 %.
