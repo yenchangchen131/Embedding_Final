@@ -1,0 +1,28 @@
+# 2026-11-17 16:16 wheel_pid (commit cef50e4), motor 1 on the breadboard, wheel in the air,
+# encoder at 3.3 V, 3S battery. Defaults: kp 0.02, ki 0.6, kv 0.0239, ks 0.02, I_lim 0.9 A, R 4 ohm, V 12.4.
+# 'v 100': speed alternates 96.1 / 102.5 rpm (one count per 10 ms window = 6.4 rpm), duty 0.26-0.275.
+# 't 200' (every 5 ms: t_ms target speed duty):
+    5     200     0.0   0.290
+   20     200    57.7   0.434
+   40     200   134.5   0.627
+   55     200   185.8   0.576
+   65     200   198.6   0.555
+   80     200   211.4   0.525
+  100     200   205.0   0.530
+  200     200   205.0   0.507
+  300     200   205.0   0.503
+  400     200   198.6   0.516
+90 % reached at 55 ms (gate: 100 ms); last 100 ms average 200.0 rpm
+# 't 350':
+    5     350     0.0   0.290
+   40     350   134.5   0.627
+   80     350   275.5   0.979
+   85     350   294.7   1.000
+  100     350   333.2   0.952
+  135     350   358.8   0.905
+  200     350   358.8   0.890
+  400     350   346.0   0.893
+90 % reached at 93 ms (gate: 100 ms); last 100 ms average 350.2 rpm
+# Both pass. While speeding up the duty rides the upper current limit (0.29 at rest, rising with
+# speed), so the current stays at 0.9 A. Overshoot about 6 % at 200 rpm, 2.5 % at 350 rpm.
+# Steady duty at 200 rpm 0.52 = the feedforward (kv*ref + ks), so the feedforward is right.
