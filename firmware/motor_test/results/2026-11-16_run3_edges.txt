@@ -23,3 +23,15 @@ duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
   100         0     0.0       3128       3162   402.7
 # The extra edges stay on B: the fault is in the B divider, its breadboard rows or the GPIO 9 wire,
 # not in the encoder or its cable.
+
+# 2026-11-17 14:26 after the user redid the B side on the breadboard; 'm 100', 'r'
+duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
+    5       192    12.3        346         96    28.3
+   20      1148    73.5       1324        576   121.6
+   30      1058    67.7       1328        894   142.3
+   45         0     0.0       2586       1370   253.3
+   60        -4    -0.3       3880       1844   366.5
+   80        -4    -0.3       5512       2464   510.6
+  100         4     0.3       3482       3114   422.3
+# Now B is clean and A has the extra edges: the fault moves with how the board is wired, so it is
+# noise pickup on the high-impedance divider nodes (about 15k), not one bad part.
