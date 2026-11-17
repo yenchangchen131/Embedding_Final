@@ -49,20 +49,24 @@ for sx in (1, -1):
 PARTS += [
     ("行動電源\n150×74×26", -75, -24, 150, 74, "under", "#cfe3c8"),
     ("電池盒\n80×63×20", -40, -94, 80, 63, "under", "#f2c6c6"),
-    ("洞洞板 1\n主控", -148, 10, 50, 70, "under", "#d9d2ef"),
-    ("洞洞板 2\nTB6612×2", 98, 10, 50, 70, "under", "#d9d2ef"),
-    ("保護板、\n保險絲、\nKF301", 85, -90, 63, 80, "under", "#f5e6b8"),
+    ("洞洞板 1\n主控", -148, 20, 50, 70, "under", "#d9d2ef"),
+    # the second 5x7 cm board cut in half, one TB6612 per side, halfway between its two motors
+    # so the 18 cm motor cables reach (11-17)
+    ("驅動板 L\nTB6612", -148, -30, 50, 35, "under", "#d9d2ef"),
+    ("驅動板 R\nTB6612", 98, -30, 50, 35, "under", "#d9d2ef"),
+    ("保護板、\n保險絲、\nKF301", 85, -90, 63, 50, "under", "#f5e6b8"),
     ("開關", 100, -146, 21, 15, "top", "#e88"),
 ]
 # grams; power bank and battery box (with cells) weighed 11-16, the rest estimated;
 # parts not listed are symmetric about the centre
-MASS = {"行動電源": 400, "電池盒": 150, "洞洞板 1": 40, "洞洞板 2": 40, "保護板": 50, "開關": 5,
+MASS = {"行動電源": 400, "電池盒": 150, "洞洞板 1": 40, "驅動板 L": 25, "驅動板 R": 25, "保護板": 50, "開關": 5,
         "攝影機座": 15}
 SYMMETRIC = 105 * 4 + 340 + 225 + 460 + 40   # motors, wheels and couplers, plate, bin, mounts
 HOLES = [("XIAO 線孔", sx * 100, 135, 5) for sx in (1, -1)]
 # zip tie holes, a pair on each side of the power bank
 TIES = [(sx * 50, y) for sx in (1, -1) for y in (-28, 54)]
-BOLTS = [(BOLT_R, 0), (-BOLT_R, 0), (0, BOLT_R), (0, -BOLT_R)]
+# at 45 deg, so the sides stay free for the TB6612 boards (11-17)
+BOLTS = [(sx * BOLT_R / 2 ** 0.5, sy * BOLT_R / 2 ** 0.5) for sx in (1, -1) for sy in (1, -1)]
 
 
 def overlap(a, b):
@@ -131,7 +135,7 @@ def main():
         ax.plot(cx, cy, marker="+", ms=14, mew=2, color="r")
     panel(axes[0], "top", "底板上面")
     panel(axes[1], "under", "底板下面（從上面透視）")
-    fig.text(0.5, 0.01, "單位 mm，原點在底板中心。黑點：桶子 M4 螺絲（離中心 100 mm）。"
+    fig.text(0.5, 0.01, "單位 mm，原點在底板中心。黑點：桶子 M4 螺絲（離中心 100 mm、45° 方向）。"
              "灰色：輪子（在底板外側）。馬達含後面 20 mm 插線空間。白色小圓：行動電源的束帶孔 Ø5。"
              f"紅色十字：重心（估 {total:.0f} g，偏 {cx:+.1f}, {cy:+.1f} mm）", ha="center", fontsize=9)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
