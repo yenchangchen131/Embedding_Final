@@ -1,0 +1,31 @@
+# 2026-11-17 14:38 motor_test, FL motor, wheel in the air, 'm 100' then 'r'
+# Breadboard rewired: yellow -> A divider -> GPIO 8, green -> B divider -> GPIO 9; motor ground
+# (battery -, TB6612 GND) kept apart from the divider and encoder ground (suggested 11-17; the user
+# rewired everything, exact layout to be confirmed).
+14:38:01.099 -> ramp 0 -> 100 %, 5 % steps, 1 s each
+14:38:01.099 -> duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
+14:38:02.100 ->     0         0     0.0          0          0     0.0
+14:38:03.109 ->     5      -248   -15.9        246        124    23.7
+14:38:04.100 ->    10      -562   -36.0        572        282    54.7
+14:38:05.119 ->    15      -874   -56.0        856        438    82.8
+14:38:06.102 ->    20     -1194   -76.4       1126        600   110.5
+14:38:07.101 ->    25     -1506   -96.4       1410        756   138.7
+14:38:08.118 ->    30     -1816  -116.3       1626        912   162.5
+14:38:09.119 ->    35     -2088  -133.7       1870       1048   186.8
+14:38:10.110 ->    40     -2454  -157.1       2292       1232   225.6
+14:38:11.120 ->    45     -2770  -177.3       2456       1390   246.2
+14:38:12.115 ->    50     -3082  -197.3       2698       1548   271.8
+14:38:13.136 ->    55     -3386  -216.8       2836       1700   290.4
+14:38:14.107 ->    60     -3694  -236.5       3164       1854   321.3
+14:38:15.133 ->    65     -3998  -256.0       3426       2008   347.9
+14:38:16.104 ->    70     -4296  -275.0       3708       2156   375.4
+14:38:17.123 ->    75     -4588  -293.7       3922       2302   398.5
+14:38:18.125 ->    80     -4904  -314.0       4032       2462   415.7
+14:38:19.113 ->    85     -5214  -333.8       4362       2616   446.7
+14:38:20.120 ->    90     -5480  -350.8       4446       2752   460.8
+14:38:21.116 ->    95     -5698  -364.8       4478       2862   469.9
+14:38:22.123 ->   100     -6030  -386.0       3026       3028   387.6
+# The PCNT count now rises linearly over the whole range: about 3.9 rpm per %, 386 rpm at 100 %
+# (rated 399 at 12 V). B is clean (half the count, as it should be). A still has about twice the
+# edges it should while the PWM switches, but they come in pairs that cancel in the x4 decoding,
+# so the count is right. Positive duty still gives a negative count with yellow on A.
