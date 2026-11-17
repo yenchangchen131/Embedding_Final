@@ -29,3 +29,14 @@
 # (rated 399 at 12 V). B is clean (half the count, as it should be). A still has about twice the
 # edges it should while the PWM switches, but they come in pairs that cancel in the x4 decoding,
 # so the count is right. Positive duty still gives a negative count with yellow on A.
+
+# 14:40 after replacing the GPIO 8 jumper wire; 'r' again
+duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
+    5       196    12.5        128         98    14.5
+   20      1154    73.9        828        580    90.1
+   50      3068   196.4       2114       1540   233.9
+   80      4938   316.1       2964       2480   348.5
+  100      6252   400.3       3140       3140   402.0
+# A's extra edges drop from about 2x to 1.2-1.4x: the old jumper wire was part of the problem.
+# 400 rpm at 100 %. The count is positive this time (the earlier run at 14:38 was negative):
+# check which wire is on GPIO 8.
