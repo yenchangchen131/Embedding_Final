@@ -27,7 +27,8 @@ duty%  counts/s  rpm     A edges/s  B edges/s
 # A picks up far more extra edges than at 5 V, even at 100 % with no PWM switching. 3.3 V is worse.
 
 # 15:06, motor 2, encoder at 3.3 V, no dividers, yellow -> GPIO 8, green -> GPIO 9,
-# with new jumper wires on GPIO 8 and 9 (firmware back to PIN_ENC_A 8):
+# with new jumper wires on GPIO 8 and 9 (firmware back to PIN_ENC_A 8). Grounds not separated:
+# battery -, TB6612, encoder and DevKitM-1 all on the same breadboard rail. No counts-per-turn check yet.
 15:06:49.849 -> duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
 15:06:51.832 ->     5       180    11.5         92         90    11.7
 15:06:52.854 ->    10       504    32.3        254        252    32.4

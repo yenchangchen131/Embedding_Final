@@ -1,7 +1,6 @@
 # 2026-11-17 14:38 motor_test, FL motor, wheel in the air, 'm 100' then 'r'
-# Breadboard rewired: yellow -> A divider -> GPIO 8, green -> B divider -> GPIO 9; motor ground
-# (battery -, TB6612 GND) kept apart from the divider and encoder ground (suggested 11-17; the user
-# rewired everything, exact layout to be confirmed).
+# Breadboard rewired: yellow -> A divider -> GPIO 8, green -> B divider -> GPIO 9. The grounds were
+# not separated (the user said so at 15:10; separating them was only suggested).
 14:38:01.099 -> ramp 0 -> 100 %, 5 % steps, 1 s each
 14:38:01.099 -> duty%  counts/s  rpm     A edges/s  B edges/s  rpm from A+B edges
 14:38:02.100 ->     0         0     0.0          0          0     0.0
