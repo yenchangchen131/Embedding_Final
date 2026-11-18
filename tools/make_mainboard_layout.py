@@ -140,7 +140,7 @@ def board(ax):
 
     # bundles leaving the back edge
     arrow(ax, 10.5, "到驅動板 L（後方）\n4 5 15 16 ／ 8 9 12 13\n3V3、GND，10 條", C_L)
-    arrow(ax, 5, "到驅動板 R（右後方）\n6 7 17 18 ／ 10 11 14 ＋ 21\n3V3、GND，10 條，25～30 cm", C_R)
+    arrow(ax, 5, "到驅動板 R（右前方）\n6 7 17 18 ／ 10 11 14 ＋ 21\n3V3、GND，10 條，25～30 cm", C_R)
     arrow(ax, ROWS.index(BUS) + 1, "共地線到 KF301 GND\n（只接這一條，焊在 W 排）", C_GND)
     arrow(ax, 9.5, "XIAO A、B 的杜邦線\n（往前，從底板前面的線孔下來）", C_X, right=True)
     ax.text(-0.3, 26.8, "← 車子後方（驅動板）", ha="left", va="bottom", fontsize=8.5)
@@ -161,7 +161,7 @@ def placement(ax):
     ax.annotate("USB", (-150, 45), (-195, 45), fontsize=9, ha="center", va="center",
                 arrowprops=dict(arrowstyle="->", lw=1.5))
     ax.annotate("", (-125, 5), (-125, 20), arrowprops=dict(arrowstyle="->", color=C_L, lw=2))
-    ax.annotate("", (98, 0), (-90, 15), arrowprops=dict(arrowstyle="->", color=C_R, lw=2,
+    ax.annotate("", (97, 60), (-78, 40), arrowprops=dict(arrowstyle="->", color=C_R, lw=2,
                                                        connectionstyle="arc3,rad=0.15"))
     ax.annotate("", (-100, 130), (-110, 70), arrowprops=dict(arrowstyle="<-", color=C_X, lw=2))
     ax.annotate("", (100, 130), (-90, 70), arrowprops=dict(arrowstyle="<-", color=C_X, lw=1.5,

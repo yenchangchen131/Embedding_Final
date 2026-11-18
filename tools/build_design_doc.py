@@ -83,13 +83,15 @@ def figures(blueprint):
 
 
 def inline_svg(m):
-    """Replace a Markdown image of figures/*.svg with the SVG as a data URI.
+    """Replace a Markdown image of figures/*.svg or mechanical/*.png with a data URI.
 
-    An <img> keeps the page's CSS from restyling the drawing."""
-    alt, name = m.group(1), m.group(2)
-    data = base64.b64encode((ROOT / 'figures' / name).read_bytes()).decode()
+    An <img> keeps the page's CSS from restyling the drawing; PNGs get their alt as a caption."""
+    alt, path = m.group(1), m.group(2)
+    mime = 'image/svg+xml' if path.endswith('.svg') else 'image/png'
+    data = base64.b64encode((ROOT / path).read_bytes()).decode()
+    cap = f'<figcaption>{alt}</figcaption>' if mime == 'image/png' else ''
     return (f'<figure class="sheet"><img alt="{alt}" style="display:block;width:100%;height:auto" '
-            f'src="data:image/svg+xml;base64,{data}"></figure>')
+            f'src="data:{mime};base64,{data}">{cap}</figure>')
 
 
 def md_to_html(text, prefix=''):
@@ -99,7 +101,7 @@ def md_to_html(text, prefix=''):
     md = markdown.Markdown(extensions=['tables', 'fenced_code', 'toc'], extension_configs={
         'toc': {'slugify': lambda v, sep: prefix + slugify_unicode(v, sep)}})
     html = md.convert(text)
-    html = re.sub(r'<p><img alt="([^"]*)" src="figures/([^"]+\.svg)" ?/?></p>', inline_svg, html)
+    html = re.sub(r'<p><img alt="([^"]*)" src="((?:figures/[^"]+\.svg)|(?:mechanical/[^"]+\.png))" ?/?></p>', inline_svg, html)
     html = html.replace('<table>', '<div class="table-wrap"><table>').replace('</table>', '</table></div>')
     return html
 

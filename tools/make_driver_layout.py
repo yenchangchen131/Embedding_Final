@@ -118,7 +118,7 @@ def main():
     draw(ax)
     fig.text(0.5, 0.02, "粗實線：焊錫或零件的腳連起來；細實線：鍍錫裸線（銅箔面）。"
              "N,c3（GND）緊鄰 N,c4（AO1），V 排的 3V3 線緊鄰 W 排的 AIN、BIN 腳，焊錫不能連過去。\n"
-             "裝上車時零件面朝地、W 排朝車頭，兩塊同方向；驅動板 L 的電容②會伸出底板左緣約 1 cm，R 的伸向行動電源那側。",
+             "裝上車時零件面朝地；驅動板 L 的 W 排朝車頭，R 轉 90°，方向照試放時鑽好的孔。",
              ha="center", fontsize=8.5)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(OUT, dpi=150)
