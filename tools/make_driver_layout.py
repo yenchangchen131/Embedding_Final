@@ -61,7 +61,7 @@ def draw(ax):
 
     # TB6612 module
     ax.add_patch(Rectangle((1.5, 0.45), 9.0, 8.1, fc="#e74c3c", ec="k", alpha=0.25, zorder=1))
-    ax.text(6, 4.6, "TB6612 模組\n（排針在 W、O 排，c1～c8）", ha="center", va="center", fontsize=8)
+    ax.text(6, 4.6, "TB6612 模組，插在 8 孔排母上\n（排母在 W、O 排，c1～c8）", ha="center", va="center", fontsize=8)
     for i, (l, r) in enumerate(zip(LEFT, RIGHT)):
         c = i + 1
         for row, name, dx, ha in (("W", l, 0.35, "left"), ("O", r, -0.35, "right")):
