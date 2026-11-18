@@ -32,7 +32,7 @@ TO_L = {"4", "5", "15", "16", "8", "9", "12", "13"}
 TO_R = {"6", "7", "17", "18", "10", "11", "14"}       # plus 21 on J3
 # 5-hole headers in column 03, same pin order bottom to top; (pin, J3 GPIO it goes to)
 XIAO = {"A": (3, "C", [("5V", None), ("GND", None), ("D0", "37"), ("D7 RX", "34"), ("D6 TX", "33")]),
-        "B": (3, "M", [("5V", None), ("GND", None), ("D0", "38"), ("D7 RX", "36"), ("D6 TX", "35")])}
+        "B": (3, "K", [("5V", None), ("GND", None), ("D0", "38"), ("D7 RX", "36"), ("D6 TX", "35")])}
 BUS = "W"                       # GND bus row; row X and the corner holes are kept for the standoffs
 BUS_COLS = (3, 17)
 C_L, C_R, C_X, C_PWR, C_GND = "#c0392b", "#2471a3", "#7d3c98", "#e67e22", "#333333"
@@ -126,8 +126,8 @@ def board(ax):
     ax.text(20.6, 19, "KF301（行動電源）\nS 排：03 = 5V、01 = GND\n開口朝 X 排", ha="left",
             va="center", fontsize=7, color=C_PWR)
     wire(ax, (1, "S"), (3, BUS), C_GND, lw=1.2)
-    wire(ax, (3, "S"), (3, "M"), C_PWR, lw=2.4)
-    wire(ax, (3, "M"), (3, "C"), C_PWR, lw=2.4)
+    wire(ax, (3, "S"), (3, "K"), C_PWR, lw=2.4)
+    wire(ax, (3, "K"), (3, "C"), C_PWR, lw=2.4)
     wire(ax, (3, "S"), (J1_COL, "B"), C_PWR, lw=2.4)
 
     # battery divider next to GPIO 1, kept off the corner by the column-18 standoff
