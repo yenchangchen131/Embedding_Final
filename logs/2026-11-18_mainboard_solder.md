@@ -20,3 +20,10 @@
 - 第一次通電（DevKitM-1 插在排母上、筆電 USB 供電，Extech MultiMaster 560 直流電壓，黑棒接 W 排匯流）：5V（15,B）4.85 V、3V3（15,V）3.29 V、XIAO A 5V（03,C）4.85 V、XIAO B 5V（03,K）4.85 V、GPIO 1（15,T）0 V（VM 還沒接）。
 - 改用行動電源（USB-A 孔，剪開的線只接紅 5V、黑 GND，白、綠分開包好；接之前量過線頭約 5 V）：5V（15,B）4.84 V、3V3（15,V）3.29 V。主控板的電源部分完成。
 - 燒 `firmware/base_test`（arduino-cli，FQBN `esp32:esp32:esp32s3`，`/dev/cu.usbserial-1110`）試開機：開機訊息、`p` 印設定、`o` 印里程計都正常。VM 還沒接，GPIO 1 讀不到 6 V 以上，電池電壓照設計用預設 12.40 V。里程計 heading 0.1°：編碼器還沒接、腳位內部上拉關掉，PCNT 輸入浮接數到雜訊，接上編碼器後再看。
+
+## 驅動板 1（照 `mechanical/driver_layout.png`）
+
+- 半板剩 M～X 共 12 排、每排 18 孔（c1～c18 從原本角孔那端數）。TB6612 插在兩條 8 孔排母上，排母在 W、O 排的 c1～c8。照片 `photos/2026-11-18_driver1_*.jpg`。
+- 3V3 裸線：直的那段實際焊在 U 排（圖上是 V 排，電路一樣），接 W 排的 c1、c4、c7（PWMA、STBY、PWMB），c2 一段橫線接 O,c2（VCC）；下端延伸到 c9 附近，留給主控來的 3V3 和馬達的藍線。
+- 兩顆 330 µF 的腳從板邊的孔彎到 O,c1（VM）、O,c3（GND）。拍照時一顆還立著，要放倒、點熱熔膠。
+- 量過都通過：排母相鄰腳不通；PWMA、STBY、PWMB、VCC 互通，3V3 對 AIN、BIN、GND 不通；VM 對 GND 不通（只有電容充電的瞬間嗶一下）；插回 TB6612 後 VM、VCC、GND 兩兩不通。
