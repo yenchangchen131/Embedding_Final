@@ -54,7 +54,8 @@ PARTS += [
     # the second 5x7 cm board cut in half, one TB6612 per side, halfway between its two motors
     # so the 18 cm motor cables reach (11-17)
     ("驅動板 L\nTB6612", -148, -30, 50, 35, "under", "#d9d2ef"),
-    ("驅動板 R\nTB6612", 98, -30, 50, 35, "under", "#d9d2ef"),
+    # turned 90 deg and moved forward, clear of the power bank USB plug (11-18 test fit)
+    ("驅動板 R\nTB6612", 99, 45, 36, 50, "under", "#d9d2ef"),
     ("保護板、\n保險絲、\nKF301", 85, -90, 63, 50, "under", "#f5e6b8"),
     ("開關", 100, -146, 21, 15, "top", "#e88"),
 ]
