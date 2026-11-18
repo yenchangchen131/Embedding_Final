@@ -162,14 +162,14 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
   <div class="intro">
     <p class="eyebrow">嵌入式系統設計　期末專題</p>
     <h1>自動接垃圾桶藍圖</h1>
-    <p class="lede">丟的人站在桶子前方約 2 m，把橘色樂樂棒球丟向桶子。桶口的兩台攝影機拍下球的路徑，車上的主控在球落下前算出落點，四個麥克納姆輪把桶子移過去接。所有東西都裝在桶子上，場地不用另外架設備。</p>
+    <p class="lede">丟的人站在桶子前方約 2 m，把橘色樂樂棒球丟向桶子。底板前面的兩台攝影機拍下球的路徑，車上的主控在球落下前算出落點，四個麥克納姆輪把桶子移過去接。所有東西都裝在車上，場地不用另外架設備。</p>
   </div>
   <dl class="spec">
-    <div><dt>接住率</dt><dd>半徑 30 cm 內 98～100%<br>目前的設計 30–40 cm 98%、40–50 cm 83%（模擬，用到貨鏡頭的實測值）</dd></div>
+    <div><dt>接住率</dt><dd>半徑 30 cm 內 98～100%<br>目前的設計 30–40 cm 99%、40–50 cm 85%（模擬，用到貨鏡頭的實測值，攝影機在底板前面兩個角）</dd></div>
     <div><dt>時間</dt><dd>出手後約 0.11 s 第一次預測，約 0.8 s 落地</dd></div>
-    <div><dt>車重</dt><dd>約 2.0～2.2 kg，門檻 2.5 kg</dd></div>
+    <div><dt>車重</dt><dd>約 2.2 kg（估），門檻 2.5 kg</dd></div>
     <div><dt>花費</dt><dd>實付 <span class="num">NT$4,689</span>（含運），加桶子和棋盤格約 <span class="num">NT$4,750</span></dd></div>
-    <div><dt>版次</dt><dd><span class="num">2026-11-11</span></dd></div>
+    <div><dt>版次</dt><dd><span class="num">2026-11-18</span></dd></div>
   </dl>
 </header>
 
@@ -178,114 +178,117 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
   <div class="fig-pair">
     <figure class="sheet">
       <div class="scroll">
-        <svg class="drawing side" viewBox="0 0 600 440" role="img" aria-label="側視圖：塑膠桶鎖在 30 公分見方的 5 毫米合板底板上，下面是 80 毫米麥克納姆輪；桶口前緣的橫條上裝攝影機，往上傾 40 度，看得到仰角 6 到 74 度；馬達、電池和電路在底板下方；丟的人在右邊約 2 公尺外。">
+        <svg class="drawing side" viewBox="0 0 600 440" role="img" aria-label="側視圖：塑膠桶上口 27、底 23、高 32 公分，鎖在 30 公分見方的 5 毫米合板底板上，桶口套開口 45 公分的紙板漏斗；兩台攝影機裝在底板前面兩個角，往上傾 40 度，看得到仰角 6 到 74 度；下面是 80 毫米麥克納姆輪；馬達、電池和電路在底板下方；丟的人在右邊約 2 公尺外。">
           <defs>
             <marker id="sv-dim" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m-dim" d="M0,1.5 L10,5 L0,8.5 z"/></marker>
           </defs>
-          <polygon class="fov" points="324,143 622.4,111.6 406.7,-145.4"/>
-          <line class="fov-edge" x1="324" y1="143" x2="622.4" y2="111.6"/>
-          <line class="fov-edge" x1="324" y1="143" x2="406.7" y2="-145.4"/>
-          <line class="axis-line" x1="324" y1="143" x2="477" y2="14.4"/>
-          <line class="ref-line" x1="324" y1="143" x2="384" y2="143"/>
-          <path class="dim-line" d="M358,143 A34,34 0 0 0 350,121.1"/>
-          <text class="dim-text" x="364" y="124">40°</text>
-          <text class="note" x="395" y="98">視野仰角 6°～74°</text>
+          <polygon class="fov" points="281,356 629,319.4 377.5,19.6"/>
+          <line class="fov-edge" x1="281" y1="356" x2="629" y2="319.4"/>
+          <line class="fov-edge" x1="281" y1="356" x2="377.5" y2="19.6"/>
+          <line class="axis-line" x1="281" y1="356" x2="434" y2="227.4"/>
+          <line class="ref-line" x1="281" y1="356" x2="341" y2="356"/>
+          <path class="dim-line" d="M315,356 A34,34 0 0 0 307,334.1"/>
+          <text class="dim-text" x="321" y="342">40°</text>
+          <text class="note" x="400" y="128">視野仰角 6°～74°</text>
 
-          <path class="ball-path" d="M590,70 Q330,-60 212,160"/>
+          <path class="ball-path" d="M590,70 Q330,-60 210,150"/>
           <circle class="ball" cx="469" cy="27" r="21.5"/>
-          <text class="note" x="486" y="69" text-anchor="middle">樂樂棒球，直徑 8.6 cm</text>
+          <text class="note" x="486" y="69" text-anchor="middle">樂樂棒球，直徑 8.6 cm</text>
 
           <line class="ground" x1="20" y1="400" x2="330" y2="400"/>
           <rect class="part" x="178" y="374" width="64" height="18" rx="2"/>
           <rect class="part" x="135" y="366" width="150" height="5"/>
-          <path class="part" d="M140,366 L110,166 L310,166 L280,366 Z"/>
-          <line class="rim" x1="106" y1="166" x2="314" y2="166"/>
+          <path class="part" d="M152.5,366 L142.5,206 L277.5,206 L267.5,366 Z"/>
+          <line class="rim" x1="140" y1="206" x2="280" y2="206"/>
+          <path class="funnel" d="M142.5,206 L97.5,156 M277.5,206 L322.5,156"/>
+          <line class="funnel" x1="97.5" y1="156" x2="322.5" y2="156"/>
           <circle class="wheel" cx="155" cy="380" r="20"/>
           <circle class="hub" cx="155" cy="380" r="4"/>
           <circle class="wheel" cx="265" cy="380" r="20"/>
           <circle class="hub" cx="265" cy="380" r="4"/>
-          <rect class="solid" x="304" y="156" width="10" height="10"/>
-          <rect class="solid" x="311" y="144" width="14" height="8" rx="1" transform="rotate(-40 318 148)"/>
+          <path class="solid" d="M272.5,366 L285,366 L285,351 Z"/>
+          <rect class="solid" x="276" y="350" width="12" height="7" rx="1" transform="rotate(-40 282 353.5)"/>
 
-          <line class="ext" x1="104" y1="166" x2="80" y2="166"/>
+          <line class="ext" x1="140" y1="206" x2="80" y2="206"/>
           <line class="ext" x1="132" y1="366" x2="80" y2="366"/>
-          <line class="dim-line" x1="88" y1="166" x2="88" y2="366" marker-start="url(#sv-dim)" marker-end="url(#sv-dim)"/>
-          <text class="dim-text" x="80" y="270" text-anchor="end">約 40 cm</text>
+          <line class="dim-line" x1="88" y1="206" x2="88" y2="366" marker-start="url(#sv-dim)" marker-end="url(#sv-dim)"/>
+          <text class="dim-text" x="80" y="290" text-anchor="end">32 cm</text>
 
           <text class="lbl" x="210" y="262" text-anchor="middle">塑膠桶</text>
-          <text class="note" x="210" y="281" text-anchor="middle">桶口 35～45 cm</text>
-          <text class="note" x="210" y="298" text-anchor="middle">約 400～500 g</text>
+          <text class="note" x="210" y="281" text-anchor="middle">上口 27、底 23 cm</text>
+          <text class="note" x="210" y="298" text-anchor="middle">460 g</text>
+          <line class="leader" x1="70" y1="140" x2="104" y2="160"/>
+          <text class="note" x="20" y="134">紙板漏斗，開口 45 cm</text>
 
-          <line class="leader" x1="342" y1="186" x2="321" y2="151"/>
-          <text class="lbl" x="346" y="190">XIAO ESP32S3 Sense ×2</text>
-          <text class="note" x="346" y="207">左右相距 30 cm，往上傾 40°</text>
-          <line class="leader" x1="342" y1="236" x2="314" y2="164"/>
-          <text class="note" x="346" y="240">橫條：木條或鋁條，鎖在桶口前緣</text>
-          <text class="note" x="590" y="300" text-anchor="end">前方約 2 m 是丟的人 →</text>
+          <line class="leader" x1="342" y1="262" x2="285" y2="350"/>
+          <text class="lbl" x="346" y="266">XIAO ESP32S3 Sense ×2</text>
+          <text class="note" x="346" y="283">底板前面兩個角，相距 26 cm</text>
+          <text class="note" x="346" y="300">往上傾 40°</text>
+          <text class="note" x="590" y="236" text-anchor="end">前方約 2 m 是丟的人 →</text>
           <line class="leader" x1="342" y1="348" x2="286" y2="368"/>
-          <text class="note" x="346" y="352">底板：5 mm 椴木合板，30×30 cm</text>
+          <text class="note" x="346" y="352">底板：5 mm 椴木合板，30×30 cm</text>
           <line class="leader" x1="342" y1="392" x2="284" y2="386"/>
-          <text class="note" x="346" y="396">80 mm 麥克納姆輪 ×4，橡膠滾子</text>
+          <text class="note" x="346" y="396">80 mm 麥克納姆輪 ×4，橡膠滾子</text>
           <line class="leader" x1="210" y1="411" x2="210" y2="393"/>
           <text class="note" x="210" y="425" text-anchor="middle">底板下方：馬達、電池盒、洞洞板、行動電源</text>
         </svg>
       </div>
-      <figcaption><b>圖 1　側視。</b>桶子鎖在底板上，攝影機裝在桶口前緣，往上傾 40°。馬達、電池、電路都在底板下方，重心低。尺寸照比例畫，球的路徑只是示意。</figcaption>
+      <figcaption><b>圖 1　側視。</b>桶子鎖在底板上，桶口套紙板漏斗；攝影機裝在底板前面兩個角，往上傾 40°。馬達、電池、電路都在底板下方，重心低。尺寸照比例畫，漏斗高度和球的路徑只是示意。</figcaption>
     </figure>
 
     <figure class="sheet">
       <div class="scroll">
-        <svg class="drawing plan" viewBox="0 0 480 400" role="img" aria-label="俯視圖：桶口直徑 35 到 45 公分；前緣橫條上的兩台攝影機相距 30 公分，都朝丟的人；虛線是桶子下方 30 公分見方的底板和四個輪子；外圈虛線是選配的紙板漏斗，外徑約 50 公分。">
+        <svg class="drawing plan" viewBox="0 0 480 400" role="img" aria-label="俯視圖：桶口直徑 27 公分，外圈虛線是開口 45 公分的紙板漏斗；兩台攝影機在 30 公分見方底板的前面兩個角，相距 26 公分，都朝丟的人；輪子在底板外側。">
           <defs>
             <marker id="tv-arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="m-ink" d="M0,1 L10,5 L0,9 z"/></marker>
             <marker id="tv-dim" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m-dim" d="M0,1.5 L10,5 L0,8.5 z"/></marker>
           </defs>
-          <polygon class="fov" points="165,116 109.1,30 220.9,30"/>
-          <polygon class="fov" points="315,116 259.1,30 370.9,30"/>
-          <line class="fov-edge" x1="165" y1="116" x2="109.1" y2="30"/>
-          <line class="fov-edge" x1="165" y1="116" x2="220.9" y2="30"/>
-          <line class="fov-edge" x1="315" y1="116" x2="259.1" y2="30"/>
-          <line class="fov-edge" x1="315" y1="116" x2="370.9" y2="30"/>
-          <line class="arrow" x1="240" y1="82" x2="240" y2="26" marker-end="url(#tv-arr)"/>
-          <text class="note" x="250" y="18">丟的人：前方約 2 m，左右 ±30° 內</text>
+          <polygon class="fov" points="175,162 76,52 274,52"/>
+          <polygon class="fov" points="305,162 206,52 404,52"/>
+          <line class="fov-edge" x1="175" y1="162" x2="76" y2="52"/>
+          <line class="fov-edge" x1="175" y1="162" x2="274" y2="52"/>
+          <line class="fov-edge" x1="305" y1="162" x2="206" y2="52"/>
+          <line class="fov-edge" x1="305" y1="162" x2="404" y2="52"/>
+          <line class="arrow" x1="240" y1="86" x2="240" y2="26" marker-end="url(#tv-arr)"/>
+          <text class="note" x="250" y="18">丟的人：前方約 2 m，左右 ±30° 內</text>
 
-          <circle class="funnel" cx="240" cy="235" r="125"/>
-          <circle class="part" cx="240" cy="235" r="100" stroke-width="2.6"/>
-          <rect class="hidden" x="165" y="160" width="150" height="150"/>
-          <rect class="hidden" x="147" y="168" width="18" height="40"/>
-          <rect class="hidden" x="315" y="168" width="18" height="40"/>
-          <rect class="hidden" x="147" y="262" width="18" height="40"/>
-          <rect class="hidden" x="315" y="262" width="18" height="40"/>
-          <rect class="solid" x="140" y="126" width="200" height="8"/>
-          <rect class="solid" x="158" y="116" width="14" height="10"/>
-          <rect class="solid" x="308" y="116" width="14" height="10"/>
+          <rect class="part" x="165" y="160" width="150" height="150"/>
+          <rect class="part" x="146.5" y="160" width="18.5" height="40"/>
+          <rect class="part" x="315" y="160" width="18.5" height="40"/>
+          <rect class="part" x="146.5" y="270" width="18.5" height="40"/>
+          <rect class="part" x="315" y="270" width="18.5" height="40"/>
+          <circle class="funnel" cx="240" cy="235" r="112.5"/>
+          <circle class="part" cx="240" cy="235" r="67.5" stroke-width="2.6"/>
+          <rect class="solid" x="166.5" y="160" width="17" height="12.5"/>
+          <rect class="solid" x="296.5" y="160" width="17" height="12.5"/>
 
-          <line class="ext" x1="165" y1="112" x2="165" y2="97"/>
-          <line class="ext" x1="315" y1="112" x2="315" y2="97"/>
-          <line class="dim-line" x1="165" y1="104" x2="315" y2="104" marker-start="url(#tv-dim)" marker-end="url(#tv-dim)"/>
-          <text class="dim-text" x="240" y="98" text-anchor="middle">30 cm</text>
+          <line class="ext" x1="175" y1="158" x2="175" y2="100"/>
+          <line class="ext" x1="305" y1="158" x2="305" y2="100"/>
+          <line class="dim-line" x1="175" y1="108" x2="305" y2="108" marker-start="url(#tv-dim)" marker-end="url(#tv-dim)"/>
+          <text class="dim-text" x="240" y="102" text-anchor="middle">26 cm</text>
 
-          <text class="lbl" x="240" y="222" text-anchor="middle">桶口 Ø35～45 cm</text>
-          <text class="note" x="240" y="282" text-anchor="middle">底板 30×30 cm</text>
-          <text class="note" x="240" y="297" text-anchor="middle">虛線在桶子下方</text>
-          <text class="note" x="350" y="134">橫條 約 40 cm</text>
-          <text class="note" x="20" y="125">XIAO ×2</text>
-          <line class="leader" x1="70" y1="121" x2="157" y2="121"/>
-          <line class="leader" x1="240" y1="370" x2="240" y2="361"/>
-          <text class="note" x="240" y="384" text-anchor="middle">紙板漏斗（選配）外徑約 50 cm</text>
+          <text class="lbl" x="240" y="232" text-anchor="middle">桶口 Ø27 cm</text>
+          <text class="note" x="346" y="292">底板 30×30 cm</text>
+          <text class="note" x="14" y="196">XIAO ×2</text>
+          <text class="note" x="14" y="212">底板前面兩個角</text>
+          <line class="leader" x1="90" y1="200" x2="167" y2="170"/>
+          <text class="note" x="346" y="226">輪子在</text>
+          <text class="note" x="346" y="242">底板外側</text>
+          <line class="leader" x1="240" y1="370" x2="240" y2="348"/>
+          <text class="note" x="240" y="384" text-anchor="middle">紙板漏斗，開口 Ø45 cm</text>
         </svg>
       </div>
-      <figcaption><b>圖 2　俯視。</b>兩台攝影機相距 30 cm、一樣高，都朝丟的人，不往內斜。虛線是從上面看不到的底板和輪子。加漏斗時，橫條改鎖在漏斗外緣。</figcaption>
+      <figcaption><b>圖 2　俯視。</b>兩台攝影機在底板前面兩個角，相距 26 cm、一樣高，都朝丟的人，不往內斜。座子不凸出底板，輪子在底板外側。外圈虛線是紙板漏斗。</figcaption>
     </figure>
   </div>
   <ul class="notes">
-    <li>底板：買 45×60 cm 的椴木板切出 30×30 cm，印 1:1 孔位圖自己鑽；剩料做攝影機橫條和座。</li>
-    <li>桶子：桶底鑽孔，用 M4 螺絲加大墊片鎖在底板上。</li>
-    <li>攝影機座：剩料切兩片直角三角形側板（底 25 mm、高 30 mm）加一片面板，面板和地面夾 50°，XIAO 貼上去鏡頭就往上 40°。</li>
+    <li>底板：買 45×60 cm 的椴木板切出 30×30 cm，印 1:1 孔位圖自己鑽；剩料做攝影機座。</li>
+    <li>桶子：藍色圓形 PP 垃圾桶，桶底鑽孔，用 4 顆 M4 螺絲加大墊片鎖在底板上（45° 方向）。</li>
+    <li>攝影機座：剩料切兩片直角三角形側板（底 25 mm、高 30 mm）加一片面板，面板和地面夾 50°，鏡頭模組貼上去就往上 40°；兩個座裝在底板前面兩個角。</li>
     <li>馬達：新永泰 JGA25-370 1285 款 12 V，用 L 型馬達座鎖在底板下；訂 399 轉（1:21.3），賣家已確認，下單時在備註寫需求。</li>
     <li>輪子要橡膠滾子。組好放在地上檢查四輪都著地，不平就在馬達座下墊片。</li>
-    <li>電路：主控插在排母上，和兩塊 TB6612 一起裝在兩塊 5×7 cm 洞洞板上，用 M3 尼龍柱架高。</li>
-    <li>漏斗（選配）：手邊的紙板捲成外徑約 50 cm 的圓錐，套在桶口。</li>
+    <li>電路：主控插在排母上，一塊 5×7 cm 洞洞板；兩塊 TB6612 各在半塊洞洞板上，放在底板左右兩側。三塊都用 M3 尼龍柱倒掛在底板下面，零件面朝地。</li>
+    <li>漏斗（必要）：桶口只有 27 cm，用紙板做開口 45 cm 的漏斗，下緣套在桶口。</li>
   </ul>
 </section>
 
@@ -390,10 +393,10 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
         <text class="bs" x="640" y="65" text-anchor="middle">看預測落點、接住次數、電壓</text>
         <rect class="box" x="540" y="100" width="200" height="60" rx="4"/>
         <text class="bt" x="640" y="125" text-anchor="middle">TB6612 ×2</text>
-        <text class="bs" x="640" y="145" text-anchor="middle">每塊帶 2 顆；VM 旁 330 µF ×2</text>
+        <text class="bs" x="640" y="145" text-anchor="middle">左右各一塊；VM 旁 330 µF ×2</text>
         <rect class="box" x="540" y="190" width="200" height="60" rx="4"/>
         <text class="bt" x="640" y="215" text-anchor="middle">JGA25-370 ×4</text>
-        <text class="bs" x="640" y="235" text-anchor="middle">霍爾編碼器；兩極焊 0.1 µF</text>
+        <text class="bs" x="640" y="235" text-anchor="middle">霍爾編碼器，3.3 V 供電</text>
 
         <line class="sig" x1="170" y1="50" x2="249" y2="50" marker-end="url(#bd-arr)"/>
         <text class="el" x="210" y="43" text-anchor="middle">UART、脈衝</text>
@@ -428,7 +431,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
         <text class="el" x="470" y="376">先不裝、除錯時才接</text>
       </svg>
     </div>
-    <figcaption><b>圖 4　電路方塊圖。</b>馬達和板子分開供電：馬達用 3 顆 18650，三片板子用行動電源，兩邊共地。電池電壓經 100 kΩ／20 kΩ 分壓接主控的 ADC，低於 9.9 V 就停車。電源線用 18 AWG 矽膠線和 KF301 端子，訊號線用杜邦線。</figcaption>
+    <figcaption><b>圖 4　電路方塊圖。</b>馬達和板子分開供電：馬達用 3 顆 18650，三片板子用行動電源，兩邊共地。電池電壓經 100 kΩ／20 kΩ 分壓接主控的 ADC，低於 9.9 V 就停車。電源線用 18 AWG 矽膠線和 KF301 端子；訊號線焊在洞洞板上，只有 XIAO 的線用杜邦線。</figcaption>
   </figure>
 </section>
 
@@ -482,13 +485,14 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
         <tr><td>加紙板漏斗（開口 45 cm）</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">94%</td><td class="n">62%</td></tr>
         <tr><td>399 轉＋漏斗</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">96%</td><td class="n">77%</td></tr>
         <tr><td>再換 60 fps 鏡頭（OV5640，多 NT$858）</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">90%</td></tr>
-        <tr class="now"><td>目前的設計：399 轉＋漏斗＋拍到 4 張就出發、樂樂棒球、往上 40°、OV3660 實測</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">98%</td><td class="n">83%</td></tr>
+        <tr><td>399 轉＋漏斗＋拍到 4 張就出發、樂樂棒球、往上 40°、OV3660 實測（攝影機在桶口）</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">98%</td><td class="n">83%</td></tr>
+        <tr class="now"><td>目前的設計：同上，攝影機改裝底板前面兩個角、相距 26 cm</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">99%</td><td class="n">85%</td></tr>
       </tbody>
     </table>
   </div>
   <ul class="notes sub">
     <li>距離是球落到桶口高度時，離桶子原位的水平距離。每格模擬 600 次，每列用同一批丟擲。</li>
-    <li>前五列用 7 cm 的球、攝影機往上 45°、OV2640 的假設（320×240、25 fps）。最後一列是 11-09 用到貨的 OV3660 實測值（240×176、29.6 fps、視角約 85°×68°）重算。改成往上 40°，30–40 cm 約多 6 個百分點；改丟樂樂棒球約少 2 個百分點。</li>
+    <li>前五列用 7 cm 的球、攝影機往上 45°、OV2640 的假設（320×240、25 fps）。後兩列是 11-09 用到貨的 OV3660 實測值（240×176、29.6 fps、視角約 85°×68°）重算，最後一列再把攝影機改到底板前面兩個角、相距 26 cm（11-16）。改成往上 40°，30–40 cm 約多 6 個百分點；改丟樂樂棒球約少 2 個百分點。</li>
     <li>模擬沒有算動態模糊、背景誤判、球從桶裡彈出來，實際會低一些。</li>
   </ul>
 </section>
