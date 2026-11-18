@@ -49,7 +49,8 @@ for sx in (1, -1):
 PARTS += [
     ("行動電源\n150×74×26", -75, -24, 150, 74, "under", "#cfe3c8"),
     ("電池盒\n80×63×20", -40, -94, 80, 63, "under", "#f2c6c6"),
-    ("洞洞板 1\n主控", -148, 20, 50, 70, "under", "#d9d2ef"),
+    # turned 90 deg so the DevKitM-1 USB faces the left edge (11-18)
+    ("洞洞板 1\n主控", -148, 20, 70, 50, "under", "#d9d2ef"),
     # the second 5x7 cm board cut in half, one TB6612 per side, halfway between its two motors
     # so the 18 cm motor cables reach (11-17)
     ("驅動板 L\nTB6612", -148, -30, 50, 35, "under", "#d9d2ef"),
