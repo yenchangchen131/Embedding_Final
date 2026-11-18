@@ -39,6 +39,19 @@ DOC_CSS = """
 .doc pre code { background: none; padding: 0; }
 .doc strong { font-weight: 700; }
 .doc a { color: var(--blue); }
+.fold { margin-top: 30px; padding-top: 22px; border-top: 2px solid var(--ink); }
+.fold > summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "▸"; color: var(--blue); font-size: 18px; }
+.fold[open] > summary::before { content: "▾"; }
+.fold > summary > h2 { font-size: 24px; display: inline; }
+.fold > summary > h1.part-title { border-top: 0; padding-top: 0; display: inline; }
+.fold > summary::after { content: "（點開）"; color: var(--muted); font-size: 14px; }
+.fold[open] > summary::after { content: ""; }
+.fold-body { display: grid; gap: 14px; margin-top: 14px; min-width: 0; }
+.fold-body > h2 { font-size: 24px; margin-top: 30px; padding-top: 22px; border-top: 2px solid var(--ink); }
+.fold-body > h3 { font-size: 18px; margin-top: 12px; }
+.fold-body > p, .fold-body > ul, .fold-body > ol, .fold-body > blockquote { max-width: 50em; margin: 0; }
 .part-title { font-size: clamp(26px, 4vw, 32px); padding-top: 26px; border-top: 4px double var(--ink); }
 .part-note { color: var(--muted); font-size: 15px; }
 @page { size: A4; margin: 14mm 12mm 16mm; }
@@ -91,6 +104,24 @@ def md_to_html(text, prefix=''):
     return html
 
 
+# sections the page folds away (opened in the printed version): background and history
+FOLDED = ('6.', '7.', '8.', '9.', '10.', '13.', '版本紀錄')
+
+
+def fold(html):
+    """Wrap the FOLDED h2 sections in closed <details>, so the page shows the current design first."""
+    parts = re.split(r'(?=<h2 id=")', html)
+    out = []
+    for part in parts:
+        m = re.match(r'(<h2 id="[^"]+">(.*?)</h2>)(.*)', part, re.S)
+        if m and m.group(2).startswith(FOLDED):
+            out.append(f'<details class="fold"><summary>{m.group(1)}</summary>\n'
+                       f'<div class="fold-body">{m.group(3)}</div></details>\n')
+        else:
+            out.append(part)
+    return ''.join(out)
+
+
 def build(out_dir, pdf=None):
     out_dir = Path(out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     bp = (ROOT / 'blueprint.html').read_text(encoding='utf-8')
@@ -99,7 +130,7 @@ def build(out_dir, pdf=None):
     spec = re.search(r'<dl class="spec">.*?</dl>', bp, re.S).group(0)
 
     doc_md = (ROOT / 'feasibility_and_design.md').read_text(encoding='utf-8')
-    doc_md = doc_md.replace('討論過的問題逐條整理在 `discussion_summary.md`。', '討論過的問題逐條整理在附錄。')
+    doc_md = doc_md.replace('討論過的問題整理在 `discussion_summary.md`。', '討論過的問題整理在附錄。')
     doc_md = doc_md.replace('訊息草稿在 `discussion_summary.md` 第 8 節', '訊息草稿在附錄第 8 節')
     sum_md = (ROOT / 'discussion_summary.md').read_text(encoding='utf-8')
     sum_md = re.sub(r'整體圖在\[藍圖頁\]\([^)]*\)', '整體圖在設計文件第 2 節', sum_md)
@@ -107,6 +138,7 @@ def build(out_dir, pdf=None):
     doc = md_to_html(doc_md)
     for key, fig in figures(bp).items():
         doc = doc.replace(f'<p>FIG{key}</p>', fig)
+    doc = fold(doc)
     appendix = md_to_html(sum_md, prefix='a-')
 
     toc = ''.join(f'<li><a href="#{i}">{t}</a></li>'
@@ -118,7 +150,7 @@ def build(out_dir, pdf=None):
   <div class="intro">
     <p class="eyebrow">嵌入式系統設計　期末專題</p>
     <h1>{TITLE}</h1>
-    <p class="lede">丟的人站在桶子前方約 2&nbsp;m，把橘色樂樂棒球丟向桶子。桶口的兩台攝影機拍下球的路徑，車上的主控在球落下前算出落點，四個麥克納姆輪把桶子移過去接。所有東西都裝在桶子上，場地不用另外架設備。</p>
+    <p class="lede">丟的人站在桶子前方約 2&nbsp;m，把橘色樂樂棒球丟向桶子。底板前面的兩台攝影機拍下球的路徑，車上的主控在球落下前算出落點，四個麥克納姆輪把桶子移過去接。所有東西都裝在車上，場地不用另外架設備。</p>
   </div>
   {spec}
 </header>
@@ -127,17 +159,20 @@ def build(out_dir, pdf=None):
 {doc}
 </article>
 <article class="doc">
-<h1 class="part-title" id="appendix">附錄：討論紀錄與結論</h1>
+<details class="fold"><summary><h1 class="part-title" id="appendix">附錄：討論紀錄與結論</h1></summary>
+<div class="fold-body">
 {appendix}
+</div></details>
 </article>
 <footer>版次 2026-11-18。原始檔是 <code>feasibility_and_design.md</code> 和 <code>discussion_summary.md</code>，模擬程式在 <code>sim/</code>。</footer>
 </div>
 """
     head = f'<title>{TITLE}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{fonts}\n<style>{style}{DOC_CSS}</style>\n'
     (out_dir / 'design_document.html').write_text(head + body, encoding='utf-8')
+    body_print = body.replace('<details class="fold">', '<details class="fold" open>')
     printable = ('<!doctype html>\n<html lang="zh-Hant" data-theme="light">\n<head>\n<meta charset="utf-8">\n'
                  '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-                 f'<meta name="author" content="{AUTHOR}">\n{head}</head>\n<body>\n{body}</body>\n</html>\n')
+                 f'<meta name="author" content="{AUTHOR}">\n{head}</head>\n<body>\n{body_print}</body>\n</html>\n')
     pr = out_dir / 'design_document_print.html'
     pr.write_text(printable, encoding='utf-8')
 
