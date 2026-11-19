@@ -183,7 +183,8 @@ def build(out_dir, pdf=None):
     impl = md_to_html((ROOT / 'implementation.md').read_text(encoding='utf-8'), prefix='i-')
     impl = fold(impl, ('待解決', '紀錄索引'))
     # the records behind implementation.md, folded: decisions, experiments, build logs
-    records = [('決策紀錄（11-09 以後）', ROOT / 'notes' / 'decisions.md')]
+    records = [('每天做了什麼（11-05～11-19）', ROOT / 'notes' / 'timeline.md'),
+               ('決策紀錄（11-09 以後）', ROOT / 'notes' / 'decisions.md')]
     records += [(None, f) for f in sorted((ROOT / 'notes' / 'experiments').glob('E*.md'))]
     records += [(None, f) for f in sorted((ROOT / 'logs').glob('*.md'))]
     rec_html = ''

@@ -221,6 +221,7 @@
 
 ### 其他
 
+- 每天做了什麼（11-05～11-19）：`notes/timeline.md`。
 - 決定和原因：11-09 以後在 `notes/decisions.md`，之前在 `discussion_summary.md`。
 - 照片：`photos/`，11-09～11 是鏡頭，11-16 是零件尺寸，11-18～19 是焊接和底板。
 - 程式：`firmware/`。主控是 `base_test`（四輪、第 3 週門檻）、`catcher`（收兩台鏡頭、算落點）、`wheel_pid`、`motor_test`、`latency_test`；XIAO 是 `trash_detect`（找球）、`fps_test`。每個程式開頭的註解寫了接線、板子設定和指令。
