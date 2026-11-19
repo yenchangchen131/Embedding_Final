@@ -29,8 +29,8 @@ def main_pin(col, row):
 # (label, colour, line style, points, extra mm for the ends, note)
 J15 = main_pin(15, "J")
 CABLES = [
-    ("杜邦線束 L（10 條）", "#c0392b", "-",
-     [main_pin(15, "J"), (-121, 12), (-121, 2)], 60, "藍紫灰白再多留 5 cm"),
+    ("杜邦線束 L（8 條）", "#c0392b", "-",
+     [main_pin(15, "J"), (-121, 12), (-121, 2)], 60, "灰白再多留 5 cm；FL 的黃綠直接焊主控"),
     ("杜邦線束 R（10 條）", "#2471a3", "-",
      [main_pin(15, "J"), (-80, 66), (92, 66), (104, 66)], 60, "藍紫灰白再多留 5 cm"),
     ("XIAO A（左攝影機，5 條）", "#7d3c98", "--",
@@ -66,6 +66,7 @@ def main():
                 bbox=dict(boxstyle="circle,pad=0.2", fc=c, ec="none"))
         rows.append(f"{i + 1}  {name}：約 {cm} cm（{note}）" if extra else f"{i + 1}  {name}：{note}")
     # motor cables (18 cm, fixed) to their driver board
+    ax.plot([-68, -112], [110, 31], color="#555", lw=1.2, ls="-.", zorder=5)   # FL encoder to main
     for (x0, y0), (x1, y1) in [((-68, 110), (-121, 5)), ((-68, -110), (-121, -30)),
                                ((68, 110), (110, 95)), ((68, -110), (110, 45))]:
         ax.plot([x0, x1], [y0, y1], color="#555", lw=1.2, ls="-.", zorder=5)

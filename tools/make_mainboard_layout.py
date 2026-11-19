@@ -139,7 +139,9 @@ def board(ax):
     arrow(ax, ROWS.index("P") + 1, "VM 細線（KF301，開關後）\n焊在 100k 下端", "#a04000")
 
     # bundles leaving the back edge
-    arrow(ax, 10.5, "到驅動板 L（後方）\n4 5 15 16 ／ 8 9 12 13\n3V3、GND，10 條", C_L)
+    arrow(ax, 10.2, "到驅動板 L（後方）\n4 5 15 16 ／ 12 13\n3V3、GND，8 條", C_L)
+    # FL is next to the main board, so its encoder cable reaches the pins without a bundle (11-19)
+    arrow(ax, 13.3, "左前馬達排線的黃 → 8、綠 → 9\n直接焊，不經杜邦線（排線從 X 排那側過來）", C_L)
     arrow(ax, 5, "到驅動板 R（右前方）\n6 7 17 18 ／ 10 11 14 ＋ 21\n3V3、GND，10 條，25～30 cm", C_R)
     arrow(ax, ROWS.index(BUS) + 1, "共地線到 KF301 GND\n（只接這一條，焊在 W 排）", C_GND)
     arrow(ax, 9.5, "XIAO A、B 的杜邦線\n（往前，從底板前面的線孔下來）", C_X, right=True)
