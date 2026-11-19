@@ -166,7 +166,7 @@ def build(out_dir, pdf=None):
 {appendix}
 </div></details>
 </article>
-<footer>版次 2026-11-18。原始檔是 <code>feasibility_and_design.md</code> 和 <code>discussion_summary.md</code>，模擬程式在 <code>sim/</code>。</footer>
+<footer>版次 2026-11-19。原始檔是 <code>feasibility_and_design.md</code> 和 <code>discussion_summary.md</code>，模擬程式在 <code>sim/</code>。</footer>
 </div>
 """
     head = f'<title>{TITLE}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{fonts}\n<style>{style}{DOC_CSS}</style>\n'
