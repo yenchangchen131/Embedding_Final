@@ -41,9 +41,9 @@
 
 網頁 <https://claude.ai/artifact/XDMNZgwExwyKwbfx6SR2nS> 有兩個分頁：「實作紀錄」（`implementation.md` 加 `notes/`、`logs/`）和「設計」（`feasibility_and_design.md` 加 `discussion_summary.md`）。
 
-- repo 是正本，網頁從 repo 產生。先改 `.md`，再重建網頁，不要只改網頁。
-- 重建：`uv run --no-project --with markdown --with pypdf python tools/build_design_doc.py <輸出資料夾> [PDF 路徑]`，輸出的 `design_document.html` 就是網頁內容。
-- 能發布 Artifact 的 AI（Claude Code）：先讀線上版本，確認沒有別人改過、還沒寫回 repo 的內容（有的話先寫回 `.md`），再發布到同一個網址。不能發布的話，push 之後請對方重建。
+- 兩人都有網頁的編輯權限，可以直接用 Claude 改網頁。但網頁是從 repo 產生的，下次有人從 repo 重建會蓋掉只改在網頁上的內容，所以同樣的修改一定也要寫回 repo 的 `.md`（圖存成檔案放 `mechanical/`），並 push。
+- 最好的做法是先改 `.md`，再重建、發布：`uv run --no-project --with markdown --with pypdf python tools/build_design_doc.py <輸出資料夾> [PDF 路徑]`，輸出的 `design_document.html` 就是網頁內容，用 Artifact 工具發布到上面的網址。
+- 發布前先讀線上版本，和自己上一次的版本比對；有別人改過、還沒寫回 repo 的內容，先寫回 `.md` 再重建，不要蓋掉。
 
 ## 寫法
 

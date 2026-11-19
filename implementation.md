@@ -19,7 +19,7 @@
 | 照片 | `photos/`（檔名開頭是日期） |
 | 程式和量測的原始輸出 | `firmware/<程式>/`、`firmware/<程式>/results/` |
 
-- **repo 是正本，網頁是從 repo 產生的**（`tools/build_design_doc.py`）。要改內容，先改 repo 裡的 `.md`，再重建網頁。只改網頁的話，下次重建會被蓋掉。
+- **網頁是從 repo 產生的**（`tools/build_design_doc.py`）。兩人都能直接改網頁，但同樣的修改也要寫回 repo 的 `.md` 並 push，不然下次從 repo 重建會被蓋掉。最好先改 `.md` 再重建發布；發布前先讀線上版本，把別人直接改在網頁上的內容併回來。
 - 用 AI 做事時，先讓它讀 repo 根目錄的 `CLAUDE.md`（`AGENTS.md` 內容相同），裡面寫了紀錄的規則。
 
 ## 目前進度（2026-11-19）
