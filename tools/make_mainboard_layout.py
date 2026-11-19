@@ -143,7 +143,7 @@ def board(ax):
     # FL is next to the main board, so its encoder cable reaches the pins without a bundle (11-19)
     arrow(ax, 13.3, "左前馬達排線的黃 → 8、綠 → 9\n直接焊，不經杜邦線（排線從 X 排那側過來）", C_L)
     arrow(ax, 5, "到驅動板 R（右前方）\n6 7 17 18 ／ 10 11 14 ＋ 21\n3V3、GND，10 條，25～30 cm", C_R)
-    arrow(ax, ROWS.index(BUS) + 1, "共地線到 KF301 GND\n（只接這一條，焊在 W 排）", C_GND)
+    arrow(ax, ROWS.index(BUS) + 1, "共地線到 KF301 GND：不接\n（線束的黑線已經共地）", C_GND)
     arrow(ax, 9.5, "XIAO A、B 的杜邦線\n（往前，從底板前面的線孔下來）", C_X, right=True)
     ax.text(-0.3, 26.8, "← 車子後方（驅動板）", ha="left", va="bottom", fontsize=8.5)
     ax.text(19.6, 26.8, "車子前方（丟的人）→", ha="right", va="bottom", fontsize=8.5)

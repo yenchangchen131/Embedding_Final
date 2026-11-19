@@ -2,7 +2,7 @@
 // "single-wheel PID: step command, 90 % of the target speed within 100 ms".
 // Board: ESP32S3 Dev Module. Serial monitor 115200 (the USB-UART port, UART0).
 //
-// Same breadboard as motor_test (vault E10): TB6612 AIN1 <- GPIO 4, AIN2 <- GPIO 5 (VCC, STBY,
+// Same breadboard as motor_test (notes/experiments/E10): TB6612 AIN1 <- GPIO 4, AIN2 <- GPIO 5 (VCC, STBY,
 // PWMA <- 3V3), encoder at 3.3 V straight to GPIO 8 (A) and 9 (B), pull-ups off. Wheel in the air.
 //
 // Every 1 ms (hardware timer -> control task):
@@ -42,7 +42,7 @@
 #define WINDOW_MS 10
 #define LOG_MS 400
 
-static const float COUNTS_PER_REV = 936.5f;              // measured 11-16 (vault E10)
+static const float COUNTS_PER_REV = 936.5f;              // measured 11-16 (notes/experiments/E10)
 static const float RAD_PER_COUNT = 2 * PI / COUNTS_PER_REV;
 static const float W0_PER_VOLT = 400.0f / 12.4f * 2 * PI / 60;  // no-load rad/s per volt
 static const int PWM_MAX = (1 << PWM_BITS) - 1;
@@ -86,7 +86,7 @@ static void encoderInit() {
   ch1.channel = PCNT_CHANNEL_1;
   ch1.pos_mode = PCNT_COUNT_INC; ch1.neg_mode = PCNT_COUNT_DEC;
   pcnt_unit_config(&ch1);
-  // pcnt_unit_config turns the pull-ups on; the encoder board has its own (vault E10)
+  // pcnt_unit_config turns the pull-ups on; the encoder board has its own (notes/experiments/E10)
   gpio_pullup_dis((gpio_num_t)PIN_ENC_A);
   gpio_pullup_dis((gpio_num_t)PIN_ENC_B);
   pcnt_set_filter_value(PCNT_UNIT, 100);

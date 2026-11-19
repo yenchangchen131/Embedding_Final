@@ -1,9 +1,11 @@
-"""Build the design document page and PDF that go to the teammate.
+"""Build the project page (two tabs) and its PDF from the Markdown in this repo.
 
-Combines feasibility_and_design.md, discussion_summary.md (as the appendix), the four
-figures in blueprint.html and the SVGs under figures/ into one page. The <!-- fig:... -->
-blocks in the design doc are replaced by the drawings; in plain Markdown they still show
-the ASCII sketches.
+Tab "實作紀錄": implementation.md, then notes/decisions.md, notes/experiments/E*.md and logs/
+folded at the end. Tab "設計": feasibility_and_design.md with the four figures in
+blueprint.html and the SVGs under figures/, and discussion_summary.md as the appendix. The
+<!-- fig:... --> blocks in the design doc are replaced by the drawings; in plain Markdown they
+still show the ASCII sketches. PNGs under mechanical/ are embedded; other relative links point
+to the GitHub repo, so the page stays readable without a checkout.
 
     uv run --no-project --with markdown --with pypdf python tools/build_design_doc.py OUT_DIR [PDF]
 
@@ -16,7 +18,9 @@ import markdown
 from markdown.extensions.toc import slugify_unicode
 
 ROOT = Path(__file__).resolve().parent.parent
-TITLE = '自動接垃圾桶設計文件'
+TITLE = '自動接垃圾桶'
+REPO = 'https://github.com/yenchangchen131/Embedding_Final'
+DATE = '2026-11-19'
 AUTHOR = '陳彥璋 (114522125)'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
@@ -45,6 +49,8 @@ DOC_CSS = """
 .fold > summary::before { content: "▸"; color: var(--blue); font-size: 18px; }
 .fold[open] > summary::before { content: "▾"; }
 .fold > summary > h2 { font-size: 24px; display: inline; }
+.fold.rec { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+.fold.rec > summary > h3 { font-size: 17px; display: inline; }
 .fold > summary > h1.part-title { border-top: 0; padding-top: 0; display: inline; }
 .fold > summary::after { content: "（點開）"; color: var(--muted); font-size: 14px; }
 .fold[open] > summary::after { content: ""; }
@@ -54,6 +60,12 @@ DOC_CSS = """
 .fold-body > p, .fold-body > ul, .fold-body > ol, .fold-body > blockquote { max-width: 50em; margin: 0; }
 .part-title { font-size: clamp(26px, 4vw, 32px); padding-top: 26px; border-top: 4px double var(--ink); }
 .part-note { color: var(--muted); font-size: 15px; }
+.tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--ink); position: sticky; top: 0; z-index: 5; background: var(--paper); padding-top: 8px; }
+.tabs a { padding: 10px 22px; font-size: 17px; font-weight: 700; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-bottom: 0; background: var(--fill); }
+.tabs a[aria-selected="true"] { color: var(--ink); background: var(--sheet); border-color: var(--ink); margin-bottom: -2px; border-bottom: 2px solid var(--sheet); }
+.tab { display: grid; gap: 28px; min-width: 0; }
+.tab[hidden] { display: none; }
+.tab > span { display: none; }
 @page { size: A4; margin: 14mm 12mm 16mm; }
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -65,6 +77,9 @@ DOC_CSS = """
   h2, h3 { break-after: avoid; }
   .part-title { break-before: page; }
   .toc a { color: var(--ink); }
+  .tabs { display: none; }
+  .tab[hidden] { display: grid !important; }
+  #tab-design { break-before: page; }
 }
 """
 
@@ -94,14 +109,38 @@ def inline_svg(m):
             f'src="data:{mime};base64,{data}">{cap}</figure>')
 
 
-def md_to_html(text, prefix=''):
-    text = re.sub(r'\A# .*\n', '', text)  # the page header carries the title
+def github_links(text, base):
+    """Point relative Markdown links (not mechanical PNGs or figures, which get embedded) at the repo."""
+    def fix(m):
+        bang, label, target = m.groups()
+        if re.match(r'[a-z]+:|#', target):
+            return m.group(0)
+        path = (Path(base) / target).as_posix()
+        parts = []
+        for seg in path.split('/'):
+            if seg == '..' and parts:
+                parts.pop()
+            elif seg not in ('', '.'):
+                parts.append(seg)
+        path = '/'.join(parts)
+        if bang and re.match(r'(mechanical/[^/]+\.png|figures/[^/]+\.svg)$', path):
+            return f'![{label}]({path})'
+        return f'{bang}[{label}]({REPO}/blob/main/{path})'
+    return re.sub(r'(!?)\[([^\]]*)\]\(([^)\s]+)\)', fix, text)
+
+
+def md_to_html(text, prefix='', base='.', keep_title=False):
+    if not keep_title:
+        text = re.sub(r'\A# .*\n', '', text)  # the page header carries the title
+    text = github_links(text, base)
     for key in ('views', 'blocks', 'timeline'):
         text = re.sub(rf'<!-- fig:{key} -->.*?<!-- /fig -->', f'\n\nFIG{key.upper()}\n\n', text, flags=re.S)
     md = markdown.Markdown(extensions=['tables', 'fenced_code', 'toc'], extension_configs={
         'toc': {'slugify': lambda v, sep: prefix + slugify_unicode(v, sep)}})
     html = md.convert(text)
     html = re.sub(r'<p><img alt="([^"]*)" src="((?:figures/[^"]+\.svg)|(?:mechanical/[^"]+\.png))" ?/?></p>', inline_svg, html)
+    # any other image (photos): a link to the file on GitHub instead of embedding it
+    html = re.sub(r'<img alt="([^"]*)" src="([^"]+)" ?/?>', lambda m: f'<a href="{m.group(2)}">照片：{m.group(1)}</a>', html)
     html = html.replace('<table>', '<div class="table-wrap"><table>').replace('</table>', '</table></div>')
     return html
 
@@ -110,13 +149,13 @@ def md_to_html(text, prefix=''):
 FOLDED = ('6.', '7.', '8.', '9.', '10.', '13.', '版本紀錄')
 
 
-def fold(html):
-    """Wrap the FOLDED h2 sections in closed <details>, so the page shows the current design first."""
+def fold(html, folded=FOLDED):
+    """Wrap the folded h2 sections in closed <details>, so the page shows the current state first."""
     parts = re.split(r'(?=<h2 id=")', html)
     out = []
     for part in parts:
         m = re.match(r'(<h2 id="[^"]+">(.*?)</h2>)(.*)', part, re.S)
-        if m and m.group(2).startswith(FOLDED):
+        if m and m.group(2).startswith(folded):
             out.append(f'<details class="fold"><summary>{m.group(1)}</summary>\n'
                        f'<div class="fold-body">{m.group(3)}</div></details>\n')
         else:
@@ -132,8 +171,6 @@ def build(out_dir, pdf=None):
     spec = re.search(r'<dl class="spec">.*?</dl>', bp, re.S).group(0)
 
     doc_md = (ROOT / 'feasibility_and_design.md').read_text(encoding='utf-8')
-    doc_md = doc_md.replace('討論過的問題整理在 `discussion_summary.md`。', '討論過的問題整理在附錄。')
-    doc_md = doc_md.replace('訊息草稿在 `discussion_summary.md` 第 8 節', '訊息草稿在附錄第 8 節')
     sum_md = (ROOT / 'discussion_summary.md').read_text(encoding='utf-8')
     sum_md = re.sub(r'整體圖在\[藍圖頁\]\([^)]*\)', '整體圖在設計文件第 2 節', sum_md)
 
@@ -143,20 +180,53 @@ def build(out_dir, pdf=None):
     doc = fold(doc)
     appendix = md_to_html(sum_md, prefix='a-')
 
-    toc = ''.join(f'<li><a href="#{i}">{t}</a></li>'
-                  for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', doc))
-    toc += '<li><a href="#appendix">附錄：討論紀錄與結論</a></li>'
+    impl = md_to_html((ROOT / 'implementation.md').read_text(encoding='utf-8'), prefix='i-')
+    impl = fold(impl, ('待解決', '紀錄索引'))
+    # the records behind implementation.md, folded: decisions, experiments, build logs
+    records = [('決策紀錄（11-09 以後）', ROOT / 'notes' / 'decisions.md')]
+    records += [(None, f) for f in sorted((ROOT / 'notes' / 'experiments').glob('E*.md'))]
+    records += [(None, f) for f in sorted((ROOT / 'logs').glob('*.md'))]
+    rec_html = ''
+    for title, f in records:
+        text = f.read_text(encoding='utf-8')
+        first = re.match(r'# (.*)\n', text)
+        title = title or (first.group(1) if first else f.stem)
+        body_html = md_to_html(text, prefix=f'r-{f.stem}-', base=f.parent.relative_to(ROOT).as_posix())
+        body_html = re.sub(r'<h([23]) ', lambda m: f'<h{int(m.group(1)) + 1} ', body_html)
+        body_html = re.sub(r'</h([23])>', lambda m: f'</h{int(m.group(1)) + 1}>', body_html)
+        rel = f.relative_to(ROOT).as_posix()
+        rec_html += (f'<details class="fold rec"><summary><h3>{title}</h3></summary>\n<div class="fold-body">'
+                     f'<p class="part-note">原始檔 <a href="{REPO}/blob/main/{rel}"><code>{rel}</code></a></p>'
+                     f'{body_html}</div></details>\n')
+
+    def toc(html, extra=''):
+        items = ''.join(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", t)}</a></li>'
+                        for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html))
+        return f'<nav class="toc" aria-label="目錄"><h2>目錄</h2><ul>{items}{extra}</ul></nav>'
 
     body = f"""<div class="page">
 <header class="top">
   <div class="intro">
     <p class="eyebrow">嵌入式系統設計　期末專題</p>
     <h1>{TITLE}</h1>
-    <p class="lede">丟的人站在桶子前方約 2&nbsp;m，把橘色樂樂棒球丟向桶子。底板前面的兩台攝影機拍下球的路徑，車上的主控在球落下前算出落點，四個麥克納姆輪把桶子移過去接。所有東西都裝在車上，場地不用另外架設備。</p>
+    <p class="lede">丟的人站在桶子前方約 2&nbsp;m，把橘色樂樂棒球丟向桶子。底板前面的兩台攝影機拍下球的路徑，車上的主控在球落下前算出落點，四個麥克納姆輪把桶子移過去接。「實作紀錄」寫做到哪、接下來怎麼做，「設計」是設計文件。原始檔、程式、照片都在 <a href="{REPO}">GitHub repo</a>。</p>
   </div>
   {spec}
 </header>
-<nav class="toc" aria-label="目錄"><h2>目錄</h2><ul>{toc}</ul></nav>
+<nav class="tabs" role="tablist"><a href="#impl" id="tab-btn-impl" role="tab" aria-selected="true">實作紀錄</a><a href="#design" id="tab-btn-design" role="tab" aria-selected="false">設計</a></nav>
+<section class="tab" id="tab-impl" role="tabpanel">
+<span id="impl"></span>
+{toc(impl, '<li><a href="#records">實驗、決策、上機紀錄全文</a></li>')}
+<article class="doc">
+{impl}
+<h2 id="records">實驗、決策、上機紀錄全文</h2>
+<p>點開看全文。新的紀錄照〈每一步怎麼做〉寫進 repo，重建網頁後會出現在這裡。</p>
+{rec_html}
+</article>
+</section>
+<section class="tab" id="tab-design" role="tabpanel" hidden>
+<span id="design"></span>
+{toc(doc, '<li><a href="#appendix">附錄：討論紀錄與結論</a></li>')}
 <article class="doc">
 {doc}
 </article>
@@ -166,12 +236,35 @@ def build(out_dir, pdf=None):
 {appendix}
 </div></details>
 </article>
-<footer>版次 2026-11-19。原始檔是 <code>feasibility_and_design.md</code> 和 <code>discussion_summary.md</code>，模擬程式在 <code>sim/</code>。</footer>
+</section>
+<footer>版次 {DATE}。原始檔是 repo 裡的 <code>implementation.md</code>、<code>feasibility_and_design.md</code>、<code>discussion_summary.md</code>、<code>notes/</code> 和 <code>logs/</code>，用 <code>tools/build_design_doc.py</code> 產生這一頁。</footer>
 </div>
+<script>
+(function () {{
+  function show(hash) {{
+    var id = decodeURIComponent((hash || '').replace(/^#/, ''));
+    var el = id ? document.getElementById(id) : null;
+    var tab = el ? el.closest('.tab') : null;
+    if (!tab) tab = document.getElementById('tab-impl');
+    document.querySelectorAll('.tab').forEach(function (t) {{ t.hidden = t !== tab; }});
+    document.querySelectorAll('.tabs a').forEach(function (a) {{
+      a.setAttribute('aria-selected', a.id === 'tab-btn-' + tab.id.slice(4) ? 'true' : 'false');
+    }});
+    if (el) {{
+      var d = el.closest('details');
+      if (d) d.open = true;
+      if (el.tagName !== 'SPAN') el.scrollIntoView();
+      else document.querySelector('.tabs').scrollIntoView();
+    }}
+  }}
+  window.addEventListener('hashchange', function () {{ show(location.hash); }});
+  show(location.hash);
+}})();
+</script>
 """
     head = f'<title>{TITLE}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{fonts}\n<style>{style}{DOC_CSS}</style>\n'
     (out_dir / 'design_document.html').write_text(head + body, encoding='utf-8')
-    body_print = body.replace('<details class="fold">', '<details class="fold" open>')
+    body_print = body.replace('<details class="fold">', '<details class="fold" open>').replace('<details class="fold rec">', '<details class="fold rec" open>')
     printable = ('<!doctype html>\n<html lang="zh-Hant" data-theme="light">\n<head>\n<meta charset="utf-8">\n'
                  '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
                  f'<meta name="author" content="{AUTHOR}">\n{head}</head>\n<body>\n{body_print}</body>\n</html>\n')

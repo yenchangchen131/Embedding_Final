@@ -1,5 +1,5 @@
 # 2026-11-09: the XIAO arrived with an OV3660, not the OV2640 the design assumed. Measured on the
-# board (vault E02, E03): RGB565 240x176 at 29.6 fps, focal length 131.5 px (about 85 x 68 deg).
+# board (notes/experiments/E02, E03): RGB565 240x176 at 29.6 fps, focal length 131.5 px (about 85 x 68 deg).
 # Compare with the OV2640 assumption (320x240, f 246 px, 25 fps) on the current design: Lele ball,
 # 399 rpm, 45 cm funnel, start after 4 frames, cameras tilted up 40 deg. Then sweep the tilt and
 # split the change into frame rate and lens. Same throws as sim_upgrades.

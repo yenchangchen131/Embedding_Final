@@ -1,5 +1,5 @@
 # 2026-11-09: would a larger frame help? On the OV3660, 320x240 RGB565/YUV422 tops out at 14.8 fps
-# and JPEG needs 52 ms to decode (vault E02). Compare the current 240x176 at 29.6 fps with 320x240
+# and JPEG needs 52 ms to decode (notes/experiments/E02). Compare the current 240x176 at 29.6 fps with 320x240
 # at the measured rate, with JPEG decoding (about 19 fps, +52 ms), and at a hypothetical 29.6 fps.
 # Same design and throws as sim_ov3660; the focal length scales with the width.
 import sys

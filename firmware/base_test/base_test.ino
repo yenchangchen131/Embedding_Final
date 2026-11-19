@@ -6,9 +6,9 @@
 //   FL  IN 4, 5    encoder 8, 9        FR  IN 6, 7    encoder 10, 11
 //   RL  IN 15, 16  encoder 12, 13      RR  IN 17, 18  encoder 14, 21
 //   battery voltage on GPIO 1 through 100k/20k (falls back to 12.4 V if it reads under 6 V)
-// Encoders at 3.3 V, pins' pull-ups off (vault E10).
+// Encoders at 3.3 V, pins' pull-ups off (notes/experiments/E10).
 //
-// Each wheel runs the speed control of wheel_pid (vault E11): 10 ms speed window, feedforward
+// Each wheel runs the speed control of wheel_pid (notes/experiments/E11): 10 ms speed window, feedforward
 // plus PI, duty kept within back-EMF duty +- I_lim*R/V_bat. On top, every 1 ms:
 //   planner    target speed toward the goal, sqrt(2*a*remaining) capped at v_max, its change
 //              limited to a per second; the heading is held at 0 with a P term (no turning)
@@ -48,7 +48,7 @@ static const uint8_t PIN_IN1[NW] = {4, 6, 15, 17}, PIN_IN2[NW] = {5, 7, 16, 18};
 static const uint8_t PIN_A[NW] = {8, 10, 12, 14}, PIN_B[NW] = {9, 11, 13, 21};
 
 static const float R_WHEEL = 0.04f, L_SUM = 0.110f + 0.180f;
-static const float COUNTS_PER_REV = 936.5f;               // vault E10
+static const float COUNTS_PER_REV = 936.5f;               // notes/experiments/E10
 static const float RAD_PER_COUNT = 2 * PI / COUNTS_PER_REV;
 static const float W0_PER_VOLT = 400.0f / 12.4f * 2 * PI / 60;
 static const int PWM_MAX = (1 << PWM_BITS) - 1;
@@ -99,7 +99,7 @@ static void encoderInit(int i) {
   ch1.channel = PCNT_CHANNEL_1;
   ch1.pos_mode = PCNT_COUNT_INC; ch1.neg_mode = PCNT_COUNT_DEC;
   pcnt_unit_config(&ch1);
-  // pcnt_unit_config turns the pull-ups on; the encoder boards have their own (vault E10)
+  // pcnt_unit_config turns the pull-ups on; the encoder boards have their own (notes/experiments/E10)
   gpio_pullup_dis((gpio_num_t)PIN_A[i]);
   gpio_pullup_dis((gpio_num_t)PIN_B[i]);
   pcnt_set_filter_value(u, 100);
