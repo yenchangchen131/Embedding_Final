@@ -20,7 +20,7 @@ from markdown.extensions.toc import slugify_unicode
 ROOT = Path(__file__).resolve().parent.parent
 TITLE = '自動接垃圾桶'
 REPO = 'https://github.com/yenchangchen131/Embedding_Final'
-DATE = '2026-11-19'
+DATE = '2026-11-30'
 AUTHOR = '陳彥璋 (114522125)'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
