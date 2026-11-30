@@ -21,3 +21,6 @@ build/
 
 # Wi-Fi credentials
 secrets.h
+
+# Generated PDF of the design doc (rebuild with tools/build_design_doc.py)
+design_document.pdf
