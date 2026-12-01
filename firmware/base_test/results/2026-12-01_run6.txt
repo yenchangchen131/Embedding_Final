@@ -1,0 +1,22 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2a (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x44c
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a80
+entry 0x403c98d0
+base_test: four-wheel base
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.40 V  a 2.50 m/s2  v_max 1.20 m/s
+  FL motor +1 encoder +1
+  FR motor +1 encoder -1
+  RL motor +1 encoder +1
+  RR motor +1 encoder +1
+commands: c, w <i> <rpm>, x <i>, m <dx> <dy>, v <vx> <vy>, s, a, u, g, f, i, b, o, z, p
+FL at 60 rpm
+rpm FL    0.0 FR    0.0 RL    0.0 RR    0.0  duty  0.00  0.00  0.00  0.00  x -0.0 y 0.0 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR    0.0  duty  0.29  0.00  0.00  0.00  x -0.0 y 0.0 cm  V 12.3
+STOPPED: a wheel stalled
+stopped (coast)
+
