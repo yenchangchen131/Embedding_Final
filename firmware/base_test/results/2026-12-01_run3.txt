@@ -1,0 +1,23 @@
+base_test: four-wheel base
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.40 V  a 2.50 m/s2  v_max 1.20 m/s
+  FL motor +1 encoder +1
+  FR motor +1 encoder +1
+  RL motor +1 encoder +1
+  RR motor +1 encoder +1
+commands: c, w <i> <rpm>, x <i>, m <dx> <dy>, v <vx> <vy>, s, a, u, g, f, i, b, o, z, p
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.40 V  a 2.50 m/s2  v_max 1.20 m/s
+  FL motor +1 encoder +1
+  FR motor +1 encoder +1
+  RL motor +1 encoder +1
+  RR motor +1 encoder +1
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.28 V  a 2.50 m/s2  v_max 1.20 m/s
+  FL motor +1 encoder +1
+  FR motor +1 encoder +1
+  RL motor +1 encoder +1
+  RR motor +1 encoder +1
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.32 V  a 2.50 m/s2  v_max 1.20 m/s
+  FL motor +1 encoder +1
+  FR motor +1 encoder +1
+  RL motor +1 encoder +1
+  RR motor +1 encoder +1
+
