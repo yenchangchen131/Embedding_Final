@@ -1,0 +1,43 @@
+  V_�ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x44c
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a80
+entry 0x403c98d0
+car: G0 in INIT; Wi-Fi "TrashCatcher", open http://192.168.4.1/
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.40 V  a 2.50 m/s2  v_max 1.20 m/s
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+camera A: 0 bytes, 0 BLOBs, 17 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 1 bytes, 0 BLOBs, 24 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+G0: INIT -> IDLE
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 26 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+IDLE  V 12.40 (switch off)  cams A -- B --  x 0.0 y -0.0 cm  throws 0  caught 0 missed 0
+camera A: 0 bytes, 0 BLOBs, 26 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+start
+not started: battery switch is off
+camera A: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+IDLE  V 12.40 (switch off)  cams A -- B --  x 0.0 y -0.0 cm  throws 0  caught 0 missed 0
+camera A: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+idle
+camera A: 0 bytes, 0 BLOBs, 26 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+IDLE  V 12.40 (switch off)  cams A -- B --  x 0.0 y -0.0 cm  throws 0  caught 0 missed 0
+camera A: 0 bytes, 0 BLOBs, 26 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 26 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
