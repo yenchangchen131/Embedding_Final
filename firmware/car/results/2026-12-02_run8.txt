@@ -1,0 +1,7 @@
+IDLE  V 12.37  cams A ok B ok  x 46.9 y -41.6 cm  throws 3  caught 0 missed 0
+checking each wheel (wheels in the air): 25 % duty for 0.6 s
+  FL: 988 counts
+  FR: 924 counts
+  RL: 956 counts
+  RR: 1017 counts
+wheel check done (see serial)
