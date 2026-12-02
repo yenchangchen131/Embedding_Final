@@ -3,9 +3,11 @@
 // the orange ball) or by motion (three-frame difference, any object; see "motion mode").
 // Board: XIAO_ESP32S3, PSRAM: OPI PSRAM. USB serial monitor 115200 for tuning and stats.
 // Design doc 5.1 and 5.4: 240x176 YUV422, XCLK 24 MHz, frame pulse on D0, BLOB packets on
-// UART (D6 TX, D7 RX) at 921600 bps.
+// UART (D3 TX, D7 RX; D6 until 12-02) at 921600 bps.
 //
-// WIFI_VIEW 1 (testing only; the design has no Wi-Fi on the XIAO): joins the network saved with
+// WIFI_VIEW 1 (testing only; the design has no Wi-Fi on the XIAO): Wi-Fi is off at boot unless
+// turned on with 'W' (saved to NVS; off by default since 12-02: the car does not use it, and it
+// draws current from the main board's 5 V). When on, it joins the network saved with
 // 'w', or else WIFI_SSID, retrying every 10 s until it gets in, and prints the address to open.
 // Detected pixels are tinted (see drawOverlay), the white box is where 'p' reads, the white
 // cross is the reported centroid. The stream is JPEG-encoded on core 0, but at home on 11-10 it
@@ -34,6 +36,7 @@
 //   i              Wi-Fi view stream on/off (off keeps the full frame rate)
 //   o              Wi-Fi view overlay on/off
 //   w ssid pass    save the Wi-Fi network and restart; 'w' alone clears it (back to WIFI_SSID)
+//   W              Wi-Fi on/off at boot, saved to NVS, and restart (default off)
 //
 // From the main board over UART: SET_COLOR (U/V range) and SET_CAMERA (exposure, gain).
 
@@ -57,7 +60,7 @@
 #endif
 
 #define PIN_PULSE 1        // D0
-#define PIN_UART_TX 43     // D6
+#define PIN_UART_TX 4      // D3 (was D6 = GPIO 43 until 12-02: nothing came out of XIAO B's D6)
 #define PIN_UART_RX 44     // D7
 #define UART_BAUD 921600
 
@@ -651,6 +654,17 @@ static void checkWifi() {
   since = millis();
 }
 
+static void toggleWifi() {
+  Preferences w;
+  w.begin("wifi");
+  bool on = !w.getBool("on", false);
+  w.putBool("on", on);
+  w.end();
+  Serial.printf("Wi-Fi %s at boot, restarting\n", on ? "on" : "off");
+  delay(100);
+  ESP.restart();
+}
+
 static void saveWifi(const char *args) {
   char ssid[33] = "", pass[65] = "";
   sscanf(args, "%32s %64s", ssid, pass);
@@ -812,6 +826,7 @@ static void readUsb() {
       case 'i': viewOn = !viewOn; Serial.printf("view stream %s\n", viewOn ? "on" : "off"); break;
       case 'o': overlay = !overlay; Serial.printf("overlay %s\n", overlay ? "on" : "off"); break;
       case 'w': saveWifi(line + 1); break;
+      case 'W': toggleWifi(); break;
 #endif
     }
   }
@@ -837,7 +852,12 @@ void setup() {
   }
   printColor("");
 #if WIFI_VIEW
-  startView();
+  Preferences w;
+  w.begin("wifi", true);
+  bool wifiOn = w.getBool("on", false);
+  w.end();
+  if (wifiOn) startView();
+  else Serial.println("Wi-Fi off ('W' turns it on and restarts)");
 #endif
 }
 

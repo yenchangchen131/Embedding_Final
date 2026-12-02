@@ -1,0 +1,1 @@
+camera A: 336 bytes, 21 BLOBs, 30 pulses, 0 CRC errors, 2 frame jumps, cam 30 fps

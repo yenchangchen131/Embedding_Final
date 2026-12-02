@@ -46,7 +46,7 @@ struct Cam {
   volatile uint32_t pulses;
   uint8_t buf[32];
   size_t n;
-  uint32_t blobs, crcErrors, seqJumps;
+  uint32_t blobs, crcErrors, seqJumps, rxBytes, pulsesSeen;
   uint16_t lastFrameSeq;
   uint8_t camFps;
   bool alive;
@@ -149,6 +149,7 @@ static void readCam(int ci) {
   Cam &c = cams[ci];
   while (c.uart.available()) {
     uint8_t b = c.uart.read();
+    c.rxBytes++;
     if ((c.n == 0 && b != 0xA5) || (c.n == 1 && b != 0x5A)) { c.n = 0; continue; }
     c.buf[c.n++] = b;
     if (c.n >= 3 && c.buf[2] > sizeof c.buf - 7) { c.n = 0; continue; }
@@ -208,10 +209,15 @@ void loop() {
       c.alive = c.blobs > 0;
       if (c.alive != wasAlive)
         Serial.printf("camera %s %s\n", c.name, c.alive ? "connected" : "lost");
-      if (c.alive && (c.crcErrors || c.seqJumps))
-        Serial.printf("camera %s: %u BLOBs, %u CRC errors, %u frame jumps, cam %u fps\n", c.name,
-                      c.blobs, c.crcErrors, c.seqJumps, c.camFps);
-      c.blobs = c.crcErrors = c.seqJumps = 0;
+      // also when not alive: bytes arriving with no good BLOB point at the link, not the XIAO
+      // frame pulses come on their own wire, so they show whether the XIAO runs when no data does
+      uint32_t pulses = c.pulses - c.pulsesSeen;
+      c.pulsesSeen = c.pulses;
+      if (c.crcErrors || c.seqJumps || (!c.alive && (c.rxBytes || pulses)))
+        Serial.printf("camera %s: %u bytes, %u BLOBs, %u pulses, %u CRC errors, %u frame jumps, "
+                      "cam %u fps\n", c.name, c.rxBytes, c.blobs, pulses, c.crcErrors, c.seqJumps,
+                      c.camFps);
+      c.blobs = c.crcErrors = c.seqJumps = c.rxBytes = 0;
     }
   }
 }

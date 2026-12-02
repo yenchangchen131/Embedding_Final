@@ -1,0 +1,29 @@
+camera B connected
+== throw 17 started by camera B
+== throw 17 ended (nothing seen): 2 observations, A 0 B 2, no fit
+obs,B,0.00,132.12,132.06
+obs,B,33.77,135.00,131.00
+camera B: 404 bytes, 25 BLOBs, 0 CRC errors, 1 frame jumps, cam 30 fps
+== throw 18 started by camera B
+== throw 18 ended (nothing seen): 6 observations, A 0 B 6, no fit
+obs,B,0.00,139.56,53.50
+obs,B,33.73,142.12,49.88
+obs,B,67.49,140.75,53.94
+obs,B,101.29,131.56,53.06
+obs,B,135.02,136.00,61.25
+obs,B,168.79,157.00,75.50
+== throw 19 started by camera B
+== throw 19 ended (nothing seen): 2 observations, A 0 B 2, no fit
+obs,B,0.00,147.00,140.50
+obs,B,101.30,149.00,145.50
+camera A: 679 bytes, 0 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 315 bytes, 19 BLOBs, 0 CRC errors, 4 frame jumps, cam 30 fps
+== throw 20 started by camera B
+== throw 20 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,113.00,56.50
+camera B: 96 bytes, 6 BLOBs, 0 CRC errors, 2 frame jumps, cam 30 fps
+camera B lost
+camera A: 679 bytes, 0 BLOBs, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A connected
+camera A lost
+camera A connected

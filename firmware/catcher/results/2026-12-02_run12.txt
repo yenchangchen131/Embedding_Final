@@ -1,0 +1,2 @@
+camera B: 303 bytes, 18 BLOBs, 0 CRC errors, 1 frame jumps, cam 30 fps
+camera B: 443 bytes, 27 BLOBs, 0 CRC errors, 1 frame jumps, cam 30 fps

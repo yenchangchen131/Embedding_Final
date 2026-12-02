@@ -1,0 +1,12 @@
+25.7 fps, find 6.38 ms (max 6.72), seen 3/26, last u 143.0 v 104.5 px 2, frames with blobs 16, static cells 8, view 0 fps
+29.6 fps, find 6.35 ms (max 6.43), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 8, static cells 19, view 0 fps
+29.6 fps, find 6.34 ms (max 6.40), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 0, static cells 14, view 0 fps
+29.6 fps, find 6.35 ms (max 6.67), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 0, static cells 15, view 0 fps
+29.6 fps, find 6.34 ms (max 6.40), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 0, static cells 14, view 0 fps
+29.6 fps, find 6.34 ms (max 6.41), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 0, static cells 16, view 0 fps
+29.6 fps, find 6.35 ms (max 6.41), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 12, static cells 17, view 0 fps
+29.6 fps, find 6.35 ms (max 6.44), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 11, static cells 15, view 0 fps
+29.6 fps, find 6.36 ms (max 6.53), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 10, static cells 15, view 0 fps
+29.6 fps, find 6.34 ms (max 6.42), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 10, static cells 13, view 0 fps
+29.6 fps, find 6.34 ms (max 6.43), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 6, static cells 15, view 0 fps
+29.6 fps, find 6.35 ms (max 6.43), seen 0/30, last u 143.0 v 104.5 px 2, frames with blobs 9, static cells 18, view 0 fps

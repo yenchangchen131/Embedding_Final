@@ -1,0 +1,4 @@
+== throw 7 started by camera A
+== throw 7 ended (nothing seen): 2 observations, A 2 B 0, no fit
+obs,A,0.00,65.44,126.25
+obs,A,33.76,57.00,125.00

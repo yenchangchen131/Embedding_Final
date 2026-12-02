@@ -1,0 +1,9 @@
+== throw 5 started by camera A
+== throw 5 ended (nothing seen): 1 observations, A 1 B 0, no fit
+obs,A,0.00,204.00,172.00
+== throw 6 started by camera A
+== throw 6 ended (nothing seen): 2 observations, A 2 B 0, no fit
+obs,A,0.00,140.38,71.88
+obs,A,33.77,165.00,54.50
+camera A lost
+camera A connected

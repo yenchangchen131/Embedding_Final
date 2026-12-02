@@ -10,6 +10,9 @@ two cameras both are fetched together, so hold the board still while saving a st
 Keys: Space save, q quit. The outlines of the boards already saved are drawn in blue, to see which
 parts of the frame still need one. Images go to <out>/<cam>/NNN.png (the same NNN for one set).
 A frame is saved even when no corners are found; calib_intrinsics.py skips those.
+
+Wi-Fi on the XIAOs is off by default since 12-02: send 'W' over each XIAO's USB serial first
+(it restarts and prints its address; the address changes, so read it there), and 'W' again after.
 """
 
 import argparse

@@ -1,0 +1,71 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x44c
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a80
+entry 0x403c98d0
+catcher: camera A UART 35/34 pulse 33, B UART 41/40 pulse 39; nominal camera poses (no stereo calibration yet), tilt 0 deg
+camera A connected
+camera B: 1 bytes, 0 BLOBs, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 1 started by camera A
+== throw 1 ended (nothing seen): 3 observations, A 3 B 0, no fit
+obs,A,0.00,36.19,136.69
+obs,A,33.76,29.44,131.88
+obs,A,168.83,80.31,175.19
+== throw 2 started by camera A
+camera B connected
+== throw 2 ended (nothing seen): 3 observations, A 3 B 0, no fit
+obs,A,0.00,18.69,108.62
+obs,A,33.77,19.00,108.88
+obs,A,67.54,15.00,106.50
+== throw 3 started by camera B
+== throw 3 ended (nothing seen): 5 observations, A 0 B 5, no fit
+obs,B,0.00,69.19,67.94
+obs,B,33.77,83.19,60.06
+obs,B,67.53,93.81,54.62
+obs,B,101.30,98.62,50.25
+obs,B,135.10,111.00,52.00
+== throw 4 started by camera B
+== throw 4 ended (time): 35 observations, A 0 B 35, no fit
+obs,B,0.00,79.50,63.38
+obs,B,33.76,72.88,64.12
+obs,B,67.53,63.94,65.88
+obs,B,101.32,55.69,66.31
+obs,B,135.06,49.69,70.25
+obs,B,168.83,38.06,72.12
+obs,B,202.60,28.19,73.06
+obs,B,236.36,19.94,72.12
+obs,B,270.13,6.12,68.19
+obs,B,303.89,2.19,65.69
+obs,B,337.66,15.25,65.25
+obs,B,371.43,10.31,58.50
+obs,B,472.73,74.38,74.69
+obs,B,506.49,74.38,68.25
+obs,B,574.02,94.00,59.19
+obs,B,607.79,94.38,55.25
+obs,B,641.57,94.44,54.00
+obs,B,675.32,96.00,53.56
+obs,B,709.09,95.50,52.88
+obs,B,742.86,95.75,58.38
+obs,B,844.16,113.00,71.50
+obs,B,877.92,117.69,69.69
+obs,B,911.69,112.62,60.94
+obs,B,979.22,115.31,49.19
+obs,B,1114.30,54.38,24.88
+obs,B,1148.08,53.00,18.00
+obs,B,1181.82,55.88,10.44
+obs,B,1215.58,56.62,2.56
+obs,B,1249.35,75.94,1.94
+obs,B,1283.11,78.31,0.81
+obs,B,1316.88,77.75,1.62
+obs,B,1350.65,74.88,3.06
+obs,B,1384.41,72.31,5.81
+obs,B,1418.18,70.19,7.44
+obs,B,1451.98,64.06,6.62
+== throw 5 started by camera A
+== throw 5 ended (nothing seen): 2 observations, A 2 B 0, no fit
+obs,A,0.00,49.00,130.50
+obs,A,33.77,45.00,132.50

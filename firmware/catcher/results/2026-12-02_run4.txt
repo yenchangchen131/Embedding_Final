@@ -1,0 +1,16 @@
+== throw 4 started by camera B
+camera B connected
+== throw 4 ended (nothing seen): 11 observations, A 0 B 11, no fit
+obs,B,0.00,145.00,156.50
+obs,B,33.76,132.81,152.12
+obs,B,67.53,131.62,145.19
+obs,B,101.30,139.00,142.19
+obs,B,135.06,143.19,143.19
+obs,B,236.36,146.81,144.50
+obs,B,303.89,48.00,134.00
+obs,B,337.66,46.00,131.50
+obs,B,371.42,46.50,135.50
+obs,B,405.22,52.00,136.50
+obs,B,438.96,55.00,142.00
+camera B: 8 BLOBs, 0 CRC errors, 1 frame jumps, cam 30 fps
+camera B lost

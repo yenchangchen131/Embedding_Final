@@ -182,12 +182,12 @@
 
 ### 步驟 4：XIAO 的線
 
-- 每台 5 條：5V、GND、XIAO D6 TX → 主控 RX、D7 RX ← 主控 TX、D0 影格脈衝。主控板上 XIAO A 的 5 孔排母在編號 03 的 C～G 排，B 在 K～O 排（圖 B）。
-- **12-02 發現還沒焊**：兩個 XIAO 排母的 D0、D7、D6 到 DevKitM-1 排母的 6 條線（圖 B 紫色虛線，銅箔面）。11-18 只焊了 5V、GND。腳位 12-02 重排成線不交錯（`notes/decisions.md`）。要焊：A (03,E) D0→(06,G) GPIO 33、(03,F) D7→(06,H) 34、(03,G) D6→(06,I) 35（三條平行往上斜 2 排）；B (03,M) D0→(06,M) 39、(03,N) D7→(06,N) 40、(03,O) D6→(06,O) 41（橫拉）。焊在主控板排母的腳上，DevKitM-1 先拔掉。焊完量：每條兩端要嗶；06 排 F～I、M～O 相鄰不能嗶；6 條對 GND、5V 不能嗶。
+- 每台 5 條：5V、GND、XIAO D3 TX → 主控 RX、D7 RX ← 主控 TX、D0 影格脈衝（TX 12-02 從 D6 改到 D3，排母那端不變，還是第 5 孔）。主控板上 XIAO A 的 5 孔排母在編號 03 的 C～G 排，B 在 K～O 排（圖 B）。
+- **12-02 發現還沒焊**：兩個 XIAO 排母的 D0、D7、D6 到 DevKitM-1 排母的 6 條線（圖 B 紫色虛線，銅箔面）。11-18 只焊了 5V、GND。腳位 12-02 重排成線不交錯（`notes/decisions.md`）。要焊：A (03,E) D0→(06,G) GPIO 33、(03,F) D7→(06,H) 34、(03,G) TX→(06,I) 35（三條平行往上斜 2 排）；B (03,M) D0→(06,M) 39、(03,N) D7→(06,N) 40、(03,O) TX→(06,O) 41（橫拉）。焊在主控板排母的腳上，DevKitM-1 先拔掉。焊完量：每條兩端要嗶；06 排 F～I、M～O 相鄰不能嗶；6 條對 GND、5V 不能嗶。
 - 這 10 條要**留杜邦頭**（插拔用），長度約 35～45 cm（圖 H 第 3、4 條，含底板上面到鏡頭約 10 cm）。手上 20 cm 公母只剩約 8 條，30 cm 那批剝不了線，所以要買一包 40 cm 公母，或兩條 20 cm 接一條（中間焊、套熱縮管，兩端的頭留著）。
 - 攝影機座還沒做時，先用夠長的線讓 XIAO 在桌上測試（步驟 5）。
 
-![XIAO A、B 的 5 孔排母（第 1 孔靠 USB 端：5V、GND、D0、D7、D6）和 KF301 的 5V／GND 螺絲](mechanical/main_xiao_power.jpg)
+![XIAO A、B 的 5 孔排母（第 1 孔靠 USB 端：5V、GND、D0、D7、TX；TX 12-02 起接 XIAO 的 D3）和 KF301 的 5V／GND 螺絲](mechanical/main_xiao_power.jpg)
 
 ![XIAO 那端接哪 5 支腳（零件面朝上、USB-C 在上），A、B 接法相同（`tools/make_xiao_wiring.py`）](mechanical/xiao_wiring.png)
 
