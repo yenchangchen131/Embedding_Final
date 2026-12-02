@@ -63,6 +63,7 @@ button:active{background:#dbe6f5}
 <div class="k">最近一次丟球</div><div class="v" id="thr">-</div>
 <div class="k" style="margin-top:8px">接住</div><div class="v" id="rate">-</div>
 <div class="grid" style="margin-top:8px"><button onclick="cmd('Y')">接到了</button><button onclick="cmd('N')">沒接到</button></div>
+<button style="width:100%;margin-top:8px" onclick="if(confirm('丟球紀錄和接住次數都歸零？'))cmd('X')">重置</button>
 </div>
 <div class="card">
 <div class="k">遙控（待機時，按住移動，放開就停）</div>

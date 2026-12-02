@@ -29,7 +29,7 @@
 //
 // Serial and phone commands (the phone sends the same text):
 //   C start catching   I idle   H home   S stop   R reset after stop   Y / N caught / missed
-//   z make here home   p settings   o odometry   q status line
+//   X clear the throw count, last throw and catch count   z make here home   p settings   o odometry   q status line
 //   in IDLE only: d <i> <duty> fixed duty until s (for measuring), c wheel check, w <i> <rpm>, x <i>, m <dx> <dy> (cm), v <vx> <vy> (m/s, until s),
 //   j <vx> <vy> (m/s, stops 0.5 s after the last one: phone drive), s stop moving
 //   a, u, g, f, i, b, k as in base_test
@@ -265,6 +265,10 @@ static String command(String line) {
       if (lowBat) return "電池電壓太低，充電後重開";
       reqReset = true;
       return "已解除，回到待機";
+    case 'X':
+      resetThrows();
+      caught = missed = markedThrow = 0;
+      return "丟球紀錄和接住次數已歸零";
     case 'Y': case 'N':
       if (!lastThrow.no || markedThrow == lastThrow.no) return "nothing to mark";
       markedThrow = lastThrow.no;
@@ -301,7 +305,7 @@ static String command(String line) {
     case 'p': printSettings(); return "settings printed";
     case 'q': return statusLine();
   }
-  return "commands: C I H S R Y N z p o q | IDLE: c w x m v j d s | a u g f i b k";
+  return "commands: C I H S R Y N X z p o q | IDLE: c w x m v j d s | a u g f i b k";
 }
 
 #include "web.h"

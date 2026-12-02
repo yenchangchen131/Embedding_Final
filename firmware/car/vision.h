@@ -99,6 +99,16 @@ static void publishThrow() {
   portEXIT_CRITICAL(&throwMux);
 }
 
+// Clears the throw count and the last throw (the phone's reset). Called from loop(); the vision
+// task only touches throwNo when a throw starts, so at worst the next throw is numbered 1 late.
+static void resetThrows() {
+  throwNo = 0;
+  ThrowInfo t = {};
+  portENTER_CRITICAL(&throwMux);
+  memcpy((void *)&lastThrow, &t, sizeof t);
+  portEXIT_CRITICAL(&throwMux);
+}
+
 static void endThrow(const char *why) {
   inThrow = false;
   publishThrow();
