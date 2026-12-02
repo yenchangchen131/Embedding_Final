@@ -257,7 +257,10 @@ static String command(String line) {
       reqCatch = true;
       return "開始接球，這裡設為原位";
     }
-    case 'I': reqIdle = true; return "idle";
+    case 'I':
+      if (X[X1_IDLE]) { joyActive = false; stopDrive(); return "已停止移動"; }
+      reqIdle = true;
+      return "回到待機";
     case 'H': reqHome = true; return "home";
     case 'S': reqStop = true; return "stop";
     case 'R':

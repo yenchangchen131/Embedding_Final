@@ -105,13 +105,16 @@ $('rpm').textContent=s.rpm.map(v=>v.toFixed(0)).join('  ');
 }).catch(()=>{if(++fails>2){$('st').textContent='連不上';$('st').style.background='#536170';}});}
 setInterval(poll,300);poll();
 $('sp').oninput=e=>$('spv').textContent=e.target.value;
-let timer=null;
-function drive(d){const s=+$('sp').value,[a,b]=d.split(',').map(Number),k=(a&&b)?Math.SQRT1_2:1;
-const go=()=>cmd('j '+(a*s*k).toFixed(2)+' '+(b*s*k).toFixed(2));go();timer=setInterval(go,150);}
-function halt(){if(timer){clearInterval(timer);timer=null;cmd('s');}}
+// One timer at most: a second pointerdown on the same key once left an orphan timer sending
+// 'j' forever, which kept the car going in IDLE (12-02). The timer also stops itself when no key
+// is held.
+let timer=null,held=false;
+function drive(d){if(timer)clearInterval(timer);held=true;const s=+$('sp').value,[a,b]=d.split(',').map(Number),k=(a&&b)?Math.SQRT1_2:1;
+const go=()=>{if(!held){clearInterval(timer);timer=null;return;}cmd('j '+(a*s*k).toFixed(2)+' '+(b*s*k).toFixed(2));};go();timer=setInterval(go,150);}
+function halt(){held=false;if(timer){clearInterval(timer);timer=null;cmd('s');}}
 document.querySelectorAll('[data-d]').forEach(b=>{
 b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);drive(b.dataset.d);});
-['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,halt));});
+['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(ev=>b.addEventListener(ev,halt));});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){halt();if(shown)views();}});
 </script></body></html>)HTML";
 
