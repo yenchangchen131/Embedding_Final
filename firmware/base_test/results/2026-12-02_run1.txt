@@ -1,0 +1,12 @@
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.29 V  a 2.50 m/s2  v_max 1.20 m/s
+  FL motor +1 encoder -1
+  FR motor +1 encoder -1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+checking each wheel (wheels in the air): 25 % duty for 0.6 s
+  FL: 727 counts
+  FR: 744 counts
+  RL: 863 counts
+  RR: 749 counts
+now 'w <i> 60' each wheel and check that it would roll the car forward; 'x <i>' if not
+stopped (coast)

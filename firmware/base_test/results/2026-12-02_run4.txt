@@ -1,0 +1,18 @@
+RR at 60 rpm
+rpm FL    0.0 FR    0.0 RL    0.0 RR    0.0  duty  0.00  0.00  0.00  0.00  x 27.5 y 49.5 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   64.1  duty  0.00  0.00  0.00  0.20  x 29.0 y 50.3 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   64.1  duty  0.00  0.00  0.00  0.20  x 30.5 y 51.3 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.21  x 31.9 y 52.4 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.20  x 33.3 y 53.5 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.20  x 34.6 y 54.7 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.21  x 35.9 y 55.9 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.21  x 37.1 y 57.2 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.20  x 38.3 y 58.6 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   64.1  duty  0.00  0.00  0.00  0.18  x 39.4 y 60.0 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.20  x 40.4 y 61.4 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.20  x 41.4 y 62.9 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   64.1  duty  0.00  0.00  0.00  0.19  x 42.3 y 64.4 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.20  x 43.2 y 66.0 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.19  x 43.9 y 67.6 cm  V 12.3
+rpm FL    0.0 FR    0.0 RL    0.0 RR   57.7  duty  0.00  0.00  0.00  0.19  x 44.7 y 69.2 cm  V 12.3
+stopped (coast)
