@@ -91,7 +91,7 @@ static bool tStop() {
   if (X[X5_STOP]) return false;
   if (reqStop) { stopReason = "stop pressed"; return true; }
   if (stalled) { stopReason = "a wheel stalled"; return true; }
-  if (lowBat) { stopReason = "battery under " + String(vCut, 1) + " V"; return true; }
+  if (lowBat) { stopReason = "battery under " + String(vCut, 1) + " V (clears at 11.0 V)"; return true; }
   if (X[X2_CATCH] && !camsOk()) { stopReason = "a camera was lost"; return true; }
   if (X[X4_HOME] && millis() - stepSince > HOME_TIMEOUT_MS) { stopReason = "homing timed out"; return true; }
   return false;

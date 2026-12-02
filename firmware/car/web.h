@@ -34,12 +34,13 @@ button:active{background:#dbe6f5}
 .stop{background:#c62828;color:#fff;border-color:#c62828;font-size:22px;font-weight:700}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pad button{font-size:24px;padding:18px 0;user-select:none;-webkit-user-select:none}
-#msg{min-height:1.4em;color:#536170;font-size:14px}
+#msg{min-height:1.4em;color:#17222d;font-size:16px;font-weight:600}
 .ok{color:#2e7d32}.bad{color:#c62828}
 </style></head><body><main>
 <h1>自動接垃圾桶</h1>
 <div id="st" class="state" style="background:#536170">連線中</div>
 <div id="why" class="bad"></div>
+<div id="msg"></div>
 <button class="stop" onclick="cmd('S')">緊急停止</button>
 <div class="grid">
 <button class="go" onclick="cmd('C')">開始接球</button><button onclick="cmd('I')">待機</button>
@@ -81,7 +82,6 @@ button:active{background:#dbe6f5}
 </div>
 <div class="k" style="margin-top:8px">輪速（rpm）FL FR RL RR</div><div id="rpm">-</div>
 </div>
-<div id="msg"></div>
 </main><script>
 const NAMES={INIT:['開機','#9aa9b7'],IDLE:['待機','#2e7d32'],CATCHING:['接球中','#2255a2'],
 JUDGE:['判斷','#5c6bc0'],HOMING:['回原位','#00838f'],STOP:['停止','#c62828']};

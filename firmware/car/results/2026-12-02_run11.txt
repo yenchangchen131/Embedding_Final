@@ -1,0 +1,78 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x44c
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a80
+entry 0x403c98d0
+== throw 1 started by camera A
+== throw 1 ended (nothing seen): 1 observations, A 1 B 0, no fit
+obs,A,0.00,97.00,160.25
+car: G0 in INIT; Wi-Fi "TrashCatcher", open http://192.168.4.1/
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.40 V  a 2.50 m/s2  v_max 1.20 m/s
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+camera A connected
+camera B connected
+G0: INIT -> IDLE
+camera A lost
+camera A: 0 bytes, 0 BLOBs, 2 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 2 bytes, 0 BLOBs, 50 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+IDLE  V 12.40 (switch off)  cams A -- B ok  x 0.0 y 0.0 cm  throws 1  caught 0 missed 0
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.40 V  a 2.50 m/s2  v_max 1.20 m/s
+  cutoff 12.50 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+ok
+camera A connected
+camera B: 448 bytes, 28 BLOBs, 18 pulses, 0 CRC errors, 1 frame jumps, cam 30 fps
+== throw 2 started by camera A
+== throw 2 ended (nothing seen): 7 observations, A 7 B 0, no fit
+obs,A,0.00,112.00,105.00
+obs,A,33.77,113.00,99.50
+obs,A,67.53,113.00,104.25
+obs,A,101.30,112.00,105.00
+obs,A,135.07,113.00,102.00
+obs,A,202.60,112.00,98.50
+obs,A,236.36,121.00,79.50
+IDLE  V 12.40 (switch off)  cams A ok B ok  x 0.0 y 0.0 cm  throws 2  caught 0 missed 0
+== throw 3 started by camera A
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.40 V  a 2.50 m/s2  v_max 1.20 m/s
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+ok
+== throw 3 ended (nothing seen): 13 observations, A 13 B 0, no fit
+obs,A,0.00,207.00,122.50
+obs,A,33.80,211.00,112.50
+obs,A,67.53,215.00,109.00
+obs,A,135.07,221.00,100.50
+obs,A,168.83,221.00,100.00
+obs,A,236.37,209.56,113.38
+obs,A,270.13,203.00,120.50
+obs,A,303.90,197.69,129.50
+obs,A,337.66,191.00,132.00
+obs,A,371.43,181.00,135.00
+obs,A,405.19,174.19,137.62
+obs,A,438.96,168.38,134.19
+obs,A,472.72,159.00,124.00
+不在停止狀態
+camera B: 384 bytes, 24 BLOBs, 4 pulses, 0 CRC errors, 2 frame jumps, cam 30 fps
+IDLE  V 12.40 (switch off)  cams A ok B ok  x 0.0 y 0.0 cm  throws 3  caught 0 missed 0
+camera A lost
+camera A: 1 bytes, 0 BLOBs, 478 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 414 bytes, 25 BLOBs, 0 pulses, 0 CRC errors, 3 frame jumps, cam 30 fps
+camera A connected
+不在停止狀態
+camera B: 459 bytes, 28 BLOBs, 0 pulses, 0 CRC errors, 2 frame jumps, cam 30 fps
+IDLE  V 12.40 (switch off)  cams A ok B ok  x 0.0 y 0.0 cm  throws 3  caught 0 missed 0
+camera B: 262 bytes, 15 BLOBs, 7 pulses, 0 CRC errors, 6 frame jumps, cam 30 fps

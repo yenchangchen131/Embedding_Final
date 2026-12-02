@@ -40,6 +40,12 @@ static volatile float goalX, goalY;            // m, world frame, M_MOVE; set wi
 static portMUX_TYPE goalMux = portMUX_INITIALIZER_UNLOCKED;
 static float vCut = 9.9f;          // V, 3 cells x 3.3 V
 static uint8_t lowCount = 0;       // 100 ms readings in a row under vCut
+static uint8_t okCount = 0;        // 100 ms readings in a row at or over V_RECOVER
+// Low battery clears again after 2 s at 11.0 V or more. Turning the switch off leaves VM decaying
+// slowly through the 120 k divider and the 330 uF capacitors, through 9.9 V for well over 2 s,
+// which latched lowBat for good on 12-02 although the battery was at 12.4 V. A 3S pack that really
+// ran down does not rest back up to 11.0 V (3.67 V a cell).
+static const float V_RECOVER = 11.0f;
 static bool batteryOn = false;     // the switch is on (GPIO 1 reads over 6 V)
 
 // state written by the control task
@@ -302,7 +308,8 @@ static void moveTest(float dxcm, float dycm) {
   logN = -1;
 }
 
-// Every 100 ms from loop(): battery voltage; sets lowBat after 2 s under the cutoff.
+// Every 100 ms from loop(): battery voltage; sets lowBat after 2 s under the cutoff and clears it
+// after 2 s at V_RECOVER or more.
 static void readBattery() {
   float v = analogReadMilliVolts(PIN_VBAT) / 1000.0f * 6;   // 100k over 20k
   batteryOn = v > 6;
@@ -312,6 +319,11 @@ static void readBattery() {
     if (lowCount >= 20) lowBat = true;
   } else {
     lowCount = 0;
+  }
+  if (lowBat && batteryOn && v >= V_RECOVER) {
+    if (++okCount >= 20) { lowBat = false; okCount = 0; Serial.printf("battery back at %.2f V\n", v); }
+  } else {
+    okCount = 0;
   }
 }
 
