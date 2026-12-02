@@ -1,0 +1,24 @@
+base_test: four-wheel base
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.40 V  a 2.50 m/s2  v_max 1.20 m/s
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+commands: c, w <i> <rpm>, x <i>, m <dx> <dy>, v <vx> <vy>, s, a, u, g, f, i, b, k, o, z, p
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.29 V  a 2.50 m/s2  v_max 1.20 m/s
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+FL at 60 rpm
+rpm FL    0.0 FR    0.0 RL    0.0 RR    0.0  duty  0.00  0.00  0.00  0.00  x 0.0 y 0.0 cm  V 12.3
+rpm FL   64.1 FR    0.0 RL    0.0 RR    0.0  duty  0.21  0.00  0.00  0.00  x 1.2 y -1.2 cm  V 12.3
+rpm FL   57.7 FR    0.0 RL    0.0 RR    0.0  duty  0.22  0.00  0.00  0.00  x 2.3 y -2.5 cm  V 12.3
+rpm FL   57.7 FR    0.0 RL    0.0 RR    0.0  duty  0.22  0.00  0.00  0.00  x 3.5 y -3.9 cm  V 12.3
+rpm FL   57.7 FR    0.0 RL    0.0 RR    0.0  duty  0.21  0.00  0.00  0.00  x 4.5 y -5.4 cm  V 12.3
+rpm FL   57.7 FR    0.0 RL    0.0 RR    0.0  duty  0.21  0.00  0.00  0.00  x 5.5 y -6.8 cm  V 12.3
+rpm FL   57.7 FR    0.0 RL    0.0 RR    0.0  duty  0.21  0.00  0.00  0.00  x 6.4 y -8.4 cm  V 12.3
+rpm FL   64.1 FR    0.0 RL    0.0 RR    0.0  duty  0.19  0.00  0.00  0.00  x 7.3 y -9.9 cm  V 12.3
+stopped (coast)
