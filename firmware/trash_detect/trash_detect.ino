@@ -626,6 +626,18 @@ static void startView() {
   }
   WiFi.mode(WIFI_STA);
   WiFi.setSleep(false);  // power save delays packets by up to ~100 ms
+  // Fixed addresses on the lab network (KsLab-2.4G, 192.168.10.0/24, gateway .1), chosen by the
+  // board's MAC so the same build runs on both: A .55, B .56 (the ones DHCP gave them on 12-02).
+  // They are inside the router's DHCP range, so another device could get the same address; on
+  // any other network the board falls back to DHCP.
+  if (wifiSsid == "KsLab-2.4G") {
+    String mac = WiFi.macAddress();
+    int last = mac == "E0:72:A1:FC:03:74" ? 55 : mac == "E0:72:A1:FC:01:EC" ? 56 : 0;
+    if (last) {
+      IPAddress gw(192, 168, 10, 1);
+      WiFi.config(IPAddress(192, 168, 10, last), gw, IPAddress(255, 255, 255, 0), gw);
+    }
+  }
   WiFi.begin(wifiSsid.c_str(), wifiPass.c_str());
   Serial.printf("Wi-Fi view: joining %s\n", wifiSsid.c_str());
   startServer(80, "/", indexHandler, "/snap", snapHandler);
