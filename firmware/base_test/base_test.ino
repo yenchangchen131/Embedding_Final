@@ -16,6 +16,9 @@
 //              L = 0.110 + 0.180 m (axle to centre, wheel to centre, from plate_layout)
 //   odometry   from the counts of each wheel, so no count is lost to the speed window
 //   stall      a wheel at >= 80 % of its duty limit and under 10 rpm for 300 ms stops all
+//   low battery  V_bat under 9.9 V (3.3 V a cell) for 2 s in a row stops all and refuses c, w, m, v
+//              until reset; there is no protection board (notes/decisions.md 11/30). A reading under
+//              6 V means the switch is off and is ignored. 'k <V>' moves the cutoff for a test only.
 //
 // First time on the car (wheels in the air):
 //   c          checks each wheel: drives it forward briefly and flips its encoder sign if the
@@ -64,7 +67,9 @@ static volatile float wheelRef[NW];            // rad/s, for WHEEL mode
 static volatile float rawDuty[NW];             // for RAW mode (wheel check)
 static volatile float cmdVx, cmdVy;            // m/s, for VEL mode
 static volatile float goalX, goalY;            // m, for MOVE mode
-static volatile bool moveDone = false, stalled = false;
+static volatile bool moveDone = false, stalled = false, lowBat = false;
+static float vCut = 9.9f;          // V, 3 cells x 3.3 V
+static uint8_t lowCount = 0;       // 100 ms readings in a row under vCut
 
 // state written by the control task
 static volatile float wNow[NW], dutyNow[NW];
@@ -159,7 +164,7 @@ static void controlLoop(void *) {
     odoY += dxc * sinf(th) + dyc * cosf(th);
     odoTh += dth;
 
-    if (mode == IDLE || stalled) {
+    if (mode == IDLE || stalled || lowBat) {
       for (int i = 0; i < NW; i++) { integ[i] = 0; dutyNow[i] = 0; stallMs[i] = 0; }
       vx = vy = 0;
       coastAll();
@@ -233,6 +238,7 @@ static void saveSigns() {
 static void printSettings() {
   Serial.printf("kp %.4f ki %.3f kv %.4f ks %.3f  I_lim %.2f A  R %.1f ohm  V_bat %.2f V  a %.2f m/s2  v_max %.2f m/s\n",
                 kp, ki, kv, ks, iLim, rLoop, vBat, accel, vMax);
+  Serial.printf("  cutoff %.2f V%s\n", vCut, lowBat ? "  LOW BATTERY: stopped until reset" : "");
   for (int i = 0; i < NW; i++) Serial.printf("  %s motor %+d encoder %+d\n", NAMES[i], motDir[i], encSign[i]);
 }
 
@@ -295,6 +301,10 @@ static void command(String line) {
   int sp = rest.indexOf(' ');
   if (sp > 0) b = rest.substring(sp + 1).toFloat();
   int i = constrain((int)a, 0, NW - 1);
+  if (lowBat && strchr("cwmv", c)) {
+    Serial.printf("refused: low battery (cutoff %.2f V); charge it, then reset\n", vCut);
+    return;
+  }
   switch (c) {
     case 'c': checkWheels(); break;
     case 'w':
@@ -315,7 +325,8 @@ static void command(String line) {
     case 'o': Serial.printf("x %.1f cm  y %.1f cm  heading %.1f deg\n", odoX * 100, odoY * 100, odoTh * 180 / PI); break;
     case 'z': odoX = odoY = odoTh = 0; Serial.println("odometry zeroed"); break;
     case 'p': printSettings(); break;
-    default: Serial.println("commands: c, w <i> <rpm>, x <i>, m <dx> <dy>, v <vx> <vy>, s, a, u, g, f, i, b, o, z, p");
+    case 'k': if (a > 6 && a < 13) vCut = a; lowCount = 0; printSettings(); break;
+    default: Serial.println("commands: c, w <i> <rpm>, x <i>, m <dx> <dy>, v <vx> <vy>, s, a, u, g, f, i, b, k, o, z, p");
   }
 }
 
@@ -344,7 +355,7 @@ void setup() {
   delay(500);
   Serial.println("base_test: four-wheel base");
   printSettings();
-  Serial.println("commands: c, w <i> <rpm>, x <i>, m <dx> <dy>, v <vx> <vy>, s, a, u, g, f, i, b, o, z, p");
+  Serial.println("commands: c, w <i> <rpm>, x <i>, m <dx> <dy>, v <vx> <vy>, s, a, u, g, f, i, b, k, o, z, p");
 }
 
 void loop() {
@@ -354,6 +365,16 @@ void loop() {
     lastAdc = millis();
     float v = analogReadMilliVolts(PIN_VBAT) / 1000.0f * 6;   // 100k over 20k
     vBat = v > 6 ? v : 12.4f;
+    if (v > 6 && v < vCut) {
+      if (lowCount < 255) lowCount++;
+      if (lowCount >= 20 && !lowBat) {
+        lowBat = true;
+        mode = IDLE;
+        Serial.printf("STOPPED: battery %.2f V, under %.2f V for 2 s; charge it, then reset\n", v, vCut);
+      }
+    } else {
+      lowCount = 0;
+    }
   }
   if (stalled && mode != IDLE) { mode = IDLE; Serial.println("STOPPED: a wheel stalled"); }
   if ((mode == WHEEL || mode == VEL) && millis() - lastPrint >= 200) {
