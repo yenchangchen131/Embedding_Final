@@ -21,7 +21,10 @@
 //                         -> X4
 //   X4 HOMING    cyan     back to (0, 0), odometry zeroed there -> X2 (or X1 if it came from X1)
 //   X5 STOP      red      motors off; from any step on 'S', a stalled wheel, low battery, or a
-//                         camera lost while catching. Long press or 'R' -> X0 (not on low battery)
+//                         camera lost while catching. Start (short press, 'C') -> X2 straight away
+//                         if it can start (here becomes home); long press or 'R' -> X1.
+//                         Neither on low battery: charge, then power up again.
+// A start that cannot go ahead answers why (battery switch off, battery low, a camera missing).
 // Battery under 10.5 V: the LED blinks yellow in X1 (design doc 5.2).
 //
 // Serial and phone commands (the phone sends the same text):
@@ -66,6 +69,16 @@ static int step() {
 
 static bool camsOk() { return cams[0].alive && cams[1].alive; }
 
+// Why catching cannot start now; empty if it can.
+static String startBlock() {
+  if (lowBat) return "電池電壓太低，充電後重開";
+  if (!batteryOn) return "電池開關沒開";
+  if (!cams[0].alive && !cams[1].alive) return "鏡頭 A、B 都沒連上";
+  if (!cams[0].alive) return "鏡頭 A 沒連上";
+  if (!cams[1].alive) return "鏡頭 B 沒連上";
+  return "";
+}
+
 static void go(int from, int to) {
   X[from] = false;
   X[to] = true;
@@ -84,7 +97,7 @@ static bool tStop() {
   return false;
 }
 static bool t01() { return X[X0_INIT] && millis() - stepSince >= 1000; }
-static bool t12() { return X[X1_IDLE] && (btnShort || reqCatch) && camsOk() && batteryOn; }
+static bool t12() { return X[X1_IDLE] && (btnShort || reqCatch) && startBlock() == ""; }
 static bool t14() { return X[X1_IDLE] && (btnLong || reqHome); }
 static bool t21() { return X[X2_CATCH] && (btnShort || reqIdle); }
 static bool t23() { return X[X2_CATCH] && throwEnded && lastThrow.fitted; }
@@ -95,7 +108,21 @@ static bool atHome() {
 }
 static bool t42() { return X[X4_HOME] && atHome() && homeToCatch; }
 static bool t41() { return X[X4_HOME] && ((atHome() && !homeToCatch) || reqIdle); }
-static bool t50() { return X[X5_STOP] && (btnLong || reqReset) && !lowBat; }
+static bool t52() { return X[X5_STOP] && (btnShort || reqCatch) && startBlock() == ""; }
+static bool t51() { return X[X5_STOP] && (btnLong || reqReset) && !lowBat; }
+
+// Entering CATCHING from IDLE or STOP: here becomes home.
+static void enterCatch(int from) {
+  joyActive = false;
+  stopDrive();
+  stalled = false;
+  stopReason = "";
+  zeroOdometry();
+  throwEnded = false;
+  goalFresh = false;
+  armed = true;
+  go(from, X2_CATCH);
+}
 
 // ---- G0 transitions ----
 static void grafcet0() {
@@ -108,13 +135,7 @@ static void grafcet0() {
   } else if (t01()) {
     go(X0_INIT, X1_IDLE);
   } else if (t12()) {
-    joyActive = false;
-    stopDrive();
-    zeroOdometry();            // here is home
-    throwEnded = false;
-    goalFresh = false;
-    armed = true;
-    go(X1_IDLE, X2_CATCH);
+    enterCatch(X1_IDLE);
   } else if (t14()) {
     joyActive = false;
     homeToCatch = false;
@@ -146,13 +167,15 @@ static void grafcet0() {
     stopDrive();
     if (atHome()) zeroOdometry();
     go(X4_HOME, X1_IDLE);
-  } else if (t50()) {
+  } else if (t52()) {
+    enterCatch(X5_STOP);
+  } else if (t51()) {
     stalled = false;
     stopReason = "";
-    go(X5_STOP, X0_INIT);
+    go(X5_STOP, X1_IDLE);
   }
-  if (X[X1_IDLE] && (btnShort || reqCatch) && !t12() && !X[X2_CATCH])
-    Serial.println(!batteryOn ? "not started: battery switch is off" : "not started: both cameras must be connected");
+  if ((X[X1_IDLE] || X[X5_STOP]) && (btnShort || reqCatch))
+    Serial.printf("not started: %s\n", startBlock().c_str());
   if (X[X2_CATCH] && throwEnded && !lastThrow.fitted) throwEnded = false;   // a throw with no fit: stay armed
   reqCatch = reqIdle = reqHome = reqStop = reqReset = btnShort = btnLong = false;
 }
@@ -226,11 +249,22 @@ static String command(String line) {
     if (lowBat) return "low battery";
   }
   switch (c) {
-    case 'C': reqCatch = true; return "start";
+    case 'C': {
+      if (X[X2_CATCH] || X[X3_JUDGE] || X[X4_HOME]) return "已經在接球";
+      if (X[X0_INIT]) return "開機中，稍等一秒";
+      String why = startBlock();
+      if (why.length()) return "不能開始：" + why;
+      reqCatch = true;
+      return "開始接球，這裡設為原位";
+    }
     case 'I': reqIdle = true; return "idle";
     case 'H': reqHome = true; return "home";
     case 'S': reqStop = true; return "stop";
-    case 'R': reqReset = true; return "reset";
+    case 'R':
+      if (!X[X5_STOP]) return "不在停止狀態";
+      if (lowBat) return "電池電壓太低，充電後重開";
+      reqReset = true;
+      return "已解除，回到待機";
     case 'Y': case 'N':
       if (!lastThrow.no || markedThrow == lastThrow.no) return "nothing to mark";
       markedThrow = lastThrow.no;
