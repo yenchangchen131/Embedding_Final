@@ -2,8 +2,8 @@
 // lands (design doc 5.2, 5.5). No motors yet: the car is taken as standing at the origin.
 // Board: ESP32S3 Dev Module. Serial monitor 115200.
 //
-// Wiring as latency_test (design doc 4.5): camera A UART RX 33 / TX 34, pulse 37; camera B UART
-// RX 35 / TX 36, pulse 38; GND shared. XIAOs run trash_detect with its defaults ('v' and 'b' on,
+// Wiring as latency_test (design doc 4.5, changed 12-02 so the wires do not cross): camera A UART
+// RX 35 / TX 34, pulse 33; camera B UART RX 41 / TX 40, pulse 39; GND shared. XIAOs run trash_detect with its defaults ('v' and 'b' on,
 // so only moving objects are reported) and the Wi-Fi view off ('i').
 //
 // A throw starts at the first "seen" BLOB after 0.3 s with nothing seen, and ends when neither
@@ -19,12 +19,12 @@
 #include "cameras.h"
 #include "stereo_fit.h"
 
-#define PIN_RX_A 33
+#define PIN_RX_A 35
 #define PIN_TX_A 34
-#define PIN_RX_B 35
-#define PIN_TX_B 36
-#define PIN_PULSE_A 37
-#define PIN_PULSE_B 38
+#define PIN_RX_B 41
+#define PIN_TX_B 40
+#define PIN_PULSE_A 33
+#define PIN_PULSE_B 39
 #define UART_BAUD 921600
 
 #define QUIET_START_MS 300  // nothing seen this long before a throw can start
@@ -181,7 +181,7 @@ void setup() {
   attachInterrupt(PIN_PULSE_A, pulseA, RISING);
   attachInterrupt(PIN_PULSE_B, pulseB, RISING);
   delay(500);
-  Serial.printf("catcher: camera A UART 33/34 pulse 37, B UART 35/36 pulse 38; "
+  Serial.printf("catcher: camera A UART 35/34 pulse 33, B UART 41/40 pulse 39; "
                 "nominal camera poses (no stereo calibration yet), tilt %.0f deg\n",
 #ifdef BENCH_TILT_DEG
                 BENCH_TILT_DEG);

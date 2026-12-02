@@ -31,8 +31,8 @@ J1_COL, J3_COL = 15, 6          # 11-18: measured 16 and 07, then moved one hole
 TO_L = {"4", "5", "15", "16", "8", "9", "12", "13"}
 TO_R = {"6", "7", "17", "18", "10", "11", "14"}       # plus 21 on J3
 # 5-hole headers in column 03, same pin order bottom to top; (pin, J3 GPIO it goes to)
-XIAO = {"A": (3, "C", [("5V", None), ("GND", None), ("D0", "37"), ("D7 RX", "34"), ("D6 TX", "33")]),
-        "B": (3, "K", [("5V", None), ("GND", None), ("D0", "38"), ("D7 RX", "36"), ("D6 TX", "35")])}
+XIAO = {"A": (3, "C", [("5V", None), ("GND", None), ("D0", "33"), ("D7 RX", "34"), ("D6 TX", "35")]),
+        "B": (3, "K", [("5V", None), ("GND", None), ("D0", "39"), ("D7 RX", "40"), ("D6 TX", "41")])}
 BUS = "W"                       # GND bus row; row X and the corner holes are kept for the standoffs
 BUS_COLS = (3, 17)
 C_L, C_R, C_X, C_PWR, C_GND = "#c0392b", "#2471a3", "#7d3c98", "#e67e22", "#333333"
@@ -94,7 +94,7 @@ def board(ax):
         ax.text(x + 0.45, y, name, ha="left", va="center", fontsize=6.5, color=c, zorder=6)
     for i, name in enumerate(J3):
         x, y = xy(J3_COL, ROWS[i])
-        c = C_R if name == "21" else C_X if name in {"33", "34", "35", "36", "37", "38"} else C_GND
+        c = C_R if name == "21" else C_X if name in {"33", "34", "35", "39", "40", "41"} else C_GND
         ax.plot(x, y, "s", ms=5.5, mfc="k", mec="k", zorder=5)
         ax.text(x - 0.45, y, name, ha="right", va="center", fontsize=6.5, color=c, zorder=6)
 

@@ -33,12 +33,12 @@
 // XIAO's 150 px limit, so the lit LED was dropped (run 1); at 10 it was 4-8 px, and mostly found
 // one frame late (run 2).
 #define RGB_RED 20
-#define PIN_RX_A 33
+#define PIN_RX_A 35
 #define PIN_TX_A 34
-#define PIN_RX_B 35
-#define PIN_TX_B 36
-#define PIN_PULSE_A 37
-#define PIN_PULSE_B 38
+#define PIN_RX_B 41
+#define PIN_TX_B 40
+#define PIN_PULSE_A 33
+#define PIN_PULSE_B 39
 #define UART_BAUD 921600
 
 #define TRIALS 50
@@ -196,7 +196,7 @@ void setup() {
   attachInterrupt(PIN_PULSE_B, pulseB, RISING);
   tOff = esp_timer_get_time();
   delay(500);
-  Serial.printf("latency_test: LED on GPIO %d, camera A UART 33/34 pulse 37, B UART 35/36 pulse 38; "
+  Serial.printf("latency_test: LED on GPIO %d, camera A UART 35/34 pulse 33, B UART 41/40 pulse 39; "
                 "'h' holds the LED on, 'r n' sets its brightness (now %u)\n",
                 LED_EXTERNAL ? PIN_LED_EXT : PIN_LED_RGB, ledRed);
 }

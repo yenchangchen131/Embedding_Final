@@ -25,8 +25,8 @@ RIGHT = ["5V", "GND", "3V3", "D10", "D9", "D8", "D7"]
 # socket hole (1 = USB end of the main board) -> XIAO pin, wire colour, meaning
 WIRES = [("5V", "#d62728", "電源"), ("GND", "#222222", "地"), ("D0", "#2ca02c", "影格脈衝"),
          ("D7", "#1f77b4", "RX（收主控）"), ("D6", "#ff7f0e", "TX（送主控）")]
-BOARDS = [("A", "左攝影機", "C", ["", "", "37", "34", "33"]),
-          ("B", "右攝影機", "K", ["", "", "38", "36", "35"])]
+BOARDS = [("A", "左攝影機", "C", ["", "", "33", "34", "35"]),
+          ("B", "右攝影機", "K", ["", "", "39", "40", "41"])]
 ROWS = "ABCDEFGHIJKLMNOPQRSTUVWX"
 
 fig, ax = plt.subplots(figsize=(13, 8.4))
