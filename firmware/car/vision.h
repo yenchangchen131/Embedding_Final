@@ -19,7 +19,12 @@
 #define QUIET_END_MS 200    // nothing seen this long ends the throw
 #define MAX_THROW_MS 1500
 #define MIN_OBS 4           // and both cameras (design doc 5.2)
+#define MIN_PER_CAM 2       // each camera needs this many before a fit (12-02: one stray point
+                            // from one camera gave landings 22 m away)
 #define REACH_M 0.60f       // goals are kept within this distance of home
+#define IGNORE_M 1.00f      // fits landing farther than this are not used as goals: with the
+                            // wrong camera model they were all behind the car and got pulled in
+                            // to REACH_M, so the car always backed off 60 cm (12-02)
 // Bench test before the bar exists: cameras flat, tilt 0 instead of the design's 40. Remove once
 // the cameras are on their mounts.
 #define BENCH_TILT_DEG 0.0f
@@ -39,6 +44,8 @@ struct Cam {
   uint16_t lastFrameSeq;
   uint8_t camFps;
   bool alive;
+  volatile float lastU, lastV;     // last ball seen, for the 'L' check
+  volatile int64_t lastSeenUs;
   fit::Camera model;
   // last second, for the status page
   volatile uint16_t blobsPerS, pulsesPerS, errorsPerS;
@@ -71,6 +78,7 @@ struct ThrowInfo {
   bool fitted;
   float xLand, yLand, tLand;  // m, s (from the first capture)
   bool clamped;               // the goal was pulled in to REACH_M
+  bool ignored;               // landing beyond IGNORE_M, not used as a goal
 };
 static volatile ThrowInfo lastThrow = {};
 static portMUX_TYPE throwMux = portMUX_INITIALIZER_UNLOCKED;
@@ -82,7 +90,8 @@ static int64_t throwStart = 0, lastSeen = 0;  // us
 static uint32_t throwNo = 0;
 static float rawU[fit::ParabolaFit::MAX_OBS], rawV[fit::ParabolaFit::MAX_OBS];
 static fit::Result lastFit;
-static bool lastClamped = false;
+static bool lastClamped = false, lastIgnored = false;
+static int perCam[2];
 
 static void publishThrow() {
   ThrowInfo t = {};
@@ -94,6 +103,7 @@ static void publishThrow() {
   t.yLand = lastFit.yLand;
   t.tLand = lastFit.tLand - lastFit.t0;
   t.clamped = lastClamped;
+  t.ignored = lastIgnored;
   portENTER_CRITICAL(&throwMux);
   memcpy((void *)&lastThrow, &t, sizeof t);
   portEXIT_CRITICAL(&throwMux);
@@ -144,7 +154,8 @@ static void onSeen(int ci, int64_t captureUs, float u, float v) {
     throwNo++;
     pf.clear();
     lastFit = {};
-    lastClamped = false;
+    lastClamped = lastIgnored = false;
+    perCam[0] = perCam[1] = 0;
     Serial.printf("== throw %u started by camera %s\n", throwNo, c.name);
   }
   lastSeen = captureUs;
@@ -156,23 +167,26 @@ static void onSeen(int ci, int64_t captureUs, float u, float v) {
   if (!pf.add(o)) return;
   rawU[i] = u;
   rawV[i] = v;
-  if (pf.size() < MIN_OBS || pf.cameras() != 3) return;
+  perCam[ci]++;
+  if (pf.size() < MIN_OBS || perCam[0] < MIN_PER_CAM || perCam[1] < MIN_PER_CAM) return;
   uint32_t t0 = micros();
   fit::Result r = pf.solve();
   uint32_t us = micros() - t0;
   if (!r.ok) return;
   lastFit = r;
   float gx = r.xLand, gy = r.yLand, d = sqrtf(gx * gx + gy * gy);
-  lastClamped = d > REACH_M;
+  lastIgnored = d > IGNORE_M;
+  lastClamped = !lastIgnored && d > REACH_M;
   if (lastClamped) { gx *= REACH_M / d; gy *= REACH_M / d; }
-  if (armed) {
+  if (armed && !lastIgnored) {
     setGoal(gx, gy);
     goalFresh = true;
   }
   publishThrow();
   Serial.printf("t %4.0f ms  n %2d  land x %6.1f y %6.1f cm at %4.0f ms  rms %4.1f mm  (%u us)%s%s\n",
                 t * 1000, pf.size(), r.xLand * 100, r.yLand * 100, r.tLand * 1000, r.rmsMm, us,
-                lastClamped ? "  (goal kept within reach)" : "", armed ? "" : "  (not armed)");
+                lastIgnored ? "  (too far, ignored)" : lastClamped ? "  (goal kept within reach)" : "",
+                armed ? "" : "  (not armed)");
 }
 
 static void onBlob(int ci, const uint8_t *p) {
@@ -184,6 +198,9 @@ static void onBlob(int ci, const uint8_t *p) {
   c.lastFrameSeq = seq;
   c.blobs++;
   if (!seen) return;
+  c.lastU = u16 / 16.0f;
+  c.lastV = v16 / 16.0f;
+  c.lastSeenUs = esp_timer_get_time();
   // The XIAO pulses, finds the blob and sends within about 7-9 ms (E06), well inside a frame,
   // so the last pulse before this packet is the frame it describes.
   noInterrupts();
@@ -243,6 +260,34 @@ static void visionTask(void *) {
     }
     vTaskDelay(1);
   }
+}
+
+// The 'L' check (12-02): hold the ball still where both cameras see it and compare the printed
+// point with a tape measure. Car frame as in the fit: x toward the thrower from the rim center,
+// y to the car's left, z up from the rim. Tells a wrong tilt, height, left/right swap or flipped
+// image apart before any throw: a swap or flip puts the point behind the car or below the floor.
+static String lookCheck() {
+  int64_t now = esp_timer_get_time();
+  String r;
+  for (Cam &c : cams) {
+    bool fresh = c.lastSeenUs && now - c.lastSeenUs < 300000;
+    r += String(c.name) + (fresh ? " u " + String(c.lastU, 0) + " v " + String(c.lastV, 0) : " 沒看到") + "  ";
+  }
+  if (!(cams[0].lastSeenUs && cams[1].lastSeenUs && now - cams[0].lastSeenUs < 300000 &&
+        now - cams[1].lastSeenUs < 300000))
+    return r + "（兩台都要看到球）";
+  fit::Vec3 c1 = cams[0].model.c, d1 = fit::ray(cams[0].model, cams[0].lastU, cams[0].lastV);
+  fit::Vec3 c2 = cams[1].model.c, d2 = fit::ray(cams[1].model, cams[1].lastU, cams[1].lastV);
+  // closest points of the two rays
+  fit::Vec3 w = c1 - c2;
+  float a = fit::dot(d1, d1), b = fit::dot(d1, d2), cc = fit::dot(d2, d2);
+  float d = fit::dot(d1, w), e = fit::dot(d2, w), den = a * cc - b * b;
+  if (fabsf(den) < 1e-6f) return r + "（兩條射線平行）";
+  float s = (b * e - cc * d) / den, t = (a * e - b * d) / den;
+  fit::Vec3 p1 = c1 + d1 * s, p2 = c2 + d2 * t, m = (p1 + p2) * 0.5f, g = p1 - p2;
+  return r + "→ 球在 x " + String(m.x * 100, 0) + " y " + String(m.y * 100, 0) + " z " +
+         String(m.z * 100, 0) + " cm（兩條射線差 " + String(sqrtf(fit::dot(g, g)) * 100, 0) +
+         " cm" + (s < 0 || t < 0 ? "，在鏡頭後面" : "") + "）";
 }
 
 static void visionSetup() {

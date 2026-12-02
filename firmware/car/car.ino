@@ -307,6 +307,7 @@ static String command(String line) {
     case 'o': return "x " + String(odoX * 100, 1) + " y " + String(odoY * 100, 1) + " cm  heading " + String(odoTh * 180 / PI, 1) + " deg";
     case 'p': printSettings(); return "settings printed";
     case 'q': return statusLine();
+    case 'L': return lookCheck();
   }
   return "commands: C I H S R Y N X z p o q | IDLE: c w x m v j d s | a u g f i b k";
 }

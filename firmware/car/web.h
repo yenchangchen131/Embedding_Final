@@ -80,6 +80,7 @@ button:active{background:#dbe6f5}
 <div class="grid" style="margin-top:8px">
 <button onclick="cmd('c')">檢查輪子</button><button onclick="cmd('z')">這裡設為原位</button>
 <button onclick="cmd('m 30 0')">前進 30 cm</button><button onclick="cmd('m 0 30')">左移 30 cm</button>
+<button style="grid-column:1/3" onclick="cmd('L')">球的位置（兩台都看到時拿著不動）</button>
 </div>
 <div class="k" style="margin-top:8px">輪速（rpm）FL FR RL RR</div><div id="rpm">-</div>
 </div>
@@ -99,7 +100,7 @@ $('bat').innerHTML=s.on?s.v.toFixed(2)+' V'+(s.low?' <span class=bad>低</span>'
 const c=x=>x.ok?'<span class=ok>'+x.fps+'</span>':'<span class=bad>無</span>';
 $('cam').innerHTML=c(s.a)+'／'+c(s.b);
 $('pos').textContent=s.x.toFixed(1)+', '+s.y.toFixed(1);$('hd').textContent=s.th.toFixed(1)+'°';
-$('thr').textContent=s.t.no?('#'+s.t.no+'：'+s.t.n+' 筆（A '+s.t.na+' B '+s.t.nb+'）'+(s.t.fit?'，落點 '+s.t.x.toFixed(0)+', '+s.t.y.toFixed(0)+' cm'+(s.t.cl?'（超出範圍）':''):'，沒算出落點')):'還沒有';
+$('thr').textContent=s.t.no?('#'+s.t.no+'：'+s.t.n+' 筆（A '+s.t.na+' B '+s.t.nb+'）'+(s.t.fit?'，落點 '+s.t.x.toFixed(0)+', '+s.t.y.toFixed(0)+' cm'+(s.t.ig?'（太遠，不用）':s.t.cl?'（超出範圍）':''):'，沒算出落點')):'還沒有';
 const tot=s.cg+s.ms;$('rate').textContent=s.cg+' / '+tot+(tot?'（'+Math.round(100*s.cg/tot)+'%）':'');
 $('rpm').textContent=s.rpm.map(v=>v.toFixed(0)).join('  ');
 }).catch(()=>{if(++fails>2){$('st').textContent='連不上';$('st').style.background='#536170';}});}
@@ -128,14 +129,14 @@ static void sendStatus() {
            "{\"step\":\"%s\",\"why\":\"%s\",\"v\":%.2f,\"on\":%s,\"low\":%s,"
            "\"a\":{\"ok\":%s,\"fps\":%u},\"b\":{\"ok\":%s,\"fps\":%u},"
            "\"x\":%.1f,\"y\":%.1f,\"th\":%.1f,"
-           "\"t\":{\"no\":%u,\"n\":%d,\"na\":%d,\"nb\":%d,\"fit\":%s,\"x\":%.1f,\"y\":%.1f,\"cl\":%s},"
+           "\"t\":{\"no\":%u,\"n\":%d,\"na\":%d,\"nb\":%d,\"fit\":%s,\"x\":%.1f,\"y\":%.1f,\"cl\":%s,\"ig\":%s},"
            "\"cg\":%u,\"ms\":%u,\"rpm\":[%.1f,%.1f,%.1f,%.1f]}",
            STEP_NAME[step()], stopReason.c_str(), vBat, batteryOn ? "true" : "false",
            batteryOn && vBat < WARN_V ? "true" : "false",
            cams[0].alive ? "true" : "false", cams[0].blobsPerS, cams[1].alive ? "true" : "false",
            cams[1].blobsPerS, odoX * 100, odoY * 100, odoTh * 180 / PI,
            t.no, t.nObs, t.perCam[0], t.perCam[1], t.fitted ? "true" : "false", t.xLand * 100,
-           t.yLand * 100, t.clamped ? "true" : "false", caught, missed,
+           t.yLand * 100, t.clamped ? "true" : "false", t.ignored ? "true" : "false", caught, missed,
            rpm(wNow[FL]), rpm(wNow[FR]), rpm(wNow[RL]), rpm(wNow[RR]));
   server.send(200, "application/json", b);
 }
