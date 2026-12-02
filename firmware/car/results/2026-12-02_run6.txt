@@ -1,0 +1,7 @@
+checking each wheel (wheels in the air): 25 % duty for 0.6 s
+camera A: 475 bytes, 29 BLOBs, 29 pulses, 0 CRC errors, 1 frame jumps, cam 30 fps
+  FL: 1003 counts
+  FR: 0 counts  (nothing: check the encoder wires)
+  RL: 940 counts
+  RR: 1017 counts
+wheel check done (see serial)

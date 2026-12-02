@@ -27,7 +27,7 @@
 // Serial and phone commands (the phone sends the same text):
 //   C start catching   I idle   H home   S stop   R reset after stop   Y / N caught / missed
 //   z make here home   p settings   o odometry   q status line
-//   in IDLE only: c wheel check, w <i> <rpm>, x <i>, m <dx> <dy> (cm), v <vx> <vy> (m/s, until s),
+//   in IDLE only: d <i> <duty> fixed duty until s (for measuring), c wheel check, w <i> <rpm>, x <i>, m <dx> <dy> (cm), v <vx> <vy> (m/s, until s),
 //   j <vx> <vy> (m/s, stops 0.5 s after the last one: phone drive), s stop moving
 //   a, u, g, f, i, b, k as in base_test
 
@@ -221,7 +221,7 @@ static String command(String line) {
   int sp = rest.indexOf(' ');
   if (sp > 0) b = rest.substring(sp + 1).toFloat();
   int i = constrain((int)a, 0, NW - 1);
-  if (strchr("cwxmvj", c)) {
+  if (strchr("cwxmvjd", c)) {
     if (!X[X1_IDLE]) return "only in IDLE";
     if (lowBat) return "low battery";
   }
@@ -241,6 +241,11 @@ static String command(String line) {
       for (int k = 0; k < NW; k++) wheelRef[k] = 0;
       wheelRef[i] = b * 2 * PI / 60; stalled = false; mode = M_WHEEL;
       return String(NAMES[i]) + " at " + String(b, 0) + " rpm";
+    case 'd':   // fixed duty on one wheel until 's', no speed loop and no stall check: for
+                // measuring the IN pins at the TB6612 with the battery switch off (12-02)
+      for (int k = 0; k < NW; k++) rawDuty[k] = 0;
+      rawDuty[i] = constrain(b, -0.5f, 0.5f); mode = M_RAW;
+      return String(NAMES[i]) + " duty " + String(rawDuty[i], 2) + " until s";
     case 'x': motDir[i] = -motDir[i]; encSign[i] = -encSign[i]; saveSigns(); printSettings(); return "flipped";
     case 'm': moveTest(a, b); return "moved, end x " + String(odoX * 100, 1) + " y " + String(odoY * 100, 1) + " cm";
     case 'v': joyActive = false; cmdVx = a; cmdVy = b; odoTh = 0; stalled = false; mode = M_VEL; return "driving";
@@ -262,7 +267,7 @@ static String command(String line) {
     case 'p': printSettings(); return "settings printed";
     case 'q': return statusLine();
   }
-  return "commands: C I H S R Y N z p o q | IDLE: c w x m v j s | a u g f i b k";
+  return "commands: C I H S R Y N z p o q | IDLE: c w x m v j d s | a u g f i b k";
 }
 
 #include "web.h"

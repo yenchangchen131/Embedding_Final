@@ -1,0 +1,8 @@
+IDLE  V 12.38  cams A ok B ok  x -0.0 y -0.0 cm  throws 4  caught 0 missed 0
+checking each wheel (wheels in the air): 25 % duty for 0.6 s
+  FL: 89 counts
+  FR: -1 counts -> encoder sign flipped
+  RL: 0 counts  (nothing: check the encoder wires)
+  RR: 5509 counts
+wheel check done (see serial)
+IDLE  V 12.41  cams A ok B ok  x -9.0 y 39.8 cm  throws 4  caught 0 missed 0

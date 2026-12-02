@@ -1,0 +1,63 @@
+== throw 1 ended (nothing seen): 15 observations, A 0 B 15, no fit
+obs,B,0.00,117.62,141.81
+obs,B,33.77,113.56,131.44
+obs,B,67.53,109.94,126.25
+obs,B,101.30,105.50,120.00
+obs,B,135.07,101.44,111.31
+obs,B,168.83,107.81,110.88
+obs,B,202.60,107.44,104.00
+obs,B,236.37,110.12,103.00
+obs,B,270.13,101.88,94.06
+obs,B,303.89,94.38,90.06
+obs,B,337.66,95.12,89.44
+obs,B,371.45,97.94,90.88
+obs,B,405.20,97.94,86.31
+obs,B,438.96,105.25,81.38
+obs,B,607.79,145.00,31.50
+IDLE  V 12.40 (switch off)  cams A ok B ok  x -0.0 y -0.0 cm  throws 1  caught 0 missed 0
+camera B: 426 bytes, 25 BLOBs, 29 pulses, 0 CRC errors, 1 frame jumps, cam 30 fps
+== throw 2 started by camera B
+== throw 2 ended (nothing seen): 2 observations, A 0 B 2, no fit
+obs,B,0.00,76.81,86.00
+obs,B,33.77,65.00,84.50
+== throw 3 started by camera A
+reset
+== throw 3 ended (nothing seen): 30 observations, A 30 B 0, no fit
+obs,A,0.00,161.00,142.00
+obs,A,33.74,157.00,135.19
+obs,A,67.50,149.88,133.12
+obs,A,101.27,140.62,135.44
+obs,A,135.03,138.81,133.25
+obs,A,168.80,142.38,127.88
+obs,A,202.57,131.50,132.12
+obs,A,236.33,131.38,129.31
+obs,A,270.09,127.38,129.75
+obs,A,303.86,125.75,127.38
+obs,A,337.65,126.62,124.00
+obs,A,371.40,124.38,121.94
+obs,A,405.16,124.25,120.56
+obs,A,438.92,124.19,119.88
+obs,A,472.69,121.81,119.75
+obs,A,506.46,122.31,119.31
+obs,A,540.22,127.62,117.81
+obs,A,573.99,120.50,119.56
+obs,A,607.76,121.88,118.69
+obs,A,641.52,120.75,119.19
+obs,A,675.29,126.25,118.81
+obs,A,709.05,122.94,119.12
+obs,A,742.82,121.19,119.25
+obs,A,776.58,119.38,118.81
+obs,A,810.35,119.81,119.31
+obs,A,844.12,119.44,119.38
+obs,A,877.88,118.19,119.56
+obs,A,911.65,118.00,119.81
+obs,A,945.42,119.06,119.44
+obs,A,979.18,119.25,119.19
+IDLE  V 12.40 (switch off)  cams A ok B ok  x -0.0 y -0.0 cm  throws 3  caught 0 missed 0
+checking each wheel (wheels in the air): 25 % duty for 0.6 s
+  FL: 0 counts  (nothing: check the encoder wires)
+  FR: 0 counts  (nothing: check the encoder wires)
+  RL: 0 counts  (nothing: check the encoder wires)
+  RR: 0 counts  (nothing: check the encoder wires)
+wheel check done (see serial)
+IDLE  V 12.40 (switch off)  cams A ok B ok  x -0.0 y -0.0 cm  throws 3  caught 0 missed 0
