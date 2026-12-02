@@ -16,7 +16,7 @@ The rest of this README and the project notes are in Chinese.
 
 ## 自動接垃圾桶
 
-嵌入式系統設計期末專題。丟的人站在桶子前方約 2 m 丟球，底板前面的兩台 XIAO ESP32S3 Sense 拍下球的路徑，ESP32-S3-DevKitM-1 算出落點，四個麥克納姆輪把桶子移過去接。
+嵌入式系統設計期末專題。丟的人站在桶子前方約 2 m 丟垃圾，底板前面的兩台 XIAO ESP32S3 Sense 拍下垃圾飛行的路徑，ESP32-S3-DevKitM-1 算出落點，四個麥克納姆輪把桶子移過去接。
 
 - 做到哪、接下來怎麼做、怎麼留紀錄：[implementation.md](implementation.md)
 - 設計：[feasibility_and_design.md](feasibility_and_design.md)，討論過程：[discussion_summary.md](discussion_summary.md)
