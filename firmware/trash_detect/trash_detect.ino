@@ -626,17 +626,18 @@ static void startView() {
   }
   WiFi.mode(WIFI_STA);
   WiFi.setSleep(false);  // power save delays packets by up to ~100 ms
-  // Fixed addresses on the lab network (KsLab-2.4G, 192.168.10.0/24, gateway .1), chosen by the
-  // board's MAC so the same build runs on both: A .55, B .56 (the ones DHCP gave them on 12-02).
-  // They are inside the router's DHCP range, so another device could get the same address; on
-  // any other network the board falls back to DHCP.
-  if (wifiSsid == "KsLab-2.4G") {
-    String mac = WiFi.macAddress();
-    int last = mac == "E0:72:A1:FC:03:74" ? 55 : mac == "E0:72:A1:FC:01:EC" ? 56 : 0;
-    if (last) {
-      IPAddress gw(192, 168, 10, 1);
-      WiFi.config(IPAddress(192, 168, 10, last), gw, IPAddress(255, 255, 255, 0), gw);
-    }
+  // Fixed addresses, chosen by the board's MAC so the same build runs on both: A .55, B .56.
+  //   TrashCatcher (the car's own access point, firmware/car): 192.168.4.x, so the phone on that
+  //     network sees both views from the car's page. Save it with 'w TrashCatcher catch1234'.
+  //   KsLab-2.4G (lab, 192.168.10.x): .55 and .56 are inside the router's DHCP range, so another
+  //     device could get the same address.
+  // On any other network the board falls back to DHCP.
+  String mac = WiFi.macAddress();
+  int last = mac == "E0:72:A1:FC:03:74" ? 55 : mac == "E0:72:A1:FC:01:EC" ? 56 : 0;
+  int net = wifiSsid == "TrashCatcher" ? 4 : wifiSsid == "KsLab-2.4G" ? 10 : 0;
+  if (last && net) {
+    IPAddress gw(192, 168, net, 1);
+    WiFi.config(IPAddress(192, 168, net, last), gw, IPAddress(255, 255, 255, 0), gw);
   }
   WiFi.begin(wifiSsid.c_str(), wifiPass.c_str());
   Serial.printf("Wi-Fi view: joining %s\n", wifiSsid.c_str());

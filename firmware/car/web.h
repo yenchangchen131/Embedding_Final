@@ -1,6 +1,9 @@
 // Phone page over the board's own Wi-Fi (design doc 5.3). Connect the phone to AP_SSID and open
 // http://192.168.4.1/. The page asks /s for the status every 0.3 s and sends commands to /c?q=...
-// (the same text as the serial monitor). Driving from the page sends 'j' every 0.15 s while a
+// (the same text as the serial monitor). The two XIAOs join this network at fixed addresses
+// (A 192.168.4.55, B .56; trash_detect, saved with 'w TrashCatcher catch1234'), so the page can
+// show their views; the streams are only opened while "顯示畫面" is on, as each viewer costs the
+// XIAO a few fps. Driving from the page sends 'j' every 0.15 s while a
 // direction is held; the car stops 0.5 s after the last one (car.ino), so a dropped connection
 // cannot leave it running. Served from loop(), on core 1 next to the control task; the control
 // task has the top priority, so the page cannot delay it.
@@ -49,6 +52,13 @@ button:active{background:#dbe6f5}
 <div><div class="k">車頭</div><div class="v" id="hd">-</div></div>
 </div>
 <div class="card">
+<div class="k">鏡頭畫面（看的時候 XIAO 會掉幾 fps，測接球前關掉）</div>
+<button id="vb" style="width:100%;margin-top:8px" onclick="views()">顯示畫面</button>
+<div id="vw" class="grid" style="margin-top:8px;display:none">
+<div><div class="k">A</div><img id="va" style="width:100%;background:#ddd" alt="A"></div>
+<div><div class="k">B</div><img id="vbb" style="width:100%;background:#ddd" alt="B"></div>
+</div></div>
+<div class="card">
 <div class="k">最近一次丟球</div><div class="v" id="thr">-</div>
 <div class="k" style="margin-top:8px">接住</div><div class="v" id="rate">-</div>
 <div class="grid" style="margin-top:8px"><button onclick="cmd('Y')">接到了</button><button onclick="cmd('N')">沒接到</button></div>
@@ -77,6 +87,9 @@ const NAMES={INIT:['開機','#9aa9b7'],IDLE:['待機','#2e7d32'],CATCHING:['接�
 JUDGE:['判斷','#5c6bc0'],HOMING:['回原位','#00838f'],STOP:['停止','#c62828']};
 const $=id=>document.getElementById(id);
 function cmd(q){fetch('/c?q='+encodeURIComponent(q)).then(r=>r.text()).then(t=>{if(t)$('msg').textContent=t}).catch(()=>{$('msg').textContent='送不出去'});}
+let shown=false;
+function views(){shown=!shown;$('vw').style.display=shown?'grid':'none';$('vb').textContent=shown?'關閉畫面':'顯示畫面';
+$('va').src=shown?'http://192.168.4.55:81/stream':'';$('vbb').src=shown?'http://192.168.4.56:81/stream':'';}
 let fails=0;
 function poll(){fetch('/s').then(r=>r.json()).then(s=>{fails=0;
 const n=NAMES[s.step]||[s.step,'#536170'];$('st').textContent=n[0];$('st').style.background=n[1];
@@ -98,7 +111,7 @@ function halt(){if(timer){clearInterval(timer);timer=null;cmd('s');}}
 document.querySelectorAll('[data-d]').forEach(b=>{
 b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);drive(b.dataset.d);});
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,halt));});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)halt();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){halt();if(shown)views();}});
 </script></body></html>)HTML";
 
 static void sendStatus() {
@@ -125,7 +138,7 @@ static void sendStatus() {
 
 static void webSetup() {
   WiFi.mode(WIFI_AP);
-  WiFi.softAP(AP_SSID, AP_PASS);
+  WiFi.softAP(AP_SSID, AP_PASS, 1, 0, 4);   // channel 1, visible, phone + 2 XIAOs + 1 spare
   WiFi.setSleep(false);
   server.on("/", [] { server.send_P(200, "text/html; charset=utf-8", PAGE); });
   server.on("/s", sendStatus);
