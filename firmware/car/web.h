@@ -12,9 +12,19 @@
 #include <WebServer.h>
 #include <esp_netif.h>
 #include <dhcpserver/dhcpserver.h>
+#if __has_include("secrets.h")
+#include "secrets.h"  // LAB_SSID, LAB_PASS (ignored by Git; see secrets.example.h)
+#endif
 
 #define AP_SSID "TrashCatcher"
 #define AP_PASS "catch1234"      // WPA2 needs at least 8 characters
+// With secrets.h the board also joins LAB_SSID at LAB_IP (12-03), so a phone on the lab network
+// keeps its internet and opens http://192.168.10.54/. If it has not joined within LAB_WAIT_MS of
+// power-up (no lab network, e.g. at the demo), it gives up and keeps only its own access point.
+// The views then come from 192.168.10.55/.56, so the XIAOs must be on the lab network too.
+#define LAB_IP 192, 168, 10, 54
+#define LAB_GW 192, 168, 10, 1
+#define LAB_WAIT_MS 10000
 
 static WebServer server(80);
 
@@ -93,7 +103,8 @@ const $=id=>document.getElementById(id);
 function cmd(q){fetch('/c?q='+encodeURIComponent(q)).then(r=>r.text()).then(t=>{if(t)$('msg').textContent=t}).catch(()=>{$('msg').textContent='送不出去'});}
 let shown=false;
 function views(){shown=!shown;$('vw').style.display=shown?'grid':'none';$('vb').textContent=shown?'關閉畫面':'顯示畫面';
-$('va').src=shown?'http://192.168.4.55:81/stream':'';$('vbb').src=shown?'http://192.168.4.56:81/stream':'';}
+const net=location.hostname.startsWith('192.168.10.')?'192.168.10.':'192.168.4.';
+$('va').src=shown?'http://'+net+'55:81/stream':'';$('vbb').src=shown?'http://'+net+'56:81/stream':'';}
 let fails=0;
 function poll(){fetch('/s').then(r=>r.json()).then(s=>{fails=0;
 const n=NAMES[s.step]||[s.step,'#536170'];$('st').textContent=n[0];$('st').style.background=n[1];
@@ -143,8 +154,14 @@ static void sendStatus() {
   server.send(200, "application/json", b);
 }
 
+static uint32_t labStart = 0;  // 0: not trying (joined, gave up or no secrets.h)
+
 static void webSetup() {
+#ifdef LAB_SSID
+  WiFi.mode(WIFI_AP_STA);
+#else
   WiFi.mode(WIFI_AP);
+#endif
   WiFi.softAP(AP_SSID, AP_PASS, 1, 0, 4);   // channel 1, visible, phone + 2 XIAOs + 1 spare
   WiFi.setSleep(false);
   // No gateway in the DHCP offer: the phone then reaches 192.168.4.x over this network and keeps
@@ -155,6 +172,11 @@ static void webSetup() {
   esp_netif_dhcps_option(ap, ESP_NETIF_OP_SET, ESP_NETIF_ROUTER_SOLICITATION_ADDRESS, &offer,
                          sizeof offer);
   esp_netif_dhcps_start(ap);
+#ifdef LAB_SSID
+  WiFi.config(IPAddress(LAB_IP), IPAddress(LAB_GW), IPAddress(255, 255, 255, 0), IPAddress(LAB_GW));
+  WiFi.begin(LAB_SSID, LAB_PASS);
+  labStart = millis() | 1;
+#endif
   server.on("/", [] { server.send_P(200, "text/html; charset=utf-8", PAGE); });
   server.on("/s", sendStatus);
   server.on("/c", [] {
@@ -167,4 +189,18 @@ static void webSetup() {
   server.begin();
 }
 
-static void webLoop() { server.handleClient(); }
+static void webLoop() {
+  server.handleClient();
+#ifdef LAB_SSID
+  if (labStart) {
+    if (WiFi.status() == WL_CONNECTED) {
+      labStart = 0;
+      Serial.printf("Wi-Fi: also on %s, open http://%s/\n", LAB_SSID, WiFi.localIP().toString().c_str());
+    } else if (millis() - labStart > LAB_WAIT_MS) {
+      labStart = 0;
+      WiFi.disconnect(true);  // STA off: no scanning that would disturb the access point
+      Serial.printf("Wi-Fi: %s not joined, own access point only\n", LAB_SSID);
+    }
+  }
+#endif
+}
