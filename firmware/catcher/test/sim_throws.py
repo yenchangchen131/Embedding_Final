@@ -26,7 +26,7 @@ G = 9.81
 HERE = Path(__file__).resolve().parent
 CAL = HERE.parents[2] / "calibration/images/2026-11-11"
 FPS, W, H, SPX, MISS, SKIP, LATENCY = 29.6, 240, 176, 0.7, 0.10, 2, 0.027
-BASELINE, TILT, X_BAR, Z_BAR = 0.273, 50.0, 0.175, -0.315  # as cameras.h (measured 12-03)
+BASELINE, TILT, X_BAR, Z_BAR = 0.273, 45.0, 0.175, -0.315  # as cameras.h (measured 12-03)
 
 
 def rot(ax, ay, az):

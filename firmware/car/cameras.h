@@ -5,7 +5,8 @@
 // Pose: measured with a tape on 12-03 until the stereo calibration replaces it: both at the front
 // corners of the base plate, lens centers 27.3 cm apart, 17.5 cm in front of the rim center,
 // 7.5 cm above the floor with the rim at 39 cm (so 31.5 cm below the rim), both tilted up about
-// 50 deg (phone level). A is on the car's left (+y).
+// 45 deg (phone level read about 50, a taped point on 12-03 suggested about 42; 45 until the
+// stereo calibration). A is on the car's left (+y).
 // Delta: capture -> frame pulse, from the LED test (E06), measured with the LED mid-frame.
 // Mirror: the XIAOs' frames are mirrored left to right (12-03 L check: with A on the left, a ball
 // between the cameras showed left of center in A and right of center in B). The main board flips
@@ -19,7 +20,7 @@ namespace camcfg {
 constexpr float FRAME_W = 240;
 inline float unmirrorU(float u) { return FRAME_W - 1 - u; }
 
-constexpr float BASELINE = 0.273f, TILT_DEG = 50.0f, X_BAR = 0.175f, Z_BAR = -0.315f;
+constexpr float BASELINE = 0.273f, TILT_DEG = 45.0f, X_BAR = 0.175f, Z_BAR = -0.315f;
 
 // Camera looking toward the thrower (+x), tilted up by tiltDeg, no roll.
 inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg) {

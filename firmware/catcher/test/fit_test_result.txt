@@ -1,16 +1,16 @@
-# fit_test on sim_throws.py, 2026-12-03, 1000 throws each (seed 1); cameras at the 12-03 measured pose (27.3 cm apart, 17.5 cm in front of and 31.5 cm below the rim, tilt 50), frames unmirrored
+# fit_test on sim_throws.py, 2026-12-03, 1000 throws each (seed 1); cameras at the 12-03 measured pose (27.3 cm apart, 17.5 cm in front of and 31.5 cm below the rim, tilt 45), frames unmirrored
 
 ## --calib 0
-landing error at 0.35 s            n 1000  median   4.7  p90  12.9  max   54.2 cm  <=10 cm  83.7%
-landing error, last estimate       n 1000  median   0.5  p90   1.9  max    4.9 cm  <=10 cm 100.0%
-first estimate at 0.159 s after release (median)
+landing error at 0.35 s            n 1000  median   5.0  p90  13.3  max   50.9 cm  <=10 cm  80.6%
+landing error, last estimate       n 1000  median   0.7  p90   2.3  max    7.1 cm  <=10 cm 100.0%
+first estimate at 0.157 s after release (median)
 
 ## --calib 0.5
-landing error at 0.35 s            n 1000  median   9.0  p90  21.7  max   62.5 cm  <=10 cm  55.7%
-landing error, last estimate       n 1000  median   2.3  p90   9.6  max   32.1 cm  <=10 cm  90.8%
-first estimate at 0.158 s after release (median)
+landing error at 0.35 s            n 1000  median   9.2  p90  22.0  max   60.7 cm  <=10 cm  54.7%
+landing error, last estimate       n 1000  median   2.8  p90  10.0  max   37.4 cm  <=10 cm  89.8%
+first estimate at 0.159 s after release (median)
 
 ## --calib 1.0
-landing error at 0.35 s            n 1000  median  14.0  p90  35.6  max  174.3 cm  <=10 cm  36.4%
-landing error, last estimate       n 1000  median   4.1  p90  17.9  max   90.3 cm  <=10 cm  75.4%
+landing error at 0.35 s            n 1000  median  14.9  p90  39.1  max  341.8 cm  <=10 cm  33.1%
+landing error, last estimate       n 1000  median   5.5  p90  21.0  max  160.2 cm  <=10 cm  68.0%
 first estimate at 0.158 s after release (median)
