@@ -6,10 +6,17 @@
 // at the rim's front edge, 30 cm apart, 5 cm above the rim, tilted up 40 deg. Which camera sits
 // on which side is not fixed yet; A is put on the left (+y).
 // Delta: capture -> frame pulse, from the LED test (E06), measured with the LED mid-frame.
+// Mirror: the XIAOs' frames are mirrored left to right (12-03 L check: with A on the left, a ball
+// between the cameras showed left of center in A and right of center in B). The main board flips
+// u back with unmirrorU() as soon as a BLOB arrives. E07 calibrated on the mirrored frames, so the
+// intrinsics below are E07's with cx -> 239 - cx and p2 -> -p2 (the same lens seen unmirrored).
 #pragma once
 #include "stereo_fit.h"
 
 namespace camcfg {
+
+constexpr float FRAME_W = 240;
+inline float unmirrorU(float u) { return FRAME_W - 1 - u; }
 
 constexpr float BASELINE = 0.30f, TILT_DEG = 40.0f, X_BAR = 0.18f, Z_BAR = 0.05f;
 
@@ -28,15 +35,15 @@ inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg) {
 }
 
 inline fit::Camera cameraA(float tiltDeg = TILT_DEG) {
-  fit::Camera k = {138.9326f, 136.3249f, 117.4450f, 83.8453f,
-                   -0.116818f, 0.148155f, -0.001784f, 0.003819f, -0.082783f};
+  fit::Camera k = {138.9326f, 136.3249f, 121.5550f, 83.8453f,
+                   -0.116818f, 0.148155f, -0.001784f, -0.003819f, -0.082783f};
   setPose(k, X_BAR, BASELINE / 2, Z_BAR, tiltDeg);
   return k;
 }
 
 inline fit::Camera cameraB(float tiltDeg = TILT_DEG) {
-  fit::Camera k = {134.8461f, 132.0717f, 118.1006f, 81.8601f,
-                   -0.094376f, 0.074354f, -0.002350f, -0.002398f, -0.030995f};
+  fit::Camera k = {134.8461f, 132.0717f, 120.8994f, 81.8601f,
+                   -0.094376f, 0.074354f, -0.002350f, 0.002398f, -0.030995f};
   setPose(k, X_BAR, -BASELINE / 2, Z_BAR, tiltDeg);
   return k;
 }

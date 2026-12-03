@@ -25,9 +25,10 @@
 #define IGNORE_M 1.00f      // fits landing farther than this are not used as goals: with the
                             // wrong camera model they were all behind the car and got pulled in
                             // to REACH_M, so the car always backed off 60 cm (12-02)
-// Bench test before the bar exists: cameras flat, tilt 0 instead of the design's 40. Remove once
-// the cameras are on their mounts.
-#define BENCH_TILT_DEG 0.0f
+// Bench test before the mounts existed: cameras flat, tilt 0 instead of the design's 40. Off since
+// 12-03 (the cameras are on their mounts, tilted up); the positions in cameras.h are still the
+// design's until they are measured.
+// #define BENCH_TILT_DEG 0.0f
 
 enum : uint8_t { T_BLOB = 0x31, T_CAM_STATUS = 0x32, T_SET_DETECT = 0x42 };
 #define LOOK_MS 60000  // the 'L' check's detection change lasts this long (see lookCheck)
@@ -199,7 +200,8 @@ static void onBlob(int ci, const uint8_t *p) {
   c.lastFrameSeq = seq;
   c.blobs++;
   if (!seen) return;
-  c.lastU = u16 / 16.0f;
+  float u = camcfg::unmirrorU(u16 / 16.0f);
+  c.lastU = u;
   c.lastV = v16 / 16.0f;
   c.lastSeenUs = esp_timer_get_time();
   // The XIAO pulses, finds the blob and sends within about 7-9 ms (E06), well inside a frame,
@@ -207,7 +209,7 @@ static void onBlob(int ci, const uint8_t *p) {
   noInterrupts();
   int64_t pulse = c.lastPulse;
   interrupts();
-  onSeen(ci, pulse - (int64_t)(c.deltaS * 1e6f), u16 / 16.0f, v16 / 16.0f);
+  onSeen(ci, pulse - (int64_t)(c.deltaS * 1e6f), u, v16 / 16.0f);
 }
 
 static void readCam(int ci) {

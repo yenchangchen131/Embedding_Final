@@ -142,7 +142,7 @@ static void onBlob(int ci, const uint8_t *p) {
   noInterrupts();
   int64_t pulse = c.lastPulse;
   interrupts();
-  onSeen(ci, pulse - (int64_t)(c.deltaS * 1e6f), u16 / 16.0f, v16 / 16.0f);
+  onSeen(ci, pulse - (int64_t)(c.deltaS * 1e6f), camcfg::unmirrorU(u16 / 16.0f), v16 / 16.0f);
 }
 
 static void readCam(int ci) {
