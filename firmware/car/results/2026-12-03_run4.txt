@@ -1,0 +1,81 @@
+# 2026-12-03 聲全：XIAO A 的 D3 焊好後插回，按 XIAO A 的 R。筆電 USB 接 UART 孔，行動電源拔掉、電池開關關，不碰線。送出的指令前面標 >>>
+== throw 3 started by camera B
+== throw 3 ended (nothing seen): 13 observations, A 0 B 13, no fit
+obs,B,0.00,114.75,111.44
+obs,B,67.54,94.50,89.06
+obs,B,101.30,81.56,79.06
+obs,B,135.07,71.25,58.81
+obs,B,168.83,54.56,48.69
+obs,B,202.60,42.12,40.56
+obs,B,236.37,35.19,34.38
+obs,B,270.13,33.56,30.31
+obs,B,303.90,27.00,23.50
+obs,B,337.66,39.69,90.50
+obs,B,371.45,27.56,89.12
+obs,B,405.20,17.88,80.56
+obs,B,438.96,7.00,69.50
+
+>>> q
+IDLE  V 12.40 (switch off)  cams A -- B ok  x -5.4 y 1.3 cm  throws 3  caught 0 missed 0
+
+>>> q
+IDLE  V 12.40 (switch off)  cams A -- B ok  x -5.4 y 1.3 cm  throws 3  caught 0 missed 0
+camera A: 0 bytes, 0 BLOBs, 19 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 352 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 1 bytes, 0 BLOBs, 235 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A connected
+== throw 4 started by camera A
+== throw 4 ended (nothing seen): 10 observations, A 10 B 0, no fit
+obs,A,0.00,73.00,64.50
+obs,A,33.77,83.00,71.50
+obs,A,67.53,82.50,82.75
+obs,A,101.30,83.00,94.81
+obs,A,135.11,82.81,104.12
+obs,A,168.83,92.31,114.81
+obs,A,202.60,88.69,120.50
+obs,A,236.37,90.00,133.50
+obs,A,270.13,89.00,134.50
+obs,A,303.89,77.00,144.50
+== throw 5 started by camera A
+t  149 ms  n  6  land x   20.1 y  -38.4 cm at  413 ms  rms 97.5 mm  (146 us)  (not armed)
+t  169 ms  n  7  land x   -4.3 y   -7.5 cm at  358 ms  rms 107.8 mm  (159 us)  (not armed)
+t  183 ms  n  8  land x    3.6 y  -23.2 cm at  411 ms  rms 106.1 mm  (154 us)  (not armed)
+t  203 ms  n  9  land x  -12.0 y   -8.8 cm at  403 ms  rms 110.6 mm  (164 us)  (not armed)
+t  236 ms  n 10  land x  -17.0 y   -2.7 cm at  422 ms  rms 109.9 mm  (172 us)  (not armed)
+== throw 5 ended (nothing seen): 10 observations, A 7 B 3, last landing x -17.0 y -2.7 cm
+obs,A,0.00,112.31,47.56
+obs,A,33.77,116.06,62.50
+obs,A,67.54,117.81,77.75
+obs,B,115.28,153.81,158.69
+obs,A,135.07,112.19,92.81
+obs,B,149.05,153.00,168.00
+obs,A,168.87,108.00,110.19
+obs,B,182.84,153.00,173.50
+obs,A,202.60,105.00,128.50
+obs,A,236.37,104.00,145.50
+== throw 6 started by camera A
+== throw 6 ended (nothing seen): 5 observations, A 5 B 0, no fit
+obs,A,0.00,76.62,104.88
+obs,A,33.77,83.06,94.81
+obs,A,236.36,67.50,52.38
+obs,A,270.13,69.00,42.06
+obs,A,303.89,71.00,33.50
+
+>>> q
+IDLE  V 12.40 (switch off)  cams A ok B ok  x -3.1 y -0.5 cm  throws 6  caught 0 missed 0
+
+>>> q
+IDLE  V 12.40 (switch off)  cams A ok B ok  x -3.1 y -0.5 cm  throws 6  caught 0 missed 0
+== throw 7 started by camera A
+== throw 7 ended (nothing seen): 11 observations, A 11 B 0, no fit
+obs,A,0.00,103.56,158.50
+obs,A,33.76,102.56,161.50
+obs,A,67.53,102.06,159.50
+obs,A,101.30,102.44,159.44
+obs,A,135.06,103.94,160.38
+obs,A,168.82,104.12,160.00
+obs,A,202.59,104.19,158.69
+obs,A,236.36,104.50,158.25
+obs,A,270.12,104.44,158.06
+obs,A,303.89,104.31,157.31
+obs,A,337.66,104.44,156.38
