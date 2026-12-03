@@ -1,0 +1,17 @@
+# 2026-12-03 聲全：USB 拔掉量完通路後插回（UART 孔，行動電源拔掉、電池開關關），XIAO A 的 D3 還沒焊。看 A 的 D0 影格脈衝穩不穩，不碰線。送出的指令前面標 >>>
+== throw 3 ended (nothing seen): 2 observations, A 0 B 2, no fit
+obs,B,0.00,158.38,159.31
+obs,B,33.74,148.31,153.69
+== throw 4 started by camera B
+== throw 4 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,31.56,168.50
+== throw 5 started by camera B
+== throw 5 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,112.06,129.00
+== throw 6 started by camera B
+== throw 6 ended (nothing seen): 2 observations, A 0 B 2, no fit
+obs,B,0.00,179.38,78.88
+obs,B,67.57,185.00,97.50
+
+>>> q
+IDLE  V 12.40 (switch off)  cams A -- B ok  x -5.3 y 0.2 cm  throws 6  caught 0 missed 0
