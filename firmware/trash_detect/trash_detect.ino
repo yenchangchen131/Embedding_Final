@@ -3,7 +3,7 @@
 // the orange ball) or by motion (three-frame difference, any object; see "motion mode").
 // Board: XIAO_ESP32S3, PSRAM: OPI PSRAM. USB serial monitor 115200 for tuning and stats.
 // Design doc 5.1 and 5.4: 240x176 YUV422, XCLK 24 MHz, frame pulse on D0, BLOB packets on
-// UART (D3 TX, D7 RX; D6 until 12-02) at 921600 bps.
+// UART (D3 TX, D7 RX; D6 until 12-02; XIAO A uses D2 since 12-03) at 921600 bps.
 //
 // WIFI_VIEW 1 (testing only; the design has no Wi-Fi on the XIAO): Wi-Fi is off at boot unless
 // turned on with 'W' (saved to NVS; off by default since 12-02: the car does not use it, and it
@@ -54,6 +54,7 @@
 
 #include "esp_camera.h"
 #include <Preferences.h>
+#include <esp_mac.h>
 #if WIFI_VIEW
 #include <WiFi.h>
 #include "esp_http_server.h"
@@ -62,6 +63,8 @@
 
 #define PIN_PULSE 1        // D0
 #define PIN_UART_TX 4      // D3 (was D6 = GPIO 43 until 12-02: nothing came out of XIAO B's D6)
+#define PIN_UART_TX_A 3    // D2 on XIAO A only (12-03: A's D3 sent nothing on the main board's
+                           // 5 V); chosen by MAC in setup(), B stays on D3
 #define PIN_UART_RX 44     // D7
 #define UART_BAUD 921600
 
@@ -855,7 +858,11 @@ static void readUsb() {
 void setup() {
   Serial.begin(115200);
   esp_log_set_vprintf(countLog);
-  Serial1.begin(UART_BAUD, SERIAL_8N1, PIN_UART_RX, PIN_UART_TX);
+  uint8_t mac[6];
+  esp_read_mac(mac, ESP_MAC_WIFI_STA);
+  bool isA = mac[4] == 0x03 && mac[5] == 0x74;  // A e0:72:a1:fc:03:74, B e0:72:a1:fc:01:ec
+  int txPin = isA ? PIN_UART_TX_A : PIN_UART_TX;
+  Serial1.begin(UART_BAUD, SERIAL_8N1, PIN_UART_RX, txPin);
   pinMode(PIN_PULSE, OUTPUT);
   digitalWrite(PIN_PULSE, LOW);
   delay(2000);
@@ -871,6 +878,7 @@ void setup() {
     return;
   }
   printColor("");
+  Serial.printf("XIAO %s, TX on %s\n", isA ? "A" : "B (or unknown)", txPin == PIN_UART_TX_A ? "D2" : "D3");
 #if WIFI_VIEW
   Preferences w;
   w.begin("wifi", true);
