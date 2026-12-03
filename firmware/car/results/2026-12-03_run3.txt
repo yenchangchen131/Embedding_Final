@@ -114,3 +114,1095 @@ camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
 camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
 camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
 == throw 9 started by camera B
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 9 ended (time): 41 observations, A 0 B 41, no fit
+obs,B,0.00,160.00,87.00
+obs,B,33.77,165.00,84.50
+obs,B,101.30,161.00,84.50
+obs,B,168.84,156.00,97.50
+obs,B,202.60,154.00,94.00
+obs,B,236.40,153.50,93.25
+obs,B,270.13,154.31,88.81
+obs,B,303.90,153.31,87.38
+obs,B,337.66,153.00,80.50
+obs,B,371.43,150.69,88.00
+obs,B,405.20,151.00,83.81
+obs,B,438.96,149.75,87.62
+obs,B,472.73,148.31,85.19
+obs,B,506.49,147.38,85.69
+obs,B,540.30,146.81,84.19
+obs,B,574.03,146.00,83.00
+obs,B,607.79,143.69,83.19
+obs,B,675.33,144.12,81.81
+obs,B,709.12,143.69,81.19
+obs,B,742.86,143.00,83.50
+obs,B,776.62,143.00,80.00
+obs,B,810.39,143.25,79.12
+obs,B,844.16,141.00,77.50
+obs,B,877.92,142.19,80.50
+obs,B,911.69,141.31,80.31
+obs,B,945.46,141.69,78.19
+obs,B,979.22,141.75,78.88
+obs,B,1012.99,141.00,79.19
+obs,B,1046.76,141.00,78.50
+obs,B,1080.52,142.19,80.12
+obs,B,1114.29,141.50,79.00
+obs,B,1148.06,140.31,78.81
+obs,B,1181.82,141.56,80.50
+obs,B,1215.58,143.00,80.00
+obs,B,1249.35,143.00,80.81
+obs,B,1283.12,145.00,83.50
+obs,B,1316.88,145.00,80.81
+obs,B,1350.65,144.50,85.50
+obs,B,1384.42,144.50,87.25
+obs,B,1418.18,145.69,88.50
+obs,B,1451.95,147.69,83.19
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 10 started by camera B
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 10 ended (time): 44 observations, A 0 B 44, no fit
+obs,B,0.00,121.00,117.00
+obs,B,33.74,129.38,113.88
+obs,B,67.51,125.00,114.81
+obs,B,101.27,121.00,117.00
+obs,B,135.04,129.69,114.31
+obs,B,168.80,125.00,114.81
+obs,B,202.57,120.19,116.69
+obs,B,236.34,120.00,117.00
+obs,B,270.11,124.69,115.19
+obs,B,303.87,120.19,116.69
+obs,B,337.64,126.75,114.75
+obs,B,371.40,122.31,115.81
+obs,B,405.17,124.69,116.19
+obs,B,438.93,123.88,115.62
+obs,B,472.70,122.69,116.50
+obs,B,506.47,120.19,116.69
+obs,B,540.23,126.56,115.19
+obs,B,574.00,126.31,115.25
+obs,B,607.76,124.69,116.19
+obs,B,641.53,122.31,116.00
+obs,B,675.30,120.00,117.00
+obs,B,709.06,122.69,116.50
+obs,B,742.83,122.69,116.50
+obs,B,776.59,124.44,115.94
+obs,B,810.36,122.31,116.00
+obs,B,844.13,122.69,116.50
+obs,B,877.89,122.31,116.00
+obs,B,911.66,122.31,116.00
+obs,B,945.43,122.31,116.00
+obs,B,979.22,120.19,116.69
+obs,B,1012.97,125.50,116.12
+obs,B,1046.74,124.44,116.50
+obs,B,1080.49,124.44,116.50
+obs,B,1114.26,122.69,116.69
+obs,B,1148.03,124.69,116.50
+obs,B,1181.79,120.19,116.69
+obs,B,1215.56,120.19,116.69
+obs,B,1249.32,120.19,116.69
+obs,B,1283.09,124.44,116.50
+obs,B,1316.86,125.75,116.12
+obs,B,1350.62,120.19,116.69
+obs,B,1384.39,122.69,116.19
+obs,B,1418.15,124.44,116.19
+obs,B,1451.92,120.19,116.69
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 11 started by camera B
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 11 ended (nothing seen): 13 observations, A 0 B 13, no fit
+obs,B,0.00,153.50,80.75
+obs,B,33.77,152.00,88.56
+obs,B,67.53,152.88,91.38
+obs,B,101.30,151.00,90.62
+obs,B,135.07,153.00,87.69
+obs,B,168.83,152.50,90.19
+obs,B,202.60,153.12,93.50
+obs,B,236.36,154.75,97.94
+obs,B,270.13,154.94,93.75
+obs,B,303.90,155.31,96.06
+obs,B,337.66,149.69,104.81
+obs,B,540.26,144.31,107.50
+obs,B,607.79,149.00,119.00
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 12 started by camera B
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 12 ended (nothing seen): 12 observations, A 0 B 12, no fit
+obs,B,0.00,178.12,67.19
+obs,B,33.76,175.25,62.50
+obs,B,67.54,176.56,62.25
+obs,B,101.30,178.00,61.00
+obs,B,135.06,178.50,60.75
+obs,B,202.60,177.00,51.50
+obs,B,270.13,163.69,54.81
+obs,B,303.89,162.81,50.25
+obs,B,337.66,162.00,45.12
+obs,B,371.43,160.75,39.38
+obs,B,405.19,162.31,33.50
+obs,B,472.73,171.00,33.50
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 13 started by camera B
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 13 ended (nothing seen): 5 observations, A 0 B 5, no fit
+obs,B,0.00,131.81,136.75
+obs,B,33.76,144.25,129.12
+obs,B,67.53,157.56,123.88
+obs,B,101.30,173.75,122.94
+obs,B,135.06,190.75,120.06
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+== throw 14 started by camera B
+== throw 14 ended (nothing seen): 7 observations, A 0 B 7, no fit
+obs,B,0.00,138.81,123.75
+obs,B,33.76,132.25,122.31
+obs,B,67.52,140.12,125.19
+obs,B,168.82,93.81,94.69
+obs,B,202.62,81.00,90.00
+obs,B,236.35,69.50,85.50
+obs,B,270.12,59.00,80.50
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A connected
+camera A lost
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A connected
+camera A: 396 bytes, 23 BLOBs, 30 pulses, 1 CRC errors, 0 frame jumps, cam 30 fps
+== throw 15 started by camera A
+== throw 15 ended (nothing seen): 3 observations, A 3 B 0, no fit
+obs,A,0.00,121.62,39.88
+obs,A,33.77,130.62,49.19
+obs,A,67.53,135.19,55.31
+camera A lost
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A connected
+camera A: 192 bytes, 11 BLOBs, 29 pulses, 1 CRC errors, 0 frame jumps, cam 30 fps
+== throw 16 started by camera A
+== throw 16 ended (nothing seen): 4 observations, A 4 B 0, no fit
+obs,A,0.00,135.00,4.00
+obs,A,33.76,129.69,1.94
+obs,A,67.53,126.00,0.50
+obs,A,101.29,125.00,0.50
+camera A lost
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
