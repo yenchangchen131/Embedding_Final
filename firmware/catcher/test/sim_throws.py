@@ -26,7 +26,7 @@ G = 9.81
 HERE = Path(__file__).resolve().parent
 CAL = HERE.parents[2] / "calibration/images/2026-11-11"
 FPS, W, H, SPX, MISS, SKIP, LATENCY = 29.6, 240, 176, 0.7, 0.10, 2, 0.027
-BASELINE, TILT, X_BAR, Z_BAR = 0.30, 40.0, 0.18, 0.05  # as cameras.h
+BASELINE, TILT, X_BAR, Z_BAR = 0.273, 50.0, 0.175, -0.315  # as cameras.h (measured 12-03)
 
 
 def rot(ax, ay, az):
@@ -73,8 +73,12 @@ def main():
     cams = []
     for name, y in (("A", BASELINE / 2), ("B", -BASELINE / 2)):
         j = json.loads((CAL / f"{name}_intrinsics.json").read_text())
+        # E07 calibrated on mirrored frames; cameras.h uses the same lens unmirrored (12-03)
+        K, dist = [row[:] for row in j["K"]], list(j["dist"])
+        K[0][2] = W - 1 - K[0][2]
+        dist[3] = -dist[3]
         R, c = pose(y)
-        cams.append((j["K"], j["dist"], R, c))
+        cams.append((K, dist, R, c))
 
     rows, truth = [], []
     for i in range(args.n):
