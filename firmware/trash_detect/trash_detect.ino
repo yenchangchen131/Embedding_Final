@@ -38,7 +38,8 @@
 //   w ssid pass    save the Wi-Fi network and restart; 'w' alone clears it (back to WIFI_SSID)
 //   W              Wi-Fi on/off at boot, saved to NVS, and restart (default off)
 //
-// From the main board over UART: SET_COLOR (U/V range) and SET_CAMERA (exposure, gain).
+// From the main board over UART: SET_COLOR (U/V range), SET_CAMERA (exposure, gain) and
+// SET_DETECT ('b' and 'v' from the main board, for its 'L' check; not saved, on again at boot).
 
 #define WIFI_VIEW 1
 // Network for the Wi-Fi view; one saved with 'w' takes precedence.
@@ -69,7 +70,8 @@
 #define EXPOSURE_AEC 150  // at boot; 'e' changes it until the next boot, 'a' goes back to auto
 #define EXPOSURE_GAIN 12
 
-enum : uint8_t { T_BLOB = 0x31, T_CAM_STATUS = 0x32, T_SET_COLOR = 0x40, T_SET_CAMERA = 0x41 };
+enum : uint8_t { T_BLOB = 0x31, T_CAM_STATUS = 0x32, T_SET_COLOR = 0x40, T_SET_CAMERA = 0x41,
+                 T_SET_DETECT = 0x42 };
 enum : uint8_t { ERR_NONE = 0, ERR_GRAB = 1 };
 
 struct Color {
@@ -782,6 +784,11 @@ static void readUart() {
       saveColor();
     } else if (type == T_SET_CAMERA && len == 3) {
       setExposure(p[0] | p[1] << 8, p[2]);
+    } else if (type == T_SET_DETECT && len == 1) {
+      ignoreStatic = p[0] & 1;
+      needMotion = p[0] & 2;
+      Serial.printf("main board: ignore static %s, moving only %s\n", ignoreStatic ? "on" : "off",
+                    needMotion ? "on" : "off");
     }
   }
 }

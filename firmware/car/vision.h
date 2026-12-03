@@ -29,7 +29,8 @@
 // the cameras are on their mounts.
 #define BENCH_TILT_DEG 0.0f
 
-enum : uint8_t { T_BLOB = 0x31, T_CAM_STATUS = 0x32 };
+enum : uint8_t { T_BLOB = 0x31, T_CAM_STATUS = 0x32, T_SET_DETECT = 0x42 };
+#define LOOK_MS 60000  // the 'L' check's detection change lasts this long (see lookCheck)
 
 struct Cam {
   const char *name;
@@ -266,7 +267,39 @@ static void visionTask(void *) {
 // point with a tape measure. Car frame as in the fit: x toward the thrower from the rim center,
 // y to the car's left, z up from the rim. Tells a wrong tilt, height, left/right swap or flipped
 // image apart before any throw: a swap or flip puts the point behind the car or below the floor.
+// The XIAOs drop what stays still (a held ball) and start only from fast motion, so the check
+// first turns both off on the XIAOs (SET_DETECT, not saved there) for LOOK_MS. Starting to catch,
+// the time running out or the main board restarting turns them back on (12-03).
+static uint32_t lookUntil = 0;  // millis; 0: detection as for catching
+
+static void sendDetect(bool forCatching) {
+  static uint8_t seq = 0;
+  uint8_t pkt[8] = {0xA5, 0x5A, 1, T_SET_DETECT, seq++, (uint8_t)(forCatching ? 3 : 0)};
+  uint16_t crc = crc16(pkt + 2, 4);
+  pkt[6] = crc & 0xFF;
+  pkt[7] = crc >> 8;
+  for (Cam &c : cams) c.uart.write(pkt, sizeof pkt);
+}
+
+static void lookOff() {
+  sendDetect(true);
+  lookUntil = 0;
+}
+
+// From loop(): back to catching detection once LOOK_MS has passed.
+static void lookTimeout() {
+  if (lookUntil && (int32_t)(millis() - lookUntil) >= 0) {
+    lookOff();
+    Serial.println("L check over: cameras back to moving objects only");
+  }
+}
+
 static String lookCheck() {
+  bool first = !lookUntil;
+  sendDetect(false);  // again each time, in case a XIAO restarted
+  lookUntil = millis() + LOOK_MS;
+  if (!lookUntil) lookUntil = 1;
+  if (first) return "兩台改成靜止的球也回報（60 秒），球拿著不動，1 秒後再按一次";
   int64_t now = esp_timer_get_time();
   String r;
   for (Cam &c : cams) {
@@ -304,6 +337,7 @@ static void visionSetup() {
     c.uart.setRxTimeout(1);
     pinMode(c.pulsePin, INPUT);
   }
+  sendDetect(true);  // a XIAO may still be in the 'L' check's mode from before a restart
   attachInterrupt(PIN_PULSE_A, pulseA, RISING);
   attachInterrupt(PIN_PULSE_B, pulseB, RISING);
   xTaskCreatePinnedToCore(visionTask, "vision", 8192, nullptr, 5, nullptr, 0);

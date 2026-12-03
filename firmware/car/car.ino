@@ -118,6 +118,7 @@ static void enterCatch(int from) {
   stalled = false;
   stopReason = "";
   zeroOdometry();
+  if (lookUntil) lookOff();
   throwEnded = false;
   goalFresh = false;
   armed = true;
@@ -336,6 +337,7 @@ void loop() {
   }
   if (millis() - lastAdc >= 100) { lastAdc = millis(); readBattery(); }
   readButton();
+  lookTimeout();
   grafcet0();
   action0();
   webLoop();
