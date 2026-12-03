@@ -10,6 +10,8 @@
 #pragma once
 #include <WiFi.h>
 #include <WebServer.h>
+#include <esp_netif.h>
+#include <dhcpserver/dhcpserver.h>
 
 #define AP_SSID "TrashCatcher"
 #define AP_PASS "catch1234"      // WPA2 needs at least 8 characters
@@ -145,6 +147,14 @@ static void webSetup() {
   WiFi.mode(WIFI_AP);
   WiFi.softAP(AP_SSID, AP_PASS, 1, 0, 4);   // channel 1, visible, phone + 2 XIAOs + 1 spare
   WiFi.setSleep(false);
+  // No gateway in the DHCP offer: the phone then reaches 192.168.4.x over this network and keeps
+  // using its mobile data for everything else (12-03). The XIAOs use fixed addresses.
+  esp_netif_t *ap = esp_netif_get_handle_from_ifkey("WIFI_AP_DEF");
+  dhcps_offer_t offer = 0;
+  esp_netif_dhcps_stop(ap);
+  esp_netif_dhcps_option(ap, ESP_NETIF_OP_SET, ESP_NETIF_ROUTER_SOLICITATION_ADDRESS, &offer,
+                         sizeof offer);
+  esp_netif_dhcps_start(ap);
   server.on("/", [] { server.send_P(200, "text/html; charset=utf-8", PAGE); });
   server.on("/s", sendStatus);
   server.on("/c", [] {
