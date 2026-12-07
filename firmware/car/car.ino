@@ -107,9 +107,14 @@ static bool t14() { return X[X1_IDLE] && (btnLong || reqHome); }
 static bool t21() { return X[X2_CATCH] && (btnShort || reqIdle); }
 static bool t23() { return X[X2_CATCH] && throwEnded && lastThrow.fitted; }
 static bool t34() { return X[X3_JUDGE] && millis() - stepSince >= JUDGE_MS; }
+// Home once the planner is there (or within 1 cm) and the wheels have stopped. Until 12-07 moveDone
+// alone counted, so at 3.0 m/s2 the car reached home still moving, the motors were let go and it
+// coasted on after the odometry was zeroed (the page then showed about 12, 7 cm and -17 deg).
+// The speed loop keeps braking toward (0, 0) while this waits.
 static bool atHome() {
   float d = sqrtf(odoX * odoX + odoY * odoY);
-  return moveDone || (d < 0.01f && fabsf(wNow[FL]) + fabsf(wNow[FR]) + fabsf(wNow[RL]) + fabsf(wNow[RR]) < 2);
+  bool still = fabsf(wNow[FL]) + fabsf(wNow[FR]) + fabsf(wNow[RL]) + fabsf(wNow[RR]) < 2;
+  return still && (moveDone || d < 0.01f);
 }
 static bool t42() { return X[X4_HOME] && atHome() && homeToCatch; }
 static bool t41() { return X[X4_HOME] && ((atHome() && !homeToCatch) || reqIdle); }
