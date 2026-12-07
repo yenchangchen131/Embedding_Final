@@ -7,6 +7,10 @@
 // 7.5 cm above the floor with the rim at 39 cm (so 31.5 cm below the rim), both tilted up about
 // 45 deg (phone level read about 50, a taped point on 12-03 suggested about 42; 45 until the
 // stereo calibration). A is on the car's left (+y).
+// 12-07: after the cameras were knocked, one hand-held L-check point (can 125 cm ahead of the rim
+// center, on the center line, 11 cm above the rim; tools/fit_cam_pose.py, roll fixed at 0) gave
+// A tilt 44.4, yaw +5.4 (outward) and B tilt 37.1, yaw -1.1 (outward). Used until fixed points
+// are measured; with one point these are rough.
 // Delta: capture -> frame pulse, from the LED test (E06), measured with the LED mid-frame.
 // Mirror: the XIAOs' frames are mirrored left to right (12-03 L check: with A on the left, a ball
 // between the cameras showed left of center in A and right of center in B). The main board flips
@@ -21,11 +25,12 @@ constexpr float FRAME_W = 240;
 inline float unmirrorU(float u) { return FRAME_W - 1 - u; }
 
 constexpr float BASELINE = 0.273f, TILT_DEG = 45.0f, X_BAR = 0.175f, Z_BAR = -0.315f;
+constexpr float TILT_A_DEG = 44.4f, YAW_A_DEG = 5.4f, TILT_B_DEG = 37.1f, YAW_B_DEG = -1.1f;
 
-// Camera looking toward the thrower (+x), tilted up by tiltDeg, no roll.
-inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg) {
-  float a = tiltDeg * (float)M_PI / 180;
-  fit::Vec3 fwd = {cosf(a), 0, sinf(a)}, right = {0, -1, 0};
+// Camera looking toward the thrower (+x), tilted up by tiltDeg, turned left by yawDeg, no roll.
+inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg, float yawDeg = 0) {
+  float a = tiltDeg * (float)M_PI / 180, b = yawDeg * (float)M_PI / 180;
+  fit::Vec3 fwd = {cosf(a) * cosf(b), cosf(a) * sinf(b), sinf(a)}, right = {sinf(b), -cosf(b), 0};
   fit::Vec3 down = fit::cross(fwd, right);
   fit::Vec3 col[3] = {right, down, fwd};
   for (int j = 0; j < 3; j++) {
@@ -36,17 +41,17 @@ inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg) {
   k.c = {x, y, z};
 }
 
-inline fit::Camera cameraA(float tiltDeg = TILT_DEG) {
+inline fit::Camera cameraA(float tiltDeg = TILT_A_DEG, float yawDeg = YAW_A_DEG) {
   fit::Camera k = {138.9326f, 136.3249f, 121.5550f, 83.8453f,
                    -0.116818f, 0.148155f, -0.001784f, -0.003819f, -0.082783f};
-  setPose(k, X_BAR, BASELINE / 2, Z_BAR, tiltDeg);
+  setPose(k, X_BAR, BASELINE / 2, Z_BAR, tiltDeg, yawDeg);
   return k;
 }
 
-inline fit::Camera cameraB(float tiltDeg = TILT_DEG) {
+inline fit::Camera cameraB(float tiltDeg = TILT_B_DEG, float yawDeg = YAW_B_DEG) {
   fit::Camera k = {134.8461f, 132.0717f, 120.8994f, 81.8601f,
                    -0.094376f, 0.074354f, -0.002350f, 0.002398f, -0.030995f};
-  setPose(k, X_BAR, -BASELINE / 2, Z_BAR, tiltDeg);
+  setPose(k, X_BAR, -BASELINE / 2, Z_BAR, tiltDeg, yawDeg);
   return k;
 }
 
