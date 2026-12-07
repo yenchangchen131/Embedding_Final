@@ -124,15 +124,15 @@ static void resetThrows() {
 static void endThrow(const char *why) {
   inThrow = false;
   publishThrow();
-  Serial.printf("== throw %u ended (%s): %d observations, A %d B %d", throwNo, why, pf.size(),
+  Log.printf("== throw %u ended (%s): %d observations, A %d B %d", throwNo, why, pf.size(),
                 lastThrow.perCam[0], lastThrow.perCam[1]);
   if (lastFit.ok)
-    Serial.printf(", last landing x %.1f y %.1f cm\n", lastFit.xLand * 100, lastFit.yLand * 100);
+    Log.printf(", last landing x %.1f y %.1f cm\n", lastFit.xLand * 100, lastFit.yLand * 100);
   else
-    Serial.println(", no fit");
+    Log.println(", no fit");
   for (int i = 0; i < pf.size(); i++) {
     const fit::Obs &o = pf.obs(i);
-    Serial.printf("obs,%c,%.2f,%.2f,%.2f\n", 'A' + o.cam, o.t * 1000, rawU[i], rawV[i]);
+    Log.printf("obs,%c,%.2f,%.2f,%.2f\n", 'A' + o.cam, o.t * 1000, rawU[i], rawV[i]);
   }
   throwEnded = true;
 }
@@ -158,7 +158,7 @@ static void onSeen(int ci, int64_t captureUs, float u, float v) {
     lastFit = {};
     lastClamped = lastIgnored = false;
     perCam[0] = perCam[1] = 0;
-    Serial.printf("== throw %u started by camera %s\n", throwNo, c.name);
+    Log.printf("== throw %u started by camera %s\n", throwNo, c.name);
   }
   lastSeen = captureUs;
   float t = (captureUs - throwStart) / 1e6f;
@@ -185,7 +185,7 @@ static void onSeen(int ci, int64_t captureUs, float u, float v) {
     goalFresh = true;
   }
   publishThrow();
-  Serial.printf("t %4.0f ms  n %2d  land x %6.1f y %6.1f cm at %4.0f ms  rms %4.1f mm  (%u us)%s%s\n",
+  Log.printf("t %4.0f ms  n %2d  land x %6.1f y %6.1f cm at %4.0f ms  rms %4.1f mm  (%u us)%s%s\n",
                 t * 1000, pf.size(), r.xLand * 100, r.yLand * 100, r.tLand * 1000, r.rmsMm, us,
                 lastIgnored ? "  (too far, ignored)" : lastClamped ? "  (goal kept within reach)" : "",
                 armed ? "" : "  (not armed)");
@@ -252,10 +252,10 @@ static void visionTask(void *) {
         c.pulsesPerS = pulses;
         c.errorsPerS = c.crcErrors + c.seqJumps;
         if (c.alive != wasAlive)
-          Serial.printf("camera %s %s\n", c.name, c.alive ? "connected" : "lost");
+          Log.printf("camera %s %s\n", c.name, c.alive ? "connected" : "lost");
         // bytes or pulses with no good BLOB point at the TX wire, not the XIAO (12-02)
         if (c.crcErrors || c.seqJumps || (!c.alive && (c.rxBytes || pulses)))
-          Serial.printf("camera %s: %u bytes, %u BLOBs, %u pulses, %u CRC errors, %u frame jumps, "
+          Log.printf("camera %s: %u bytes, %u BLOBs, %u pulses, %u CRC errors, %u frame jumps, "
                         "cam %u fps\n", c.name, c.rxBytes, c.blobs, pulses, c.crcErrors, c.seqJumps,
                         c.camFps);
         c.blobs = c.crcErrors = c.seqJumps = c.rxBytes = 0;
@@ -292,7 +292,7 @@ static void lookOff() {
 static void lookTimeout() {
   if (lookUntil && (int32_t)(millis() - lookUntil) >= 0) {
     lookOff();
-    Serial.println("L check over: cameras back to moving objects only");
+    Log.println("L check over: cameras back to moving objects only");
   }
 }
 

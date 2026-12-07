@@ -248,10 +248,10 @@ static void saveSigns() {
 }
 
 static void printSettings() {
-  Serial.printf("kp %.4f ki %.3f kv %.4f ks %.3f  I_lim %.2f A  R %.1f ohm  V_bat %.2f V  a %.2f m/s2  v_max %.2f m/s\n",
+  Log.printf("kp %.4f ki %.3f kv %.4f ks %.3f  I_lim %.2f A  R %.1f ohm  V_bat %.2f V  a %.2f m/s2  v_max %.2f m/s\n",
                 kp, ki, kv, ks, iLim, rLoop, vBat, accel, vMax);
-  Serial.printf("  cutoff %.2f V%s\n", vCut, lowBat ? "  LOW BATTERY: stopped until reset" : "");
-  for (int i = 0; i < NW; i++) Serial.printf("  %s motor %+d encoder %+d\n", NAMES[i], motDir[i], encSign[i]);
+  Log.printf("  cutoff %.2f V%s\n", vCut, lowBat ? "  LOW BATTERY: stopped until reset" : "");
+  for (int i = 0; i < NW; i++) Log.printf("  %s motor %+d encoder %+d\n", NAMES[i], motDir[i], encSign[i]);
 }
 
 static void stopDrive() { mode = M_IDLE; delay(5); }
@@ -265,7 +265,7 @@ static void zeroOdometry() {
 // backwards. Plain duty, not the speed loop, which would push harder and harder in that case.
 static void checkWheels() {
   stopDrive();
-  Serial.println("checking each wheel (wheels in the air): 25 % duty for 0.6 s");
+  Log.println("checking each wheel (wheels in the air): 25 % duty for 0.6 s");
   for (int i = 0; i < NW; i++) {
     int64_t c0 = counts[i];
     for (int k = 0; k < NW; k++) rawDuty[k] = 0;
@@ -276,7 +276,7 @@ static void checkWheels() {
     delay(400);
     int64_t d = counts[i] - c0;
     if (d < 0) encSign[i] = -encSign[i];
-    Serial.printf("  %s: %lld counts%s\n", NAMES[i], d, d < 0 ? " -> encoder sign flipped" :
+    Log.printf("  %s: %lld counts%s\n", NAMES[i], d, d < 0 ? " -> encoder sign flipped" :
                   d == 0 ? "  (nothing: check the encoder wires)" : "");
   }
   saveSigns();
@@ -299,11 +299,11 @@ static void moveTest(float dxcm, float dycm) {
     if (t90 < 0 && rem <= 0.1f * dist) t90 = i + 1;
     if (t1cm < 0 && rem <= 0.01f) t1cm = i + 1;
   }
-  Serial.printf("move %.0f cm forward, %.0f cm left; every 20 ms: t_ms  x_cm  y_cm  v_plan_m/s\n", dxcm, dycm);
+  Log.printf("move %.0f cm forward, %.0f cm left; every 20 ms: t_ms  x_cm  y_cm  v_plan_m/s\n", dxcm, dycm);
   for (int i = 19; i < logN; i += 20)
-    Serial.printf("%5d  %6.1f  %6.1f  %5.2f\n", i + 1, logBuf[i].x * 100, logBuf[i].y * 100, logBuf[i].v);
-  if (stalled) Serial.println("STOPPED: a wheel stalled");
-  Serial.printf("90 %% at %d ms, within 1 cm at %d ms (gate: 30 cm <= 550 ms); end x %.1f y %.1f cm, heading %.1f deg\n",
+    Log.printf("%5d  %6.1f  %6.1f  %5.2f\n", i + 1, logBuf[i].x * 100, logBuf[i].y * 100, logBuf[i].v);
+  if (stalled) Log.println("STOPPED: a wheel stalled");
+  Log.printf("90 %% at %d ms, within 1 cm at %d ms (gate: 30 cm <= 550 ms); end x %.1f y %.1f cm, heading %.1f deg\n",
                 t90, t1cm, odoX * 100, odoY * 100, odoTh * 180 / PI);
   logN = -1;
 }
@@ -321,7 +321,7 @@ static void readBattery() {
     lowCount = 0;
   }
   if (lowBat && batteryOn && v >= V_RECOVER) {
-    if (++okCount >= 20) { lowBat = false; okCount = 0; Serial.printf("battery back at %.2f V\n", v); }
+    if (++okCount >= 20) { lowBat = false; okCount = 0; Log.printf("battery back at %.2f V\n", v); }
   } else {
     okCount = 0;
   }

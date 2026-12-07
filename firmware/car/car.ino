@@ -6,7 +6,7 @@
 //
 //   drive.h   1 kHz control loop, planner, odometry, pose history (from firmware/base_test)
 //   vision.h  both cameras, throws, the fit; moves the goal while armed (from firmware/catcher)
-//   web.h     Wi-Fi access point and the phone page
+//   web.h     Wi-Fi access point and the phone page; /l reads the serial output (log.h)
 //   car.ino   main chart G0 (design doc 5.3, 6.2), commands, BOOT key, LED, battery
 //
 // G0, written as in chapter 4 (one flag per step, transitions then actions):
@@ -34,6 +34,7 @@
 //   j <vx> <vy> (m/s, stops 0.5 s after the last one: phone drive), s stop moving
 //   a, u, g, f, i, b, k as in base_test
 
+#include "log.h"
 #include "drive.h"
 #include "vision.h"
 
@@ -83,7 +84,7 @@ static void go(int from, int to) {
   X[from] = false;
   X[to] = true;
   stepSince = millis();
-  Serial.printf("G0: %s -> %s\n", STEP_NAME[from], STEP_NAME[to]);
+  Log.printf("G0: %s -> %s\n", STEP_NAME[from], STEP_NAME[to]);
 }
 
 // ---- transition conditions ----
@@ -132,7 +133,7 @@ static void grafcet0() {
     armed = false;
     stopDrive();
     go(s, X5_STOP);
-    Serial.printf("STOPPED: %s\n", stopReason.c_str());
+    Log.printf("STOPPED: %s\n", stopReason.c_str());
   } else if (t01()) {
     go(X0_INIT, X1_IDLE);
   } else if (t12()) {
@@ -176,7 +177,7 @@ static void grafcet0() {
     go(X5_STOP, X1_IDLE);
   }
   if ((X[X1_IDLE] || X[X5_STOP]) && (btnShort || reqCatch))
-    Serial.printf("not started: %s\n", startBlock().c_str());
+    Log.printf("not started: %s\n", startBlock().c_str());
   if (X[X2_CATCH] && throwEnded && !lastThrow.fitted) throwEnded = false;   // a throw with no fit: stay armed
   reqCatch = reqIdle = reqHome = reqStop = reqReset = btnShort = btnLong = false;
 }
@@ -325,7 +326,7 @@ void setup() {
   webSetup();
   stepSince = millis();
   delay(300);
-  Serial.printf("car: G0 in INIT; Wi-Fi \"%s\", open http://%s/\n", AP_SSID, WiFi.softAPIP().toString().c_str());
+  Log.printf("car: G0 in INIT; Wi-Fi \"%s\", open http://%s/\n", AP_SSID, WiFi.softAPIP().toString().c_str());
   printSettings();
 }
 
@@ -333,7 +334,7 @@ void loop() {
   static uint32_t lastAdc = 0;
   if (Serial.available()) {
     String r = command(Serial.readStringUntil('\n'));
-    if (r.length()) Serial.println(r);
+    if (r.length()) Log.println(r);
   }
   if (millis() - lastAdc >= 100) { lastAdc = millis(); readBattery(); }
   readButton();

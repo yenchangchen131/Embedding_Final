@@ -182,8 +182,15 @@ static void webSetup() {
   server.on("/c", [] {
     String q = server.arg("q");
     String r = command(q);
-    if (q.length() && q[0] != 'j') Serial.printf("phone: %s -> %s\n", q.c_str(), r.c_str());
+    if (q.length() && q[0] != 'j') Log.printf("phone: %s -> %s\n", q.c_str(), r.c_str());
     server.send(200, "text/plain; charset=utf-8", r);
+  });
+  // Serial output since position `from` (log.h); X-Next is the `from` for the next call.
+  server.on("/l", [] {
+    String out;
+    uint32_t next = Log.readFrom(strtoul(server.arg("from").c_str(), nullptr, 10), out);
+    server.sendHeader("X-Next", String(next));
+    server.send(200, "text/plain; charset=utf-8", out);
   });
   server.onNotFound([] { server.send(404, "text/plain", "not found"); });
   server.begin();
@@ -195,11 +202,11 @@ static void webLoop() {
   if (labStart) {
     if (WiFi.status() == WL_CONNECTED) {
       labStart = 0;
-      Serial.printf("Wi-Fi: also on %s, open http://%s/\n", LAB_SSID, WiFi.localIP().toString().c_str());
+      Log.printf("Wi-Fi: also on %s, open http://%s/\n", LAB_SSID, WiFi.localIP().toString().c_str());
     } else if (millis() - labStart > LAB_WAIT_MS) {
       labStart = 0;
       WiFi.disconnect(true);  // STA off: no scanning that would disturb the access point
-      Serial.printf("Wi-Fi: %s not joined, own access point only\n", LAB_SSID);
+      Log.printf("Wi-Fi: %s not joined, own access point only\n", LAB_SSID);
     }
   }
 #endif
