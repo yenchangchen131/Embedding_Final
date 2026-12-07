@@ -250,7 +250,7 @@ static void saveSigns() {
 static void printSettings() {
   Log.printf("kp %.4f ki %.3f kv %.4f ks %.3f  I_lim %.2f A  R %.1f ohm  V_bat %.2f V  a %.2f m/s2  v_max %.2f m/s\n",
                 kp, ki, kv, ks, iLim, rLoop, vBat, accel, vMax);
-  Log.printf("  cutoff %.2f V%s\n", vCut, lowBat ? "  LOW BATTERY: stopped until reset" : "");
+  Log.printf("  cutoff %.2f V%s\n", vCut, lowBat ? "  LOW BATTERY: stopped until the switch is turned off or 11.0 V" : "");
   for (int i = 0; i < NW; i++) Log.printf("  %s motor %+d encoder %+d\n", NAMES[i], motDir[i], encSign[i]);
 }
 
@@ -309,12 +309,22 @@ static void moveTest(float dxcm, float dycm) {
 }
 
 // Every 100 ms from loop(): battery voltage; sets lowBat after 2 s under the cutoff and clears it
-// after 2 s at V_RECOVER or more.
+// after 2 s at V_RECOVER or more, or when the switch is turned off.
+// Switch off (12-07): VM then falls slowly through the 120 kOhm divider and passes 9.9-6 V for
+// longer than 2 s, so turning the switch off with the main board on set lowBat ("battery under
+// 9.9 V" right after flashing). Clearing it under 6 V fixes that and keeps the protection: a
+// battery that is really low trips again 2 s after the switch is back on.
 static void readBattery() {
   float v = analogReadMilliVolts(PIN_VBAT) / 1000.0f * 6;   // 100k over 20k
   batteryOn = v > 6;
   vBat = batteryOn ? v : 12.4f;
-  if (batteryOn && v < vCut) {
+  if (!batteryOn) {
+    if (lowBat) Log.println("battery switch off: low-battery stop cleared");
+    lowBat = false;
+    lowCount = okCount = 0;
+    return;
+  }
+  if (v < vCut) {
     if (lowCount < 255) lowCount++;
     if (lowCount >= 20) lowBat = true;
   } else {

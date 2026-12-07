@@ -74,7 +74,7 @@ static bool camsOk() { return cams[0].alive && cams[1].alive; }
 
 // Why catching cannot start now; empty if it can.
 static String startBlock() {
-  if (lowBat) return "電池電壓太低，充電後重開";
+  if (lowBat) return "電池電壓太低：關掉電池開關、充電後再打開";
   if (!batteryOn) return "電池開關沒開";
   if (!cams[0].alive && !cams[1].alive) return "鏡頭 A、B 都沒連上";
   if (!cams[0].alive) return "鏡頭 A 沒連上";
@@ -94,7 +94,7 @@ static bool tStop() {
   if (X[X5_STOP]) return false;
   if (reqStop) { stopReason = "stop pressed"; return true; }
   if (stalled) { stopReason = "a wheel stalled"; return true; }
-  if (lowBat) { stopReason = "battery under " + String(vCut, 1) + " V (clears at 11.0 V)"; return true; }
+  if (lowBat) { stopReason = "battery under " + String(vCut, 1) + " V (clears at 11.0 V or with the switch off)"; return true; }
   if (X[X2_CATCH] && !camsOk()) { stopReason = "a camera was lost"; return true; }
   if (X[X4_HOME] && millis() - stepSince > HOME_TIMEOUT_MS) { stopReason = "homing timed out"; return true; }
   return false;
@@ -273,7 +273,7 @@ static String command(String line) {
     case 'S': reqStop = true; return "stop";
     case 'R':
       if (!X[X5_STOP]) return "不在停止狀態";
-      if (lowBat) return "電池電壓太低，充電後重開";
+      if (lowBat) return "電池電壓太低：關掉電池開關、充電後再打開";
       reqReset = true;
       return "已解除，回到待機";
     case 'X':
