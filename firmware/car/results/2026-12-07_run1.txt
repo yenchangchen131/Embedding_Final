@@ -4076,3 +4076,177 @@ camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
 camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
 camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
 camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 31 started by camera A
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 31 ended (nothing seen): 12 observations, A 11 B 1, no fit
+obs,A,0.00,117.50,119.75
+obs,A,33.76,114.81,113.81
+obs,A,67.54,113.00,120.31
+obs,A,101.30,114.00,116.50
+obs,A,135.06,124.00,125.00
+obs,A,236.36,109.50,82.12
+obs,B,244.67,92.94,19.88
+obs,A,270.14,117.62,81.69
+obs,A,303.90,122.81,81.75
+obs,A,337.66,131.38,83.81
+obs,A,371.43,140.00,85.50
+obs,A,405.21,148.00,93.50
+camera B connected
+camera B: 156 bytes, 9 BLOBs, 30 pulses, 0 CRC errors, 3 frame jumps, cam 30 fps
+camera B lost
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B connected
+camera B: 475 bytes, 29 BLOBs, 30 pulses, 0 CRC errors, 1 frame jumps, cam 30 fps
+== throw 32 started by camera B
+== throw 32 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,170.00,74.00
+== throw 33 started by camera B
+== throw 33 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,56.00,90.00
+== throw 34 started by camera A
+== throw 34 ended (nothing seen): 2 observations, A 2 B 0, no fit
+obs,A,0.00,122.75,118.12
+obs,A,168.83,123.00,65.00
+move 0 cm forward, 30 cm left; every 20 ms: t_ms  x_cm  y_cm  v_plan_m/s
+   20     0.0     0.0   0.04
+   40    -0.0     0.0   0.08
+   60    -0.0     0.2   0.12
+   80    -0.1     0.3   0.16
+  100    -0.2     0.5   0.20
+  120    -0.3     0.7   0.24
+  140    -0.4     1.0   0.28
+  160    -0.5     1.4   0.32
+  180    -0.6     1.8   0.36
+  200    -0.7     2.3   0.40
+  220    -0.9     2.9   0.44
+  240    -1.1     3.6   0.48
+  260    -1.3     4.3   0.52
+  280    -1.6     5.2   0.56
+  300    -1.9     6.1   0.60
+  320    -2.1     7.0   0.64
+  340    -2.4     8.1   0.68
+  360    -2.7     9.2   0.72
+  380    -3.0    10.3   0.76
+  400    -3.3    11.5   0.79
+  420    -3.5    12.8   0.82
+  440    -3.8    14.1   0.82
+  460    -3.9    15.4   0.80
+  480    -4.1    16.7   0.77
+  500    -4.1    17.9   0.74
+  520    -4.2    19.1   0.70
+  540    -4.1    20.1   0.67
+  560    -4.0    21.1   0.64
+  580    -3.8    22.1   0.60
+  600    -3.6    22.9   0.57
+  620    -3.2    23.7   0.53
+  640    -2.9    24.5   0.50
+  660    -2.5    25.3   0.46
+  680    -2.1    26.0   0.42
+  700    -1.7    26.7   0.39
+  720    -1.3    27.4   0.35
+  740    -0.9    28.0   0.31
+  760    -0.6    28.6   0.27
+  780    -0.3    29.1   0.23
+  800     0.0    29.6   0.19
+  820     0.2    30.0   0.16
+  840     0.4    30.3   0.12
+  860     0.5    30.5   0.08
+  880     0.5    30.7   0.05
+  900     0.5    30.8   0.03
+  920     0.4    30.8   0.05
+  940     0.3    30.8   0.09
+  960     0.2    30.7   0.12
+  980     0.1    30.5   0.14
+ 1000     0.0    30.3   0.11
+ 1020    -0.1    30.1   0.07
+ 1040    -0.2    29.9   0.03
+ 1060    -0.3    29.8   0.01
+ 1080    -0.3    29.7   0.05
+ 1100    -0.3    29.7   0.09
+ 1120    -0.3    29.7   0.13
+ 1140    -0.3    29.7   0.12
+ 1160    -0.2    29.8   0.09
+ 1180    -0.1    29.9   0.05
+ 1200     0.0    29.9   0.01
+ 1220     0.1    30.0   0.00
+ 1240     0.2    30.0   0.00
+ 1260     0.2    29.9   0.00
+ 1280     0.2    29.9   0.00
+ 1300     0.3    29.9   0.00
+ 1320     0.3    30.0   0.01
+ 1340     0.3    30.0   0.05
+ 1360     0.2    30.0   0.02
+ 1380     0.2    30.0   0.00
+ 1400     0.2    30.0   0.00
+ 1420     0.2    30.0   0.00
+ 1440     0.2    30.0   0.00
+ 1460     0.2    30.0   0.00
+ 1480     0.2    30.0   0.00
+ 1500     0.2    30.0   0.00
+90 % at 718 ms, within 1 cm at 778 ms (gate: 30 cm <= 550 ms); end x 0.1 y 30.1 cm, heading -0.9 deg
+phone: m 0 30 -> moved, end x 0.1 y 30.1 cm
+== throw 35 started by camera B
+== throw 35 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,63.00,67.00
+== throw 36 started by camera A
+== throw 36 ended (nothing seen): 2 observations, A 2 B 0, no fit
+obs,A,0.00,204.50,101.50
+obs,A,67.53,210.00,83.50
+== throw 37 started by camera B
+== throw 37 ended (nothing seen): 7 observations, A 0 B 7, no fit
+obs,B,0.00,83.44,117.94
+obs,B,33.77,87.69,120.00
+obs,B,67.53,92.81,125.06
+obs,B,101.31,91.94,123.50
+obs,B,135.07,91.75,124.75
+obs,B,168.83,82.94,123.06
+obs,B,202.60,76.25,119.19
+== throw 38 started by camera A
+== throw 38 ended (nothing seen): 8 observations, A 8 B 0, no fit
+obs,A,0.00,146.19,50.62
+obs,A,33.77,154.81,46.25
+obs,A,67.53,161.69,43.00
+obs,A,101.34,166.00,40.50
+obs,A,168.83,186.00,35.00
+obs,A,202.64,196.00,35.00
+obs,A,303.92,212.00,39.00
+obs,A,371.42,218.00,38.50
+== throw 39 started by camera A
+== throw 39 ended (nothing seen): 6 observations, A 6 B 0, no fit
+obs,A,0.00,60.00,83.50
+obs,A,33.77,62.44,87.62
+obs,A,67.53,66.81,95.88
+obs,A,101.30,64.19,102.06
+obs,A,135.06,65.50,110.50
+obs,A,303.90,82.00,136.50
+== throw 40 started by camera A
+== throw 40 ended (nothing seen): 23 observations, A 23 B 0, no fit
+obs,A,0.00,127.06,78.06
+obs,A,33.76,121.44,81.56
+obs,A,67.53,121.75,82.75
+obs,A,101.30,121.12,81.62
+obs,A,135.06,112.94,81.38
+obs,A,168.83,99.00,85.25
+obs,A,236.36,114.00,73.75
+obs,A,270.12,133.00,73.69
+obs,A,303.94,162.00,72.00
+obs,A,337.66,144.56,99.81
+obs,A,371.42,149.31,96.69
+obs,A,405.20,151.31,91.81
+obs,A,438.96,160.31,86.06
+obs,A,472.73,162.31,83.50
+obs,A,506.51,164.81,80.50
+obs,A,574.02,169.00,76.25
+obs,A,607.79,173.00,75.00
+obs,A,641.55,172.00,72.19
+obs,A,675.32,171.31,72.81
+obs,A,709.09,170.00,71.50
+obs,A,742.85,168.00,68.31
+obs,A,776.62,166.19,64.31
+obs,A,810.39,165.00,60.50
+== throw 41 started by camera A
+== throw 41 ended (nothing seen): 1 observations, A 1 B 0, no fit
+obs,A,0.00,119.50,48.44
