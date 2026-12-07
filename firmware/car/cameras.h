@@ -12,7 +12,9 @@
 // A tilt 44.4, yaw +5.4 (outward) and B tilt 37.1, yaw -1.1 (outward). Used until fixed points
 // are measured; with one point these are rough.
 // Then the cameras were re-aimed by hand; a second hand-held point (120 cm ahead, center line,
-// 11 cm above the rim) gave A tilt 37.7, yaw +3.0 and B tilt 36.3, yaw +0.9, used now.
+// 11 cm above the rim) gave A tilt 37.7, yaw +3.0 and B tilt 36.3, yaw +0.9. Aimed a little
+// higher again; a third point (125 cm ahead, center line, 11 cm above the rim) gave A 39.1 / +2.3
+// and B 41.6 / -1.0, used now.
 // Delta: capture -> frame pulse, from the LED test (E06), measured with the LED mid-frame.
 // Mirror: the XIAOs' frames are mirrored left to right (12-03 L check: with A on the left, a ball
 // between the cameras showed left of center in A and right of center in B). The main board flips
@@ -27,7 +29,7 @@ constexpr float FRAME_W = 240;
 inline float unmirrorU(float u) { return FRAME_W - 1 - u; }
 
 constexpr float BASELINE = 0.273f, TILT_DEG = 45.0f, X_BAR = 0.175f, Z_BAR = -0.315f;
-constexpr float TILT_A_DEG = 37.7f, YAW_A_DEG = 3.0f, TILT_B_DEG = 36.3f, YAW_B_DEG = 0.9f;
+constexpr float TILT_A_DEG = 39.1f, YAW_A_DEG = 2.3f, TILT_B_DEG = 41.6f, YAW_B_DEG = -1.0f;
 
 // Camera looking toward the thrower (+x), tilted up by tiltDeg, turned left by yawDeg, no roll.
 inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg, float yawDeg = 0) {
