@@ -265,7 +265,7 @@ static void saveSigns() {
 static void printSettings() {
   Log.printf("kp %.4f ki %.3f kv %.4f ks %.3f  I_lim %.2f A  R %.1f ohm  V_bat %.2f V  a %.2f m/s2  v_max %.2f m/s\n",
                 kp, ki, kv, ks, iLim, rLoop, vBat, accel, vMax);
-  Log.printf("  strafe scale %.3f, yaw %.3f rad/m\n", strafeScale, strafeYaw);
+  Log.printf("  strafe scale %.3f, yaw %.3f rad/m, heading gain %.1f\n", strafeScale, strafeYaw, kTheta);
   Log.printf("  cutoff %.2f V%s\n", vCut, lowBat ? "  LOW BATTERY: stopped until the switch is turned off or 11.0 V" : "");
   for (int i = 0; i < NW; i++) Log.printf("  %s motor %+d encoder %+d\n", NAMES[i], motDir[i], encSign[i]);
 }

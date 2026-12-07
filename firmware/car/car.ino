@@ -34,6 +34,7 @@
 //   j <vx> <vy> (m/s, stops 0.5 s after the last one: phone drive), s stop moving
 //   a, u, g, f, i, b, k as in base_test
 //   e <scale> <yaw>  strafe slip correction of the odometry (drive.h; 'e 1 0' off)
+//   t <k>          heading hold gain kTheta (rad/s per rad of heading, default 3)
 //   A <cmd>, B <cmd>, AB <cmd>  send a trash_detect command (M 0 / M 1, e x g, a, q, p, ...) to
 //                  XIAO A, B or both; the reply is printed as "XIAO A: ..." (any step)
 
@@ -307,6 +308,7 @@ static String command(String line) {
     case 's': joyActive = false; if (X[X1_IDLE]) stopDrive(); else reqIdle = true; return "stopped";
     case 'z': if (!X[X1_IDLE]) return "only in IDLE"; zeroOdometry(); return "here is home";
     case 'e': strafeScale = a; strafeYaw = b; printSettings(); return "ok";
+    case 't': if (a >= 0) kTheta = a; printSettings(); return "ok";
     case 'a': if (a > 0) accel = a; printSettings(); return "ok";
     case 'u': if (a > 0) vMax = a; printSettings(); return "ok";
     case 'g': kp = a; ki = b; printSettings(); return "ok";
