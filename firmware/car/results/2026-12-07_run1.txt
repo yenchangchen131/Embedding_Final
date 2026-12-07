@@ -5892,3 +5892,743 @@ camera B connected
 obs,B,0.00,156.38,93.75
 obs,B,33.76,145.19,90.31
 obs,B,202.60,133.44,49.38
+== throw 23 started by camera B
+== throw 23 ended (nothing seen): 2 observations, A 0 B 2, no fit
+obs,B,0.00,108.00,157.62
+obs,B,33.76,97.75,171.00
+== throw 24 started by camera A
+== throw 24 ended (nothing seen): 1 observations, A 1 B 0, no fit
+obs,A,0.00,36.00,89.00
+== throw 25 started by camera A
+== throw 25 ended (nothing seen): 2 observations, A 2 B 0, no fit
+obs,A,0.00,160.31,58.94
+obs,A,33.77,152.00,60.00
+== throw 26 started by camera A
+== throw 26 ended (nothing seen): 10 observations, A 10 B 0, no fit
+obs,A,0.00,60.50,76.00
+obs,A,101.30,89.31,86.19
+obs,A,135.06,89.31,88.56
+obs,A,168.83,91.38,90.00
+obs,A,202.72,92.38,89.56
+obs,A,236.39,90.94,87.88
+obs,A,270.13,92.69,87.25
+obs,A,303.90,96.00,85.50
+obs,A,371.42,96.00,85.50
+obs,A,405.19,96.69,88.69
+== throw 27 started by camera A
+== throw 27 ended (nothing seen): 4 observations, A 4 B 0, no fit
+obs,A,0.00,51.62,123.69
+obs,A,33.77,56.31,128.19
+obs,A,101.30,68.31,129.62
+obs,A,135.07,71.62,139.31
+camera B: 292 bytes, 18 BLOBs, 30 pulses, 0 CRC errors, 2 frame jumps, cam 30 fps
+camera B lost
+camera B: 1 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 28 started by camera A
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 28 ended (nothing seen): 13 observations, A 13 B 0, no fit
+obs,A,0.00,151.12,105.56
+obs,A,33.79,152.44,112.88
+obs,A,67.58,153.69,120.12
+obs,A,101.30,154.19,126.44
+obs,A,135.06,155.31,133.75
+obs,A,168.84,155.94,138.75
+obs,A,202.60,155.94,143.12
+obs,A,236.36,155.31,146.88
+obs,A,270.14,156.00,151.44
+obs,A,303.89,156.00,156.38
+obs,A,337.66,156.38,162.38
+obs,A,371.43,157.25,170.69
+obs,A,405.19,158.00,175.00
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 31 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B connected
+camera B lost
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 18 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B connected
+camera B lost
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 29 started by camera A
+== throw 29 ended (nothing seen): 3 observations, A 3 B 0, no fit
+obs,A,0.00,137.69,1.38
+obs,A,168.84,193.81,74.50
+obs,A,202.58,206.00,90.00
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 30 started by camera A
+== throw 30 ended (nothing seen): 6 observations, A 6 B 0, no fit
+obs,A,0.00,196.00,68.50
+obs,A,33.81,196.00,73.00
+obs,A,67.53,192.00,59.50
+obs,A,101.30,196.00,62.31
+obs,A,135.11,195.50,57.25
+obs,A,168.83,199.00,51.00
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 31 started by camera A
+== throw 31 ended (nothing seen): 4 observations, A 4 B 0, no fit
+obs,A,0.00,46.00,54.75
+obs,A,33.77,48.00,50.00
+obs,A,101.30,50.00,37.50
+obs,A,135.06,52.00,31.50
+== throw 32 started by camera A
+== throw 32 ended (nothing seen): 2 observations, A 2 B 0, no fit
+obs,A,0.00,144.12,96.75
+obs,A,33.78,142.56,91.31
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 33 started by camera A
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 33 ended (time): 44 observations, A 44 B 0, no fit
+obs,A,0.00,59.31,109.50
+obs,A,33.76,63.81,119.12
+obs,A,67.53,66.62,126.69
+obs,A,101.31,68.31,127.81
+obs,A,135.06,69.31,131.81
+obs,A,168.82,69.69,130.56
+obs,A,202.63,71.12,132.25
+obs,A,236.36,71.44,128.75
+obs,A,270.12,71.25,128.12
+obs,A,303.90,73.06,127.50
+obs,A,337.65,74.50,121.44
+obs,A,371.42,80.38,115.69
+obs,A,405.20,78.00,105.50
+obs,A,438.95,78.56,97.88
+obs,A,472.72,80.81,89.69
+obs,A,506.50,64.94,97.38
+obs,A,540.26,63.31,92.81
+obs,A,574.02,65.75,87.94
+obs,A,607.79,70.44,82.81
+obs,A,641.55,72.12,79.44
+obs,A,675.32,74.69,77.75
+obs,A,709.12,74.25,79.81
+obs,A,742.88,76.38,77.00
+obs,A,776.62,76.94,78.38
+obs,A,810.38,79.19,77.50
+obs,A,844.15,82.44,79.75
+obs,A,877.92,86.50,81.25
+obs,A,911.68,91.00,79.00
+obs,A,945.45,95.50,83.75
+obs,A,979.21,99.69,86.94
+obs,A,1012.98,104.38,91.06
+obs,A,1046.74,105.81,95.06
+obs,A,1080.51,109.25,98.56
+obs,A,1114.28,110.31,99.00
+obs,A,1148.04,111.62,101.44
+obs,A,1181.81,112.81,101.00
+obs,A,1215.62,114.00,101.38
+obs,A,1249.34,114.62,99.12
+obs,A,1283.11,114.81,100.31
+obs,A,1316.88,114.69,99.50
+obs,A,1350.64,115.44,101.44
+obs,A,1384.41,115.81,102.06
+obs,A,1418.22,116.69,103.00
+obs,A,1451.93,117.44,103.56
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 34 started by camera A
+== throw 34 ended (nothing seen): 8 observations, A 8 B 0, no fit
+obs,A,0.00,48.00,79.94
+obs,A,33.77,58.00,79.81
+obs,A,67.55,62.94,76.56
+obs,A,101.30,68.00,73.62
+obs,A,135.07,67.31,68.81
+obs,A,202.60,70.00,61.50
+obs,A,236.36,64.00,55.50
+obs,A,270.13,64.00,50.50
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 35 started by camera A
+== throw 35 ended (nothing seen): 2 observations, A 2 B 0, no fit
+obs,A,0.00,80.69,82.31
+obs,A,33.76,92.00,79.50
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 36 started by camera A
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 36 ended (time): 38 observations, A 38 B 0, no fit
+obs,A,0.00,161.19,121.00
+obs,A,33.77,157.19,128.19
+obs,A,67.53,153.75,131.81
+obs,A,101.30,151.00,134.38
+obs,A,135.07,132.38,133.06
+obs,A,168.83,134.56,139.12
+obs,A,202.60,137.00,139.38
+obs,A,236.37,135.31,140.69
+obs,A,270.13,134.19,141.19
+obs,A,303.90,136.69,144.88
+obs,A,337.66,139.88,146.94
+obs,A,371.43,141.75,149.81
+obs,A,405.19,144.31,148.12
+obs,A,438.97,143.06,146.94
+obs,A,472.73,144.44,150.06
+obs,A,540.26,140.50,155.50
+obs,A,574.03,148.00,155.50
+obs,A,607.79,144.00,149.31
+obs,A,641.56,144.00,154.00
+obs,A,675.33,142.00,152.50
+obs,A,709.11,152.31,138.88
+obs,A,742.88,153.81,128.94
+obs,A,776.63,152.81,123.75
+obs,A,844.16,160.00,127.50
+obs,A,877.92,161.19,137.12
+obs,A,911.69,160.00,136.50
+obs,A,945.49,164.00,136.00
+obs,A,979.22,164.12,136.06
+obs,A,1012.99,171.31,131.50
+obs,A,1046.76,168.00,141.00
+obs,A,1080.52,176.00,137.50
+obs,A,1114.28,178.00,137.50
+obs,A,1148.06,176.00,127.81
+obs,A,1181.82,180.69,129.81
+obs,A,1215.58,180.00,125.50
+obs,A,1249.35,182.00,124.50
+obs,A,1283.12,182.00,127.50
+obs,A,1350.65,176.00,122.50
+camera B: 0 bytes, 0 BLOBs, 31 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+phone: q -> IDLE  V 12.34  cams A ok B --  x 19.0 y 39.2 cm  throws 36  caught 0 missed 0
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 0.90 A  R 4.0 ohm  V_bat 12.34 V  a 2.00 m/s2  v_max 1.20 m/s
+  strafe scale 1.000, yaw 0.000 rad/m, heading gain 8.0
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+phone: p -> settings printed
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 37 started by camera A
+== throw 37 ended (nothing seen): 1 observations, A 1 B 0, no fit
+obs,A,0.00,84.00,88.00
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B connected
+move 0 cm forward, 30 cm left; every 20 ms: t_ms  x_cm  y_cm  v_plan_m/s  heading_deg  wheel_heading_deg  | rpm asked FL FR RL RR | rpm measured FL FR RL RR | duty % FL FR RL RR
+   20     0.0     0.0   0.04     0.0     0.0  |  -10   10   10  -10 |   -6    0    0    0 |   -5    7    7   -7
+   40     0.0     0.1   0.08    -0.0    -0.0  |  -19   19   19  -19 |   -6    6   13    0 |  -11   12    9  -13
+   60    -0.0     0.2   0.12    -0.1    -0.1  |  -29   29   28  -28 |  -19    0    6  -26 |  -14   20   16  -13
+   80    -0.0     0.2   0.16    -0.1    -0.1  |  -39   39   37  -37 |    0    0    6   -6 |  -26   29   24  -24
+  100    -0.1     0.3   0.20    -0.1    -0.1  |  -49   49   46  -47 |  -13   19   19  -13 |  -32   32   29  -30
+  120    -0.1     0.5   0.24    -0.2    -0.2  |  -60   59   55  -55 |  -19   13   32  -32 |  -34   32   33  -33
+  140    -0.1     0.8   0.28    -0.3    -0.3  |  -70   70   63  -64 |  -45   19   45  -45 |  -38   34   37  -37
+  160    -0.2     1.2   0.32    -0.4    -0.4  |  -81   80   72  -73 |  -77   26   64  -64 |  -38   36   39  -39
+  180    -0.3     1.7   0.36    -0.7    -0.7  |  -94   92   78  -80 |  -64   26   70  -77 |  -45   36   41  -41
+  200    -0.4     2.2   0.40    -0.9    -0.9  | -105  103   86  -88 |  -70   32   70  -77 |  -47   37   45  -45
+  220    -0.4     2.8   0.44    -1.1    -1.1  | -117  114   93  -96 |  -77   58   77  -90 |  -49   44   49  -48
+  240    -0.5     3.5   0.48    -1.2    -1.2  | -128  125  101 -105 |  -90   64   90 -103 |  -52   45   50  -49
+  260    -0.6     4.4   0.52    -1.3    -1.3  | -139  135  110 -113 | -122   64  103 -115 |  -57   45   52  -50
+  280    -0.7     5.3   0.56    -1.5    -1.5  | -150  146  118 -121 | -128   77  109 -115 |  -61   49   54  -53
+  300    -0.8     6.2   0.60    -1.6    -1.6  | -160  156  126 -130 | -135   77  115 -115 |  -63   49   58  -58
+  320    -0.9     7.3   0.64    -1.7    -1.7  | -170  167  135 -138 | -160  103  128 -147 |  -66   55   60  -55
+  340    -1.0     8.4   0.68    -1.7    -1.7  | -180  178  144 -147 | -160   96  135 -135 |  -70   53   63  -60
+  360    -1.2     9.6   0.72    -1.8    -1.8  | -190  189  154 -154 | -173  103  141 -147 |  -73   55   65  -62
+  380    -1.3    10.9   0.76    -2.0    -2.0  | -199  201  163 -161 | -179  115  160 -167 |  -74   58   66  -61
+  400    -1.3    12.2   0.80    -1.9    -1.9  | -206  213  175 -168 | -199  135  160 -167 |  -76   63   70  -64
+  420    -1.5    13.6   0.81    -2.1    -2.1  | -205  224  183 -164 | -199  115  173 -179 |  -76   58   73  -59
+  440    -1.5    15.1   0.78    -2.1    -2.1  | -194  217  176 -152 | -211  147  186 -173 |  -67   66   68  -53
+  460    -1.6    16.6   0.74    -2.2    -2.2  | -183  210  168 -141 | -199  135  186 -173 |  -62   63   62  -44
+  480    -1.6    17.9   0.70    -2.3    -2.3  | -173  203  159 -129 | -173  141  167 -160 |  -62   65   61  -38
+  500    -1.5    19.3   0.66    -2.2    -2.2  | -162  194  152 -119 | -192  167  179 -147 |  -51   69   52  -32
+  520    -1.5    20.7   0.62    -2.1    -2.1  | -150  185  145 -110 | -160  160  160 -141 |  -49   69   51  -25
+  540    -1.3    22.0   0.58    -1.9    -1.9  | -138  174  137 -101 | -167  179  160 -135 |  -40   61   44  -19
+  560    -1.2    23.3   0.54    -1.6    -1.6  | -125  162  131  -94 | -160  167  141 -109 |  -31   57   44  -18
+camera B lost
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+  580    -1.0    24.5   0.50    -1.3    -1.3  | -112  149  125  -87 | -141  179  147 -103 |  -25   46   38  -14
+  600    -0.8    25.6   0.46    -1.0    -1.0  | -100  137  117  -81 | -128  160  135  -90 |  -19   41   34  -13
+  620    -0.7    26.5   0.42    -0.7    -0.7  |  -89  124  110  -75 | -115  154  122  -90 |  -13   33   32   -9
+  640    -0.5    27.4   0.38    -0.5    -0.5  |  -79  111  101  -69 |  -96  141  122  -64 |  -10   26   26  -11
+  660    -0.2    28.3   0.34    -0.3    -0.3  |  -70   97   91  -64 |  -77  135  109  -64 |   -9   17   22   -9
+  680    -0.0    29.0   0.30    -0.2    -0.2  |  -63   84   80  -59 |  -64  115  109  -58 |   -8   10   14   -8
+  700     0.2    29.7   0.26    -0.2    -0.2  |  -59   72   67  -54 |  -58   96   90  -58 |   -8    5    8   -6
+  720     0.3    30.2   0.23    -0.3    -0.3  |  -52   60   55  -47 |  -38   77   77  -38 |  -10    2    3   -7
+  740     0.4    30.6   0.19    -0.1    -0.1  |  -45   47   44  -42 |  -51   64   58  -38 |   -4   -4    0   -6
+  760     0.5    31.0   0.15    -0.1    -0.1  |  -38   35   33  -36 |  -26   45   38  -32 |   -6   -8   -3   -5
+  780     0.5    31.3   0.11    -0.1    -0.1  |  -31   24   22  -29 |  -32   26   32  -26 |   -2  -10   -8   -3
+  800     0.5    31.4   0.07    -0.1    -0.1  |  -23   13   10  -21 |  -19    6   13  -13 |    0  -11  -10   -3
+  820     0.4    31.5   0.04    -0.1    -0.1  |  -16    2   -1  -13 |  -13    0    0  -19 |    1  -15  -17    2
+  840     0.4    31.5   0.03    -0.1    -0.1  |   -7   -9  -11   -5 |  -13    0   -6    0 |    5  -24  -21    2
+  860     0.3    31.5   0.06    -0.1    -0.1  |    1  -19  -22    4 |    0  -19  -13    0 |   10  -25  -26   10
+  880     0.2    31.4   0.10    -0.1    -0.1  |   10  -29  -32   13 |    0  -26  -19    6 |   15  -29  -30   14
+  900     0.2    31.3   0.13    -0.1    -0.1  |   20  -38  -41   23 |    6  -26  -26   13 |   20  -34  -34   19
+  920     0.1    31.1   0.17    -0.1    -0.1  |   32  -46  -48   34 |   19  -32  -32   19 |   24  -37  -37   24
+  940     0.0    30.8   0.18    -0.1    -0.1  |   42  -44  -45   43 |   26  -45  -51   32 |   30  -34  -33   28
+  960    -0.1    30.5   0.15     0.0     0.0  |   39  -31  -31   39 |   26  -51  -51   32 |   31  -26  -25   27
+  980    -0.1    30.1   0.11     0.0     0.0  |   31  -22  -21   31 |   32  -51  -45   38 |   26  -18  -18   22
+ 1000    -0.2    29.8   0.07     0.1     0.1  |   20  -14  -13   19 |   38  -38  -45   32 |   19  -15  -10   16
+ 1020    -0.1    29.5   0.04     0.1     0.1  |   13   -3   -2   12 |   45  -26  -38   32 |   11  -10   -3   10
+ 1040    -0.1    29.2   0.02     0.0     0.0  |    4    7    8    3 |   26  -19  -13   26 |    8    2    4    5
+ 1060    -0.1    29.1   0.05    -0.0    -0.0  |   -7   17   17   -6 |   13  -26    0   13 |   -1   12    8   -4
+ 1080    -0.1    29.1   0.09    -0.0    -0.0  |  -16   27   26  -16 |    6   -6    0    6 |   -7   16   16   -9
+ 1100    -0.1    29.0   0.13    -0.1    -0.1  |  -27   36   34  -25 |    0    0   13    0 |  -14   24   20  -15
+ 1120    -0.0    29.1   0.17    -0.2    -0.2  |  -38   45   42  -35 |    0    6   19    0 |  -23   30   25  -23
+ 1140     0.0    29.2   0.18    -0.2    -0.2  |  -45   43   39  -41 |  -19   13   32   -6 |  -27   32   23  -29
+ 1160     0.0    29.5   0.15    -0.2    -0.2  |  -41   35   30  -36 |  -32   32   32  -19 |  -25   26   19  -27
+ 1180     0.0    29.7   0.11    -0.2    -0.2  |  -32   26   22  -27 |  -38   32   32  -32 |  -20   22   15  -20
+ 1200     0.0    30.0   0.07    -0.2    -0.2  |  -21   18   13  -17 |  -26   26   32  -26 |  -17   19    9  -16
+ 1220     0.0    30.2   0.03    -0.2    -0.2  |  -10    9    5   -7 |  -26   26   19  -26 |  -10   12    6  -10
+ 1240     0.0    30.4   0.01    -0.1    -0.1  |    0   -2   -3    2 |  -26   26   13  -19 |    2    1   -2   -1
+ 1260     0.0    30.4   0.05     0.0     0.0  |   10  -13  -13   10 |    0   13   -6    0 |    3   -5   -5    0
+ 1280     0.1    30.4   0.09     0.0     0.0  |   18  -23  -23   18 |    0    0    0    0 |    9  -10  -13    6
+ 1300     0.0    30.4   0.13     0.0     0.0  |   28  -34  -33   27 |   -6    0   -6    0 |   17  -19  -19   13
+ 1320     0.0    30.4   0.13     0.0     0.0  |   28  -33  -32   28 |    6  -13   -6    6 |   19  -19  -23   15
+ 1340    -0.0    30.3   0.10     0.1     0.1  |   25  -25  -23   24 |   13  -19  -26   13 |   19  -16  -16   14
+ 1360    -0.0    30.1   0.06     0.1     0.1  |   16  -15  -14   14 |   13  -13  -19   13 |   15  -13  -12   10
+ 1380    -0.0    30.0   0.02     0.1     0.1  |    6   -6   -4    5 |   19   -6  -19   13 |    8  -10   -7    5
+ 1400     0.0    29.9   0.00     0.1     0.1  |    1   -1    1   -1 |   13    0   -6   13 |    6   -8   -2   -3
+ 1420    -0.0    29.9   0.00     0.1     0.1  |    1   -1    1   -1 |    6   -6   -6    0 |    6   -6   -1   -1
+ 1440    -0.0    29.9   0.00     0.1     0.1  |    1   -1    1   -1 |    0    0    0    0 |    7   -8   -1   -1
+ 1460    -0.0    29.9   0.00     0.1     0.1  |    1   -1    1   -1 |    0    0    0    0 |    7   -8   -1   -1
+ 1480    -0.0    29.9   0.00     0.1     0.1  |    1   -1    1   -1 |    6    0    0    0 |    6   -8   -1   -1
+ 1500     0.0    29.9   0.00     0.1     0.1  |    1   -1    1   -1 |    0    0    0    0 |    6   -8   -1   -1
+90 % at 632 ms, within 1 cm at 680 ms (gate: 30 cm <= 550 ms); end x 0.0 y 29.9 cm, heading 0.1 deg
+phone: m 0 30 -> moved, end x 0.0 y 29.9 cm
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 1 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 38 started by camera A
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 38 ended (nothing seen): 7 observations, A 7 B 0, no fit
+obs,A,0.00,60.00,70.75
+obs,A,33.78,68.69,77.88
+obs,A,67.53,66.56,79.88
+obs,A,101.30,63.56,78.25
+obs,A,135.06,55.31,74.81
+obs,A,168.84,52.00,70.88
+obs,A,202.60,56.00,73.25
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 39 started by camera A
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 39 ended (nothing seen): 11 observations, A 11 B 0, no fit
+obs,A,0.00,66.31,62.62
+obs,A,33.77,62.00,67.12
+obs,A,168.83,54.00,101.50
+obs,A,202.60,54.00,101.00
+obs,A,236.36,54.00,101.00
+obs,A,270.13,54.00,101.50
+obs,A,303.94,54.00,100.50
+obs,A,337.66,54.00,101.00
+obs,A,371.42,54.00,100.50
+obs,A,405.24,54.00,100.50
+obs,A,438.96,54.00,101.00
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 40 started by camera A
+== throw 40 ended (nothing seen): 5 observations, A 5 B 0, no fit
+obs,A,0.00,149.12,90.94
+obs,A,67.57,171.00,84.88
+obs,A,101.30,174.88,78.38
+obs,A,135.06,178.00,76.06
+obs,A,236.36,188.00,62.00
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 41 started by camera A
+== throw 41 ended (nothing seen): 1 observations, A 1 B 0, no fit
+obs,A,0.00,120.00,118.50
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 42 started by camera A
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 42 ended (nothing seen): 12 observations, A 12 B 0, no fit
+obs,A,0.00,98.00,125.00
+obs,A,33.76,95.56,116.94
+obs,A,67.55,93.62,115.88
+obs,A,101.30,89.56,115.94
+obs,A,135.07,93.81,117.50
+obs,A,168.83,91.00,117.62
+obs,A,202.60,90.31,122.12
+obs,A,236.36,89.75,124.50
+obs,A,270.13,90.12,124.81
+obs,A,303.89,89.75,123.88
+obs,A,337.66,90.69,124.50
+obs,A,371.43,94.00,113.31
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
