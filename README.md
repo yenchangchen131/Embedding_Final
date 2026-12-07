@@ -1,12 +1,13 @@
 # Stereo-Vision Trash-Catching Bin on ESP32-S3
 
-A trash bin on Mecanum wheels that drives to catch thrown trash. Two XIAO ESP32S3 Sense cameras on the front of the base track the thrown object, an ESP32-S3-DevKitM-1 fits its trajectory to predict where it will land, and a 1 kHz PI speed loop drives the wheels there. Final project for the Embedded Systems Design course at National Central University, still in progress.
+A trash bin on Mecanum wheels that drives to catch thrown trash. Two XIAO ESP32S3 Sense cameras on the front of the base track the thrown object, an ESP32-S3-DevKitM-1 fits its trajectory to predict where it will land, and a 1 kHz PI speed loop drives the wheels there. Final project for the Embedded Systems Design course at National Central University, completed in December 2026.
 
-Measured on the hardware so far:
+Measured on the hardware:
 
 - Camera tracking at 29.6 fps (240×176, YUV422) on each camera
 - About 28 ms from frame capture to the main controller (50 LED trials)
 - Wheel speed loop: 0 to 200 rpm in 55 ms (to 90%, wheel off the ground)
+- A 30 cm move, forward or sideways, finishes in 516 to 532 ms on the lab floor
 
 ![Software data flow](figures/final_05_dataflow.svg)
 
