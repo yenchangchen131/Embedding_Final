@@ -30,7 +30,9 @@
 // design's until they are measured.
 // #define BENCH_TILT_DEG 0.0f
 
-enum : uint8_t { T_BLOB = 0x31, T_CAM_STATUS = 0x32, T_SET_DETECT = 0x42 };
+enum : uint8_t { T_BLOB = 0x31, T_CAM_STATUS = 0x32, T_TEXT = 0x33, T_SET_DETECT = 0x42,
+                 T_CMD = 0x43 };
+#define TEXT_MAX 64  // longest CMD / TEXT payload (trash_detect)
 #define LOOK_MS 60000  // the 'L' check's detection change lasts this long (see lookCheck)
 
 struct Cam {
@@ -40,8 +42,10 @@ struct Cam {
   float deltaS;  // capture -> frame pulse
   volatile int64_t lastPulse;
   volatile uint32_t pulses;
-  uint8_t buf[32];
+  uint8_t buf[TEXT_MAX + 7];
   size_t n;
+  char text[TEXT_MAX * 2 + 1];  // the XIAO's reply, printed a line at a time
+  size_t textN;
   uint32_t blobs, crcErrors, seqJumps, rxBytes, pulsesSeen;
   uint16_t lastFrameSeq;
   uint8_t camFps;
@@ -212,6 +216,35 @@ static void onBlob(int ci, const uint8_t *p) {
   onSeen(ci, pulse - (int64_t)(c.deltaS * 1e6f), u, v16 / 16.0f);
 }
 
+// Reply of a command sent with sendCamCommand(), printed as "XIAO A: ..." line by line.
+static void onText(Cam &c, const uint8_t *p, size_t len) {
+  for (size_t k = 0; k < len; k++) {
+    if (p[k] != '\n' && c.textN < sizeof c.text - 1) { c.text[c.textN++] = p[k]; continue; }
+    c.text[c.textN] = 0;
+    Log.printf("XIAO %s: %s\n", c.name, c.text);
+    c.textN = 0;
+    if (p[k] != '\n') c.text[c.textN++] = p[k];
+  }
+}
+
+// A trash_detect command as text (12-07): 'A e 150 12' on the phone sends 'e 150 12' to XIAO A.
+// mask: 1 A, 2 B, 3 both. The reply comes back as TEXT within about 1.5 s.
+static String sendCamCommand(int mask, String text) {
+  text.trim();
+  if (!text.length()) return "沒有指令";
+  if (text.length() > TEXT_MAX) return "指令太長";
+  static uint8_t seq = 0;
+  uint8_t pkt[TEXT_MAX + 7], len = text.length();
+  pkt[0] = 0xA5; pkt[1] = 0x5A; pkt[2] = len; pkt[3] = T_CMD; pkt[4] = seq++;
+  memcpy(pkt + 5, text.c_str(), len);
+  uint16_t crc = crc16(pkt + 2, len + 3);
+  pkt[5 + len] = crc & 0xFF;
+  pkt[6 + len] = crc >> 8;
+  for (int i = 0; i < 2; i++)
+    if (mask & (1 << i)) cams[i].uart.write(pkt, len + 7);
+  return String("已送給 ") + (mask == 3 ? "A、B" : mask == 1 ? "A" : "B") + "：" + text;
+}
+
 static void readCam(int ci) {
   Cam &c = cams[ci];
   while (c.uart.available()) {
@@ -227,6 +260,7 @@ static void readCam(int ci) {
     if (crc != crc16(c.buf + 2, len + 3)) { c.crcErrors++; continue; }
     if (type == T_BLOB && len == 9) onBlob(ci, c.buf + 5);
     else if (type == T_CAM_STATUS && len == 4) c.camFps = c.buf[5];
+    else if (type == T_TEXT) onText(c, c.buf + 5, len);
   }
 }
 

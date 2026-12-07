@@ -87,6 +87,20 @@ button:active{background:#dbe6f5}
 <div class="k" style="margin-top:8px">速度 <span id="spv">0.3</span> m/s</div>
 <input id="sp" type="range" min="0.1" max="0.8" step="0.1" value="0.3" style="width:100%">
 </div>
+<details class="card" id="camset" ontoggle="logOn(this.open)">
+<summary class="k">鏡頭設定（指令和 XIAO 的序列埠一樣，存在 XIAO 上）</summary>
+<div class="grid" style="margin-top:8px">
+<select id="cm" style="font:inherit;padding:10px"><option value="AB">兩台</option><option value="A">A</option><option value="B">B</option></select>
+<button onclick="cam('q')">目前設定</button>
+<button onclick="cam('M 0')">顏色模式</button><button onclick="cam('M 1')">移動模式</button>
+<button onclick="cam('a')">自動曝光</button><button onclick="cam('e 150 12')">固定曝光 150 12</button>
+<button onclick="cam('p')">畫面中心的顏色</button><button onclick="cam('s')">每秒統計開／關</button>
+</div>
+<div style="display:flex;gap:8px;margin-top:8px"><input id="ct" placeholder="例如 e 200 16、y 40、d 25" style="flex:1;font:inherit;padding:10px;min-width:0">
+<button onclick="cam($('ct').value)">送出</button></div>
+<div class="k" style="margin-top:8px">主控的序列埠輸出</div>
+<pre id="lg" style="font-size:12px;height:220px;overflow:auto;background:#f4f6f8;padding:6px;margin:4px 0 0;white-space:pre-wrap"></pre>
+</details>
 <div class="card">
 <div class="k">測試（待機時，輪子懸空才做檢查輪子）</div>
 <div class="grid" style="margin-top:8px">
@@ -101,6 +115,12 @@ const NAMES={INIT:['開機','#9aa9b7'],IDLE:['待機','#2e7d32'],CATCHING:['接�
 JUDGE:['判斷','#5c6bc0'],HOMING:['回原位','#00838f'],STOP:['停止','#c62828']};
 const $=id=>document.getElementById(id);
 function cmd(q){fetch('/c?q='+encodeURIComponent(q)).then(r=>r.text()).then(t=>{if(t)$('msg').textContent=t}).catch(()=>{$('msg').textContent='送不出去'});}
+function cam(t){if(t.trim())cmd($('cm').value+' '+t.trim());}
+// Serial output from /l while the camera card is open (log.h).
+let logFrom=0,logTimer=null;
+function logPoll(){fetch('/l?from='+logFrom).then(r=>{const n=r.headers.get('X-Next');if(n)logFrom=+n;return r.text();})
+.then(t=>{if(!t)return;const e=$('lg');e.textContent=(e.textContent+t).slice(-6000);e.scrollTop=e.scrollHeight;}).catch(()=>{});}
+function logOn(on){if(logTimer){clearInterval(logTimer);logTimer=null;}if(on){logPoll();logTimer=setInterval(logPoll,700);}}
 let shown=false;
 function views(){shown=!shown;$('vw').style.display=shown?'grid':'none';$('vb').textContent=shown?'關閉畫面':'顯示畫面';
 const net=location.hostname.startsWith('192.168.10.')?'192.168.10.':'192.168.4.';

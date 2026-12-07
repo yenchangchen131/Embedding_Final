@@ -24,14 +24,15 @@
 //   y n            set the minimum Y (drops dark pixels), saved to NVS
 //   n k            smallest blob that can start a track (default 6 px), saved to NVS
 //   x k            largest blob that can be the object (default 150 px), saved to NVS
-//   e x g          fixed exposure x (aec_value) and gain g (same as SET_CAMERA); boot: 150 12
-//   a              back to auto exposure and gain
+//   e x g          fixed exposure x (aec_value) and gain g, saved to NVS; default 150 12
+//   a              back to auto exposure and gain, saved to NVS
+//   q              print the current settings
 //   s              stats every second on/off
 //   b              ignore areas that stay detected (faces, shirts, a held can) on/off; turn off
 //                  to tune with 'p'
 //   v              start tracks only from moving blobs on/off; turn off to tune with 'p'
 //   t              per-frame trace of the blobs on/off (for throws)
-//   M              detect by color / by motion, saved to NVS
+//   M [0|1]        detect by color / by motion (no number: switch), saved to NVS
 //   d n            motion mode: smallest brightness change that counts (default 25), saved to NVS
 //   i              Wi-Fi view stream on/off (off keeps the full frame rate)
 //   o              Wi-Fi view overlay on/off
@@ -40,6 +41,8 @@
 //
 // From the main board over UART: SET_COLOR (U/V range), SET_CAMERA (exposure, gain) and
 // SET_DETECT ('b' and 'v' from the main board, for its 'L' check; not saved, on again at boot).
+// CMD (12-07): any of the commands above as text, typed on the phone ('A <command>' on the main
+// board); the reply is sent back as TEXT (see OutTee).
 
 #define WIFI_VIEW 1
 // Network for the Wi-Fi view; one saved with 'w' takes precedence.
@@ -70,11 +73,12 @@
 
 #define W 240
 #define H 176
-#define EXPOSURE_AEC 150  // at boot; 'e' changes it until the next boot, 'a' goes back to auto
+#define EXPOSURE_AEC 150  // until 'e' or 'a' saves another setting (12-07)
 #define EXPOSURE_GAIN 12
 
 enum : uint8_t { T_BLOB = 0x31, T_CAM_STATUS = 0x32, T_SET_COLOR = 0x40, T_SET_CAMERA = 0x41,
-                 T_SET_DETECT = 0x42 };
+                 T_SET_DETECT = 0x42, T_TEXT = 0x33, T_CMD = 0x43 };
+#define TEXT_MAX 64  // longest T_CMD / T_TEXT payload
 enum : uint8_t { ERR_NONE = 0, ERR_GRAB = 1 };
 
 struct Color {
@@ -104,6 +108,33 @@ static uint16_t exposure = 0;  // 0 = auto
 static uint8_t gain = 0;
 static uint8_t errCode = ERR_NONE;
 static bool printStats = true;
+
+// Everything printed goes to the USB serial as before. For ECHO_MS after a command from the main
+// board (T_CMD, 12-07), what loop() prints is also sent back in T_TEXT packets, so the reply of
+// a command typed on the phone shows up on the main board's /l. Only loop()'s task sends, so the
+// packets never interleave with the BLOB packets.
+#define ECHO_MS 1500
+static void sendPacket(uint8_t type, const uint8_t *payload, uint8_t len);
+class OutTee : public Print {
+ public:
+  uint32_t echoUntil = 0;
+  TaskHandle_t owner = nullptr;
+  size_t write(uint8_t c) override { return write(&c, 1); }
+  size_t write(const uint8_t *p, size_t len) override {
+    Serial.write(p, len);
+    if (echoUntil && (int32_t)(millis() - echoUntil) < 0 && xTaskGetCurrentTaskHandle() == owner)
+      for (size_t k = 0; k < len; k++) {
+        buf[n++] = p[k];
+        if (p[k] == '\n' || n == TEXT_MAX) { sendPacket(T_TEXT, buf, n); n = 0; }
+      }
+    return len;
+  }
+
+ private:
+  uint8_t buf[TEXT_MAX];
+  uint8_t n = 0;
+};
+static OutTee Out;
 
 // The camera driver logs bad frames from cam_task, whose stack is too small for printf: on
 // 11-10 the first such log crashed the board ("Stack canary watchpoint triggered (cam_task)",
@@ -164,22 +195,22 @@ static bool initCamera() {
 
   esp_err_t err = esp_camera_init(&c);
   if (err != ESP_OK) {
-    Serial.printf("Camera init failed: 0x%x\n", err);
+    Out.printf("Camera init failed: 0x%x\n", err);
     return false;
   }
   // 11-11: tells the two XIAOs apart at boot (OV3660 0x3660, OV2640 0x26).
-  Serial.printf("camera sensor PID 0x%x\n", esp_camera_sensor_get()->id.PID);
+  Out.printf("camera sensor PID 0x%x\n", esp_camera_sensor_get()->id.PID);
   setSaturation(saturation);
   // Fixed short exposure (11-10 at home): auto exposure blurred the falling ball away and in a
   // dark room lowered the frame rate; 150 8 was too dark for the color to register.
-  setExposure(EXPOSURE_AEC, EXPOSURE_GAIN);
+  setExposure(prefs.getUShort("aec", EXPOSURE_AEC), prefs.getUChar("agc", EXPOSURE_GAIN));
   return true;
 }
 
 static void setSaturation(int level) {
   sensor_t *s = esp_camera_sensor_get();
   if (s->set_saturation(s, level) == 0) saturation = level;
-  else Serial.printf("saturation %d rejected\n", level);
+  else Out.printf("saturation %d rejected\n", level);
 }
 
 static void setExposure(uint16_t aec, uint8_t agc) {
@@ -427,10 +458,10 @@ static Blob findBall(const uint8_t *img) {
 
   if (trace && nb > 0) {
     // one line per frame with blobs: seq, then u,v px run per blob ('*' = reported)
-    Serial.printf("T %u", frameSeq);
+    Out.printf("T %u", frameSeq);
     for (int i = 0; i < nb && i < 4; i++)
-      Serial.printf(" | %s%.0f,%.0f %u r%u", i == pick ? "*" : "", cu[i] / 16.0f, cv[i] / 16.0f, bn[i], crun[i]);
-    Serial.println();
+      Out.printf(" | %s%.0f,%.0f %u r%u", i == pick ? "*" : "", cu[i] / 16.0f, cv[i] / 16.0f, bn[i], crun[i]);
+    Out.println();
   }
 
   Blob b = {0, 0, 0, false};
@@ -469,7 +500,7 @@ static void printCenter(const uint8_t *img) {
       const uint8_t *q = img + ((y + dy) * W + x + dx) * 2;
       sy += q[0] + q[2]; su += q[1]; sv += q[3]; k++;
     }
-  Serial.printf("center raw %u %u %u %u | Y %u U %u V %u (5x5 avg)\n", p[0], p[1], p[2], p[3],
+  Out.printf("center raw %u %u %u %u | Y %u U %u V %u (5x5 avg)\n", p[0], p[1], p[2], p[3],
                 sy / (2 * k), su / k, sv / k);
 }
 
@@ -480,7 +511,7 @@ static void printMask(const uint8_t *img) {
       line[x / 4] = hitPair[y * (W / 2) + x / 2] ? '#' : '.';
     }
     line[W / 4] = 0;
-    Serial.println(line);
+    Out.println(line);
   }
   if (motionMode) return;
   // what the matching pixels look like, over the full frame
@@ -495,8 +526,8 @@ static void printMask(const uint8_t *img) {
       for (int j = 0; j < 3; j++) { lo[j] = min(lo[j], yuv[j]); hi[j] = max(hi[j], yuv[j]); }
     }
   }
-  if (n == 0) { Serial.println("no matching pixels"); return; }
-  Serial.printf("%u matching px: Y %u (%u-%u) U %u (%u-%u) V %u (%u-%u)\n", n, sy / n, lo[0], hi[0],
+  if (n == 0) { Out.println("no matching pixels"); return; }
+  Out.printf("%u matching px: Y %u (%u-%u) U %u (%u-%u) V %u (%u-%u)\n", n, sy / n, lo[0], hi[0],
                 su / n, lo[1], hi[1], sv / n, lo[2], hi[2]);
 }
 
@@ -606,7 +637,7 @@ static void startServer(uint16_t port, const char *uri, esp_err_t (*handler)(htt
     httpd_uri_t u2 = {uri2, HTTP_GET, handler2, NULL};
     if (uri2) httpd_register_uri_handler(h, &u2);
   } else {
-    Serial.printf("HTTP server on port %u failed\n", port);
+    Out.printf("HTTP server on port %u failed\n", port);
   }
 }
 
@@ -626,7 +657,7 @@ static void startView() {
   w.end();
   if (!wifiSsid.length()) { wifiSsid = WIFI_SSID; wifiPass = WIFI_PASS; }
   if (!wifiSsid.length()) {
-    Serial.println("Wi-Fi view: no network set (WIFI_SSID or 'w')");
+    Out.println("Wi-Fi view: no network set (WIFI_SSID or 'w')");
     return;
   }
   WiFi.mode(WIFI_STA);
@@ -645,7 +676,7 @@ static void startView() {
     WiFi.config(IPAddress(192, 168, net, last), gw, IPAddress(255, 255, 255, 0), gw);
   }
   WiFi.begin(wifiSsid.c_str(), wifiPass.c_str());
-  Serial.printf("Wi-Fi view: joining %s\n", wifiSsid.c_str());
+  Out.printf("Wi-Fi view: joining %s\n", wifiSsid.c_str());
   startServer(80, "/", indexHandler, "/snap", snapHandler);
   startServer(81, "/stream", streamHandler);
 }
@@ -657,16 +688,16 @@ static void checkWifi() {
   static uint32_t since = millis();
   if (!wifiSsid.length()) return;
   if (WiFi.status() == WL_CONNECTED) {
-    if (!joined) Serial.printf("Wi-Fi view: on %s, open http://%s/\n", wifiSsid.c_str(),
+    if (!joined) Out.printf("Wi-Fi view: on %s, open http://%s/\n", wifiSsid.c_str(),
                                WiFi.localIP().toString().c_str());
     joined = true;
     since = millis();
     return;
   }
-  if (joined) Serial.printf("Wi-Fi view: lost %s\n", wifiSsid.c_str());
+  if (joined) Out.printf("Wi-Fi view: lost %s\n", wifiSsid.c_str());
   joined = false;
   if (millis() - since < 10000) return;
-  Serial.printf("Wi-Fi view: could not join %s, retrying\n", wifiSsid.c_str());
+  Out.printf("Wi-Fi view: could not join %s, retrying\n", wifiSsid.c_str());
   WiFi.disconnect();
   WiFi.begin(wifiSsid.c_str(), wifiPass.c_str());
   since = millis();
@@ -678,7 +709,7 @@ static void toggleWifi() {
   bool on = !w.getBool("on", false);
   w.putBool("on", on);
   w.end();
-  Serial.printf("Wi-Fi %s at boot, restarting\n", on ? "on" : "off");
+  Out.printf("Wi-Fi %s at boot, restarting\n", on ? "on" : "off");
   delay(100);
   ESP.restart();
 }
@@ -691,7 +722,7 @@ static void saveWifi(const char *args) {
   w.putString("ssid", ssid);
   w.putString("pass", pass);
   w.end();
-  Serial.printf(ssid[0] ? "Wi-Fi %s saved, restarting\n" : "Wi-Fi cleared, restarting\n", ssid);
+  Out.printf(ssid[0] ? "Wi-Fi %s saved, restarting\n" : "Wi-Fi cleared, restarting\n", ssid);
   delay(100);
   ESP.restart();
 }
@@ -723,7 +754,7 @@ static uint16_t crc16(const uint8_t *d, size_t n) {
 }
 
 static void sendPacket(uint8_t type, const uint8_t *payload, uint8_t len) {
-  uint8_t buf[32];
+  uint8_t buf[TEXT_MAX + 7];
   buf[0] = 0xA5; buf[1] = 0x5A;
   buf[2] = len; buf[3] = type; buf[4] = pktSeq++;
   memcpy(buf + 5, payload, len);
@@ -752,7 +783,7 @@ static void sendStatus(uint8_t fps) {
 }
 
 static void printColor(const char *note) {
-  Serial.printf("detect by %s, color U %u-%u V %u-%u hue %u Ymin %u, diff %u, pixels %u-%u, "
+  Out.printf("detect by %s, color U %u-%u V %u-%u hue %u Ymin %u, diff %u, pixels %u-%u, "
                 "saturation %d, exposure %u gain %u%s\n", motionMode ? "motion" : "color",
                 color.uMin, color.uMax, color.vMin, color.vMax, color.hueK, color.yMin, diffMin,
                 color.minPixels, maxPixels, saturation, exposure, gain, note);
@@ -767,9 +798,17 @@ static void saveColor() {
   printColor(" (saved)");
 }
 
+// Exposure is saved since 12-07, so a value set from the phone survives a restart.
+static void saveExposure() {
+  prefs.putUShort("aec", exposure);
+  prefs.putUChar("agc", gain);
+}
+
 // Packets from the main board.
+static void runCommand(char *line);
+
 static void readUart() {
-  static uint8_t buf[32];
+  static uint8_t buf[TEXT_MAX + 7];
   static size_t n = 0;
   while (Serial1.available()) {
     uint8_t c = Serial1.read();
@@ -790,8 +829,15 @@ static void readUart() {
     } else if (type == T_SET_DETECT && len == 1) {
       ignoreStatic = p[0] & 1;
       needMotion = p[0] & 2;
-      Serial.printf("main board: ignore static %s, moving only %s\n", ignoreStatic ? "on" : "off",
+      Out.printf("main board: ignore static %s, moving only %s\n", ignoreStatic ? "on" : "off",
                     needMotion ? "on" : "off");
+    } else if (type == T_CMD && len > 0) {
+      char line[TEXT_MAX + 1];
+      memcpy(line, p, len);
+      line[len] = 0;
+      Out.echoUntil = (millis() + ECHO_MS) | 1;
+      Out.printf("> %s\n", line);
+      runCommand(line);
     }
   }
 }
@@ -812,6 +858,13 @@ static void readUsb() {
     if (n == 0) continue;
     line[n] = 0;
     n = 0;
+    runCommand(line);
+  }
+}
+
+// One command line, from the USB serial or from the main board (T_CMD).
+static void runCommand(char *line) {
+  {
     int a, b, c2, d;
     switch (line[0]) {
       case 'p': case 'm': pending = line[0]; break;
@@ -828,26 +881,31 @@ static void readUsb() {
       case 'e':
         if (sscanf(line + 1, "%d %d", &a, &b) == 2) {
           setExposure(a, b);
-          Serial.printf("exposure %d gain %d\n", a, b);
+          saveExposure();
+          Out.printf("exposure %d gain %d (saved)\n", a, b);
         }
         break;
-      case 'a': setExposure(0, 0); Serial.println("auto exposure"); break;
+      case 'a': setExposure(0, 0); saveExposure(); Out.println("auto exposure (saved)"); break;
       case 's': printStats = !printStats; break;
       case 't': trace = !trace; break;
-      case 'M': motionMode = !motionMode; saveColor(); break;
+      case 'M':  // 'M' toggles, 'M 0' color, 'M 1' motion (12-07: the phone sends both cameras)
+        motionMode = sscanf(line + 1, "%d", &a) == 1 ? a != 0 : !motionMode;
+        saveColor();
+        break;
+      case 'q': printColor(""); break;
       case 'x': if (sscanf(line + 1, "%d", &a) == 1) { maxPixels = a; saveColor(); } break;
       case 'd': if (sscanf(line + 1, "%d", &a) == 1) { diffMin = a; saveColor(); } break;
       case 'v':
         needMotion = !needMotion;
-        Serial.printf("moving only %s\n", needMotion ? "on" : "off");
+        Out.printf("moving only %s\n", needMotion ? "on" : "off");
         break;
       case 'b':
         ignoreStatic = !ignoreStatic;
-        Serial.printf("ignore static %s\n", ignoreStatic ? "on" : "off");
+        Out.printf("ignore static %s\n", ignoreStatic ? "on" : "off");
         break;
 #if WIFI_VIEW
-      case 'i': viewOn = !viewOn; Serial.printf("view stream %s\n", viewOn ? "on" : "off"); break;
-      case 'o': overlay = !overlay; Serial.printf("overlay %s\n", overlay ? "on" : "off"); break;
+      case 'i': viewOn = !viewOn; Out.printf("view stream %s\n", viewOn ? "on" : "off"); break;
+      case 'o': overlay = !overlay; Out.printf("overlay %s\n", overlay ? "on" : "off"); break;
       case 'w': saveWifi(line + 1); break;
       case 'W': toggleWifi(); break;
 #endif
@@ -857,6 +915,7 @@ static void readUsb() {
 
 void setup() {
   Serial.begin(115200);
+  Out.owner = xTaskGetCurrentTaskHandle();
   esp_log_set_vprintf(countLog);
   uint8_t mac[6];
   esp_read_mac(mac, ESP_MAC_WIFI_STA);
@@ -878,14 +937,14 @@ void setup() {
     return;
   }
   printColor("");
-  Serial.printf("XIAO %s, TX on %s\n", isA ? "A" : "B (or unknown)", txPin == PIN_UART_TX_A ? "D2" : "D3");
+  Out.printf("XIAO %s, TX on %s\n", isA ? "A" : "B (or unknown)", txPin == PIN_UART_TX_A ? "D2" : "D3");
 #if WIFI_VIEW
   Preferences w;
   w.begin("wifi", true);
   bool wifiOn = w.getBool("on", false);
   w.end();
   if (wifiOn) startView();
-  else Serial.println("Wi-Fi off ('W' turns it on and restarts)");
+  else Out.println("Wi-Fi off ('W' turns it on and restarts)");
 #endif
 }
 
@@ -939,23 +998,23 @@ void loop() {
     float fps = frames * 1000.0f / (now - statStart);
     sendStatus((uint8_t)(fps + 0.5f));
     if (printStats) {
-      Serial.printf("%.1f fps, find %.2f ms (max %.2f), seen %u/%u, last u %.1f v %.1f px %u, "
+      Out.printf("%.1f fps, find %.2f ms (max %.2f), seen %u/%u, last u %.1f v %.1f px %u, "
                     "frames with blobs %u, static cells %u", fps, procUs / 1000.0f / frames,
                     procMaxUs / 1000.0f, seenFrames, frames, last.u16 / 16.0f, last.v16 / 16.0f,
                     last.pixels, blobFrames, staticCells);
 #if WIFI_VIEW
-      Serial.printf(", view %u fps", viewSent);
+      Out.printf(", view %u fps", viewSent);
       viewSent = 0;
 #endif
       if (sysLogs) {
         // fmt looks like "W (%u) %s: FB-OVF\n" with color codes; keep the message part
         const char *f = sysLogFmt, *m = f ? strstr(f, "%s: ") : nullptr;
-        Serial.printf(", %u driver logs, last \"", sysLogs);
-        for (const char *c = m ? m + 4 : f; c && *c && *c != '\n' && *c != '\033'; c++) Serial.write(*c);
-        Serial.print('"');
+        Out.printf(", %u driver logs, last \"", sysLogs);
+        for (const char *c = m ? m + 4 : f; c && *c && *c != '\n' && *c != '\033'; c++) Out.write((uint8_t)*c);
+        Out.print('"');
         sysLogs = 0;
       }
-      Serial.println();
+      Out.println();
     }
     statStart = now;
 #if WIFI_VIEW

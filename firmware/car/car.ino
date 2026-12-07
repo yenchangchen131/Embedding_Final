@@ -33,6 +33,8 @@
 //   in IDLE only: d <i> <duty> fixed duty until s (for measuring), c wheel check, w <i> <rpm>, x <i>, m <dx> <dy> (cm), v <vx> <vy> (m/s, until s),
 //   j <vx> <vy> (m/s, stops 0.5 s after the last one: phone drive), s stop moving
 //   a, u, g, f, i, b, k as in base_test
+//   A <cmd>, B <cmd>, AB <cmd>  send a trash_detect command (M 0 / M 1, e x g, a, q, p, ...) to
+//                  XIAO A, B or both; the reply is printed as "XIAO A: ..." (any step)
 
 #include "log.h"
 #include "drive.h"
@@ -246,6 +248,10 @@ static String command(String line) {
   int sp = rest.indexOf(' ');
   if (sp > 0) b = rest.substring(sp + 1).toFloat();
   int i = constrain((int)a, 0, NW - 1);
+  // 'A <command>', 'B <command>', 'AB <command>': to the XIAOs (trash_detect's commands, 12-07)
+  if (line.startsWith("AB ")) return sendCamCommand(3, line.substring(3));
+  if (line.startsWith("A ")) return sendCamCommand(1, rest);
+  if (line.startsWith("B ")) return sendCamCommand(2, rest);
   if (strchr("cwxmvjd", c)) {
     if (!X[X1_IDLE]) return "only in IDLE";
     if (lowBat) return "low battery";
