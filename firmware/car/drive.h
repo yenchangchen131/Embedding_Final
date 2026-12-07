@@ -27,7 +27,9 @@ static const int PWM_MAX = (1 << PWM_BITS) - 1;
 
 static volatile float kp = 0.02f, ki = 0.6f, kv = 1.0f / (W0_PER_VOLT * 12.4f), ks = 0.02f;
 static volatile float iLim = 0.9f, rLoop = 4.0f, vBat = 12.4f;
-static volatile float accel = 2.5f, vMax = 1.2f, kTheta = 3.0f;
+// accel 2.0 since 12-07: at 2.5 the car slid about 2 cm and turned right 1-6 deg on a 30 cm move,
+// at 2.0 about 1 cm and 1 deg for 10-20 ms more (logs/2026-12-07_無線控制與OTA.md)
+static volatile float accel = 2.0f, vMax = 1.2f, kTheta = 3.0f;
 static int motDir[NW] = {1, 1, 1, 1}, encSign[NW] = {1, 1, 1, 1};
 
 enum DriveMode { M_IDLE, M_RAW, M_WHEEL, M_VEL, M_MOVE };
