@@ -64,7 +64,11 @@ struct Pose { int64_t t; float x, y, th; };
 static Pose hist[HIST_N];
 static volatile uint32_t histHead = 0;   // next slot; entries below it are complete
 
-struct Sample { float x, y, v, th, encTh; };
+struct Sample {
+  float x, y, v, th, encTh;
+  int16_t ref[4], act[4];  // wheel speed asked and measured, rpm (FL FR RL RR)
+  int8_t duty[4];          // duty, percent
+};
 static volatile float encTh = 0;  // heading from the wheels alone, without the strafe correction
 static Sample logBuf[LOG_N];
 static volatile int logN = -1;
@@ -249,7 +253,16 @@ static void controlLoop(void *) {
     }
 
     int n = logN;
-    if (n >= 0 && n < LOG_N) { logBuf[n] = {odoX, odoY, sqrtf(vx * vx + vy * vy), odoTh, encTh}; logN = n + 1; }
+    if (n >= 0 && n < LOG_N) {
+      Sample &sm = logBuf[n];
+      sm = {odoX, odoY, sqrtf(vx * vx + vy * vy), odoTh, encTh};
+      for (int i = 0; i < NW; i++) {
+        sm.ref[i] = (int16_t)lroundf(ref[i] * 60 / (2 * PI));
+        sm.act[i] = (int16_t)lroundf(wNow[i] * 60 / (2 * PI));
+        sm.duty[i] = (int8_t)lroundf(dutyNow[i] * 100);
+      }
+      logN = n + 1;
+    }
   }
 }
 
@@ -315,10 +328,14 @@ static void moveTest(float dxcm, float dycm) {
     if (t90 < 0 && rem <= 0.1f * dist) t90 = i + 1;
     if (t1cm < 0 && rem <= 0.01f) t1cm = i + 1;
   }
-  Log.printf("move %.0f cm forward, %.0f cm left; every 20 ms: t_ms  x_cm  y_cm  v_plan_m/s  heading_deg  wheel_heading_deg\n", dxcm, dycm);
-  for (int i = 19; i < logN; i += 20)
-    Log.printf("%5d  %6.1f  %6.1f  %5.2f  %6.1f  %6.1f\n", i + 1, logBuf[i].x * 100, logBuf[i].y * 100, logBuf[i].v,
-               logBuf[i].th * 180 / PI, logBuf[i].encTh * 180 / PI);
+  Log.printf("move %.0f cm forward, %.0f cm left; every 20 ms: t_ms  x_cm  y_cm  v_plan_m/s  heading_deg  wheel_heading_deg  | rpm asked FL FR RL RR | rpm measured FL FR RL RR | duty %% FL FR RL RR\n", dxcm, dycm);
+  for (int i = 19; i < logN; i += 20) {
+    const Sample &q = logBuf[i];
+    Log.printf("%5d  %6.1f  %6.1f  %5.2f  %6.1f  %6.1f  | %4d %4d %4d %4d | %4d %4d %4d %4d | %4d %4d %4d %4d\n",
+               i + 1, q.x * 100, q.y * 100, q.v, q.th * 180 / PI, q.encTh * 180 / PI,
+               q.ref[0], q.ref[1], q.ref[2], q.ref[3], q.act[0], q.act[1], q.act[2], q.act[3],
+               q.duty[0], q.duty[1], q.duty[2], q.duty[3]);
+  }
   if (stalled) Log.println("STOPPED: a wheel stalled");
   Log.printf("90 %% at %d ms, within 1 cm at %d ms (gate: 30 cm <= 550 ms); end x %.1f y %.1f cm, heading %.1f deg\n",
                 t90, t1cm, odoX * 100, odoY * 100, odoTh * 180 / PI);
