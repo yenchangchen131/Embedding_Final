@@ -7,7 +7,7 @@ Measured on the hardware:
 - Camera tracking at 29.6 fps (240×176, YUV422) on each camera
 - About 28 ms from frame capture to the main controller (50 LED trials)
 - Wheel speed loop: 0 to 200 rpm in 55 ms (to 90%, wheel off the ground)
-- A 30 cm move, forward or sideways, finishes in 516 to 532 ms on the lab floor
+- A 30 cm move, forward or sideways, reaches 90% in 516 to 532 ms and comes within 1 cm in 551 to 570 ms (wheel odometry, lab floor)
 
 ![Software data flow](figures/final_05_dataflow.svg)
 
