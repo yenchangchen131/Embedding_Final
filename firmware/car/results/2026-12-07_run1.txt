@@ -7921,3 +7921,573 @@ camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
 camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
 camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
 camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 38 started by camera A
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 38 ended (time): 38 observations, A 38 B 0, no fit
+obs,A,0.00,54.69,117.50
+obs,A,33.77,57.56,118.50
+obs,A,67.57,66.44,108.25
+obs,A,101.30,73.00,106.50
+obs,A,168.84,86.00,102.50
+obs,A,303.89,113.00,78.50
+obs,A,337.66,112.00,85.62
+obs,A,371.43,117.62,82.75
+obs,A,405.19,119.69,82.94
+obs,A,438.96,122.44,82.69
+obs,A,472.73,124.56,84.00
+obs,A,506.49,126.88,84.69
+obs,A,540.28,129.25,87.12
+obs,A,574.07,131.12,89.50
+obs,A,607.82,133.06,93.56
+obs,A,641.56,133.69,95.56
+obs,A,675.32,133.69,96.88
+obs,A,709.09,134.19,98.12
+obs,A,742.86,133.31,97.19
+obs,A,776.62,132.56,98.50
+obs,A,810.39,131.25,98.81
+obs,A,844.15,129.56,98.38
+obs,A,877.92,127.94,99.38
+obs,A,911.69,125.81,99.50
+obs,A,945.45,123.62,99.94
+obs,A,979.23,121.50,99.75
+obs,A,1012.99,119.19,99.62
+obs,A,1046.75,116.69,98.75
+obs,A,1080.52,113.38,100.75
+obs,A,1114.28,111.06,100.12
+obs,A,1148.05,108.69,99.81
+obs,A,1181.81,107.31,99.50
+obs,A,1215.58,104.00,104.50
+obs,A,1249.34,110.00,96.50
+obs,A,1283.11,108.00,99.50
+obs,A,1316.91,110.00,96.50
+obs,A,1384.41,110.00,97.00
+obs,A,1451.94,110.69,99.50
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+phone: m 30 0 -> only in IDLE
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+phone: q -> STOP  V 12.34  cams A ok B --  x 4.2 y -0.8 cm  throws 38  caught 0 missed 0
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+phone: q -> IDLE  V 12.29  cams A ok B --  x 4.2 y -0.8 cm  throws 38  caught 0 missed 0
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 39 started by camera A
+== throw 39 ended (nothing seen): 9 observations, A 9 B 0, no fit
+obs,A,0.00,48.00,126.50
+obs,A,33.77,56.69,123.19
+obs,A,67.53,58.38,122.12
+obs,A,101.30,63.31,121.00
+obs,A,135.06,68.12,123.00
+obs,A,168.83,74.75,126.56
+obs,A,202.61,73.31,130.81
+obs,A,236.36,64.00,130.50
+obs,A,270.13,42.00,123.50
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B connected
+move 30 cm forward, 0 cm left; every 20 ms: t_ms  x_cm  y_cm  v_plan_m/s  heading_deg  wheel_heading_deg  | rpm asked FL FR RL RR | rpm measured FL FR RL RR | duty % FL FR RL RR
+   20     0.0    -0.0   0.06     0.0     0.0  |   14   14   14   14 |    0    0    0    6 |   10    9   10    8
+   40     0.1    -0.0   0.12     0.0     0.0  |   29   28   29   28 |    6    6    6   13 |   17   17   17   14
+   60     0.2    -0.0   0.18     0.0     0.0  |   43   43   43   43 |   19   13   19   13 |   24   25   24   24
+   80     0.3    -0.0   0.24    -0.1    -0.1  |   57   58   57   58 |   32   13   26   13 |   31   36   32   36
+  100     0.6    -0.0   0.30    -0.3    -0.3  |   69   74   70   74 |   45   19   38   19 |   37   40   39   40
+  120     0.9    -0.0   0.36    -0.4    -0.4  |   81   91   82   89 |   58   32   58   32 |   43   44   45   44
+  140     1.4    -0.1   0.42    -0.6    -0.6  |   93  108   95  105 |   77   38   70   51 |   47   45   51   49
+  160     2.0    -0.1   0.48    -0.9    -0.9  |  104  125  108  121 |   96   51   90   58 |   50   49   55   50
+  180     2.8    -0.2   0.54    -1.2    -1.2  |  114  144  120  138 |  128   77  109   77 |   48   55   59   55
+  200     3.6    -0.2   0.60    -1.5    -1.5  |  125  162  133  154 |  115   90  122   83 |   55   58   64   57
+  220     4.6    -0.2   0.66    -1.8    -1.8  |  134  181  145  169 |  135   90  135  103 |   56   58   68   61
+  240     5.6    -0.3   0.72    -2.1    -2.1  |  144  200  158  185 |  154   96  154  122 |   55   60   70   66
+  260     6.8    -0.4   0.78    -2.5    -2.5  |  153  219  171  201 |  154  115  167  128 |   58   65   74   68
+  280     8.1    -0.4   0.84    -2.8    -2.8  |  162  238  185  215 |  173  135  167  141 |   58   69   77   71
+  300     9.4    -0.5   0.90    -3.0    -3.0  |  171  258  199  230 |  160  135  205  154 |   64   69   79   74
+  320    10.9    -0.5   0.96    -3.4    -3.4  |  178  279  213  244 |  186  160  205  160 |   62   76   85   76
+  340    12.4    -0.6   1.02    -3.7    -3.7  |  184  300  229  255 |  179  167  211  154 |   66   77   89   74
+  360    14.0    -0.6   0.98    -4.0    -4.0  |  169  296  219  246 |  199  186  231  186 |   52   82   83   82
+  380    15.7    -0.6   0.93    -4.1    -4.1  |  154  285  205  234 |  186  186  231  186 |   45   82   74   82
+  400    17.4    -0.7   0.87    -4.0    -4.0  |  141  271  193  219 |  173  211  218  211 |   38   89   67   76
+  420    19.1    -0.7   0.81    -3.8    -3.8  |  130  254  180  204 |  160  224  211  211 |   31   86   59   70
+  440    20.8    -0.7   0.75    -3.5    -3.5  |  121  235  168  188 |  160  231  199  224 |   23   77   52   57
+  460    22.5    -0.6   0.69    -3.0    -3.0  |  113  214  157  171 |  141  243  192  218 |   19   64   45   45
+  480    24.0    -0.5   0.63    -2.4    -2.4  |  107  192  146  154 |  128  243  173  199 |   16   50   40   36
+  500    25.5    -0.4   0.57    -1.8    -1.8  |  102  169  134  137 |  103  218  160  186 |   18   38   34   24
+  520    26.8    -0.2   0.51    -1.4    -1.4  |   95  148  122  121 |  109  199  147  147 |   13   26   28   20
+  540    27.9    -0.1   0.45    -1.0    -1.0  |   88  127  108  107 |   96  173  128  128 |   11   15   23   15
+  560    29.0     0.0   0.39    -0.8    -0.8  |   80  107   93   94 |   90  154  115  109 |    6    5   16   10
+  580    29.9     0.2   0.33    -0.6    -0.6  |   71   89   77   82 |   83  122  103   83 |    2    1    8    8
+  600    30.6     0.3   0.27    -0.5    -0.5  |   60   71   62   69 |   58   96   83   70 |    2   -6    2    4
+  620    31.1     0.3   0.21    -0.4    -0.4  |   49   54   47   56 |   51   70   64   64 |   -2  -11   -3   -2
+  640    31.5     0.3   0.16    -0.3    -0.3  |   37   37   31   43 |   45   58   32   32 |   -7  -19   -5    0
+  660    31.8     0.3   0.10    -0.3    -0.3  |   25   21   16   30 |   19   13   26   38 |   -7  -18  -11   -7
+  680    31.8     0.3   0.04    -0.2    -0.2  |   13    5    1   16 |    0    0    0   19 |   -8  -22  -13  -10
+  700    31.8     0.3   0.04    -0.1    -0.1  |    0  -11  -14    2 |  -13    0   -6    0 |  -14  -33  -23  -13
+  720    31.8     0.3   0.09    -0.1    -0.1  |  -13  -27  -29  -11 |  -13  -13   -6    0 |  -19  -39  -32  -24
+  740    31.6     0.3   0.15    -0.1    -0.1  |  -26  -42  -43  -25 |  -26  -19  -26  -19 |  -23  -40  -37  -27
+  760    31.4     0.2   0.21     0.1     0.1  |  -39  -59  -58  -40 |  -32  -32  -45  -26 |  -27  -44  -41  -34
+  780    31.0     0.2   0.24     0.2     0.2  |  -44  -70  -67  -48 |  -51  -45  -64  -38 |  -26  -47  -43  -36
+  800    30.5     0.2   0.19     0.2     0.2  |  -29  -58  -54  -34 |  -51  -64  -70  -45 |  -17  -43  -35  -28
+  820    30.0     0.1   0.13     0.3     0.3  |  -17  -43  -38  -22 |  -51  -58  -70  -45 |   -8  -36  -25  -20
+  840    29.6     0.0   0.07     0.2     0.2  |   -7  -25  -21  -11 |  -38  -70  -64  -45 |   -2  -21  -14  -11
+  860    29.2    -0.1   0.02     0.1     0.1  |    4   -7   -5    1 |  -19  -64  -51  -32 |    6   -9   -4    0
+  880    29.0    -0.2   0.05     0.0     0.0  |   13   11   11   13 |   -6  -38  -26  -26 |   10    6    7    8
+  900    28.9    -0.2   0.11    -0.1    -0.1  |   21   30   27   24 |    0  -19   -6  -19 |   15   17   14   17
+  920    28.8    -0.3   0.17    -0.3    -0.3  |   29   49   44   34 |   13  -13   -6    0 |   19   31   27   22
+  940    28.9    -0.3   0.23    -0.4    -0.4  |   35   70   63   42 |   19    6    0    0 |   21   37   36   31
+  960    29.0    -0.3   0.25    -0.4    -0.4  |   32   79   71   40 |   26   19   32   26 |   21   40   38   29
+  980    29.3    -0.3   0.21    -0.5    -0.5  |   21   71   62   30 |   32   26   45   32 |   15   42   35   24
+ 1000    29.7    -0.2   0.16    -0.5    -0.5  |    6   59   49   16 |   32   38   58   38 |    5   37   27   15
+ 1020    30.0    -0.2   0.11    -0.5    -0.5  |    0   42   32   10 |   19   51   51   38 |   -2   27   18    9
+ 1040    30.3    -0.1   0.05    -0.5    -0.5  |   -3   21   13    6 |    6   45   51   32 |   -3   17    6    6
+ 1060    30.5     0.0   0.03    -0.3    -0.3  |  -13    4   -3   -7 |    6   45   26   19 |  -10    4   -4   -5
+ 1080    30.7     0.1   0.08    -0.2    -0.2  |  -21  -16  -19  -18 |    0   32   -6    6 |  -15  -12   -9  -10
+ 1100    30.7     0.2   0.13    -0.0    -0.0  |  -28  -36  -36  -28 |    0   26   -6   -6 |  -21  -26  -19  -16
+ 1120    30.7     0.2   0.19    -0.0    -0.0  |  -33  -55  -56  -33 |  -13    0    0  -13 |  -24  -36  -35  -20
+ 1140    30.6     0.2   0.20     0.0     0.0  |  -27  -61  -60  -28 |  -19    0  -13  -13 |  -22  -36  -36  -20
+ 1160    30.4     0.2   0.17     0.1     0.1  |  -18  -55  -52  -20 |  -32  -26  -38  -13 |  -15  -34  -31  -18
+ 1180    30.1     0.2   0.12     0.3     0.3  |   -6  -42  -37  -11 |  -38  -32  -51  -26 |   -6  -30  -22  -11
+ 1200    29.9     0.1   0.06     0.3     0.3  |   -1  -23  -17   -7 |  -26  -32  -45  -19 |   -3  -21  -12   -9
+ 1220    29.7    -0.0   0.01     0.3     0.3  |    6   -4    2   -1 |   -6  -38  -38  -13 |    3   -8    4   -6
+ 1240    29.6    -0.1   0.06     0.3     0.3  |   17   13   17   12 |   -6  -26   -6   -6 |   10    6    8    5
+ 1260    29.5    -0.1   0.12     0.2     0.2  |   27   30   34   24 |    0    0    0   -6 |   16   13   17   13
+ 1280    29.6    -0.1   0.16     0.1     0.1  |   33   44   47   31 |   13    0    0    0 |   19   24   28   19
+ 1300    29.6    -0.1   0.16     0.1     0.1  |   30   44   46   28 |    6    6    0    0 |   21   28   33   21
+ 1320    29.7    -0.1   0.13     0.0     0.0  |   22   39   39   22 |   19   13   19   19 |   16   28   30   17
+ 1340    30.0    -0.0   0.07    -0.0    -0.0  |   12   22   21   12 |   19   32   45   26 |   11   17   15   11
+ 1360    30.2    -0.0   0.01    -0.1    -0.1  |    1    5    3    3 |   26   26   32   19 |    3    9    7    6
+ 1380    30.3     0.0   0.01    -0.1    -0.1  |   -3    0   -3    0 |   13   19   19   13 |   -2    2    0    1
+ 1400    30.4     0.0   0.07    -0.1    -0.1  |  -16  -16  -18  -14 |    6   13    0    0 |   -9   -7   -6   -5
+ 1420    30.4     0.0   0.13    -0.1    -0.1  |  -29  -31  -33  -27 |    0  -13    0   -6 |  -17  -11  -16  -12
+ 1440    30.3     0.0   0.14    -0.0    -0.0  |  -32  -35  -35  -32 |    0    6  -13    0 |  -22  -22  -18  -20
+ 1460    30.3     0.0   0.10    -0.0    -0.0  |  -23  -25  -26  -23 |   -6   -6    0  -13 |  -19  -18  -19  -16
+ 1480    30.2     0.0   0.04     0.0     0.0  |   -9  -11  -10  -10 |  -13   -6  -13    0 |  -13  -13  -11  -14
+ 1500    30.1     0.1   0.00     0.1     0.1  |    1   -1    1   -1 |  -19   -6   -6  -13 |   -1   -8   -2   -6
+90 % at 524 ms, within 1 cm at 561 ms (gate: 30 cm <= 550 ms); end x 29.9 y 0.1 cm, heading 0.1 deg
+phone: m 30 0 -> moved, end x 29.9 y 0.1 cm
+== throw 40 started by camera A
+== throw 40 ended (nothing seen): 18 observations, A 18 B 0, no fit
+obs,A,0.00,66.00,72.50
+obs,A,33.74,64.00,71.50
+obs,A,67.51,63.50,78.38
+obs,A,101.27,62.00,84.50
+obs,A,135.04,60.00,87.50
+obs,A,168.80,59.00,85.00
+obs,A,202.57,59.00,83.00
+obs,A,236.33,58.00,84.00
+obs,A,270.12,57.50,82.50
+obs,A,303.87,58.00,87.50
+obs,A,337.67,56.00,89.50
+obs,A,405.17,54.00,92.50
+obs,A,472.70,52.00,95.50
+obs,A,540.24,50.00,104.50
+obs,A,574.00,50.00,103.00
+obs,A,607.76,51.31,101.19
+obs,A,641.54,47.00,86.50
+obs,A,675.30,45.31,60.19
+== throw 41 started by camera A
+== throw 41 ended (nothing seen): 21 observations, A 21 B 0, no fit
+obs,A,0.00,151.19,65.88
+obs,A,33.77,146.38,69.19
+obs,A,67.53,142.44,75.94
+obs,A,101.30,139.81,81.00
+obs,A,135.11,139.25,84.62
+obs,A,168.83,137.50,84.81
+obs,A,202.60,136.38,88.38
+obs,A,236.37,135.62,86.81
+obs,A,270.16,133.81,92.69
+obs,A,303.89,132.19,91.69
+obs,A,337.66,131.25,92.94
+obs,A,371.43,128.69,93.19
+obs,A,405.19,125.69,91.81
+obs,A,438.96,121.06,90.69
+obs,A,472.73,118.31,87.56
+obs,A,506.50,114.69,88.06
+obs,A,540.30,111.38,85.06
+obs,A,574.03,108.25,87.25
+obs,A,607.79,106.00,86.50
+obs,A,641.56,104.00,87.00
+obs,A,675.32,98.00,80.50
+== throw 42 started by camera A
+== throw 42 ended (nothing seen): 6 observations, A 6 B 0, no fit
+obs,A,0.00,92.69,126.88
+obs,A,33.82,94.75,116.56
+obs,A,67.54,98.19,100.44
+obs,A,101.30,98.88,93.00
+obs,A,135.07,98.38,87.50
+obs,A,168.83,96.00,83.50
+camera B: 288 bytes, 18 BLOBs, 30 pulses, 0 CRC errors, 1 frame jumps, cam 30 fps
+move 30 cm forward, 0 cm left; every 20 ms: t_ms  x_cm  y_cm  v_plan_m/s  heading_deg  wheel_heading_deg  | rpm asked FL FR RL RR | rpm measured FL FR RL RR | duty % FL FR RL RR
+   20     0.0    -0.0   0.06    -0.0    -0.0  |   14   14   14   14 |    0    0    0    0 |    9   10    9   10
+   40     0.1    -0.0   0.12    -0.1    -0.1  |   28   29   28   29 |    6    6    6    6 |   16   17   16   18
+   60     0.2     0.0   0.18    -0.1    -0.1  |   42   44   42   44 |   13   13   26   13 |   24   26   22   26
+   80     0.3    -0.0   0.24    -0.2    -0.2  |   55   59   56   59 |   26   13   26   13 |   31   39   31   38
+  100     0.6     0.0   0.30    -0.3    -0.3  |   69   74   70   74 |   38   38   38   26 |   38   43   39   42
+  120     1.0    -0.0   0.36    -0.5    -0.5  |   81   91   82   90 |   70   32   58   45 |   39   44   45   47
+  140     1.4    -0.1   0.42    -0.6    -0.6  |   93  108   95  105 |   77   45   70   51 |   45   47   51   48
+  160     2.1    -0.1   0.48    -0.9    -0.9  |  104  125  108  121 |   96   64   90   64 |   48   52   55   52
+  180     2.8    -0.1   0.54    -1.2    -1.2  |  115  143  121  137 |  115   83  109   77 |   49   56   59   55
+  200     3.6    -0.2   0.60    -1.4    -1.4  |  125  161  133  153 |  115   77  128   90 |   55   55   62   58
+  220     4.6    -0.2   0.66    -1.8    -1.8  |  135  180  146  169 |  147  103  141  103 |   53   61   66   61
+  240     5.7    -0.3   0.72    -2.1    -2.1  |  145  199  159  185 |  154  115  154  115 |   54   65   70   65
+  260     6.9    -0.3   0.78    -2.3    -2.3  |  155  217  172  200 |  154  128  160  115 |   59   68   76   65
+  280     8.2    -0.3   0.84    -2.6    -2.6  |  164  236  185  215 |  160  135  179  147 |   62   69   79   73
+  300     9.6    -0.3   0.90    -2.9    -2.9  |  174  255  199  229 |  173  154  205  167 |   64   74   80   77
+  320    11.1    -0.4   0.96    -3.2    -3.2  |  183  275  214  244 |  179  167  211  160 |   66   77   85   76
+  340    12.7    -0.4   1.02    -3.4    -3.4  |  190  295  229  255 |  205  179  218  186 |   64   81   90   82
+  360    14.3    -0.4   0.97    -3.6    -3.6  |  175  286  216  245 |  186  192  224  179 |   59   84   83   81
+  380    16.1    -0.4   0.91    -3.7    -3.7  |  161  273  202  232 |  186  218  237  211 |   51   90   71   81
+  400    17.8    -0.4   0.86    -3.6    -3.6  |  148  259  189  218 |  179  218  211  205 |   42   90   67   79
+  420    19.6    -0.4   0.80    -3.4    -3.4  |  138  241  176  203 |  167  237  211  218 |   36   81   56   69
+  440    21.3    -0.4   0.74    -3.0    -3.0  |  129  221  163  187 |  167  243  205  218 |   27   70   48   58
+  460    23.0    -0.4   0.68    -2.5    -2.5  |  121  201  152  170 |  147  237  186  218 |   23   59   42   45
+  480    24.5    -0.3   0.62    -2.1    -2.1  |  113  180  140  153 |  135  231  173  199 |   19   45   35   36
+camera B: 251 bytes, 13 BLOBs, 30 pulses, 0 CRC errors, 2 frame jumps, cam 30 fps
+  500    26.0    -0.2   0.56    -1.5    -1.5  |  107  158  129  136 |  115  218  154  186 |   18   32   30   24
+  520    27.3    -0.1   0.50    -1.0    -1.0  |  100  137  117  120 |  109  192  135  160 |   15   20   26   16
+  540    28.4    -0.0   0.44    -0.8    -0.8  |   91  118  103  105 |  103  173  128  122 |   10    9   18   14
+  560    29.4     0.1   0.38    -0.6    -0.6  |   82   99   88   93 |   90  141  115  103 |    7    3   11   11
+  580    30.2     0.2   0.32    -0.4    -0.4  |   71   81   73   79 |   64  109   90   90 |    8   -3    7    5
+  600    30.9     0.3   0.26    -0.3    -0.3  |   61   63   57   67 |   70   96   77   64 |    2  -11   -1    5
+  620    31.4     0.3   0.20    -0.2    -0.2  |   49   46   42   54 |   51   58   38   58 |   -1  -14   -1    1
+  640    31.7     0.3   0.14    -0.2    -0.2  |   37   30   27   40 |   32   38   19   38 |   -3  -19   -3   -2
+  660    31.9     0.3   0.08    -0.1    -0.1  |   24   14   13   26 |   26   19   19   38 |   -7  -24  -10   -9
+  680    32.0     0.2   0.03    -0.0    -0.0  |   11   -1   -2   12 |   13   13   -6    6 |  -11  -32  -15   -9
+  700    32.0     0.2   0.05    -0.1    -0.1  |   -3  -16  -17   -2 |    0    0    0   -6 |  -18  -36  -23  -15
+  720    31.9     0.2   0.10    -0.0    -0.0  |  -17  -31  -31  -16 |    0  -13  -26    0 |  -26  -39  -27  -24
+  740    31.7     0.1   0.16     0.0     0.0  |  -31  -45  -45  -32 |  -26  -32  -45  -19 |  -29  -44  -30  -29
+  760    31.4     0.0   0.22     0.1     0.1  |  -46  -58  -57  -48 |  -32  -38  -45  -32 |  -35  -45  -35  -35
+  780    31.0     0.0   0.25     0.2     0.2  |  -57  -63  -59  -60 |  -51  -38  -58  -38 |  -38  -45  -35  -42
+  800    30.6    -0.0   0.19     0.2     0.2  |  -44  -48  -44  -48 |  -64  -64  -64  -51 |  -29  -40  -25  -34
+  820    30.0    -0.0   0.13     0.2     0.2  |  -30  -33  -29  -35 |  -64  -64  -64  -58 |  -19  -31  -15  -25
+  840    29.6     0.0   0.07     0.2     0.2  |  -16  -19  -15  -19 |  -51  -58  -45  -58 |  -11  -21   -9  -14
+  860    29.2    -0.0   0.01     0.0     0.0  |   -3   -3   -3   -4 |  -38  -58  -32  -51 |   -3   -7   -2   -2
+  880    28.9    -0.0   0.05    -0.1    -0.1  |   10   12   11   11 |  -19  -38  -19  -26 |    8    6   10    9
+  900    28.8    -0.0   0.11    -0.2    -0.2  |   23   28   25   26 |    0  -19  -13  -19 |   13   16   19   19
+  920    28.8    -0.0   0.17    -0.3    -0.3  |   36   44   39   41 |   19    6    0   -6 |   18   23   27   30
+  940    28.8    -0.1   0.23    -0.3    -0.3  |   49   60   54   55 |    6    0    6    6 |   29   36   36   37
+  960    29.0    -0.1   0.25    -0.3    -0.3  |   49   68   61   56 |   32   26   26   26 |   28   37   38   37
+  980    29.3    -0.1   0.21    -0.4    -0.4  |   38   62   53   46 |   38   26   45   32 |   22   39   34   34
+ 1000    29.6    -0.1   0.16    -0.5    -0.5  |   21   52   43   30 |   38   38   45   45 |   13   35   29   23
+ 1020    30.0    -0.1   0.10    -0.4    -0.4  |   11   35   27   19 |   32   51   51   38 |    7   23   19   17
+ 1040    30.3    -0.0   0.04    -0.3    -0.3  |    2   17   10    8 |   19   45   45   45 |    3   14    9    7
+ 1060    30.6     0.0   0.03    -0.3    -0.3  |  -11    0   -5   -6 |   13   38   32   26 |   -8    4   -4   -4
+ 1080    30.7     0.0   0.08    -0.2    -0.2  |  -22  -17  -20  -19 |    6   19    6   13 |  -16   -9   -9  -11
+ 1100    30.8     0.1   0.14    -0.1    -0.1  |  -33  -34  -35  -32 |    0   13   -6    0 |  -23  -21  -17  -18
+ 1120    30.7     0.1   0.20    -0.0    -0.0  |  -43  -52  -52  -42 |  -13    0    0  -13 |  -29  -33  -31  -25
+ 1140    30.7     0.1   0.20     0.0     0.0  |  -39  -57  -56  -40 |  -19    0  -13  -13 |  -30  -36  -36  -28
+ 1160    30.5     0.1   0.18     0.1     0.1  |  -29  -52  -49  -32 |  -26  -13  -32  -26 |  -26  -35  -32  -24
+ 1180    30.2     0.1   0.13     0.3     0.3  |  -16  -41  -35  -21 |  -38  -32  -38  -26 |  -15  -29  -24  -20
+ 1200    29.9     0.1   0.07     0.3     0.3  |   -6  -23  -17  -13 |  -32  -38  -38  -32 |   -8  -20  -14  -13
+ 1220    29.7     0.1   0.01     0.3     0.3  |    3   -6    1   -3 |  -26  -32  -26  -32 |    2  -10   -1   -6
+ 1240    29.5     0.0   0.06     0.2     0.2  |   17    9   13   14 |    0  -26   -6  -13 |    6    3    4    5
+ 1260    29.5    -0.0   0.12     0.2     0.2  |   31   24   28   27 |    0   -6   -6    0 |   15   10   15   12
+ 1280    29.5    -0.0   0.17     0.1     0.1  |   42   41   44   40 |   13    0    0  -13 |   22   22   25   25
+ 1300    29.5    -0.1   0.17     0.0     0.0  |   36   46   46   35 |   26    0    6    6 |   20   29   30   24
+ 1320    29.6    -0.1   0.16    -0.0    -0.0  |   25   46   46   26 |   13    6   13   13 |   19   34   34   20
+ 1340    29.8    -0.1   0.11    -0.1    -0.1  |   15   36   34   17 |   26   19   32   19 |   11   30   26   16
+ 1360    30.0    -0.1   0.05    -0.2    -0.2  |    6   19   15   10 |   26   13   26   13 |    5   24   18   13
+ 1380    30.2    -0.0   0.00    -0.2    -0.2  |   -2    2   -2    2 |   13   26   32   19 |   -3   12    2    7
+ 1400    30.3     0.0   0.01    -0.2    -0.2  |   -3    0   -3    0 |    0   19   19   19 |   -1   10    1    4
+ 1420    30.4     0.0   0.07    -0.1    -0.1  |  -17  -15  -17  -14 |    0    6    6    0 |   -9    0   -6   -5
+ 1440    30.4     0.0   0.13    -0.1    -0.1  |  -31  -30  -32  -28 |    0    6   -6    0 |  -19  -10  -13  -14
+ 1460    30.3     0.0   0.14    -0.0    -0.0  |  -33  -36  -36  -33 |    0    6  -13   -6 |  -23  -19  -17  -19
+ 1480    30.3     0.0   0.14    -0.0    -0.0  |  -28  -36  -37  -27 |  -13    0    0  -13 |  -22  -22  -24  -18
+ 1500    30.2     0.0   0.08     0.0     0.0  |  -15  -21  -20  -16 |  -19  -13  -13  -13 |  -16  -15  -16  -14
+90 % at 516 ms, within 1 cm at 551 ms (gate: 30 cm <= 550 ms); end x 30.0 y 0.0 cm, heading 0.2 deg
+phone: m 30 0 -> moved, end x 30.0 y 0.0 cm
+== throw 43 started by camera A
+== throw 43 ended (nothing seen): 13 observations, A 13 B 0, no fit
+obs,A,0.00,148.06,62.12
+obs,A,33.77,147.50,56.31
+obs,A,67.53,145.50,52.19
+obs,A,101.30,146.50,49.44
+obs,A,135.07,146.00,50.50
+obs,A,168.83,146.00,49.25
+obs,A,202.60,145.88,50.94
+obs,A,236.37,146.75,51.44
+obs,A,270.13,146.75,56.19
+obs,A,303.90,147.00,58.56
+obs,A,337.66,147.94,62.44
+obs,A,371.43,149.25,65.06
+obs,A,405.20,154.50,70.75
+camera B: 470 bytes, 28 BLOBs, 30 pulses, 0 CRC errors, 1 frame jumps, cam 30 fps
+camera B: 223 bytes, 10 BLOBs, 30 pulses, 0 CRC errors, 3 frame jumps, cam 30 fps
+camera B: 475 bytes, 29 BLOBs, 30 pulses, 0 CRC errors, 1 frame jumps, cam 30 fps
+== throw 44 started by camera A
+t   82 ms  n  5  land x   82.5 y    2.1 cm at  131 ms  rms 25.2 mm  (134 us)  (goal kept within reach)  (not armed)
+t  101 ms  n  6  land x   76.6 y    3.1 cm at  158 ms  rms 31.4 mm  (160 us)  (goal kept within reach)  (not armed)
+t  115 ms  n  7  land x   84.1 y    0.6 cm at  166 ms  rms 32.6 mm  (163 us)  (goal kept within reach)  (not armed)
+t  135 ms  n  8  land x   80.2 y    1.4 cm at  193 ms  rms 38.9 mm  (171 us)  (goal kept within reach)  (not armed)
+t  149 ms  n  9  land x   83.0 y    0.3 cm at  182 ms  rms 39.7 mm  (173 us)  (goal kept within reach)  (not armed)
+t  169 ms  n 10  land x   80.6 y    0.9 cm at  206 ms  rms 45.3 mm  (184 us)  (goal kept within reach)  (not armed)
+t  183 ms  n 11  land x   84.0 y   -0.5 cm at  211 ms  rms 44.1 mm  (197 us)  (goal kept within reach)  (not armed)
+t  203 ms  n 12  land x   92.0 y   -0.3 cm at  242 ms  rms 43.6 mm  (215 us)  (goal kept within reach)  (not armed)
+t  236 ms  n 13  land x  100.0 y   -1.1 cm at  276 ms  rms 43.4 mm  (217 us)  (goal kept within reach)  (not armed)
+t  270 ms  n 14  land x  108.4 y   -2.7 cm at  314 ms  rms 45.5 mm  (234 us)  (too far, ignored)  (not armed)
+t  304 ms  n 15  land x  114.6 y   -4.3 cm at  349 ms  rms 51.7 mm  (245 us)  (too far, ignored)  (not armed)
+t  338 ms  n 16  land x  121.6 y   -6.1 cm at  385 ms  rms 59.1 mm  (247 us)  (too far, ignored)  (not armed)
+t  371 ms  n 17  land x  130.7 y   -8.5 cm at  424 ms  rms 67.2 mm  (257 us)  (too far, ignored)  (not armed)
+t  405 ms  n 18  land x  139.3 y  -10.8 cm at  460 ms  rms 76.7 mm  (277 us)  (too far, ignored)  (not armed)
+t  439 ms  n 19  land x  148.9 y  -13.3 cm at  496 ms  rms 87.4 mm  (279 us)  (too far, ignored)  (not armed)
+t  473 ms  n 20  land x  165.2 y  -17.1 cm at  538 ms  rms 99.9 mm  (292 us)  (too far, ignored)  (not armed)
+t  506 ms  n 21  land x  160.5 y  -16.7 cm at  558 ms  rms 110.5 mm  (314 us)  (too far, ignored)  (not armed)
+t  540 ms  n 22  land x  183.9 y  -21.8 cm at  605 ms  rms 127.4 mm  (316 us)  (too far, ignored)  (not armed)
+t  574 ms  n 23  land x  183.2 y  -21.9 cm at  630 ms  rms 138.8 mm  (321 us)  (too far, ignored)  (not armed)
+t  608 ms  n 24  land x  206.2 y  -26.6 cm at  673 ms  rms 159.3 mm  (334 us)  (too far, ignored)  (not armed)
+t  642 ms  n 25  land x  245.3 y  -33.6 cm at  704 ms  rms 205.9 mm  (340 us)  (too far, ignored)  (not armed)
+t  675 ms  n 26  land x  243.7 y  -32.5 cm at  695 ms  rms 252.2 mm  (355 us)  (too far, ignored)  (not armed)
+t  709 ms  n 27  land x  227.9 y  -28.8 cm at  679 ms  rms 291.9 mm  (380 us)  (too far, ignored)  (not armed)
+t  743 ms  n 28  land x  208.2 y  -24.1 cm at  658 ms  rms 332.5 mm  (380 us)  (too far, ignored)  (not armed)
+t  777 ms  n 29  land x  198.7 y  -21.1 cm at  650 ms  rms 375.9 mm  (395 us)  (too far, ignored)  (not armed)
+t  810 ms  n 30  land x  207.3 y  -22.0 cm at  671 ms  rms 413.4 mm  (410 us)  (too far, ignored)  (not armed)
+t  844 ms  n 31  land x  208.9 y  -21.1 cm at  682 ms  rms 451.9 mm  (399 us)  (too far, ignored)  (not armed)
+t  878 ms  n 32  land x  205.6 y  -19.6 cm at  689 ms  rms 490.9 mm  (409 us)  (too far, ignored)  (not armed)
+t  912 ms  n 33  land x  229.7 y  -22.9 cm at  728 ms  rms 533.0 mm  (428 us)  (too far, ignored)  (not armed)
+t  945 ms  n 34  land x  276.4 y  -30.1 cm at  790 ms  rms 573.5 mm  (419 us)  (too far, ignored)  (not armed)
+t  979 ms  n 35  land x  312.8 y  -34.9 cm at  842 ms  rms 602.1 mm  (441 us)  (too far, ignored)  (not armed)
+t 1013 ms  n 36  land x  326.6 y  -36.1 cm at  871 ms  rms 637.0 mm  (446 us)  (too far, ignored)  (not armed)
+t 1047 ms  n 37  land x  334.9 y  -36.1 cm at  892 ms  rms 675.9 mm  (477 us)  (too far, ignored)  (not armed)
+t 1081 ms  n 38  land x  337.9 y  -35.3 cm at  907 ms  rms 718.6 mm  (482 us)  (too far, ignored)  (not armed)
+t 1114 ms  n 39  land x  341.9 y  -34.9 cm at  920 ms  rms 771.7 mm  (490 us)  (too far, ignored)  (not armed)
+t 1148 ms  n 40  land x  383.6 y  -40.2 cm at  968 ms  rms 808.4 mm  (487 us)  (too far, ignored)  (not armed)
+t 1182 ms  n 41  land x  424.2 y  -45.4 cm at 1011 ms  rms 863.7 mm  (481 us)  (too far, ignored)  (not armed)
+t 1216 ms  n 42  land x  509.3 y  -57.1 cm at 1087 ms  rms 906.0 mm  (496 us)  (too far, ignored)  (not armed)
+t 1249 ms  n 43  land x  662.0 y  -78.5 cm at 1216 ms  rms 910.3 mm  (534 us)  (too far, ignored)  (not armed)
+t 1283 ms  n 44  land x  692.7 y  -81.2 cm at 1259 ms  rms 927.1 mm  (529 us)  (too far, ignored)  (not armed)
+t 1317 ms  n 45  land x  680.6 y  -77.5 cm at 1267 ms  rms 981.7 mm  (558 us)  (too far, ignored)  (not armed)
+t 1351 ms  n 46  land x  949.4 y -117.9 cm at 1457 ms  rms 959.5 mm  (547 us)  (too far, ignored)  (not armed)
+t 1384 ms  n 47  land x 1332.7 y -180.4 cm at 1676 ms  rms 952.7 mm  (542 us)  (too far, ignored)  (not armed)
+t 1418 ms  n 48  land x 1655.9 y -227.4 cm at 1854 ms  rms 952.7 mm  (556 us)  (too far, ignored)  (not armed)
+t 1452 ms  n 49  land x 1496.0 y -191.8 cm at 1853 ms  rms 910.4 mm  (561 us)  (too far, ignored)  (not armed)
+== throw 44 ended (time): 49 observations, A 44 B 5, last landing x 1496.0 y -191.8 cm
+obs,A,0.00,112.50,108.06
+obs,A,33.76,115.81,107.38
+obs,B,47.80,73.25,110.38
+obs,A,67.53,119.50,104.62
+obs,B,81.57,75.56,115.19
+obs,A,101.31,122.00,104.31
+obs,B,115.34,79.00,117.31
+obs,A,135.06,124.00,103.69
+obs,B,149.10,81.69,121.19
+obs,A,168.83,126.69,104.50
+obs,B,182.86,83.50,120.50
+obs,A,202.64,126.25,122.81
+obs,A,236.36,128.12,123.88
+obs,A,270.12,130.31,123.25
+obs,A,303.94,131.94,120.81
+obs,A,337.66,133.06,120.62
+obs,A,371.43,134.88,121.25
+obs,A,405.20,135.88,120.88
+obs,A,438.96,136.31,120.69
+obs,A,472.73,137.56,121.75
+obs,A,506.49,137.31,118.94
+obs,A,540.26,137.38,121.44
+obs,A,574.05,136.88,119.38
+obs,A,607.79,136.06,120.88
+obs,A,641.55,135.31,123.62
+obs,A,675.32,134.31,123.62
+obs,A,709.09,133.19,123.31
+obs,A,742.85,132.19,123.94
+obs,A,776.62,131.06,125.88
+obs,A,810.39,130.56,124.56
+obs,A,844.15,129.38,128.56
+obs,A,877.91,129.00,127.88
+obs,A,911.68,128.19,129.69
+obs,A,945.45,128.38,130.31
+obs,A,979.22,128.31,132.69
+obs,A,1012.98,129.31,129.44
+obs,A,1046.75,129.19,131.12
+obs,A,1080.52,128.69,132.25
+obs,A,1114.28,128.38,131.94
+obs,A,1148.05,127.88,137.62
+obs,A,1181.81,126.81,132.44
+obs,A,1215.58,126.38,134.00
+obs,A,1249.34,124.12,130.62
+obs,A,1283.11,122.25,131.88
+obs,A,1316.88,120.56,129.12
+obs,A,1350.69,119.31,127.62
+obs,A,1384.41,117.19,127.62
+obs,A,1418.17,115.19,126.38
+obs,A,1451.94,113.50,124.69
+== throw 45 started by camera A
+== throw 45 ended (nothing seen): 6 observations, A 6 B 0, no fit
+obs,A,0.00,28.00,82.00
+obs,A,33.76,26.00,92.50
+obs,A,101.30,34.38,110.50
+obs,A,135.06,45.19,115.44
+obs,A,168.83,62.00,118.88
+obs,A,303.89,130.00,128.50
+== throw 46 started by camera B
+== throw 46 ended (nothing seen): 14 observations, A 0 B 14, no fit
+obs,B,0.00,53.00,50.50
+obs,B,33.77,54.69,58.81
+obs,B,67.54,55.00,69.50
+obs,B,101.30,56.50,79.25
+obs,B,135.07,57.69,89.81
+obs,B,168.84,59.00,99.00
+obs,B,202.63,60.88,108.81
+obs,B,236.37,62.31,118.94
+obs,B,270.13,63.75,129.25
+obs,B,303.90,66.00,139.69
+obs,B,337.66,68.56,149.50
+obs,B,371.43,70.44,159.38
+obs,B,405.20,71.38,169.25
+obs,B,438.96,75.19,174.69
+== throw 47 started by camera B
+== throw 47 ended (nothing seen): 23 observations, A 0 B 23, no fit
+obs,B,0.00,179.00,144.00
+obs,B,67.51,70.75,146.25
+obs,B,101.29,70.75,140.25
+obs,B,135.05,69.00,132.00
+obs,B,168.81,66.00,122.00
+obs,B,202.59,66.00,117.50
+obs,B,303.92,77.00,89.50
+obs,B,337.68,77.31,85.50
+obs,B,371.41,77.19,82.69
+obs,B,405.18,77.62,78.88
+obs,B,438.94,79.19,75.12
+obs,B,472.71,80.88,70.81
+obs,B,506.47,83.62,67.31
+obs,B,540.24,86.56,64.19
+obs,B,574.01,86.00,66.19
+obs,B,607.77,86.81,66.69
+obs,B,641.54,87.31,67.31
+obs,B,675.31,86.50,68.75
+obs,B,709.07,87.31,69.31
+obs,B,742.84,88.69,69.31
+obs,B,776.60,88.75,69.38
+obs,B,810.37,88.31,69.06
+obs,B,844.14,86.56,69.06
+camera B lost
+camera B: 9 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 29 fps
+camera B: 0 bytes, 0 BLOBs, 27 pulses, 0 CRC errors, 0 frame jumps, cam 29 fps
+camera B connected
+camera B: 80 bytes, 5 BLOBs, 28 pulses, 0 CRC errors, 1 frame jumps, cam 29 fps
+camera B: 96 bytes, 6 BLOBs, 25 pulses, 0 CRC errors, 1 frame jumps, cam 29 fps
+camera B lost
+camera B: 29 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 29 fps
+camera B connected
+camera B: 160 bytes, 10 BLOBs, 29 pulses, 0 CRC errors, 1 frame jumps, cam 29 fps
+== throw 48 started by camera B
+== throw 48 ended (nothing seen): 2 observations, A 0 B 2, no fit
+obs,B,0.00,114.69,129.31
+obs,B,33.75,92.00,110.50
+camera B lost
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B connected
+camera B lost
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+== throw 49 started by camera A
+== throw 49 ended (nothing seen): 4 observations, A 4 B 0, no fit
+obs,A,0.00,95.12,54.94
+obs,A,33.72,93.50,52.25
+obs,A,67.49,86.50,47.00
+obs,A,101.26,62.00,42.50
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+car: G0 in INIT; Wi-Fi "TrashCatcher", open http://192.168.4.1/
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 1.10 A  R 4.0 ohm  V_bat 12.40 V  a 3.00 m/s2  v_max 1.20 m/s
+  strafe scale 1.000, yaw 0.000 rad/m, heading gain 8.0
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+Wi-Fi: also on KsLab-2.4G, open http://192.168.10.54/
+camera A connected
+camera B: 0 bytes, 0 BLOBs, 22 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+G0: INIT -> IDLE
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps

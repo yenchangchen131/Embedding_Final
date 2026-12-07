@@ -26,12 +26,13 @@ static const float W0_PER_VOLT = 400.0f / 12.4f * 2 * PI / 60;
 static const int PWM_MAX = (1 << PWM_BITS) - 1;
 
 static volatile float kp = 0.02f, ki = 0.6f, kv = 1.0f / (W0_PER_VOLT * 12.4f), ks = 0.02f;
-static volatile float iLim = 0.9f, rLoop = 4.0f, vBat = 12.4f;
-// accel 2.0 since 12-07: at 2.5 the car slid about 2 cm and turned right 1-6 deg on a 30 cm move,
-// at 2.0 about 1 cm and 1 deg for 10-20 ms more (logs/2026-12-07_無線控制與OTA.md)
+// iLim 1.1 A since 12-07 (was 0.9): the right wheels hit the limit when accelerating; with 1.1 a
+// 30 cm move reached 90 % in 516-524 ms (gate 550), TB6612 not hot after the runs.
+static volatile float iLim = 1.1f, rLoop = 4.0f, vBat = 12.4f;
+// accel 3.0 since 12-07 (2.0 earlier that day was measured with the front left wheel loose).
 // kTheta 8 since 12-07 (was 3): in strafes the wheels turned the car 8-9 deg before the heading hold
 // pulled it back; 8 held it to about 2-4 deg, no oscillation.
-static volatile float accel = 2.0f, vMax = 1.2f, kTheta = 8.0f;
+static volatile float accel = 3.0f, vMax = 1.2f, kTheta = 8.0f;
 // Strafe slip correction for the odometry (12-07, see the encoder loop): real sideways distance
 // per sideways wheel distance, and extra turn (rad, + = left) per metre of sideways wheel motion.
 // Off (1, 0) since 12-07: the 0.678 / -0.704 measured that day (20.3 cm and 13 deg right for
