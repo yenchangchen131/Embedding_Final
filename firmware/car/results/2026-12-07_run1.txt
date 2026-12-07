@@ -14737,3 +14737,3380 @@ obs,A,1350.64,142.00,125.75
 obs,A,1384.38,141.81,125.62
 obs,A,1418.19,142.06,125.56
 obs,A,1451.94,141.94,125.81
+phone: q -> IDLE  V 12.34  cams A ok B ok  x 0.0 y 0.0 cm  throws 1  caught 0 missed 0
+phone: X -> 丟球紀錄和接住次數已歸零
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+phone: q -> CATCHING  V 12.36  cams A ok B ok  x 0.0 y 0.0 cm  throws 0  caught 0 missed 0
+== throw 1 started by camera A
+== throw 1 ended (nothing seen): 21 observations, A 21 B 0, no fit
+obs,A,0.00,142.69,76.62
+obs,A,33.77,143.00,71.00
+obs,A,67.58,142.88,65.81
+obs,A,101.30,143.12,61.19
+obs,A,135.07,143.00,56.50
+obs,A,168.88,143.44,52.62
+obs,A,202.60,143.31,48.81
+obs,A,236.36,143.75,45.38
+obs,A,270.14,144.75,42.38
+obs,A,303.90,144.25,39.62
+obs,A,337.66,145.50,36.25
+obs,A,371.44,145.19,34.69
+obs,A,405.21,145.25,32.88
+obs,A,438.99,144.88,31.38
+obs,A,472.73,145.69,30.44
+obs,A,506.50,147.00,30.38
+obs,A,540.26,147.44,30.25
+obs,A,574.03,147.94,31.31
+obs,A,607.79,149.06,33.19
+obs,A,641.56,150.81,36.62
+obs,A,675.32,152.44,42.06
+== throw 2 started by camera A
+== throw 2 ended (nothing seen): 1 observations, A 1 B 0, no fit
+obs,A,0.00,238.00,22.00
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 3 started by camera A
+t   77 ms  n  5  land x  357.8 y  -37.4 cm at  266 ms  rms  8.8 mm  (161 us)  (too far, ignored)  (not armed)
+t  101 ms  n  6  land x  410.5 y  -44.8 cm at  305 ms  rms  8.6 mm  (165 us)  (too far, ignored)  (not armed)
+t  110 ms  n  7  land x  388.1 y  -39.5 cm at  299 ms  rms 12.4 mm  (166 us)  (too far, ignored)  (not armed)
+t  135 ms  n  8  land x  469.8 y  -52.2 cm at  361 ms  rms 16.3 mm  (171 us)  (too far, ignored)  (not armed)
+t  144 ms  n  9  land x  492.3 y  -53.4 cm at  385 ms  rms 20.7 mm  (172 us)  (too far, ignored)  (not armed)
+t  169 ms  n 10  land x  576.5 y  -66.8 cm at  444 ms  rms 25.3 mm  (204 us)  (too far, ignored)  (not armed)
+t  178 ms  n 11  land x  574.3 y  -63.9 cm at  453 ms  rms 29.9 mm  (198 us)  (too far, ignored)  (not armed)
+t  203 ms  n 12  land x  650.1 y  -76.2 cm at  504 ms  rms 34.9 mm  (217 us)  (too far, ignored)  (not armed)
+t  212 ms  n 13  land x  650.1 y  -73.5 cm at  516 ms  rms 41.9 mm  (224 us)  (too far, ignored)  (not armed)
+t  236 ms  n 14  land x  718.5 y  -84.7 cm at  558 ms  rms 46.7 mm  (231 us)  (too far, ignored)  (not armed)
+t  245 ms  n 15  land x  700.0 y  -79.4 cm at  562 ms  rms 55.6 mm  (252 us)  (too far, ignored)  (not armed)
+t  270 ms  n 16  land x  772.1 y  -91.1 cm at  605 ms  rms 63.6 mm  (268 us)  (too far, ignored)  (not armed)
+t  279 ms  n 17  land x  757.8 y  -86.9 cm at  610 ms  rms 74.0 mm  (262 us)  (too far, ignored)  (not armed)
+t  304 ms  n 18  land x  830.6 y  -99.1 cm at  651 ms  rms 85.9 mm  (262 us)  (too far, ignored)  (not armed)
+t  313 ms  n 19  land x  789.9 y  -91.7 cm at  646 ms  rms 99.8 mm  (284 us)  (too far, ignored)  (not armed)
+t  338 ms  n 20  land x  879.7 y -106.0 cm at  689 ms  rms 117.9 mm  (334 us)  (too far, ignored)  (not armed)
+t  347 ms  n 21  land x  839.2 y  -98.9 cm at  682 ms  rms 132.1 mm  (293 us)  (too far, ignored)  (not armed)
+t  371 ms  n 22  land x  946.6 y -115.8 cm at  726 ms  rms 155.8 mm  (301 us)  (too far, ignored)  (not armed)
+t  381 ms  n 23  land x  902.7 y -108.4 cm at  717 ms  rms 175.2 mm  (337 us)  (too far, ignored)  (not armed)
+t  405 ms  n 24  land x  982.7 y -117.6 cm at  749 ms  rms 201.3 mm  (325 us)  (too far, ignored)  (not armed)
+t  414 ms  n 25  land x  921.4 y -106.6 cm at  734 ms  rms 220.8 mm  (327 us)  (too far, ignored)  (not armed)
+t  439 ms  n 26  land x  950.6 y -106.0 cm at  744 ms  rms 249.5 mm  (388 us)  (too far, ignored)  (not armed)
+t  448 ms  n 27  land x  836.2 y  -87.8 cm at  708 ms  rms 262.8 mm  (382 us)  (too far, ignored)  (not armed)
+t  473 ms  n 28  land x  813.3 y  -83.4 cm at  709 ms  rms 277.0 mm  (376 us)  (too far, ignored)  (not armed)
+t  482 ms  n 29  land x  748.6 y  -74.1 cm at  694 ms  rms 288.3 mm  (366 us)  (too far, ignored)  (not armed)
+t  506 ms  n 30  land x  743.8 y  -73.3 cm at  711 ms  rms 293.8 mm  (422 us)  (too far, ignored)  (not armed)
+t  516 ms  n 31  land x  669.6 y  -64.3 cm at  694 ms  rms 295.4 mm  (390 us)  (too far, ignored)  (not armed)
+t  540 ms  n 32  land x  652.3 y  -63.0 cm at  699 ms  rms 307.8 mm  (400 us)  (too far, ignored)  (not armed)
+t  549 ms  n 33  land x  556.9 y  -52.2 cm at  670 ms  rms 303.0 mm  (417 us)  (too far, ignored)  (not armed)
+t  574 ms  n 34  land x  541.6 y  -50.7 cm at  680 ms  rms 308.1 mm  (451 us)  (too far, ignored)  (not armed)
+t  583 ms  n 35  land x  444.0 y  -40.7 cm at  639 ms  rms 305.4 mm  (433 us)  (too far, ignored)  (not armed)
+t  608 ms  n 36  land x  403.3 y  -36.5 cm at  629 ms  rms 307.7 mm  (433 us)  (too far, ignored)  (not armed)
+t  617 ms  n 37  land x  332.9 y  -29.5 cm at  599 ms  rms 299.8 mm  (451 us)  (too far, ignored)  (not armed)
+t  642 ms  n 38  land x  290.4 y  -25.2 cm at  579 ms  rms 302.5 mm  (496 us)  (too far, ignored)  (not armed)
+t  675 ms  n 39  land x  250.0 y  -21.2 cm at  566 ms  rms 299.9 mm  (642 us)  (too far, ignored)  (not armed)
+t  684 ms  n 40  land x  202.7 y  -16.6 cm at  540 ms  rms 292.8 mm  (476 us)  (too far, ignored)  (not armed)
+t  709 ms  n 41  land x  180.1 y  -14.2 cm at  536 ms  rms 294.0 mm  (490 us)  (too far, ignored)  (not armed)
+t  718 ms  n 42  land x  156.0 y  -11.9 cm at  530 ms  rms 292.0 mm  (498 us)  (too far, ignored)  (not armed)
+t  743 ms  n 43  land x  142.0 y  -10.3 cm at  532 ms  rms 297.4 mm  (547 us)  (too far, ignored)  (not armed)
+t  752 ms  n 44  land x  128.0 y   -9.1 cm at  539 ms  rms 301.4 mm  (577 us)  (too far, ignored)  (not armed)
+t  777 ms  n 45  land x  121.1 y   -8.1 cm at  552 ms  rms 311.6 mm  (576 us)  (too far, ignored)  (not armed)
+t  786 ms  n 46  land x  118.1 y   -7.9 cm at  580 ms  rms 323.4 mm  (543 us)  (too far, ignored)  (not armed)
+t  810 ms  n 47  land x  116.7 y   -7.4 cm at  600 ms  rms 337.3 mm  (552 us)  (too far, ignored)  (not armed)
+t  819 ms  n 48  land x  121.6 y   -7.8 cm at  643 ms  rms 354.8 mm  (557 us)  (too far, ignored)  (not armed)
+t  844 ms  n 49  land x  123.1 y   -7.5 cm at  667 ms  rms 370.0 mm  (565 us)  (too far, ignored)  (not armed)
+t  853 ms  n 50  land x  133.7 y   -8.4 cm at  714 ms  rms 390.0 mm  (591 us)  (too far, ignored)  (not armed)
+t  878 ms  n 51  land x  133.5 y   -8.0 cm at  728 ms  rms 402.7 mm  (636 us)  (too far, ignored)  (not armed)
+t  887 ms  n 52  land x  148.4 y   -9.2 cm at  777 ms  rms 423.1 mm  (590 us)  (too far, ignored)  (not armed)
+t  912 ms  n 53  land x  146.3 y   -8.8 cm at  786 ms  rms 433.9 mm  (600 us)  (too far, ignored)  (not armed)
+t  921 ms  n 54  land x  154.1 y   -9.4 cm at  815 ms  rms 450.0 mm  (605 us)  (too far, ignored)  (not armed)
+t  945 ms  n 55  land x  150.0 y   -8.9 cm at  820 ms  rms 459.1 mm  (659 us)  (too far, ignored)  (not armed)
+t  955 ms  n 56  land x  157.6 y   -9.5 cm at  847 ms  rms 474.8 mm  (751 us)  (too far, ignored)  (not armed)
+t  979 ms  n 57  land x  159.4 y   -9.3 cm at  863 ms  rms 485.8 mm  (655 us)  (too far, ignored)  (not armed)
+t  988 ms  n 58  land x  160.9 y   -9.4 cm at  878 ms  rms 498.2 mm  (670 us)  (too far, ignored)  (not armed)
+t 1013 ms  n 59  land x  149.8 y   -8.6 cm at  870 ms  rms 502.4 mm  (667 us)  (too far, ignored)  (not armed)
+t 1022 ms  n 60  land x  150.7 y   -8.7 cm at  884 ms  rms 513.4 mm  (670 us)  (too far, ignored)  (not armed)
+t 1047 ms  n 61  land x  135.0 y   -7.6 cm at  866 ms  rms 514.7 mm  (697 us)  (too far, ignored)  (not armed)
+t 1056 ms  n 62  land x  136.6 y   -7.8 cm at  882 ms  rms 525.1 mm  (701 us)  (too far, ignored)  (not armed)
+t 1080 ms  n 63  land x  119.9 y   -6.7 cm at  861 ms  rms 526.3 mm  (708 us)  (too far, ignored)  (not armed)
+t 1090 ms  n 64  land x  119.4 y   -6.8 cm at  874 ms  rms 535.2 mm  (719 us)  (too far, ignored)  (not armed)
+t 1114 ms  n 65  land x  101.4 y   -5.6 cm at  847 ms  rms 537.3 mm  (721 us)  (too far, ignored)  (not armed)
+t 1123 ms  n 66  land x  103.1 y   -5.9 cm at  867 ms  rms 546.6 mm  (734 us)  (too far, ignored)  (not armed)
+t 1148 ms  n 67  land x   84.2 y   -4.7 cm at  837 ms  rms 550.7 mm  (774 us)  (goal kept within reach)  (not armed)
+t 1157 ms  n 68  land x   81.8 y   -4.8 cm at  848 ms  rms 558.9 mm  (752 us)  (goal kept within reach)  (not armed)
+t 1182 ms  n 69  land x   63.9 y   -3.7 cm at  816 ms  rms 566.9 mm  (764 us)  (goal kept within reach)  (not armed)
+t 1191 ms  n 70  land x   58.5 y   -3.7 cm at  819 ms  rms 575.7 mm  (779 us)  (not armed)
+t 1216 ms  n 71  land x   43.9 y   -2.8 cm at  793 ms  rms 587.7 mm  (783 us)  (not armed)
+t 1225 ms  n 72  land x   37.6 y   -2.8 cm at  794 ms  rms 598.1 mm  (813 us)  (not armed)
+t 1249 ms  n 73  land x   23.9 y   -2.0 cm at  759 ms  rms 616.3 mm  (813 us)  (not armed)
+t 1258 ms  n 74  land x   17.0 y   -2.1 cm at  756 ms  rms 629.7 mm  (834 us)  (not armed)
+t 1283 ms  n 75  land x    7.2 y   -1.5 cm at  726 ms  rms 652.5 mm  (828 us)  (not armed)
+t 1292 ms  n 76  land x    0.2 y   -1.5 cm at  740 ms  rms 661.3 mm  (828 us)  (not armed)
+t 1317 ms  n 77  land x   -8.9 y   -0.8 cm at  725 ms  rms 681.2 mm  (844 us)  (not armed)
+t 1326 ms  n 78  land x  -15.4 y   -0.7 cm at  745 ms  rms 690.3 mm  (847 us)  (not armed)
+t 1351 ms  n 79  land x  -23.0 y    0.1 cm at  742 ms  rms 710.5 mm  (855 us)  (not armed)
+t 1360 ms  n 80  land x  -27.7 y    0.2 cm at  781 ms  rms 714.1 mm  (872 us)  (not armed)
+t 1384 ms  n 81  land x  -35.1 y    1.2 cm at  785 ms  rms 734.9 mm  (886 us)  (not armed)
+t 1394 ms  n 82  land x  -34.5 y    1.1 cm at  832 ms  rms 738.3 mm  (899 us)  (not armed)
+t 1418 ms  n 83  land x  -38.1 y    1.9 cm at  848 ms  rms 757.9 mm  (895 us)  (not armed)
+t 1427 ms  n 84  land x  -29.5 y    1.2 cm at  900 ms  rms 763.4 mm  (909 us)  (not armed)
+t 1452 ms  n 85  land x  -29.0 y    1.7 cm at  918 ms  rms 784.7 mm  (914 us)  (not armed)
+t 1461 ms  n 86  land x  -15.4 y    0.7 cm at  965 ms  rms 794.0 mm  (929 us)  (not armed)
+== throw 3 ended (time): 86 observations, A 44 B 42, last landing x -15.4 y 0.7 cm
+obs,A,0.00,148.38,109.62
+obs,A,33.77,147.88,119.31
+obs,B,42.86,120.12,124.81
+obs,A,67.51,147.44,127.31
+obs,B,76.62,120.38,132.00
+obs,A,101.49,146.75,133.56
+obs,B,110.42,120.69,138.06
+obs,A,135.05,146.69,137.31
+obs,B,144.15,121.69,141.31
+obs,A,168.80,146.56,139.62
+obs,B,177.93,121.88,143.94
+obs,A,202.60,146.38,141.38
+obs,B,211.88,122.00,144.94
+obs,A,236.36,146.12,142.62
+obs,B,245.46,121.56,145.69
+obs,A,270.10,145.88,142.44
+obs,B,279.21,121.62,145.50
+obs,A,303.90,145.75,141.75
+obs,B,313.01,120.75,144.50
+obs,A,337.64,144.69,140.44
+obs,B,346.76,120.25,144.44
+obs,A,371.41,144.38,140.19
+obs,B,380.51,119.69,143.31
+obs,A,405.20,144.12,138.94
+obs,B,414.30,118.75,142.56
+obs,A,438.94,143.88,137.88
+obs,B,448.06,118.19,141.31
+obs,A,472.73,143.69,137.31
+obs,B,481.84,118.25,139.62
+obs,A,506.49,143.62,135.75
+obs,B,515.60,118.12,138.62
+obs,A,540.24,142.81,134.25
+obs,B,549.36,117.81,136.44
+obs,A,574.00,142.50,132.44
+obs,B,583.11,118.00,135.19
+obs,A,607.79,142.69,131.00
+obs,B,616.90,117.50,133.44
+obs,A,641.54,142.88,129.56
+obs,A,675.32,142.75,128.50
+obs,B,684.43,117.56,131.19
+obs,A,709.09,142.19,127.69
+obs,B,718.20,116.88,130.75
+obs,A,742.85,142.31,127.06
+obs,B,751.97,116.50,130.00
+obs,A,776.60,141.88,126.62
+obs,B,785.71,116.19,129.69
+obs,A,810.39,142.12,126.38
+obs,B,819.50,115.81,129.31
+obs,A,844.14,141.62,126.06
+obs,B,853.25,116.00,129.19
+obs,A,877.89,141.62,126.06
+obs,B,887.00,115.81,128.88
+obs,A,911.69,141.25,125.88
+obs,B,920.80,116.12,129.38
+obs,A,945.43,140.50,125.81
+obs,B,954.55,116.12,129.19
+obs,A,979.21,139.75,125.19
+obs,B,988.32,114.75,129.25
+obs,A,1012.98,139.81,125.88
+obs,B,1022.10,114.31,129.25
+obs,A,1046.74,139.81,126.06
+obs,B,1055.84,114.00,129.19
+obs,A,1080.49,139.81,126.06
+obs,B,1089.62,114.12,129.38
+obs,A,1114.29,138.88,126.25
+obs,B,1123.40,113.81,129.12
+obs,A,1148.04,139.00,126.31
+obs,B,1157.13,113.69,129.50
+obs,A,1181.78,138.75,126.38
+obs,B,1190.92,113.81,129.88
+obs,A,1215.58,138.00,126.19
+obs,B,1224.69,114.00,130.00
+obs,A,1249.34,138.19,126.69
+obs,B,1258.45,114.12,130.38
+obs,A,1283.10,138.19,126.88
+obs,B,1292.19,113.81,129.88
+obs,A,1316.88,138.00,126.50
+obs,B,1325.99,114.00,130.19
+obs,A,1350.62,138.19,126.88
+obs,B,1359.73,114.00,130.00
+obs,A,1384.39,138.31,127.06
+obs,B,1393.51,114.00,130.00
+obs,A,1418.18,138.19,126.88
+obs,B,1427.29,113.81,130.12
+obs,A,1451.92,138.31,127.06
+obs,B,1461.02,114.00,130.50
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 4 started by camera B
+t   92 ms  n  5  land x  273.9 y   17.1 cm at 1059 ms  rms 12.8 mm  (150 us)  (too far, ignored)
+t  101 ms  n  6  land x  100.1 y   17.3 cm at  858 ms  rms 13.3 mm  (173 us)  (too far, ignored)
+t  126 ms  n  7  land x   65.2 y    8.6 cm at  775 ms  rms 13.8 mm  (187 us)  (goal kept within reach)
+t  135 ms  n  8  land x   25.8 y    6.4 cm at  712 ms  rms 14.1 mm  (185 us)
+t  160 ms  n  9  land x   45.7 y    5.0 cm at  734 ms  rms 14.4 mm  (205 us)
+t  169 ms  n 10  land x   30.3 y    3.3 cm at  713 ms  rms 14.4 mm  (222 us)
+t  193 ms  n 11  land x   53.0 y    3.7 cm at  751 ms  rms 14.9 mm  (216 us)
+t  203 ms  n 12  land x   40.3 y    3.2 cm at  729 ms  rms 14.9 mm  (210 us)
+t  227 ms  n 13  land x   48.7 y    1.6 cm at  732 ms  rms 15.8 mm  (226 us)
+t  236 ms  n 14  land x   42.3 y    0.9 cm at  723 ms  rms 15.6 mm  (225 us)
+t  261 ms  n 15  land x   48.8 y   -0.3 cm at  725 ms  rms 16.4 mm  (268 us)
+t  270 ms  n 16  land x   45.0 y   -0.9 cm at  721 ms  rms 16.1 mm  (264 us)
+t  295 ms  n 17  land x   51.0 y   -1.7 cm at  724 ms  rms 16.9 mm  (255 us)
+t  304 ms  n 18  land x   49.1 y   -2.4 cm at  725 ms  rms 16.7 mm  (271 us)
+t  329 ms  n 19  land x   52.2 y   -3.0 cm at  725 ms  rms 16.9 mm  (300 us)
+t  338 ms  n 20  land x   47.5 y   -2.7 cm at  712 ms  rms 17.0 mm  (297 us)
+t  362 ms  n 21  land x   52.2 y   -2.9 cm at  719 ms  rms 17.4 mm  (1417 us)
+t  371 ms  n 22  land x   51.0 y   -3.4 cm at  721 ms  rms 17.3 mm  (305 us)
+t  396 ms  n 23  land x   52.3 y   -4.1 cm at  717 ms  rms 17.6 mm  (319 us)
+t  405 ms  n 24  land x   50.0 y   -4.0 cm at  711 ms  rms 17.5 mm  (343 us)
+t  430 ms  n 25  land x   54.3 y   -3.4 cm at  725 ms  rms 18.2 mm  (367 us)
+t  439 ms  n 26  land x   53.2 y   -3.5 cm at  724 ms  rms 17.9 mm  (354 us)
+t  464 ms  n 27  land x   54.7 y   -3.4 cm at  728 ms  rms 17.7 mm  (393 us)
+t  473 ms  n 28  land x   54.2 y   -3.9 cm at  732 ms  rms 17.7 mm  (375 us)
+t  497 ms  n 29  land x   55.9 y   -4.1 cm at  733 ms  rms 17.8 mm  (371 us)
+t  506 ms  n 30  land x   55.3 y   -4.8 cm at  737 ms  rms 18.1 mm  (386 us)
+t  531 ms  n 31  land x   57.0 y   -4.8 cm at  741 ms  rms 18.2 mm  (415 us)
+t  540 ms  n 32  land x   57.2 y   -5.8 cm at  749 ms  rms 18.9 mm  (409 us)
+t  565 ms  n 33  land x   57.7 y   -5.8 cm at  751 ms  rms 18.6 mm  (416 us)
+t  574 ms  n 34  land x   57.9 y   -6.4 cm at  756 ms  rms 18.8 mm  (442 us)
+t  608 ms  n 35  land x   59.2 y   -7.3 cm at  766 ms  rms 19.7 mm  (458 us)
+t  642 ms  n 36  land x   59.5 y   -7.7 cm at  769 ms  rms 19.8 mm  (465 us)  (goal kept within reach)
+t  675 ms  n 37  land x   61.5 y   -8.1 cm at  779 ms  rms 20.7 mm  (465 us)  (goal kept within reach)
+t  709 ms  n 38  land x   64.0 y   -8.5 cm at  791 ms  rms 22.7 mm  (1755 us)  (goal kept within reach)
+== throw 4 ended (nothing seen): 38 observations, A 16 B 22, last landing x 64.0 y -8.5 cm
+obs,B,0.00,112.75,104.94
+obs,B,33.76,112.38,96.19
+obs,A,58.42,141.00,88.50
+obs,B,67.51,112.00,89.50
+obs,A,92.18,141.12,82.19
+obs,B,101.30,111.00,84.00
+obs,A,125.91,142.00,76.25
+obs,B,135.06,111.00,78.00
+obs,A,159.71,142.25,71.06
+obs,B,168.80,111.00,73.00
+obs,A,193.47,142.00,66.50
+obs,B,202.60,110.38,68.44
+obs,A,227.20,143.12,62.19
+obs,B,236.34,110.19,64.31
+obs,A,261.01,143.75,58.19
+obs,B,270.12,110.00,60.50
+obs,A,294.76,144.25,54.62
+obs,B,303.90,110.00,57.00
+obs,A,328.51,145.00,50.50
+obs,B,337.65,108.56,52.50
+obs,A,362.31,145.12,47.19
+obs,B,371.41,109.00,49.50
+obs,A,396.07,147.31,42.81
+obs,B,405.20,107.62,44.88
+obs,A,429.81,145.00,39.50
+obs,B,438.94,106.88,41.81
+obs,A,463.61,147.19,34.12
+obs,B,472.71,107.19,37.69
+obs,A,497.37,150.00,31.00
+obs,B,506.49,107.50,33.00
+obs,A,531.10,151.50,26.50
+obs,B,540.26,108.25,29.50
+obs,A,564.91,154.00,19.50
+obs,B,574.00,106.50,24.75
+obs,B,607.79,107.19,20.69
+obs,B,641.53,104.00,12.19
+obs,B,675.31,102.69,8.19
+obs,B,709.09,101.12,2.75
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 5 started by camera A
+t   77 ms  n  4  land x   43.3 y   17.2 cm at  304 ms  rms 16.1 mm  (131 us)
+t  110 ms  n  5  land x   33.4 y    8.2 cm at  266 ms  rms 16.5 mm  (141 us)
+t  144 ms  n  6  land x   34.0 y    7.6 cm at  282 ms  rms 15.3 mm  (213 us)
+== throw 5 ended (nothing seen): 6 observations, A 2 B 4, last landing x 34.0 y 7.6 cm
+obs,A,0.00,126.00,82.06
+obs,A,33.97,124.00,81.00
+obs,B,42.92,77.38,81.38
+obs,B,76.67,75.44,74.88
+obs,B,110.46,73.50,67.12
+obs,B,144.22,71.19,61.81
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 6 started by camera B
+== throw 6 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,96.00,117.00
+phone: I -> 回到待機
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: I -> 已停止移動
+phone: z -> here is home
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 7 started by camera A
+t   77 ms  n  5  land x   -7.4 y   -3.2 cm at  884 ms  rms 22.0 mm  (158 us)
+t  101 ms  n  6  land x  280.4 y  -57.1 cm at 1170 ms  rms 23.2 mm  (170 us)  (too far, ignored)
+t  110 ms  n  7  land x   44.5 y  -12.1 cm at  894 ms  rms 24.1 mm  (175 us)
+t  135 ms  n  8  land x  136.1 y  -27.2 cm at  999 ms  rms 24.1 mm  (193 us)  (too far, ignored)
+t  144 ms  n  9  land x   23.1 y   -6.0 cm at  822 ms  rms 25.5 mm  (205 us)
+t  169 ms  n 10  land x   67.7 y  -11.9 cm at  887 ms  rms 25.5 mm  (213 us)  (goal kept within reach)
+t  178 ms  n 11  land x   13.4 y   -1.6 cm at  776 ms  rms 26.5 mm  (201 us)
+t  203 ms  n 12  land x   40.9 y   -5.1 cm at  820 ms  rms 26.8 mm  (209 us)
+t  212 ms  n 13  land x   16.8 y   -1.5 cm at  767 ms  rms 27.0 mm  (255 us)
+t  236 ms  n 14  land x   31.4 y   -5.0 cm at  780 ms  rms 27.4 mm  (236 us)
+t  246 ms  n 15  land x   16.4 y   -3.2 cm at  745 ms  rms 27.7 mm  (245 us)
+t  270 ms  n 16  land x   26.1 y   -4.6 cm at  761 ms  rms 27.5 mm  (250 us)
+t  279 ms  n 17  land x   16.9 y   -3.4 cm at  737 ms  rms 27.5 mm  (257 us)
+t  304 ms  n 18  land x   22.5 y   -5.4 cm at  736 ms  rms 27.7 mm  (269 us)
+t  313 ms  n 19  land x   17.7 y   -5.3 cm at  726 ms  rms 27.5 mm  (289 us)
+t  338 ms  n 20  land x   22.1 y   -5.7 cm at  737 ms  rms 27.2 mm  (317 us)
+t  347 ms  n 21  land x   17.5 y   -5.2 cm at  724 ms  rms 27.2 mm  (313 us)
+t  371 ms  n 22  land x   21.4 y   -5.9 cm at  731 ms  rms 27.1 mm  (307 us)
+t  381 ms  n 23  land x   19.2 y   -5.3 cm at  721 ms  rms 26.7 mm  (314 us)
+t  405 ms  n 24  land x   22.9 y   -5.4 cm at  733 ms  rms 27.0 mm  (333 us)
+t  414 ms  n 25  land x   20.9 y   -5.0 cm at  725 ms  rms 26.7 mm  (340 us)
+t  439 ms  n 26  land x   24.5 y   -5.2 cm at  735 ms  rms 27.2 mm  (353 us)
+t  448 ms  n 27  land x   23.0 y   -4.8 cm at  726 ms  rms 26.9 mm  (411 us)
+t  473 ms  n 28  land x   25.2 y   -5.0 cm at  732 ms  rms 27.0 mm  (393 us)
+t  482 ms  n 29  land x   23.9 y   -5.3 cm at  732 ms  rms 26.7 mm  (377 us)
+t  506 ms  n 30  land x   25.5 y   -5.5 cm at  736 ms  rms 26.7 mm  (384 us)
+t  516 ms  n 31  land x   24.7 y   -5.8 cm at  737 ms  rms 26.3 mm  (432 us)
+== throw 7 ended (nothing seen): 31 observations, A 16 B 15, last landing x 24.7 y -5.8 cm
+obs,A,0.00,147.31,103.81
+obs,A,33.79,147.00,94.00
+obs,B,42.91,117.12,92.75
+obs,A,67.53,147.44,86.06
+obs,B,76.66,116.00,85.00
+obs,A,101.29,147.81,78.88
+obs,B,110.46,116.00,78.00
+obs,A,135.09,148.00,72.00
+obs,B,144.21,115.31,71.00
+obs,A,168.83,148.00,65.50
+obs,B,177.97,114.25,64.62
+obs,A,202.59,148.25,59.62
+obs,B,211.76,114.00,59.00
+obs,A,236.39,149.62,54.00
+obs,B,245.51,113.56,53.19
+obs,A,270.14,149.31,47.94
+obs,B,279.26,112.50,47.88
+obs,A,303.88,151.31,42.19
+obs,B,313.06,112.31,42.50
+obs,A,337.69,150.00,36.00
+obs,B,346.81,110.75,36.25
+obs,A,371.44,151.31,30.19
+obs,B,380.55,108.75,31.12
+obs,A,405.18,150.50,24.50
+obs,B,414.36,107.38,24.50
+obs,A,438.99,151.44,18.62
+obs,B,448.11,105.25,17.88
+obs,A,472.72,153.44,9.94
+obs,B,481.85,105.62,10.00
+obs,A,506.50,156.00,0.50
+obs,B,515.65,104.25,1.81
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 8 started by camera B
+== throw 8 ended (nothing seen): 22 observations, A 0 B 22, no fit
+obs,B,0.00,85.81,55.12
+obs,B,33.80,88.00,55.75
+obs,B,67.54,92.00,55.50
+obs,B,101.32,89.69,58.19
+obs,B,135.10,89.25,58.50
+obs,B,168.85,90.56,59.56
+obs,B,202.60,91.69,58.94
+obs,B,236.40,92.31,59.06
+obs,B,270.15,94.00,59.00
+obs,B,303.90,96.00,60.19
+obs,B,337.70,98.00,62.31
+obs,B,371.45,101.88,65.44
+obs,B,405.20,106.56,69.31
+obs,B,439.00,111.75,72.50
+obs,B,574.04,137.00,87.00
+obs,B,607.79,139.00,85.50
+obs,B,641.59,139.56,83.75
+obs,B,675.35,139.12,81.75
+obs,B,709.11,137.75,80.19
+obs,B,742.89,136.31,78.31
+obs,B,776.65,136.00,77.00
+obs,B,810.39,126.00,60.00
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: S -> stop
+G0: IDLE -> STOP
+STOPPED: stop pressed
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 9 started by camera A
+t   77 ms  n  5  land x  -20.0 y    4.5 cm at  715 ms  rms 28.3 mm  (139 us)
+t  101 ms  n  6  land x  276.4 y  -48.7 cm at 1062 ms  rms 29.0 mm  (195 us)  (too far, ignored)
+t  110 ms  n  7  land x   51.4 y   -4.3 cm at  795 ms  rms 29.3 mm  (164 us)
+t  135 ms  n  8  land x  173.4 y  -17.9 cm at  953 ms  rms 29.6 mm  (191 us)  (too far, ignored)
+t  144 ms  n  9  land x   80.3 y   -1.9 cm at  830 ms  rms 29.4 mm  (197 us)  (goal kept within reach)
+t  169 ms  n 10  land x  131.9 y   -8.4 cm at  896 ms  rms 29.0 mm  (218 us)  (too far, ignored)
+t  178 ms  n 11  land x   80.7 y   -1.4 cm at  824 ms  rms 29.3 mm  (202 us)  (goal kept within reach)
+t  203 ms  n 12  land x  114.0 y   -6.1 cm at  865 ms  rms 29.3 mm  (212 us)  (too far, ignored)
+t  212 ms  n 13  land x   78.8 y   -2.1 cm at  812 ms  rms 29.9 mm  (254 us)  (goal kept within reach)
+t  236 ms  n 14  land x   97.8 y   -5.0 cm at  835 ms  rms 29.7 mm  (241 us)  (goal kept within reach)
+t  246 ms  n 15  land x   73.8 y   -1.1 cm at  790 ms  rms 29.6 mm  (242 us)  (goal kept within reach)
+t  270 ms  n 16  land x   87.5 y   -3.7 cm at  803 ms  rms 29.9 mm  (283 us)  (goal kept within reach)
+t  279 ms  n 17  land x   71.1 y   -1.4 cm at  771 ms  rms 29.9 mm  (263 us)  (goal kept within reach)
+t  304 ms  n 18  land x   80.6 y   -2.9 cm at  782 ms  rms 29.9 mm  (279 us)  (goal kept within reach)
+t  313 ms  n 19  land x   70.6 y   -1.6 cm at  762 ms  rms 29.7 mm  (293 us)  (goal kept within reach)
+t  338 ms  n 20  land x   76.3 y   -2.6 cm at  768 ms  rms 29.5 mm  (319 us)  (goal kept within reach)
+t  347 ms  n 21  land x   68.1 y   -1.4 cm at  749 ms  rms 29.4 mm  (314 us)  (goal kept within reach)
+t  371 ms  n 22  land x   72.7 y   -1.9 cm at  756 ms  rms 29.1 mm  (341 us)  (goal kept within reach)
+t  381 ms  n 23  land x   67.9 y   -1.7 cm at  748 ms  rms 29.1 mm  (334 us)  (goal kept within reach)
+t  405 ms  n 24  land x   71.5 y   -2.4 cm at  752 ms  rms 28.9 mm  (337 us)  (goal kept within reach)
+t  414 ms  n 25  land x   66.9 y   -1.8 cm at  741 ms  rms 28.8 mm  (358 us)  (goal kept within reach)
+t  439 ms  n 26  land x   70.2 y   -1.6 cm at  750 ms  rms 28.6 mm  (385 us)  (goal kept within reach)
+t  448 ms  n 27  land x   67.4 y   -1.5 cm at  746 ms  rms 28.5 mm  (353 us)  (goal kept within reach)
+t  473 ms  n 28  land x   68.5 y   -1.6 cm at  748 ms  rms 28.1 mm  (367 us)  (goal kept within reach)
+t  482 ms  n 29  land x   67.2 y   -2.2 cm at  750 ms  rms 28.2 mm  (1352 us)  (goal kept within reach)
+t  506 ms  n 30  land x   68.8 y   -2.2 cm at  753 ms  rms 27.9 mm  (391 us)  (goal kept within reach)
+t  516 ms  n 31  land x   67.7 y   -2.3 cm at  753 ms  rms 27.6 mm  (390 us)  (goal kept within reach)
+t  540 ms  n 32  land x   70.2 y   -2.0 cm at  761 ms  rms 27.7 mm  (419 us)  (goal kept within reach)
+t  549 ms  n 33  land x   69.7 y   -2.4 cm at  764 ms  rms 27.6 mm  (412 us)  (goal kept within reach)
+t  574 ms  n 34  land x   71.6 y   -2.1 cm at  771 ms  rms 27.5 mm  (461 us)  (goal kept within reach)
+t  583 ms  n 35  land x   71.2 y   -2.5 cm at  774 ms  rms 27.4 mm  (435 us)  (goal kept within reach)
+t  608 ms  n 36  land x   73.1 y   -2.1 cm at  781 ms  rms 27.4 mm  (454 us)  (goal kept within reach)
+t  617 ms  n 37  land x   73.2 y   -2.6 cm at  786 ms  rms 27.4 mm  (470 us)  (goal kept within reach)
+t  642 ms  n 38  land x   74.8 y   -2.3 cm at  792 ms  rms 27.4 mm  (502 us)  (goal kept within reach)
+t  651 ms  n 39  land x   74.0 y   -2.5 cm at  794 ms  rms 27.4 mm  (492 us)  (goal kept within reach)
+t  675 ms  n 40  land x   75.7 y   -1.8 cm at  804 ms  rms 28.0 mm  (515 us)  (goal kept within reach)
+t  684 ms  n 41  land x   76.2 y   -2.3 cm at  810 ms  rms 28.1 mm  (504 us)  (goal kept within reach)
+t  709 ms  n 42  land x   77.9 y   -1.7 cm at  818 ms  rms 28.7 mm  (537 us)  (goal kept within reach)
+t  718 ms  n 43  land x   77.5 y   -2.0 cm at  820 ms  rms 28.6 mm  (522 us)  (goal kept within reach)
+t  743 ms  n 44  land x   78.5 y   -1.6 cm at  826 ms  rms 28.9 mm  (530 us)  (goal kept within reach)
+t  752 ms  n 45  land x   78.8 y   -2.4 cm at  834 ms  rms 29.6 mm  (528 us)  (goal kept within reach)
+t  777 ms  n 46  land x   79.5 y   -1.9 cm at  839 ms  rms 30.0 mm  (544 us)  (goal kept within reach)
+t  786 ms  n 47  land x   79.4 y   -2.8 cm at  847 ms  rms 31.2 mm  (1624 us)  (goal kept within reach)
+t  810 ms  n 48  land x   80.1 y   -2.2 cm at  853 ms  rms 31.8 mm  (567 us)  (goal kept within reach)
+t  820 ms  n 49  land x   80.2 y   -3.3 cm at  862 ms  rms 33.9 mm  (592 us)  (goal kept within reach)
+== throw 9 ended (nothing seen): 49 observations, A 25 B 24, last landing x 80.2 y -3.3 cm
+obs,A,0.00,151.00,104.00
+obs,A,33.78,151.25,98.00
+obs,B,42.93,122.00,95.25
+obs,A,67.55,150.31,90.06
+obs,B,76.67,121.00,89.00
+obs,A,101.30,150.31,84.31
+obs,B,110.47,120.31,83.31
+obs,A,135.09,149.19,78.69
+obs,B,144.20,119.50,78.50
+obs,A,168.82,149.19,73.69
+obs,B,177.97,119.19,73.69
+obs,A,202.62,149.19,69.69
+obs,B,211.76,118.81,69.31
+obs,A,236.39,149.50,65.50
+obs,B,245.52,117.31,66.00
+obs,A,270.14,149.50,62.50
+obs,B,279.26,116.50,62.50
+obs,A,303.88,149.00,59.00
+obs,B,313.06,115.50,59.50
+obs,A,337.68,149.00,55.50
+obs,B,346.82,114.00,56.31
+obs,A,371.42,148.50,52.25
+obs,B,380.56,113.62,53.12
+obs,A,405.20,149.00,49.50
+obs,B,414.36,111.62,50.12
+obs,A,438.98,147.50,45.75
+obs,B,448.10,111.00,47.00
+obs,A,472.72,149.19,41.69
+obs,B,481.87,111.19,43.69
+obs,A,506.49,150.00,39.00
+obs,B,515.66,109.00,41.00
+obs,A,540.28,149.00,36.50
+obs,B,549.42,108.81,37.88
+obs,A,574.03,150.56,33.06
+obs,B,583.18,107.19,34.88
+obs,A,607.79,151.00,29.75
+obs,B,616.96,106.19,32.00
+obs,A,641.57,152.38,26.12
+obs,B,650.69,103.50,26.88
+obs,A,675.34,152.00,21.88
+obs,B,684.47,102.56,25.44
+obs,A,709.08,155.31,19.75
+obs,B,718.25,99.06,19.62
+obs,A,742.88,160.94,14.00
+obs,B,752.01,99.50,15.88
+obs,A,776.61,166.56,8.06
+obs,B,785.75,97.25,8.69
+obs,A,810.39,173.56,2.31
+obs,B,819.55,94.12,2.94
+G0: CATCHING -> JUDGE
+== throw 10 started by camera A
+== throw 10 ended (nothing seen): 2 observations, A 1 B 1, no fit
+obs,A,0.00,108.25,144.31
+obs,B,9.15,12.31,170.94
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 11 started by camera A
+t   77 ms  n  5  land x   33.1 y   20.5 cm at  804 ms  rms 22.2 mm  (138 us)
+t  101 ms  n  6  land x  267.5 y   -9.4 cm at 1073 ms  rms 22.7 mm  (196 us)  (too far, ignored)
+t  110 ms  n  7  land x   50.7 y   19.9 cm at  789 ms  rms 23.7 mm  (188 us)
+t  135 ms  n  8  land x  131.4 y   14.9 cm at  903 ms  rms 23.8 mm  (167 us)  (too far, ignored)
+t  144 ms  n  9  land x   39.3 y   24.6 cm at  742 ms  rms 24.5 mm  (225 us)
+t  169 ms  n 10  land x   66.9 y   22.0 cm at  784 ms  rms 24.0 mm  (231 us)  (goal kept within reach)
+t  178 ms  n 11  land x   37.6 y   24.5 cm at  719 ms  rms 23.6 mm  (204 us)
+t  203 ms  n 12  land x   55.0 y   21.5 cm at  741 ms  rms 23.7 mm  (249 us)
+t  212 ms  n 13  land x   41.5 y   22.0 cm at  712 ms  rms 23.4 mm  (223 us)
+t  236 ms  n 14  land x   51.0 y   20.3 cm at  724 ms  rms 23.2 mm  (265 us)
+t  246 ms  n 15  land x   38.0 y   20.3 cm at  695 ms  rms 23.5 mm  (244 us)
+t  270 ms  n 16  land x   47.2 y   20.4 cm at  713 ms  rms 23.6 mm  (247 us)
+t  279 ms  n 17  land x   40.4 y   20.3 cm at  698 ms  rms 23.4 mm  (273 us)
+t  304 ms  n 18  land x   45.2 y   20.2 cm at  707 ms  rms 23.1 mm  (319 us)
+t  313 ms  n 19  land x   40.9 y   19.9 cm at  699 ms  rms 23.0 mm  (311 us)
+t  338 ms  n 20  land x   46.7 y   20.5 cm at  714 ms  rms 23.2 mm  (299 us)
+t  347 ms  n 21  land x   43.6 y   20.4 cm at  707 ms  rms 23.0 mm  (295 us)
+t  371 ms  n 22  land x   48.4 y   20.8 cm at  718 ms  rms 23.2 mm  (310 us)
+t  381 ms  n 23  land x   44.2 y   20.6 cm at  704 ms  rms 23.3 mm  (317 us)
+t  405 ms  n 24  land x   47.9 y   21.1 cm at  714 ms  rms 23.5 mm  (329 us)
+t  414 ms  n 25  land x   44.5 y   20.9 cm at  703 ms  rms 23.5 mm  (351 us)
+t  439 ms  n 26  land x   46.6 y   21.6 cm at  711 ms  rms 23.5 mm  (376 us)
+t  473 ms  n 27  land x   47.8 y   20.8 cm at  710 ms  rms 23.3 mm  (358 us)
+t  482 ms  n 28  land x   48.0 y   20.4 cm at  721 ms  rms 23.5 mm  (368 us)
+t  507 ms  n 29  land x   49.7 y   21.8 cm at  731 ms  rms 23.9 mm  (402 us)
+t  516 ms  n 30  land x   48.3 y   21.6 cm at  731 ms  rms 23.8 mm  (403 us)
+t  540 ms  n 31  land x   49.5 y   22.0 cm at  735 ms  rms 23.6 mm  (414 us)
+t  549 ms  n 32  land x   48.7 y   21.8 cm at  737 ms  rms 23.5 mm  (419 us)
+t  574 ms  n 33  land x   50.4 y   22.6 cm at  744 ms  rms 23.8 mm  (420 us)
+t  608 ms  n 34  land x   52.1 y   23.5 cm at  752 ms  rms 24.4 mm  (424 us)
+== throw 11 ended (nothing seen): 34 observations, A 19 B 15, last landing x 52.1 y 23.5 cm
+obs,A,0.00,149.00,98.50
+obs,A,33.81,147.75,90.94
+obs,B,42.96,117.69,90.19
+obs,A,67.55,147.00,84.50
+obs,B,76.69,116.31,83.81
+obs,A,101.31,146.19,78.31
+obs,B,110.48,115.00,78.00
+obs,A,135.11,145.00,72.50
+obs,B,144.26,113.00,72.50
+obs,A,168.86,144.69,66.62
+obs,B,177.99,111.25,67.88
+obs,A,202.60,144.25,62.06
+obs,B,211.78,110.00,63.25
+obs,A,236.40,143.50,57.12
+obs,B,245.55,108.50,57.75
+obs,A,270.15,142.25,52.62
+obs,B,279.29,106.88,53.81
+obs,A,303.91,142.00,47.50
+obs,B,313.07,105.75,49.19
+obs,A,337.70,140.88,43.81
+obs,B,346.86,104.00,45.31
+obs,A,371.47,140.88,39.81
+obs,B,380.60,101.75,40.38
+obs,A,405.20,140.81,35.31
+obs,B,414.36,100.00,35.50
+obs,A,439.00,140.50,29.25
+obs,A,472.74,144.00,24.00
+obs,B,481.89,100.00,27.50
+obs,A,506.50,140.00,19.50
+obs,B,515.67,96.00,21.00
+obs,A,540.30,143.00,13.25
+obs,B,549.45,93.31,15.31
+obs,A,574.03,142.44,8.50
+obs,A,607.81,142.25,2.06
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 12 started by camera B
+== throw 12 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,77.31,71.81
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: z -> here is home
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 13 started by camera B
+t  160 ms  n  7  land x  141.2 y    5.8 cm at  878 ms  rms 15.5 mm  (161 us)  (too far, ignored)
+t  169 ms  n  8  land x   55.2 y    2.6 cm at  752 ms  rms 18.9 mm  (167 us)
+t  193 ms  n  9  land x   69.7 y    2.7 cm at  767 ms  rms 18.3 mm  (192 us)  (goal kept within reach)
+t  203 ms  n 10  land x   34.3 y    0.6 cm at  705 ms  rms 19.8 mm  (206 us)
+t  227 ms  n 11  land x   44.6 y    0.8 cm at  719 ms  rms 19.4 mm  (203 us)
+t  236 ms  n 12  land x   24.9 y    0.9 cm at  671 ms  rms 20.5 mm  (244 us)
+t  261 ms  n 13  land x   34.1 y    1.3 cm at  687 ms  rms 20.3 mm  (261 us)
+t  270 ms  n 14  land x   25.3 y    1.0 cm at  666 ms  rms 20.4 mm  (253 us)
+t  295 ms  n 15  land x   31.1 y    1.4 cm at  679 ms  rms 20.2 mm  (241 us)
+t  304 ms  n 16  land x   26.0 y    0.4 cm at  672 ms  rms 20.3 mm  (251 us)
+t  328 ms  n 17  land x   31.1 y    0.2 cm at  677 ms  rms 20.6 mm  (819 us)
+t  338 ms  n 18  land x   27.4 y   -0.2 cm at  670 ms  rms 20.6 mm  (275 us)
+t  362 ms  n 19  land x   31.9 y    0.4 cm at  683 ms  rms 20.7 mm  (307 us)
+t  371 ms  n 20  land x   30.0 y    0.1 cm at  681 ms  rms 20.4 mm  (314 us)
+t  396 ms  n 21  land x   33.2 y    0.9 cm at  693 ms  rms 20.5 mm  (298 us)
+t  405 ms  n 22  land x   30.6 y    0.4 cm at  689 ms  rms 20.7 mm  (308 us)
+t  430 ms  n 23  land x   33.0 y    0.3 cm at  693 ms  rms 20.7 mm  (334 us)
+t  439 ms  n 24  land x   32.5 y   -0.4 cm at  699 ms  rms 20.6 mm  (334 us)
+t  464 ms  n 25  land x   34.5 y   -0.3 cm at  704 ms  rms 20.7 mm  (341 us)
+t  473 ms  n 26  land x   33.3 y   -0.7 cm at  704 ms  rms 20.6 mm  (348 us)
+t  497 ms  n 27  land x   35.4 y   -0.4 cm at  711 ms  rms 20.9 mm  (367 us)
+t  506 ms  n 28  land x   34.4 y   -1.3 cm at  716 ms  rms 21.2 mm  (365 us)
+t  531 ms  n 29  land x   36.0 y   -1.3 cm at  720 ms  rms 21.3 mm  (372 us)
+t  540 ms  n 30  land x   35.0 y   -1.9 cm at  723 ms  rms 21.6 mm  (1520 us)
+t  565 ms  n 31  land x   37.7 y   -1.9 cm at  729 ms  rms 22.9 mm  (395 us)
+t  574 ms  n 32  land x   37.6 y   -2.5 cm at  735 ms  rms 23.1 mm  (405 us)
+== throw 13 ended (nothing seen): 32 observations, A 14 B 18, last landing x 37.6 y -2.5 cm
+obs,B,0.00,110.00,103.00
+obs,B,33.73,112.00,94.00
+obs,B,67.52,111.38,86.19
+obs,B,101.30,110.38,79.00
+obs,A,125.86,144.00,72.50
+obs,B,135.03,110.44,72.38
+obs,A,159.71,144.19,66.31
+obs,B,168.82,110.00,66.31
+obs,A,193.42,145.00,60.50
+obs,B,202.60,109.81,60.88
+obs,A,227.18,145.62,55.00
+obs,B,236.35,108.38,55.38
+obs,A,260.97,146.00,50.00
+obs,B,270.11,107.81,50.88
+obs,A,294.73,146.00,44.75
+obs,B,303.90,107.81,46.12
+obs,A,328.46,147.69,40.81
+obs,B,337.64,106.69,41.44
+obs,A,362.27,146.81,35.50
+obs,B,371.42,105.75,37.38
+obs,A,396.02,146.69,30.19
+obs,B,405.19,105.06,31.12
+obs,A,429.76,149.69,24.94
+obs,B,438.95,105.00,27.50
+obs,A,463.56,150.75,19.25
+obs,B,472.71,103.31,20.56
+obs,A,497.32,152.00,13.25
+obs,B,506.49,104.19,14.12
+obs,A,531.06,156.00,5.50
+obs,B,540.24,102.94,5.75
+obs,A,564.87,159.00,0.50
+obs,B,573.99,102.00,0.50
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 14 started by camera B
+t  464 ms  n 16  land x  140.5 y   23.1 cm at  603 ms  rms 59.4 mm  (272 us)  (too far, ignored)  (not armed)
+t  473 ms  n 17  land x  152.7 y   25.5 cm at  632 ms  rms 64.5 mm  (267 us)  (too far, ignored)  (not armed)
+t  497 ms  n 18  land x  148.2 y   24.3 cm at  634 ms  rms 67.0 mm  (285 us)  (too far, ignored)  (not armed)
+t  506 ms  n 19  land x  160.5 y   26.7 cm at  660 ms  rms 71.7 mm  (301 us)  (too far, ignored)  (not armed)
+t  531 ms  n 20  land x  154.0 y   24.7 cm at  654 ms  rms 73.3 mm  (289 us)  (too far, ignored)  (not armed)
+t  540 ms  n 21  land x  166.7 y   27.0 cm at  682 ms  rms 78.1 mm  (291 us)  (too far, ignored)  (not armed)
+t  565 ms  n 22  land x  163.2 y   25.7 cm at  681 ms  rms 81.2 mm  (939 us)  (too far, ignored)  (not armed)
+t  574 ms  n 23  land x  175.9 y   27.9 cm at  708 ms  rms 86.1 mm  (327 us)  (too far, ignored)  (not armed)
+t  599 ms  n 24  land x  173.5 y   26.7 cm at  710 ms  rms 90.5 mm  (343 us)  (too far, ignored)  (not armed)
+t  608 ms  n 25  land x  186.2 y   28.9 cm at  734 ms  rms 94.3 mm  (341 us)  (too far, ignored)  (not armed)
+t  632 ms  n 26  land x  185.1 y   27.9 cm at  738 ms  rms 100.0 mm  (352 us)  (too far, ignored)  (not armed)
+t  642 ms  n 27  land x  197.8 y   29.9 cm at  763 ms  rms 105.1 mm  (356 us)  (too far, ignored)  (not armed)
+t  666 ms  n 28  land x  197.2 y   29.1 cm at  768 ms  rms 112.4 mm  (376 us)  (too far, ignored)  (not armed)
+t  675 ms  n 29  land x  210.2 y   31.2 cm at  792 ms  rms 117.7 mm  (366 us)  (too far, ignored)  (not armed)
+t  700 ms  n 30  land x  211.0 y   30.5 cm at  799 ms  rms 125.6 mm  (382 us)  (too far, ignored)  (not armed)
+t  709 ms  n 31  land x  224.5 y   32.5 cm at  823 ms  rms 131.2 mm  (407 us)  (too far, ignored)  (not armed)
+t  734 ms  n 32  land x  225.3 y   31.7 cm at  831 ms  rms 140.0 mm  (416 us)  (too far, ignored)  (not armed)
+t  743 ms  n 33  land x  238.9 y   33.8 cm at  855 ms  rms 146.2 mm  (410 us)  (too far, ignored)  (not armed)
+t  768 ms  n 34  land x  239.5 y   32.9 cm at  862 ms  rms 156.2 mm  (420 us)  (too far, ignored)  (not armed)
+t  777 ms  n 35  land x  253.2 y   34.8 cm at  884 ms  rms 163.6 mm  (1798 us)  (too far, ignored)  (not armed)
+t  801 ms  n 36  land x  255.0 y   34.0 cm at  893 ms  rms 174.4 mm  (1961 us)  (too far, ignored)  (not armed)
+t  810 ms  n 37  land x  269.0 y   35.8 cm at  915 ms  rms 181.9 mm  (452 us)  (too far, ignored)  (not armed)
+t  835 ms  n 38  land x  270.8 y   34.6 cm at  923 ms  rms 191.7 mm  (455 us)  (too far, ignored)  (not armed)
+t  844 ms  n 39  land x  285.0 y   36.3 cm at  944 ms  rms 198.5 mm  (638 us)  (too far, ignored)  (not armed)
+t  869 ms  n 40  land x  286.8 y   34.9 cm at  952 ms  rms 209.7 mm  (1640 us)  (too far, ignored)  (not armed)
+t  878 ms  n 41  land x  301.4 y   36.5 cm at  973 ms  rms 216.7 mm  (501 us)  (too far, ignored)  (not armed)
+t  903 ms  n 42  land x  304.6 y   35.3 cm at  983 ms  rms 229.3 mm  (506 us)  (too far, ignored)  (not armed)
+t  912 ms  n 43  land x  319.0 y   36.7 cm at 1002 ms  rms 238.3 mm  (526 us)  (too far, ignored)  (not armed)
+t  936 ms  n 44  land x  322.1 y   35.3 cm at 1012 ms  rms 250.3 mm  (521 us)  (too far, ignored)  (not armed)
+t  945 ms  n 45  land x  337.0 y   36.5 cm at 1031 ms  rms 258.3 mm  (522 us)  (too far, ignored)  (not armed)
+t  970 ms  n 46  land x  341.2 y   35.0 cm at 1041 ms  rms 269.7 mm  (605 us)  (too far, ignored)  (not armed)
+t  979 ms  n 47  land x  357.0 y   36.3 cm at 1060 ms  rms 278.1 mm  (554 us)  (too far, ignored)  (not armed)
+t 1004 ms  n 48  land x  362.8 y   35.1 cm at 1071 ms  rms 289.4 mm  (570 us)  (too far, ignored)  (not armed)
+t 1013 ms  n 49  land x  379.3 y   36.4 cm at 1090 ms  rms 298.0 mm  (570 us)  (too far, ignored)  (not armed)
+t 1038 ms  n 50  land x  386.1 y   35.4 cm at 1101 ms  rms 309.8 mm  (571 us)  (too far, ignored)  (not armed)
+t 1047 ms  n 51  land x  402.9 y   36.6 cm at 1120 ms  rms 317.9 mm  (585 us)  (too far, ignored)  (not armed)
+t 1071 ms  n 52  land x  411.3 y   35.8 cm at 1132 ms  rms 328.6 mm  (596 us)  (too far, ignored)  (not armed)
+t 1080 ms  n 53  land x  428.9 y   37.0 cm at 1151 ms  rms 336.4 mm  (621 us)  (too far, ignored)  (not armed)
+t 1105 ms  n 54  land x  440.0 y   36.5 cm at 1166 ms  rms 348.9 mm  (630 us)  (too far, ignored)  (not armed)
+t 1114 ms  n 55  land x  457.7 y   37.9 cm at 1184 ms  rms 355.6 mm  (629 us)  (too far, ignored)  (not armed)
+t 1139 ms  n 56  land x  469.8 y   37.7 cm at 1198 ms  rms 366.5 mm  (637 us)  (too far, ignored)  (not armed)
+t 1148 ms  n 57  land x  484.9 y   38.7 cm at 1215 ms  rms 373.6 mm  (1474 us)  (too far, ignored)  (not armed)
+t 1173 ms  n 58  land x  500.2 y   39.1 cm at 1231 ms  rms 384.9 mm  (706 us)  (too far, ignored)  (not armed)
+t 1182 ms  n 59  land x  510.2 y   39.0 cm at 1246 ms  rms 393.6 mm  (682 us)  (too far, ignored)  (not armed)
+t 1206 ms  n 60  land x  525.2 y   39.6 cm at 1262 ms  rms 404.7 mm  (684 us)  (too far, ignored)  (not armed)
+t 1216 ms  n 61  land x  528.8 y   39.5 cm at 1272 ms  rms 414.4 mm  (686 us)  (too far, ignored)  (not armed)
+t 1240 ms  n 62  land x  543.6 y   40.4 cm at 1289 ms  rms 426.1 mm  (702 us)  (too far, ignored)  (not armed)
+t 1249 ms  n 63  land x  542.5 y   40.7 cm at 1298 ms  rms 438.2 mm  (700 us)  (too far, ignored)  (not armed)
+t 1274 ms  n 64  land x  557.2 y   41.9 cm at 1314 ms  rms 450.6 mm  (725 us)  (too far, ignored)  (not armed)
+t 1283 ms  n 65  land x  553.8 y   42.3 cm at 1324 ms  rms 465.3 mm  (732 us)  (too far, ignored)  (not armed)
+t 1308 ms  n 66  land x  567.5 y   43.8 cm at 1340 ms  rms 479.5 mm  (865 us)  (too far, ignored)  (not armed)
+t 1317 ms  n 67  land x  563.6 y   44.5 cm at 1350 ms  rms 494.9 mm  (749 us)  (too far, ignored)  (not armed)
+t 1341 ms  n 68  land x  578.4 y   46.2 cm at 1366 ms  rms 508.9 mm  (753 us)  (too far, ignored)  (not armed)
+t 1351 ms  n 69  land x  571.8 y   46.8 cm at 1374 ms  rms 525.6 mm  (757 us)  (too far, ignored)  (not armed)
+t 1375 ms  n 70  land x  586.4 y   48.7 cm at 1390 ms  rms 539.9 mm  (789 us)  (too far, ignored)  (not armed)
+t 1384 ms  n 71  land x  579.4 y   49.4 cm at 1397 ms  rms 556.5 mm  (793 us)  (too far, ignored)  (not armed)
+t 1409 ms  n 72  land x  595.1 y   51.5 cm at 1413 ms  rms 569.6 mm  (933 us)  (too far, ignored)  (not armed)
+t 1418 ms  n 73  land x  592.0 y   52.8 cm at 1421 ms  rms 584.7 mm  (809 us)  (too far, ignored)  (not armed)
+t 1443 ms  n 74  land x  609.6 y   55.2 cm at 1437 ms  rms 596.1 mm  (806 us)  (too far, ignored)  (not armed)
+t 1452 ms  n 75  land x  606.7 y   56.3 cm at 1445 ms  rms 610.8 mm  (851 us)  (too far, ignored)  (not armed)
+== throw 14 ended (time): 75 observations, A 31 B 44, last landing x 606.7 y 56.3 cm
+obs,B,0.00,68.62,63.94
+obs,B,33.77,72.00,69.50
+obs,B,67.53,74.38,76.12
+obs,B,101.30,77.00,78.50
+obs,B,135.05,78.00,79.50
+obs,B,168.81,80.00,80.00
+obs,B,202.60,86.00,85.50
+obs,B,236.35,88.00,87.00
+obs,B,270.13,86.81,88.31
+obs,B,303.92,88.00,90.50
+obs,B,337.66,88.62,91.56
+obs,B,371.40,91.25,93.94
+obs,B,405.20,90.75,96.50
+obs,A,429.77,139.62,97.69
+obs,B,438.94,91.12,97.25
+obs,A,463.56,137.56,98.81
+obs,B,472.71,90.88,99.44
+obs,A,497.33,137.44,100.81
+obs,B,506.49,90.69,102.44
+obs,A,531.06,136.75,106.06
+obs,B,540.25,90.88,105.00
+obs,A,564.86,135.56,106.94
+obs,B,574.00,91.44,107.56
+obs,A,598.62,135.12,108.44
+obs,B,607.79,91.44,111.88
+obs,A,632.35,134.44,110.06
+obs,B,641.55,92.88,113.12
+obs,A,666.16,134.44,111.00
+obs,B,675.32,93.69,115.38
+obs,A,699.91,133.88,112.81
+obs,B,709.24,94.94,116.62
+obs,A,733.65,134.50,113.81
+obs,B,742.85,96.06,117.94
+obs,A,767.51,135.25,115.06
+obs,B,776.59,99.06,119.19
+obs,A,801.21,135.12,116.06
+obs,B,810.44,100.69,121.25
+obs,A,834.95,135.75,118.56
+obs,B,844.14,101.38,123.75
+obs,A,868.82,136.69,119.44
+obs,B,877.89,102.38,125.19
+obs,A,902.50,136.25,119.62
+obs,B,911.69,104.81,125.12
+obs,A,936.25,137.12,121.88
+obs,B,945.43,105.19,127.50
+obs,A,970.05,137.19,124.12
+obs,B,979.21,105.06,128.19
+obs,A,1003.81,136.75,126.44
+obs,B,1012.99,105.19,129.88
+obs,A,1037.55,136.00,127.25
+obs,B,1046.75,105.19,131.81
+obs,A,1071.35,134.75,129.44
+obs,B,1080.49,103.31,132.81
+obs,A,1105.11,132.50,128.25
+obs,B,1114.28,101.31,135.50
+obs,A,1138.85,130.88,131.19
+obs,B,1148.04,96.88,136.50
+obs,A,1172.65,125.19,130.19
+obs,B,1181.79,93.00,136.00
+obs,A,1206.41,121.75,131.06
+obs,B,1215.58,89.12,137.94
+obs,A,1240.14,117.31,131.12
+obs,B,1249.33,85.31,138.25
+obs,A,1273.95,114.56,131.31
+obs,B,1283.10,81.81,137.69
+obs,A,1307.70,111.12,130.44
+obs,B,1316.88,80.00,138.00
+obs,A,1341.44,109.75,131.25
+obs,B,1350.64,77.31,138.19
+obs,A,1375.25,108.62,131.44
+obs,B,1384.38,75.75,139.19
+obs,A,1409.01,106.56,133.38
+obs,B,1418.18,75.31,141.19
+obs,A,1442.74,106.00,136.00
+obs,B,1451.92,74.81,142.31
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 15 started by camera B
+== throw 15 ended (nothing seen): 17 observations, A 0 B 17, no fit
+obs,B,0.00,95.00,120.50
+obs,B,101.30,95.00,94.69
+obs,B,135.09,94.44,88.88
+obs,B,168.84,94.38,83.00
+obs,B,202.60,94.19,77.88
+obs,B,236.46,94.38,72.81
+obs,B,270.14,94.00,68.81
+obs,B,303.89,93.56,64.81
+obs,B,337.69,92.31,61.50
+obs,B,371.86,91.50,58.31
+obs,B,405.19,90.56,55.75
+obs,B,438.98,89.50,53.38
+obs,B,472.74,87.75,51.88
+obs,B,506.49,86.44,50.88
+obs,B,540.28,83.31,51.25
+obs,B,574.04,80.38,52.19
+obs,B,607.80,75.12,54.56
+== throw 16 started by camera A
+== throw 16 ended (nothing seen): 11 observations, A 11 B 0, no fit
+obs,A,0.00,3.25,7.56
+obs,A,33.76,12.00,3.38
+obs,A,67.49,21.31,3.50
+obs,A,101.29,29.81,5.69
+obs,A,135.06,35.00,3.88
+obs,A,168.79,40.62,2.50
+obs,A,202.60,47.44,2.19
+obs,A,236.36,53.69,5.69
+obs,A,270.09,58.31,8.19
+obs,A,304.07,60.69,8.69
+obs,A,337.65,63.00,10.50
+phone: C -> 已經在接球
+== throw 17 started by camera B
+t   92 ms  n  5  land x   73.6 y    7.6 cm at  583 ms  rms 16.0 mm  (139 us)  (goal kept within reach)
+t  101 ms  n  6  land x   19.1 y   -3.3 cm at  421 ms  rms 18.6 mm  (155 us)
+t  126 ms  n  7  land x   45.2 y    1.2 cm at  522 ms  rms 18.2 mm  (213 us)
+t  135 ms  n  8  land x   23.7 y   -3.7 cm at  466 ms  rms 20.0 mm  (185 us)
+t  160 ms  n  9  land x   39.9 y   -1.3 cm at  526 ms  rms 19.8 mm  (185 us)
+t  169 ms  n 10  land x   30.5 y   -4.7 cm at  513 ms  rms 20.6 mm  (191 us)
+t  193 ms  n 11  land x   39.9 y   -3.8 cm at  543 ms  rms 20.2 mm  (196 us)
+t  203 ms  n 12  land x   34.8 y   -5.7 cm at  539 ms  rms 20.3 mm  (213 us)
+t  227 ms  n 13  land x   45.3 y   -4.7 cm at  571 ms  rms 20.9 mm  (224 us)
+t  236 ms  n 14  land x   39.9 y   -5.6 cm at  559 ms  rms 20.9 mm  (247 us)
+t  261 ms  n 15  land x   43.6 y   -5.6 cm at  567 ms  rms 20.6 mm  (242 us)
+t  270 ms  n 16  land x   39.0 y   -5.4 cm at  551 ms  rms 20.5 mm  (259 us)
+t  295 ms  n 17  land x   44.2 y   -4.8 cm at  570 ms  rms 20.7 mm  (258 us)
+t  304 ms  n 18  land x   40.4 y   -5.2 cm at  560 ms  rms 20.9 mm  (285 us)
+t  328 ms  n 19  land x   45.0 y   -4.6 cm at  578 ms  rms 21.2 mm  (282 us)
+t  338 ms  n 20  land x   42.4 y   -5.1 cm at  573 ms  rms 21.3 mm  (305 us)
+t  362 ms  n 21  land x   45.2 y   -5.1 cm at  581 ms  rms 21.3 mm  (334 us)
+t  371 ms  n 22  land x   44.4 y   -6.3 cm at  587 ms  rms 21.6 mm  (304 us)
+t  396 ms  n 23  land x   47.8 y   -6.0 cm at  598 ms  rms 22.1 mm  (313 us)
+t  405 ms  n 24  land x   46.3 y   -6.3 cm at  596 ms  rms 22.0 mm  (325 us)
+t  439 ms  n 25  land x   45.5 y   -7.0 cm at  597 ms  rms 21.9 mm  (344 us)
+t  464 ms  n 26  land x   49.2 y   -6.0 cm at  622 ms  rms 23.0 mm  (363 us)
+t  473 ms  n 27  land x   48.3 y   -6.6 cm at  623 ms  rms 22.9 mm  (435 us)
+t  506 ms  n 28  land x   48.1 y   -7.2 cm at  626 ms  rms 22.8 mm  (373 us)
+t  540 ms  n 29  land x   48.3 y   -7.4 cm at  629 ms  rms 22.6 mm  (381 us)
+== throw 17 ended (nothing seen): 29 observations, A 12 B 17, last landing x 48.3 y -7.4 cm
+obs,B,0.00,103.62,82.00
+obs,B,33.76,103.12,75.25
+obs,A,58.36,138.69,69.31
+obs,B,67.51,103.25,69.50
+obs,A,92.10,139.62,63.69
+obs,B,101.30,103.31,64.06
+obs,A,125.86,140.50,58.75
+obs,B,135.06,103.69,59.00
+obs,A,159.65,141.50,54.00
+obs,B,168.79,104.38,54.88
+obs,A,193.40,142.69,49.50
+obs,B,202.60,104.38,51.12
+obs,A,227.16,143.31,46.81
+obs,B,236.36,104.00,47.50
+obs,A,260.96,145.31,42.19
+obs,B,270.11,102.56,43.50
+obs,A,294.70,145.31,38.81
+obs,B,303.90,102.50,39.00
+obs,A,328.45,146.00,35.00
+obs,B,337.66,102.00,35.19
+obs,A,362.25,149.00,31.00
+obs,B,371.39,103.31,32.00
+obs,A,396.00,150.00,28.00
+obs,B,405.20,101.00,27.38
+obs,B,438.95,100.88,22.38
+obs,A,463.55,152.00,16.50
+obs,B,472.69,99.75,16.88
+obs,B,506.50,98.00,10.81
+obs,B,540.26,94.00,1.50
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 18 started by camera A
+t   43 ms  n  4  land x   17.8 y   10.4 cm at  465 ms  rms 14.6 mm  (129 us)
+t   68 ms  n  5  land x   63.9 y   18.9 cm at  572 ms  rms 14.3 mm  (168 us)  (goal kept within reach)
+t   77 ms  n  6  land x   15.5 y   14.7 cm at  364 ms  rms 15.2 mm  (159 us)
+t  101 ms  n  7  land x   28.6 y   17.2 cm at  402 ms  rms 15.6 mm  (206 us)
+t  110 ms  n  8  land x   20.3 y   15.4 cm at  371 ms  rms 15.7 mm  (172 us)
+t  135 ms  n  9  land x   25.5 y   15.4 cm at  381 ms  rms 15.6 mm  (186 us)
+t  144 ms  n 10  land x   24.0 y   15.0 cm at  381 ms  rms 14.9 mm  (211 us)
+t  169 ms  n 11  land x   27.6 y   14.7 cm at  386 ms  rms 15.1 mm  (244 us)
+t  178 ms  n 12  land x   27.4 y   14.6 cm at  392 ms  rms 14.5 mm  (211 us)
+t  203 ms  n 13  land x   29.7 y   15.4 cm at  402 ms  rms 14.3 mm  (218 us)
+t  212 ms  n 14  land x   28.9 y   15.2 cm at  404 ms  rms 13.9 mm  (227 us)
+t  236 ms  n 15  land x   29.8 y   15.3 cm at  407 ms  rms 13.6 mm  (243 us)
+t  246 ms  n 16  land x   28.8 y   14.8 cm at  418 ms  rms 14.1 mm  (258 us)
+t  270 ms  n 17  land x   29.3 y   15.1 cm at  421 ms  rms 13.8 mm  (270 us)
+t  279 ms  n 18  land x   28.6 y   14.9 cm at  427 ms  rms 13.9 mm  (301 us)
+t  304 ms  n 19  land x   29.4 y   15.1 cm at  431 ms  rms 13.7 mm  (286 us)
+t  313 ms  n 20  land x   29.4 y   15.1 cm at  428 ms  rms 13.3 mm  (287 us)
+t  338 ms  n 21  land x   29.7 y   15.0 cm at  427 ms  rms 13.0 mm  (309 us)
+t  347 ms  n 22  land x   29.5 y   15.0 cm at  430 ms  rms 12.8 mm  (331 us)
+t  371 ms  n 23  land x   30.7 y   15.8 cm at  438 ms  rms 13.8 mm  (441 us)
+t  381 ms  n 24  land x   30.0 y   15.6 cm at  446 ms  rms 14.5 mm  (326 us)
+== throw 18 ended (nothing seen): 24 observations, A 12 B 12, last landing x 30.0 y 15.6 cm
+obs,A,0.00,126.50,78.25
+obs,B,9.16,89.50,79.25
+obs,A,33.77,127.00,72.00
+obs,B,42.97,89.00,73.00
+obs,A,67.51,126.94,65.88
+obs,B,76.73,86.00,67.00
+obs,A,101.31,127.06,60.44
+obs,B,110.46,84.00,61.19
+obs,A,135.06,127.69,54.06
+obs,B,144.26,81.75,56.50
+obs,A,168.84,128.38,48.88
+obs,B,178.02,79.44,51.81
+obs,A,202.60,127.69,43.25
+obs,B,211.77,76.38,46.00
+obs,A,236.36,128.62,36.56
+obs,B,245.56,75.25,38.75
+obs,A,270.11,129.44,29.12
+obs,B,279.32,71.00,32.00
+obs,A,303.90,131.38,21.62
+obs,B,313.06,62.69,25.50
+obs,A,337.64,134.94,10.31
+obs,B,346.86,55.75,13.88
+obs,A,371.43,135.00,2.38
+obs,B,380.62,50.00,0.50
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+== throw 19 started by camera B
+t  599 ms  n 11  land x  334.1 y  133.4 cm at  695 ms  rms 213.7 mm  (222 us)  (too far, ignored)  (not armed)
+G0: HOMING -> CATCHING
+t  632 ms  n 12  land x  552.9 y  286.5 cm at  914 ms  rms 127.9 mm  (206 us)  (too far, ignored)
+== throw 19 ended (nothing seen): 12 observations, A 3 B 9, last landing x 552.9 y 286.5 cm
+obs,B,0.00,72.00,114.50
+obs,B,33.76,70.69,119.50
+obs,B,67.50,67.31,119.19
+obs,B,135.06,66.00,115.00
+obs,B,168.79,66.00,117.50
+obs,B,270.10,58.00,111.50
+obs,B,303.89,54.00,113.50
+obs,B,337.66,50.00,111.50
+obs,B,405.20,40.00,113.50
+obs,A,564.83,62.19,121.62
+obs,A,598.59,57.88,121.75
+obs,A,632.35,49.00,126.00
+G0: CATCHING -> JUDGE
+== throw 20 started by camera A
+t   77 ms  n  5  land x  100.5 y   52.8 cm at  355 ms  rms  3.5 mm  (144 us)  (too far, ignored)  (not armed)
+t  101 ms  n  6  land x   99.8 y   53.9 cm at  358 ms  rms  3.6 mm  (150 us)  (too far, ignored)  (not armed)
+t  110 ms  n  7  land x   95.1 y   50.6 cm at  329 ms  rms  6.9 mm  (176 us)  (too far, ignored)  (not armed)
+t  135 ms  n  8  land x   94.8 y   51.9 cm at  335 ms  rms  7.3 mm  (201 us)  (too far, ignored)  (not armed)
+t  169 ms  n  9  land x   89.9 y   51.5 cm at  330 ms  rms  8.9 mm  (174 us)  (too far, ignored)  (not armed)
+t  203 ms  n 10  land x   79.6 y   47.2 cm at  308 ms  rms 11.6 mm  (204 us)  (goal kept within reach)  (not armed)
+t  212 ms  n 11  land x   61.5 y   31.3 cm at  111 ms  rms 67.9 mm  (224 us)  (goal kept within reach)  (not armed)
+t  236 ms  n 12  land x   61.5 y   31.4 cm at  111 ms  rms 65.7 mm  (242 us)  (goal kept within reach)  (not armed)
+t  246 ms  n 13  land x   61.5 y   31.4 cm at  110 ms  rms 62.3 mm  (211 us)  (goal kept within reach)  (not armed)
+t  270 ms  n 14  land x   61.6 y   31.5 cm at  110 ms  rms 62.4 mm  (223 us)  (goal kept within reach)  (not armed)
+t  279 ms  n 15  land x   61.7 y   31.2 cm at  105 ms  rms 68.0 mm  (257 us)  (goal kept within reach)  (not armed)
+t  304 ms  n 16  land x   61.9 y   31.4 cm at  105 ms  rms 69.6 mm  (302 us)  (goal kept within reach)  (not armed)
+t  313 ms  n 17  land x   62.1 y   30.7 cm at   93 ms  rms 83.3 mm  (1102 us)  (goal kept within reach)  (not armed)
+t  347 ms  n 18  land x   62.8 y   29.9 cm at   76 ms  rms 96.9 mm  (268 us)  (goal kept within reach)  (not armed)
+t  381 ms  n 19  land x   63.7 y   29.3 cm at   60 ms  rms 108.1 mm  (272 us)  (goal kept within reach)  (not armed)
+t  414 ms  n 20  land x   64.7 y   28.9 cm at   48 ms  rms 118.3 mm  (287 us)  (goal kept within reach)  (not armed)
+t  439 ms  n 21  land x   86.4 y   35.6 cm at  -53 ms  rms 135.8 mm  (303 us)  (goal kept within reach)  (not armed)
+t  448 ms  n 22  land x   98.0 y   40.0 cm at  -92 ms  rms 138.2 mm  (300 us)  (too far, ignored)  (not armed)
+t  912 ms  n 49  land x    7.7 y    0.9 cm at  451 ms  rms 297.6 mm  (642 us)  (not armed)
+t  921 ms  n 50  land x    6.9 y    0.2 cm at  560 ms  rms 307.5 mm  (571 us)  (not armed)
+t  945 ms  n 51  land x   10.4 y    0.3 cm at  605 ms  rms 315.7 mm  (586 us)  (not armed)
+t  955 ms  n 52  land x   19.8 y    0.9 cm at  662 ms  rms 322.9 mm  (591 us)  (not armed)
+t  979 ms  n 53  land x   29.9 y    2.1 cm at  700 ms  rms 330.7 mm  (603 us)  (not armed)
+t 1013 ms  n 54  land x   45.0 y    4.7 cm at  738 ms  rms 342.1 mm  (615 us)  (not armed)
+t 1047 ms  n 55  land x   62.8 y    8.4 cm at  772 ms  rms 358.9 mm  (626 us)  (goal kept within reach)  (not armed)
+t 1080 ms  n 56  land x   82.8 y   13.0 cm at  806 ms  rms 380.0 mm  (639 us)  (goal kept within reach)  (not armed)
+t 1114 ms  n 57  land x  103.8 y   17.9 cm at  841 ms  rms 403.0 mm  (667 us)  (too far, ignored)  (not armed)
+t 1148 ms  n 58  land x  121.1 y   22.0 cm at  870 ms  rms 427.3 mm  (656 us)  (too far, ignored)  (not armed)
+t 1182 ms  n 59  land x  137.2 y   25.7 cm at  898 ms  rms 452.3 mm  (661 us)  (too far, ignored)  (not armed)
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+t 1216 ms  n 60  land x  152.4 y   29.3 cm at  924 ms  rms 477.3 mm  (899 us)  (too far, ignored)
+t 1249 ms  n 61  land x  167.4 y   33.0 cm at  950 ms  rms 503.1 mm  (781 us)  (too far, ignored)
+t 1283 ms  n 62  land x  182.4 y   37.0 cm at  976 ms  rms 529.8 mm  (691 us)  (too far, ignored)
+t 1317 ms  n 63  land x  196.8 y   41.0 cm at 1000 ms  rms 557.9 mm  (702 us)  (too far, ignored)
+t 1351 ms  n 64  land x  211.1 y   45.3 cm at 1024 ms  rms 587.9 mm  (729 us)  (too far, ignored)
+t 1384 ms  n 65  land x  225.4 y   49.7 cm at 1047 ms  rms 619.9 mm  (719 us)  (too far, ignored)
+== throw 20 ended (time): 65 observations, A 39 B 26, last landing x 225.4 y 49.7 cm
+obs,A,0.00,83.25,94.69
+obs,A,33.75,84.12,88.94
+obs,B,43.00,24.94,95.06
+obs,A,67.50,82.62,85.44
+obs,B,76.71,26.62,92.50
+obs,A,101.30,81.38,84.06
+obs,B,110.46,26.00,94.00
+obs,A,135.05,79.12,84.25
+obs,A,168.79,75.69,83.69
+obs,A,202.60,73.31,82.69
+obs,B,211.77,101.50,94.88
+obs,A,236.35,72.50,82.25
+obs,B,245.56,101.50,87.75
+obs,A,270.09,74.00,84.81
+obs,B,279.31,105.69,81.38
+obs,A,303.90,74.00,83.50
+obs,B,313.06,107.56,74.50
+obs,B,346.85,108.69,71.00
+obs,B,380.60,109.56,67.50
+obs,B,414.36,112.00,66.12
+obs,A,438.95,78.31,89.50
+obs,B,448.15,111.69,65.81
+obs,A,472.70,78.81,89.31
+obs,B,481.89,113.00,65.00
+obs,A,506.49,79.62,90.31
+obs,B,515.67,115.00,67.00
+obs,A,540.24,81.31,88.19
+obs,B,549.45,117.25,69.75
+obs,A,573.99,84.00,87.88
+obs,B,583.19,120.31,73.81
+obs,A,607.95,82.50,89.75
+obs,B,616.98,121.69,76.69
+obs,A,641.54,85.75,88.00
+obs,B,650.75,124.00,79.00
+obs,A,675.29,87.12,88.81
+obs,B,684.51,127.00,86.00
+obs,A,709.09,88.00,89.25
+obs,B,718.28,127.69,92.56
+obs,A,742.83,89.19,90.88
+obs,B,752.05,128.56,99.44
+obs,A,776.60,90.62,93.38
+obs,B,785.81,128.00,106.62
+obs,A,810.39,92.00,96.06
+obs,B,819.56,125.62,114.31
+obs,A,844.13,93.00,98.50
+obs,B,853.35,122.75,121.12
+obs,A,877.90,94.75,103.25
+obs,B,887.09,118.00,126.81
+obs,A,911.69,95.31,107.19
+obs,B,920.88,114.00,131.50
+obs,A,945.43,96.81,111.81
+obs,B,954.65,104.00,123.50
+obs,A,979.19,96.94,117.25
+obs,A,1012.99,96.00,122.50
+obs,A,1046.73,94.75,126.69
+obs,A,1080.50,93.88,130.38
+obs,A,1114.29,93.56,133.38
+obs,A,1148.04,93.00,134.94
+obs,A,1181.80,93.19,135.94
+obs,A,1215.58,93.12,137.25
+obs,A,1249.33,93.44,138.62
+obs,A,1283.08,93.31,140.00
+obs,A,1316.88,92.75,140.88
+obs,A,1350.64,92.00,141.00
+obs,A,1384.38,91.69,141.06
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 21 started by camera A
+t  110 ms  n  6  land x    1.9 y    2.1 cm at  430 ms  rms 19.0 mm  (153 us)
+t  135 ms  n  7  land x   34.0 y   -3.0 cm at  589 ms  rms 19.9 mm  (187 us)
+t  144 ms  n  8  land x   10.6 y    0.7 cm at  478 ms  rms 20.4 mm  (172 us)
+t  169 ms  n  9  land x   22.0 y   -1.1 cm at  529 ms  rms 20.4 mm  (208 us)
+t  178 ms  n 10  land x   12.8 y    0.4 cm at  477 ms  rms 20.4 mm  (198 us)
+t  203 ms  n 11  land x   18.2 y   -0.4 cm at  502 ms  rms 20.2 mm  (228 us)
+t  212 ms  n 12  land x   13.2 y    0.5 cm at  470 ms  rms 20.2 mm  (234 us)
+t  246 ms  n 13  land x   11.2 y    0.1 cm at  461 ms  rms 19.8 mm  (236 us)
+t  279 ms  n 14  land x   10.5 y   -0.4 cm at  460 ms  rms 19.2 mm  (778 us)
+== throw 21 ended (nothing seen): 14 observations, A 7 B 7, last landing x 10.5 y -0.4 cm
+obs,A,0.00,136.00,63.00
+obs,A,33.75,136.69,56.19
+obs,A,67.54,138.00,50.00
+obs,B,76.74,96.00,49.00
+obs,A,101.28,138.69,43.81
+obs,B,110.49,95.00,43.50
+obs,A,135.07,140.00,38.00
+obs,B,144.26,94.81,37.31
+obs,A,168.84,142.00,31.50
+obs,B,178.04,94.00,31.50
+obs,A,202.60,144.00,25.00
+obs,B,211.79,92.69,25.00
+obs,B,245.55,91.69,17.69
+obs,B,279.34,90.00,9.00
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 22 started by camera B
+== throw 22 ended (nothing seen): 3 observations, A 0 B 3, no fit
+obs,B,0.00,121.56,40.50
+obs,B,33.79,131.19,48.94
+obs,B,67.55,138.00,54.00
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 23 started by camera A
+t   43 ms  n  4  land x  947.3 y  -66.1 cm at 1784 ms  rms 34.8 mm  (139 us)  (too far, ignored)
+t   67 ms  n  5  land x 1750.7 y -187.5 cm at 2062 ms  rms 34.3 mm  (135 us)  (too far, ignored)
+t   77 ms  n  6  land x  302.1 y    8.4 cm at 1247 ms  rms 35.9 mm  (152 us)  (too far, ignored)
+t  101 ms  n  7  land x  494.7 y  -18.7 cm at 1361 ms  rms 34.9 mm  (1187 us)  (too far, ignored)
+t  111 ms  n  8  land x  136.3 y   22.2 cm at 1020 ms  rms 35.4 mm  (199 us)  (too far, ignored)
+t  135 ms  n  9  land x  231.5 y   11.9 cm at 1101 ms  rms 35.0 mm  (194 us)  (too far, ignored)
+t  144 ms  n 10  land x  105.0 y   24.2 cm at  941 ms  rms 34.7 mm  (203 us)  (too far, ignored)
+t  169 ms  n 11  land x  151.1 y   20.4 cm at  989 ms  rms 34.0 mm  (198 us)  (too far, ignored)
+t  178 ms  n 12  land x   75.1 y   25.4 cm at  874 ms  rms 34.5 mm  (206 us)  (goal kept within reach)
+t  203 ms  n 13  land x   95.9 y   23.2 cm at  898 ms  rms 33.7 mm  (604 us)  (goal kept within reach)
+t  212 ms  n 14  land x   56.0 y   24.6 cm at  829 ms  rms 34.1 mm  (272 us)  (goal kept within reach)
+t  236 ms  n 15  land x   75.3 y   24.6 cm at  858 ms  rms 33.8 mm  (255 us)  (goal kept within reach)
+t  246 ms  n 16  land x   51.0 y   25.2 cm at  810 ms  rms 33.9 mm  (261 us)
+t  270 ms  n 17  land x   61.4 y   24.3 cm at  823 ms  rms 33.4 mm  (263 us)  (goal kept within reach)
+t  279 ms  n 18  land x   48.6 y   24.1 cm at  799 ms  rms 33.4 mm  (274 us)
+t  304 ms  n 19  land x   55.9 y   23.0 cm at  806 ms  rms 33.1 mm  (529 us)  (goal kept within reach)
+t  313 ms  n 20  land x   48.1 y   22.7 cm at  792 ms  rms 32.9 mm  (510 us)
+t  338 ms  n 21  land x   54.0 y   22.1 cm at  798 ms  rms 32.6 mm  (319 us)
+t  347 ms  n 22  land x   47.4 y   21.8 cm at  785 ms  rms 32.5 mm  (312 us)
+t  371 ms  n 23  land x   52.0 y   22.1 cm at  793 ms  rms 32.2 mm  (319 us)
+t  381 ms  n 24  land x   47.8 y   21.8 cm at  785 ms  rms 31.9 mm  (349 us)
+t  405 ms  n 25  land x   51.3 y   22.0 cm at  791 ms  rms 31.6 mm  (343 us)
+t  414 ms  n 26  land x   47.8 y   21.8 cm at  783 ms  rms 31.4 mm  (353 us)
+t  439 ms  n 27  land x   51.2 y   22.7 cm at  792 ms  rms 31.3 mm  (377 us)
+t  448 ms  n 28  land x   48.2 y   22.5 cm at  786 ms  rms 31.1 mm  (1220 us)
+t  473 ms  n 29  land x   50.8 y   23.1 cm at  793 ms  rms 31.0 mm  (386 us)
+t  482 ms  n 30  land x   47.8 y   22.8 cm at  784 ms  rms 30.9 mm  (382 us)
+t  506 ms  n 31  land x   50.5 y   23.6 cm at  791 ms  rms 30.9 mm  (390 us)
+t  516 ms  n 32  land x   49.3 y   23.5 cm at  791 ms  rms 30.7 mm  (428 us)
+t  540 ms  n 33  land x   51.7 y   24.1 cm at  797 ms  rms 30.8 mm  (442 us)
+t  549 ms  n 34  land x   50.8 y   24.0 cm at  797 ms  rms 30.5 mm  (453 us)
+t  574 ms  n 35  land x   52.7 y   24.8 cm at  803 ms  rms 30.6 mm  (454 us)
+t  583 ms  n 36  land x   52.2 y   24.8 cm at  807 ms  rms 30.3 mm  (448 us)
+t  608 ms  n 37  land x   53.5 y   25.5 cm at  812 ms  rms 30.3 mm  (458 us)
+t  617 ms  n 38  land x   53.3 y   25.6 cm at  816 ms  rms 30.0 mm  (501 us)
+t  642 ms  n 39  land x   54.6 y   26.4 cm at  821 ms  rms 30.1 mm  (471 us)  (goal kept within reach)
+t  675 ms  n 40  land x   55.6 y   27.1 cm at  826 ms  rms 30.1 mm  (481 us)  (goal kept within reach)
+t  685 ms  n 41  land x   56.0 y   27.5 cm at  841 ms  rms 30.5 mm  (491 us)  (goal kept within reach)
+t  709 ms  n 42  land x   56.7 y   28.2 cm at  844 ms  rms 30.5 mm  (506 us)  (goal kept within reach)
+t  718 ms  n 43  land x   56.7 y   28.5 cm at  855 ms  rms 31.0 mm  (527 us)  (goal kept within reach)
+t  743 ms  n 44  land x   58.1 y   29.2 cm at  859 ms  rms 31.3 mm  (655 us)  (goal kept within reach)
+== throw 23 ended (nothing seen): 44 observations, A 23 B 21, last landing x 58.1 y 29.2 cm
+obs,A,0.00,150.00,106.19
+obs,B,9.20,120.69,101.81
+obs,A,33.75,148.00,95.50
+obs,B,42.96,120.00,93.50
+obs,A,67.50,147.31,88.19
+obs,B,76.72,118.50,86.50
+obs,A,101.32,146.81,81.31
+obs,B,110.51,116.81,80.31
+obs,A,135.06,146.00,75.50
+obs,B,144.26,115.31,75.19
+obs,A,168.79,145.00,70.00
+obs,B,178.00,114.00,69.50
+obs,A,202.60,144.50,64.50
+obs,B,211.81,112.81,64.31
+obs,A,236.34,143.00,60.00
+obs,B,245.54,111.00,60.00
+obs,A,270.09,142.81,55.31
+obs,B,279.31,110.00,55.88
+obs,A,303.89,142.50,51.25
+obs,B,313.10,108.50,52.25
+obs,A,337.66,141.50,47.50
+obs,B,346.87,106.81,48.31
+obs,A,371.39,140.00,43.50
+obs,B,380.62,105.00,45.00
+obs,A,405.19,139.19,39.69
+obs,B,414.40,102.81,41.31
+obs,A,438.94,137.31,36.19
+obs,B,448.14,101.00,37.50
+obs,A,472.69,137.19,32.31
+obs,B,481.92,98.19,33.50
+obs,A,506.50,136.00,29.00
+obs,B,515.70,97.25,30.50
+obs,A,540.25,135.75,25.62
+obs,B,549.45,94.69,27.00
+obs,A,573.99,135.00,21.50
+obs,B,583.21,93.00,23.50
+obs,A,607.79,134.75,16.50
+obs,B,617.00,90.00,20.00
+obs,A,641.53,134.00,12.75
+obs,A,675.29,133.75,7.62
+obs,B,684.51,86.00,11.50
+obs,A,709.09,133.88,2.56
+obs,B,718.30,82.00,6.50
+obs,A,742.83,133.00,0.50
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: R -> 不在停止狀態
+== throw 24 started by camera B
+== throw 24 ended (nothing seen): 4 observations, A 0 B 4, no fit
+obs,B,0.00,74.81,89.94
+obs,B,33.78,74.75,77.75
+obs,B,67.53,73.19,70.25
+obs,B,101.30,71.06,64.12
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 25 started by camera A
+== throw 25 ended (nothing seen): 1 observations, A 1 B 0, no fit
+obs,A,0.00,132.00,51.50
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 26 started by camera B
+t  126 ms  n  5  land x  317.3 y  -44.4 cm at 1128 ms  rms 34.1 mm  (153 us)  (too far, ignored)
+t  135 ms  n  6  land x   51.7 y   -2.1 cm at  775 ms  rms 38.2 mm  (182 us)
+t  160 ms  n  7  land x  134.0 y  -10.4 cm at  902 ms  rms 37.1 mm  (157 us)  (too far, ignored)
+t  169 ms  n  8  land x   28.2 y    0.7 cm at  727 ms  rms 40.3 mm  (172 us)
+t  261 ms  n  9  land x  116.5 y  -13.0 cm at  871 ms  rms 40.1 mm  (200 us)  (too far, ignored)
+t  270 ms  n 10  land x   69.8 y   -7.8 cm at  793 ms  rms 41.2 mm  (193 us)  (goal kept within reach)
+t  295 ms  n 11  land x   84.8 y   -9.6 cm at  812 ms  rms 40.2 mm  (198 us)  (goal kept within reach)
+t  304 ms  n 12  land x   65.2 y   -9.0 cm at  783 ms  rms 41.6 mm  (209 us)  (goal kept within reach)
+t  328 ms  n 13  land x   75.0 y   -9.8 cm at  800 ms  rms 40.6 mm  (225 us)  (goal kept within reach)
+t  396 ms  n 14  land x   92.0 y  -12.2 cm at  825 ms  rms 40.4 mm  (245 us)  (goal kept within reach)
+t  405 ms  n 15  land x   78.3 y  -11.2 cm at  803 ms  rms 40.9 mm  (239 us)  (goal kept within reach)
+t  430 ms  n 16  land x   83.6 y  -11.5 cm at  814 ms  rms 39.9 mm  (258 us)  (goal kept within reach)
+t  439 ms  n 17  land x   72.4 y  -10.2 cm at  790 ms  rms 40.9 mm  (304 us)  (goal kept within reach)
+t  463 ms  n 18  land x   77.6 y  -10.2 cm at  803 ms  rms 40.3 mm  (264 us)  (goal kept within reach)
+t  473 ms  n 19  land x   71.5 y   -9.8 cm at  791 ms  rms 40.6 mm  (311 us)  (goal kept within reach)
+t  540 ms  n 20  land x   71.7 y  -11.2 cm at  800 ms  rms 40.0 mm  (410 us)  (goal kept within reach)
+t  574 ms  n 21  land x   70.4 y  -11.8 cm at  802 ms  rms 39.4 mm  (296 us)  (goal kept within reach)
+t  599 ms  n 22  land x   78.8 y  -10.9 cm at  833 ms  rms 40.7 mm  (331 us)  (goal kept within reach)
+t  608 ms  n 23  land x   77.4 y  -11.9 cm at  837 ms  rms 40.6 mm  (337 us)  (goal kept within reach)
+t  709 ms  n 24  land x   81.5 y  -14.7 cm at  857 ms  rms 41.3 mm  (330 us)  (goal kept within reach)
+t  734 ms  n 25  land x   90.4 y  -13.3 cm at  896 ms  rms 43.9 mm  (338 us)  (goal kept within reach)
+t  743 ms  n 26  land x   89.1 y  -14.5 cm at  902 ms  rms 43.8 mm  (351 us)  (goal kept within reach)
+t  767 ms  n 27  land x   92.3 y  -13.9 cm at  919 ms  rms 44.6 mm  (365 us)  (goal kept within reach)
+t  777 ms  n 28  land x   90.6 y  -14.9 cm at  923 ms  rms 45.0 mm  (367 us)  (goal kept within reach)
+t  801 ms  n 29  land x   91.9 y  -14.4 cm at  935 ms  rms 45.5 mm  (439 us)  (goal kept within reach)
+t  810 ms  n 30  land x   90.3 y  -15.4 cm at  939 ms  rms 46.4 mm  (458 us)  (goal kept within reach)
+t  878 ms  n 31  land x   89.5 y  -17.4 cm at  954 ms  rms 49.2 mm  (398 us)  (goal kept within reach)
+t  902 ms  n 32  land x   92.3 y  -15.6 cm at  991 ms  rms 53.5 mm  (424 us)  (goal kept within reach)
+t  912 ms  n 33  land x   90.9 y  -17.2 cm at  999 ms  rms 56.1 mm  (414 us)  (goal kept within reach)
+t  945 ms  n 34  land x   89.5 y  -18.5 cm at 1006 ms  rms 59.2 mm  (425 us)  (goal kept within reach)
+t 1047 ms  n 35  land x   91.3 y  -21.3 cm at 1043 ms  rms 69.4 mm  (455 us)  (goal kept within reach)
+== throw 26 ended (nothing seen): 35 observations, A 14 B 21, last landing x 91.3 y -21.3 cm
+obs,B,0.00,129.12,100.81
+obs,A,24.57,156.00,96.00
+obs,B,33.80,128.00,93.00
+obs,B,101.30,128.00,82.50
+obs,A,125.85,154.00,78.00
+obs,B,135.10,126.00,76.00
+obs,A,159.61,154.00,72.50
+obs,B,168.85,126.00,70.50
+obs,A,260.90,154.00,61.50
+obs,B,270.15,124.00,60.50
+obs,A,294.70,154.00,57.50
+obs,B,303.89,124.00,56.50
+obs,A,328.47,154.00,53.50
+obs,A,396.00,154.00,50.00
+obs,B,405.22,122.00,49.00
+obs,A,429.75,154.00,45.50
+obs,B,439.00,120.81,44.69
+obs,A,463.50,154.00,42.50
+obs,B,472.76,120.00,42.00
+obs,B,540.29,120.00,38.00
+obs,B,574.03,119.31,33.69
+obs,A,598.60,155.31,31.50
+obs,B,607.79,120.00,31.00
+obs,B,709.09,120.00,25.00
+obs,A,733.66,160.00,23.50
+obs,B,742.89,119.12,21.25
+obs,A,767.40,162.00,18.50
+obs,B,776.63,119.00,17.00
+obs,A,801.20,164.00,12.00
+obs,B,810.39,118.00,12.50
+obs,B,877.92,114.69,9.19
+obs,A,902.49,168.00,3.50
+obs,B,911.70,114.00,4.44
+obs,B,945.49,111.31,2.38
+obs,B,1046.78,102.25,10.75
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 27 started by camera A
+== throw 27 ended (nothing seen): 2 observations, A 2 B 0, no fit
+obs,A,0.00,155.31,52.50
+obs,A,33.75,158.00,59.50
+phone: z -> only in IDLE
+phone: I -> 回到待機
+G0: CATCHING -> IDLE
+phone: z -> here is home
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 28 started by camera A
+t   43 ms  n  4  land x  237.0 y  -11.4 cm at 1391 ms  rms 46.0 mm  (140 us)  (too far, ignored)
+t   68 ms  n  5  land x 1394.1 y -195.0 cm at 1989 ms  rms 45.4 mm  (145 us)  (too far, ignored)
+t   77 ms  n  6  land x   85.7 y   16.5 cm at 1069 ms  rms 46.8 mm  (146 us)  (goal kept within reach)
+t  101 ms  n  7  land x  341.1 y  -21.4 cm at 1288 ms  rms 45.6 mm  (166 us)  (too far, ignored)
+t  111 ms  n  8  land x   34.3 y   19.5 cm at  922 ms  rms 45.9 mm  (184 us)
+t  135 ms  n  9  land x  132.8 y    6.0 cm at 1037 ms  rms 44.9 mm  (181 us)  (too far, ignored)
+t  144 ms  n 10  land x   36.3 y   14.7 cm at  897 ms  rms 44.6 mm  (196 us)
+t  169 ms  n 11  land x  118.2 y    7.2 cm at 1003 ms  rms 45.2 mm  (221 us)  (too far, ignored)
+t  178 ms  n 12  land x   50.4 y   14.5 cm at  889 ms  rms 44.9 mm  (232 us)
+t  203 ms  n 13  land x   98.3 y    9.9 cm at  953 ms  rms 45.2 mm  (222 us)  (goal kept within reach)
+t  212 ms  n 14  land x   49.6 y   15.3 cm at  856 ms  rms 45.1 mm  (228 us)
+t  236 ms  n 15  land x   80.5 y   15.0 cm at  909 ms  rms 45.1 mm  (277 us)  (goal kept within reach)
+t  246 ms  n 16  land x   45.4 y   18.0 cm at  829 ms  rms 45.3 mm  (261 us)
+t  270 ms  n 17  land x   65.0 y   17.5 cm at  863 ms  rms 45.2 mm  (271 us)  (goal kept within reach)
+t  279 ms  n 18  land x   41.2 y   19.2 cm at  799 ms  rms 45.3 mm  (268 us)
+t  304 ms  n 19  land x   53.9 y   19.8 cm at  826 ms  rms 45.1 mm  (277 us)
+t  313 ms  n 20  land x   40.6 y   20.0 cm at  791 ms  rms 45.0 mm  (292 us)
+t  338 ms  n 21  land x   50.1 y   20.4 cm at  811 ms  rms 44.8 mm  (289 us)
+t  347 ms  n 22  land x   40.8 y   20.3 cm at  784 ms  rms 44.6 mm  (302 us)
+t  371 ms  n 23  land x   47.4 y   21.2 cm at  801 ms  rms 44.4 mm  (326 us)
+== throw 28 ended (nothing seen): 23 observations, A 12 B 11, last landing x 47.4 y 21.2 cm
+obs,A,0.00,153.25,99.25
+obs,B,9.27,126.00,94.00
+obs,A,33.76,152.00,89.00
+obs,B,43.03,124.00,86.00
+obs,A,67.56,151.19,81.69
+obs,B,76.77,122.69,78.69
+obs,A,101.31,151.00,74.50
+obs,B,110.57,121.19,72.12
+obs,A,135.06,150.69,67.81
+obs,B,144.34,120.50,66.25
+obs,A,168.86,149.31,63.19
+obs,B,178.07,118.81,61.31
+obs,A,202.59,148.81,58.31
+obs,B,211.87,117.00,56.50
+obs,A,236.37,146.88,53.19
+obs,B,245.62,115.00,51.50
+obs,A,270.16,146.50,48.50
+obs,B,279.37,112.81,46.69
+obs,A,303.91,145.19,43.31
+obs,B,313.17,111.69,42.06
+obs,A,337.69,144.81,38.69
+obs,B,346.94,110.00,37.50
+obs,A,371.45,144.00,33.50
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 29 started by camera A
+== throw 29 ended (nothing seen): 3 observations, A 3 B 0, no fit
+obs,A,0.00,105.75,96.38
+obs,A,33.78,101.12,90.75
+obs,A,67.54,96.69,81.50
+== throw 30 started by camera A
+t  111 ms  n  6  land x  166.3 y   32.7 cm at  537 ms  rms 14.7 mm  (194 us)  (too far, ignored)  (not armed)
+t  135 ms  n  7  land x  165.8 y   34.7 cm at  535 ms  rms 13.7 mm  (169 us)  (too far, ignored)  (not armed)
+t  144 ms  n  8  land x  147.4 y   34.3 cm at  511 ms  rms 18.2 mm  (170 us)  (too far, ignored)  (not armed)
+t  169 ms  n  9  land x  161.7 y   39.2 cm at  553 ms  rms 18.1 mm  (182 us)  (too far, ignored)  (not armed)
+t  178 ms  n 10  land x  150.3 y   39.0 cm at  541 ms  rms 21.2 mm  (195 us)  (too far, ignored)  (not armed)
+t  203 ms  n 11  land x  161.1 y   41.5 cm at  576 ms  rms 21.0 mm  (208 us)  (too far, ignored)  (not armed)
+t  212 ms  n 12  land x  159.7 y   42.1 cm at  588 ms  rms 25.0 mm  (209 us)  (too far, ignored)  (not armed)
+t  246 ms  n 13  land x  164.1 y   43.8 cm at  616 ms  rms 29.7 mm  (241 us)  (too far, ignored)  (not armed)
+t  270 ms  n 14  land x  157.6 y   36.8 cm at  615 ms  rms 32.0 mm  (229 us)  (too far, ignored)  (not armed)
+t  279 ms  n 15  land x  152.1 y   37.2 cm at  615 ms  rms 34.7 mm  (232 us)  (too far, ignored)  (not armed)
+t  304 ms  n 16  land x  156.2 y   36.4 cm at  636 ms  rms 36.6 mm  (240 us)  (too far, ignored)  (not armed)
+t  313 ms  n 17  land x  154.9 y   37.0 cm at  643 ms  rms 38.6 mm  (542 us)  (too far, ignored)  (not armed)
+t  338 ms  n 18  land x  156.9 y   35.6 cm at  659 ms  rms 41.1 mm  (285 us)  (too far, ignored)  (not armed)
+t  347 ms  n 19  land x  158.4 y   36.4 cm at  672 ms  rms 44.1 mm  (273 us)  (too far, ignored)  (not armed)
+t  371 ms  n 20  land x  159.7 y   34.8 cm at  682 ms  rms 45.1 mm  (279 us)  (too far, ignored)  (not armed)
+t  405 ms  n 21  land x  167.5 y   34.2 cm at  708 ms  rms 48.3 mm  (316 us)  (too far, ignored)  (not armed)
+t  414 ms  n 22  land x  180.3 y   36.0 cm at  741 ms  rms 53.4 mm  (320 us)  (too far, ignored)  (not armed)
+t  439 ms  n 23  land x  186.6 y   35.3 cm at  760 ms  rms 54.9 mm  (315 us)  (too far, ignored)  (not armed)
+t  473 ms  n 24  land x  194.6 y   34.1 cm at  781 ms  rms 57.8 mm  (336 us)  (too far, ignored)  (not armed)
+t  482 ms  n 25  land x  217.6 y   36.5 cm at  825 ms  rms 63.2 mm  (356 us)  (too far, ignored)  (not armed)
+t  506 ms  n 26  land x  214.7 y   32.9 cm at  826 ms  rms 65.8 mm  (356 us)  (too far, ignored)  (not armed)
+t  540 ms  n 27  land x  205.2 y   27.5 cm at  815 ms  rms 70.4 mm  (358 us)  (too far, ignored)  (not armed)
+t  574 ms  n 28  land x  198.9 y   22.4 cm at  810 ms  rms 77.6 mm  (370 us)  (too far, ignored)  (not armed)
+t  583 ms  n 29  land x  228.7 y   22.4 cm at  859 ms  rms 86.3 mm  (368 us)  (too far, ignored)  (not armed)
+t  608 ms  n 30  land x  221.4 y   17.8 cm at  852 ms  rms 91.9 mm  (381 us)  (too far, ignored)  (not armed)
+t  617 ms  n 31  land x  238.9 y   17.7 cm at  881 ms  rms 98.1 mm  (400 us)  (too far, ignored)  (not armed)
+t  642 ms  n 32  land x  229.6 y   13.6 cm at  872 ms  rms 103.8 mm  (406 us)  (too far, ignored)  (not armed)
+t  651 ms  n 33  land x  245.7 y   13.9 cm at  899 ms  rms 111.3 mm  (407 us)  (too far, ignored)  (not armed)
+t  675 ms  n 34  land x  242.7 y   11.2 cm at  899 ms  rms 119.1 mm  (420 us)  (too far, ignored)  (not armed)
+t  685 ms  n 35  land x  258.3 y   12.0 cm at  925 ms  rms 128.0 mm  (429 us)  (too far, ignored)  (not armed)
+t  709 ms  n 36  land x  257.1 y   10.0 cm at  928 ms  rms 138.1 mm  (455 us)  (too far, ignored)  (not armed)
+t  718 ms  n 37  land x  260.9 y   11.8 cm at  938 ms  rms 148.7 mm  (461 us)  (too far, ignored)  (not armed)
+t  743 ms  n 38  land x  257.7 y   11.5 cm at  939 ms  rms 160.5 mm  (457 us)  (too far, ignored)  (not armed)
+t  752 ms  n 39  land x  258.1 y   13.1 cm at  947 ms  rms 171.9 mm  (472 us)  (too far, ignored)  (not armed)
+t  777 ms  n 40  land x  252.5 y   13.1 cm at  947 ms  rms 182.7 mm  (476 us)  (too far, ignored)  (not armed)
+t  786 ms  n 41  land x  254.0 y   14.0 cm at  958 ms  rms 191.6 mm  (496 us)  (too far, ignored)  (not armed)
+t  810 ms  n 42  land x  251.2 y   13.7 cm at  963 ms  rms 200.2 mm  (601 us)  (too far, ignored)  (not armed)
+t  820 ms  n 43  land x  250.6 y   14.0 cm at  974 ms  rms 208.0 mm  (527 us)  (too far, ignored)  (not armed)
+t  844 ms  n 44  land x  248.9 y   13.2 cm at  982 ms  rms 216.4 mm  (523 us)  (too far, ignored)  (not armed)
+t  853 ms  n 45  land x  246.2 y   13.2 cm at  991 ms  rms 223.7 mm  (522 us)  (too far, ignored)  (not armed)
+t  878 ms  n 46  land x  247.6 y   12.3 cm at 1003 ms  rms 231.1 mm  (531 us)  (too far, ignored)  (not armed)
+t  887 ms  n 47  land x  243.3 y   12.1 cm at 1010 ms  rms 237.6 mm  (542 us)  (too far, ignored)  (not armed)
+t  912 ms  n 48  land x  249.8 y   11.7 cm at 1029 ms  rms 245.2 mm  (727 us)  (too far, ignored)  (not armed)
+t  921 ms  n 49  land x  251.5 y   12.3 cm at 1044 ms  rms 252.1 mm  (568 us)  (too far, ignored)  (not armed)
+t  945 ms  n 50  land x  260.1 y   12.1 cm at 1064 ms  rms 260.1 mm  (578 us)  (too far, ignored)  (not armed)
+t  955 ms  n 51  land x  262.2 y   13.0 cm at 1079 ms  rms 265.5 mm  (587 us)  (too far, ignored)  (not armed)
+t  979 ms  n 52  land x  270.2 y   12.5 cm at 1098 ms  rms 273.1 mm  (593 us)  (too far, ignored)  (not armed)
+t  988 ms  n 53  land x  275.4 y   12.8 cm at 1114 ms  rms 280.2 mm  (598 us)  (too far, ignored)  (not armed)
+t 1013 ms  n 54  land x  280.3 y   11.3 cm at 1130 ms  rms 287.3 mm  (637 us)  (too far, ignored)  (not armed)
+t 1022 ms  n 55  land x  292.8 y   11.6 cm at 1152 ms  rms 294.3 mm  (641 us)  (too far, ignored)  (not armed)
+t 1047 ms  n 56  land x  297.7 y   10.0 cm at 1166 ms  rms 301.3 mm  (639 us)  (too far, ignored)  (not armed)
+t 1056 ms  n 57  land x  312.1 y   10.0 cm at 1189 ms  rms 307.1 mm  (645 us)  (too far, ignored)  (not armed)
+t 1081 ms  n 58  land x  315.3 y    7.5 cm at 1201 ms  rms 313.9 mm  (658 us)  (too far, ignored)  (not armed)
+t 1090 ms  n 59  land x  333.3 y    7.3 cm at 1227 ms  rms 320.3 mm  (664 us)  (too far, ignored)  (not armed)
+t 1114 ms  n 60  land x  334.1 y    5.0 cm at 1236 ms  rms 327.7 mm  (683 us)  (too far, ignored)  (not armed)
+t 1124 ms  n 61  land x  350.8 y    4.2 cm at 1259 ms  rms 333.0 mm  (718 us)  (too far, ignored)  (not armed)
+t 1148 ms  n 62  land x  344.1 y    1.2 cm at 1262 ms  rms 338.6 mm  (701 us)  (too far, ignored)  (not armed)
+t 1157 ms  n 63  land x  358.8 y    0.1 cm at 1282 ms  rms 344.7 mm  (711 us)  (too far, ignored)  (not armed)
+t 1182 ms  n 64  land x  349.4 y   -2.5 cm at 1283 ms  rms 351.2 mm  (1603 us)  (too far, ignored)  (not armed)
+t 1191 ms  n 65  land x  360.3 y   -4.2 cm at 1301 ms  rms 358.4 mm  (1377 us)  (too far, ignored)  (not armed)
+t 1216 ms  n 66  land x  351.2 y   -7.3 cm at 1304 ms  rms 364.2 mm  (2359 us)  (too far, ignored)  (not armed)
+t 1225 ms  n 67  land x  362.1 y   -9.2 cm at 1321 ms  rms 371.2 mm  (760 us)  (too far, ignored)  (not armed)
+t 1249 ms  n 68  land x  356.8 y  -11.9 cm at 1326 ms  rms 379.0 mm  (755 us)  (too far, ignored)  (not armed)
+t 1259 ms  n 69  land x  367.4 y  -14.1 cm at 1343 ms  rms 387.7 mm  (760 us)  (too far, ignored)  (not armed)
+t 1283 ms  n 70  land x  363.6 y  -16.3 cm at 1348 ms  rms 395.1 mm  (769 us)  (too far, ignored)  (not armed)
+t 1292 ms  n 71  land x  374.0 y  -18.3 cm at 1365 ms  rms 404.2 mm  (779 us)  (too far, ignored)  (not armed)
+t 1317 ms  n 72  land x  372.2 y  -20.5 cm at 1372 ms  rms 410.6 mm  (1351 us)  (too far, ignored)  (not armed)
+t 1326 ms  n 73  land x  381.8 y  -22.7 cm at 1389 ms  rms 418.7 mm  (812 us)  (too far, ignored)  (not armed)
+t 1351 ms  n 74  land x  380.0 y  -24.6 cm at 1397 ms  rms 426.4 mm  (810 us)  (too far, ignored)  (not armed)
+t 1360 ms  n 75  land x  389.1 y  -26.6 cm at 1413 ms  rms 435.2 mm  (822 us)  (too far, ignored)  (not armed)
+t 1384 ms  n 76  land x  388.1 y  -28.3 cm at 1422 ms  rms 445.1 mm  (831 us)  (too far, ignored)  (not armed)
+t 1394 ms  n 77  land x  396.9 y  -29.9 cm at 1438 ms  rms 455.7 mm  (838 us)  (too far, ignored)  (not armed)
+t 1418 ms  n 78  land x  400.7 y  -31.5 cm at 1449 ms  rms 466.1 mm  (857 us)  (too far, ignored)  (not armed)
+t 1427 ms  n 79  land x  406.2 y  -32.6 cm at 1464 ms  rms 476.5 mm  (888 us)  (too far, ignored)  (not armed)
+t 1452 ms  n 80  land x  407.2 y  -33.9 cm at 1476 ms  rms 486.7 mm  (875 us)  (too far, ignored)  (not armed)
+t 1461 ms  n 81  land x  415.0 y  -35.7 cm at 1495 ms  rms 498.1 mm  (884 us)  (too far, ignored)  (not armed)
+== throw 30 ended (time): 81 observations, A 43 B 38, last landing x 415.0 y -35.7 cm
+obs,A,0.00,144.75,22.25
+obs,A,33.78,141.75,28.62
+obs,A,67.53,138.00,35.50
+obs,B,76.80,91.00,39.88
+obs,A,101.29,134.00,40.00
+obs,B,110.56,88.88,43.81
+obs,A,135.07,131.31,43.31
+obs,B,144.30,86.00,46.50
+obs,A,168.83,127.31,44.81
+obs,B,178.10,83.62,49.12
+obs,A,202.61,125.19,47.12
+obs,B,211.86,82.56,50.38
+obs,B,245.59,81.12,52.19
+obs,A,270.13,127.00,51.00
+obs,B,279.40,79.44,54.31
+obs,A,303.88,124.00,50.50
+obs,B,313.15,79.31,56.06
+obs,A,337.68,124.00,51.50
+obs,B,346.92,79.69,56.31
+obs,A,371.43,124.00,55.81
+obs,A,405.17,124.00,57.19
+obs,B,414.46,83.00,60.50
+obs,A,438.97,123.62,61.12
+obs,A,472.74,125.44,65.19
+obs,B,481.99,88.00,68.50
+obs,A,506.48,128.75,69.75
+obs,A,540.27,133.50,75.62
+obs,A,574.03,137.69,79.69
+obs,B,583.29,102.00,85.00
+obs,A,607.78,140.62,84.38
+obs,B,617.04,104.88,87.75
+obs,A,641.57,144.12,87.25
+obs,B,650.79,106.19,88.12
+obs,A,675.31,144.94,86.44
+obs,B,684.59,105.75,88.19
+obs,A,709.10,146.31,86.69
+obs,B,718.34,103.31,87.00
+obs,A,742.87,143.56,84.81
+obs,B,752.09,99.19,85.56
+obs,A,776.62,140.69,83.56
+obs,B,785.89,95.94,86.31
+obs,A,810.37,137.69,83.75
+obs,B,819.64,92.81,86.00
+obs,A,844.20,136.00,82.00
+obs,B,853.39,91.25,85.44
+obs,A,877.92,134.81,83.62
+obs,B,887.19,90.25,86.06
+obs,A,911.72,134.50,84.56
+obs,B,920.94,90.25,87.62
+obs,A,945.47,135.06,86.81
+obs,B,954.70,91.56,90.19
+obs,A,979.20,137.19,90.19
+obs,B,988.49,95.56,91.88
+obs,A,1012.98,140.62,90.94
+obs,B,1022.25,99.31,96.88
+obs,A,1046.76,144.69,95.81
+obs,B,1055.98,104.81,99.56
+obs,A,1080.52,149.06,98.94
+obs,B,1089.78,110.69,103.19
+obs,A,1114.26,152.81,101.88
+obs,B,1123.54,116.25,107.75
+obs,A,1148.06,158.31,108.75
+obs,B,1157.28,122.06,110.44
+obs,A,1181.81,162.31,111.38
+obs,B,1191.09,126.25,110.06
+obs,A,1215.56,165.50,113.00
+obs,B,1224.84,130.62,113.81
+obs,A,1249.36,166.19,115.31
+obs,B,1258.59,133.12,114.94
+obs,A,1283.10,167.44,119.31
+obs,B,1292.38,135.00,116.81
+obs,A,1316.87,167.31,121.81
+obs,B,1326.14,136.88,119.19
+obs,A,1350.66,167.31,120.44
+obs,B,1359.90,136.88,119.69
+obs,A,1384.40,167.50,118.94
+obs,B,1393.68,136.94,118.56
+obs,A,1418.17,165.12,121.19
+obs,B,1427.44,137.62,119.12
+obs,A,1451.96,164.31,119.50
+obs,B,1461.18,136.00,117.38
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 31 started by camera A
+t  111 ms  n  6  land x   78.3 y  -24.7 cm at  986 ms  rms 29.3 mm  (149 us)  (goal kept within reach)
+t  135 ms  n  7  land x  336.2 y  -67.1 cm at 1257 ms  rms 31.7 mm  (170 us)  (too far, ignored)
+t  144 ms  n  8  land x   37.4 y    3.7 cm at  887 ms  rms 34.5 mm  (204 us)
+t  169 ms  n  9  land x  127.6 y   -2.5 cm at 1024 ms  rms 35.6 mm  (193 us)  (too far, ignored)
+t  178 ms  n 10  land x   34.4 y   16.3 cm at  869 ms  rms 35.9 mm  (204 us)
+t  236 ms  n 11  land x  119.0 y    3.7 cm at  991 ms  rms 37.1 mm  (204 us)  (too far, ignored)
+t  246 ms  n 12  land x   67.9 y   14.0 cm at  891 ms  rms 36.9 mm  (214 us)  (goal kept within reach)
+t  270 ms  n 13  land x   91.5 y   13.7 cm at  930 ms  rms 37.0 mm  (222 us)  (goal kept within reach)
+t  279 ms  n 14  land x   69.2 y   16.7 cm at  883 ms  rms 36.7 mm  (274 us)  (goal kept within reach)
+t  304 ms  n 15  land x   81.1 y   16.2 cm at  902 ms  rms 36.2 mm  (260 us)  (goal kept within reach)
+t  313 ms  n 16  land x   64.7 y   17.8 cm at  864 ms  rms 36.3 mm  (245 us)  (goal kept within reach)
+t  338 ms  n 17  land x   71.1 y   17.4 cm at  874 ms  rms 35.6 mm  (268 us)  (goal kept within reach)
+t  347 ms  n 18  land x   58.6 y   18.2 cm at  843 ms  rms 35.9 mm  (269 us)  (goal kept within reach)
+t  371 ms  n 19  land x   61.8 y   18.5 cm at  851 ms  rms 35.0 mm  (282 us)  (goal kept within reach)
+t  381 ms  n 20  land x   51.6 y   19.0 cm at  819 ms  rms 35.4 mm  (308 us)
+t  448 ms  n 21  land x   50.6 y   18.4 cm at  822 ms  rms 34.8 mm  (303 us)
+t  482 ms  n 22  land x   51.7 y   17.8 cm at  829 ms  rms 34.2 mm  (329 us)
+t  506 ms  n 23  land x   57.0 y   18.7 cm at  843 ms  rms 34.3 mm  (326 us)
+t  516 ms  n 24  land x   57.0 y   18.8 cm at  841 ms  rms 33.6 mm  (327 us)
+t  540 ms  n 25  land x   58.9 y   20.7 cm at  854 ms  rms 33.4 mm  (354 us)  (goal kept within reach)
+t  549 ms  n 26  land x   55.0 y   20.3 cm at  836 ms  rms 33.6 mm  (352 us)
+t  574 ms  n 27  land x   57.1 y   22.2 cm at  849 ms  rms 33.9 mm  (353 us)  (goal kept within reach)
+== throw 31 ended (nothing seen): 27 observations, A 14 B 13, last landing x 57.1 y 22.2 cm
+obs,A,0.00,153.69,99.00
+obs,A,33.78,153.50,88.50
+obs,A,67.52,154.00,82.50
+obs,B,76.81,124.00,80.50
+obs,A,101.30,152.00,76.00
+obs,B,110.55,122.81,74.69
+obs,A,135.08,150.69,70.31
+obs,B,144.31,120.69,68.31
+obs,A,168.83,149.00,64.00
+obs,B,178.11,118.88,63.19
+obs,A,236.38,148.00,55.50
+obs,B,245.61,116.00,55.50
+obs,A,270.11,146.00,51.00
+obs,B,279.41,114.50,51.50
+obs,A,303.91,145.31,46.69
+obs,B,313.16,112.69,47.31
+obs,A,337.68,144.81,42.12
+obs,B,346.89,111.12,42.81
+obs,A,371.43,144.00,37.00
+obs,B,380.70,108.69,38.19
+obs,B,448.21,108.00,31.50
+obs,B,482.00,107.00,28.00
+obs,A,506.50,143.19,21.31
+obs,B,515.76,104.00,25.50
+obs,A,540.27,141.31,15.81
+obs,B,549.49,100.69,17.00
+obs,A,574.01,140.00,11.50
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 32 started by camera A
+== throw 32 ended (nothing seen): 6 observations, A 6 B 0, no fit
+obs,A,0.00,117.62,109.38
+obs,A,33.74,117.19,99.81
+obs,A,67.55,114.56,95.12
+obs,A,101.30,108.75,95.06
+obs,A,135.06,104.25,91.50
+obs,A,169.00,101.25,89.38
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 33 started by camera A
+t   43 ms  n  4  land x -142.8 y   28.3 cm at  554 ms  rms 31.3 mm  (124 us)  (too far, ignored)
+t   68 ms  n  5  land x  206.6 y  -23.1 cm at 1182 ms  rms 32.0 mm  (156 us)  (too far, ignored)
+t   77 ms  n  6  land x  -61.0 y   17.0 cm at  813 ms  rms 33.2 mm  (146 us)  (goal kept within reach)
+t  101 ms  n  7  land x   93.3 y   -8.7 cm at 1047 ms  rms 33.1 mm  (276 us)  (goal kept within reach)
+t  111 ms  n  8  land x  -37.5 y   12.5 cm at  816 ms  rms 33.6 mm  (184 us)
+t  135 ms  n  9  land x   52.1 y    0.6 cm at  975 ms  rms 34.0 mm  (223 us)
+t  144 ms  n 10  land x  -27.4 y   13.1 cm at  806 ms  rms 34.7 mm  (199 us)
+t  169 ms  n 11  land x   18.2 y    7.9 cm at  898 ms  rms 34.7 mm  (205 us)
+t  178 ms  n 12  land x  -16.0 y   11.3 cm at  824 ms  rms 34.8 mm  (237 us)
+t  203 ms  n 13  land x    8.5 y    8.4 cm at  875 ms  rms 34.4 mm  (225 us)
+t  212 ms  n 14  land x  -11.4 y   10.0 cm at  831 ms  rms 34.3 mm  (248 us)
+t  236 ms  n 15  land x    8.5 y    7.3 cm at  868 ms  rms 34.5 mm  (253 us)
+t  246 ms  n 16  land x   -7.6 y    9.1 cm at  826 ms  rms 34.6 mm  (250 us)
+t  270 ms  n 17  land x    2.3 y    6.8 cm at  839 ms  rms 34.3 mm  (259 us)
+t  279 ms  n 18  land x   -6.9 y    7.9 cm at  812 ms  rms 34.1 mm  (266 us)
+t  304 ms  n 19  land x    1.8 y    6.5 cm at  827 ms  rms 34.0 mm  (313 us)
+t  313 ms  n 20  land x   -5.3 y    6.9 cm at  808 ms  rms 34.0 mm  (296 us)
+t  338 ms  n 21  land x   -0.4 y    6.6 cm at  821 ms  rms 33.6 mm  (326 us)
+t  347 ms  n 22  land x   -5.0 y    6.7 cm at  810 ms  rms 33.5 mm  (314 us)
+t  371 ms  n 23  land x    0.0 y    6.7 cm at  825 ms  rms 33.5 mm  (316 us)
+t  381 ms  n 24  land x   -3.4 y    6.5 cm at  819 ms  rms 33.4 mm  (398 us)
+t  414 ms  n 25  land x   -4.8 y    7.0 cm at  811 ms  rms 32.8 mm  (338 us)
+t  439 ms  n 26  land x    0.3 y    7.9 cm at  834 ms  rms 34.0 mm  (473 us)
+t  448 ms  n 27  land x   -0.7 y    8.7 cm at  823 ms  rms 33.6 mm  (347 us)
+t  473 ms  n 28  land x    2.3 y    9.0 cm at  835 ms  rms 33.8 mm  (408 us)
+t  482 ms  n 29  land x    0.5 y    8.9 cm at  831 ms  rms 33.5 mm  (407 us)
+t  506 ms  n 30  land x    3.9 y    8.4 cm at  834 ms  rms 33.9 mm  (393 us)
+t  516 ms  n 31  land x    3.1 y    8.4 cm at  833 ms  rms 33.4 mm  (403 us)
+t  540 ms  n 32  land x    6.1 y    8.2 cm at  838 ms  rms 34.1 mm  (440 us)
+t  550 ms  n 33  land x    5.3 y    7.8 cm at  840 ms  rms 33.7 mm  (426 us)
+t  583 ms  n 34  land x    5.4 y    7.3 cm at  845 ms  rms 33.4 mm  (463 us)
+== throw 33 ended (nothing seen): 34 observations, A 16 B 18, last landing x 5.4 y 7.3 cm
+obs,A,0.00,155.00,92.50
+obs,B,9.27,127.00,90.00
+obs,A,33.79,155.00,83.50
+obs,B,43.06,125.00,81.50
+obs,A,67.54,154.00,75.50
+obs,B,76.82,124.56,73.62
+obs,A,101.29,154.00,68.00
+obs,B,110.57,123.44,66.50
+obs,A,135.09,153.31,61.31
+obs,B,144.36,122.25,59.62
+obs,A,168.82,153.00,54.50
+obs,B,178.11,121.69,53.69
+obs,A,202.60,153.00,48.00
+obs,B,211.88,121.00,48.00
+obs,A,236.39,153.00,43.00
+obs,B,245.66,120.00,42.50
+obs,A,270.14,154.00,37.00
+obs,B,279.42,119.19,37.69
+obs,A,303.89,154.00,32.50
+obs,B,313.16,119.19,32.69
+obs,A,337.69,154.00,27.00
+obs,B,346.96,119.00,28.50
+obs,A,371.42,154.00,23.50
+obs,B,380.70,119.19,24.69
+obs,B,414.47,117.50,21.50
+obs,A,438.98,154.00,16.50
+obs,B,448.26,116.00,18.50
+obs,A,472.74,156.00,12.00
+obs,B,482.01,118.00,13.50
+obs,A,506.48,158.81,9.31
+obs,B,515.78,117.62,10.88
+obs,A,540.29,160.00,6.00
+obs,B,549.56,118.50,6.75
+obs,B,583.30,118.56,3.62
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 34 started by camera B
+== throw 34 ended (nothing seen): 9 observations, A 0 B 9, no fit
+obs,B,0.00,83.31,97.75
+obs,B,33.79,80.94,92.50
+obs,B,67.55,78.81,87.31
+obs,B,101.29,75.00,78.00
+obs,B,135.09,76.50,74.25
+obs,B,168.84,77.56,70.25
+obs,B,202.60,77.19,65.69
+obs,B,236.39,77.00,62.00
+obs,B,270.14,80.00,59.50
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 35 started by camera A
+t  144 ms  n  7  land x  100.6 y  -19.3 cm at  389 ms  rms  4.5 mm  (166 us)  (too far, ignored)  (not armed)
+t  169 ms  n  8  land x  100.6 y  -18.8 cm at  387 ms  rms  4.5 mm  (189 us)  (too far, ignored)  (not armed)
+t  178 ms  n  9  land x  104.3 y  -20.1 cm at  404 ms  rms  5.7 mm  (186 us)  (too far, ignored)  (not armed)
+t  203 ms  n 10  land x  106.1 y  -20.1 cm at  409 ms  rms  5.7 mm  (206 us)  (too far, ignored)  (not armed)
+t  212 ms  n 11  land x  110.0 y  -21.3 cm at  427 ms  rms  8.1 mm  (206 us)  (too far, ignored)  (not armed)
+t  236 ms  n 12  land x  112.0 y  -21.7 cm at  434 ms  rms  7.8 mm  (211 us)  (too far, ignored)  (not armed)
+t  246 ms  n 13  land x  117.2 y  -23.3 cm at  456 ms  rms 11.4 mm  (231 us)  (too far, ignored)  (not armed)
+t  270 ms  n 14  land x  120.7 y  -24.1 cm at  467 ms  rms 11.2 mm  (233 us)  (too far, ignored)  (not armed)
+t  279 ms  n 15  land x  125.2 y  -25.3 cm at  485 ms  rms 14.2 mm  (283 us)  (too far, ignored)  (not armed)
+t  304 ms  n 16  land x  130.0 y  -26.4 cm at  499 ms  rms 14.3 mm  (265 us)  (too far, ignored)  (not armed)
+t  313 ms  n 17  land x  135.1 y  -27.7 cm at  518 ms  rms 18.7 mm  (253 us)  (too far, ignored)  (not armed)
+t  338 ms  n 18  land x  136.9 y  -28.4 cm at  524 ms  rms 18.4 mm  (265 us)  (too far, ignored)  (not armed)
+t  347 ms  n 19  land x  142.2 y  -29.6 cm at  544 ms  rms 24.5 mm  (279 us)  (too far, ignored)  (not armed)
+t  371 ms  n 20  land x  144.9 y  -30.5 cm at  552 ms  rms 24.4 mm  (302 us)  (too far, ignored)  (not armed)
+t  381 ms  n 21  land x  150.1 y  -31.7 cm at  570 ms  rms 31.7 mm  (300 us)  (too far, ignored)  (not armed)
+t  405 ms  n 22  land x  153.2 y  -32.7 cm at  579 ms  rms 31.7 mm  (311 us)  (too far, ignored)  (not armed)
+t  414 ms  n 23  land x  158.4 y  -33.8 cm at  597 ms  rms 40.0 mm  (313 us)  (too far, ignored)  (not armed)
+t  439 ms  n 24  land x  162.9 y  -35.1 cm at  608 ms  rms 40.7 mm  (404 us)  (too far, ignored)  (not armed)
+t  448 ms  n 25  land x  168.5 y  -36.3 cm at  625 ms  rms 48.0 mm  (351 us)  (too far, ignored)  (not armed)
+t  473 ms  n 26  land x  173.1 y  -37.8 cm at  637 ms  rms 49.5 mm  (343 us)  (too far, ignored)  (not armed)
+t  482 ms  n 27  land x  178.9 y  -39.0 cm at  653 ms  rms 57.5 mm  (349 us)  (too far, ignored)  (not armed)
+t  506 ms  n 28  land x  184.1 y  -40.6 cm at  666 ms  rms 60.3 mm  (360 us)  (too far, ignored)  (not armed)
+t  516 ms  n 29  land x  190.6 y  -42.0 cm at  682 ms  rms 69.2 mm  (367 us)  (too far, ignored)  (not armed)
+t  540 ms  n 30  land x  196.2 y  -43.8 cm at  695 ms  rms 72.8 mm  (402 us)  (too far, ignored)  (not armed)
+t  550 ms  n 31  land x  204.8 y  -45.8 cm at  714 ms  rms 81.9 mm  (2579 us)  (too far, ignored)  (not armed)
+t  574 ms  n 32  land x  211.4 y  -48.1 cm at  727 ms  rms 86.6 mm  (407 us)  (too far, ignored)  (not armed)
+t  583 ms  n 33  land x  220.8 y  -50.2 cm at  746 ms  rms 97.3 mm  (421 us)  (too far, ignored)  (not armed)
+t  608 ms  n 34  land x  227.0 y  -52.5 cm at  759 ms  rms 102.6 mm  (427 us)  (too far, ignored)  (not armed)
+t  617 ms  n 35  land x  234.8 y  -54.1 cm at  774 ms  rms 111.9 mm  (426 us)  (too far, ignored)  (not armed)
+t  642 ms  n 36  land x  239.8 y  -56.0 cm at  785 ms  rms 117.6 mm  (440 us)  (too far, ignored)  (not armed)
+t  651 ms  n 37  land x  248.0 y  -57.8 cm at  801 ms  rms 128.6 mm  (454 us)  (too far, ignored)  (not armed)
+t  675 ms  n 38  land x  252.8 y  -59.7 cm at  812 ms  rms 134.2 mm  (469 us)  (too far, ignored)  (not armed)
+t  685 ms  n 39  land x  258.8 y  -60.8 cm at  826 ms  rms 143.9 mm  (464 us)  (too far, ignored)  (not armed)
+t  709 ms  n 40  land x  263.0 y  -62.8 cm at  836 ms  rms 150.3 mm  (482 us)  (too far, ignored)  (not armed)
+t  718 ms  n 41  land x  271.8 y  -64.9 cm at  853 ms  rms 159.1 mm  (489 us)  (too far, ignored)  (not armed)
+t  743 ms  n 42  land x  276.5 y  -67.1 cm at  865 ms  rms 165.0 mm  (536 us)  (too far, ignored)  (not armed)
+t  752 ms  n 43  land x  283.7 y  -68.8 cm at  880 ms  rms 172.6 mm  (509 us)  (too far, ignored)  (not armed)
+t  777 ms  n 44  land x  288.2 y  -70.9 cm at  891 ms  rms 178.9 mm  (530 us)  (too far, ignored)  (not armed)
+t  786 ms  n 45  land x  297.2 y  -73.4 cm at  909 ms  rms 187.0 mm  (528 us)  (too far, ignored)  (not armed)
+t  810 ms  n 46  land x  302.8 y  -75.9 cm at  921 ms  rms 194.1 mm  (536 us)  (too far, ignored)  (not armed)
+t  820 ms  n 47  land x  311.0 y  -78.1 cm at  938 ms  rms 201.9 mm  (547 us)  (too far, ignored)  (not armed)
+t  844 ms  n 48  land x  316.3 y  -80.4 cm at  949 ms  rms 207.6 mm  (597 us)  (too far, ignored)  (not armed)
+t  853 ms  n 49  land x  324.9 y  -82.9 cm at  966 ms  rms 215.7 mm  (579 us)  (too far, ignored)  (not armed)
+t  878 ms  n 50  land x  331.7 y  -85.7 cm at  978 ms  rms 221.7 mm  (574 us)  (too far, ignored)  (not armed)
+t  887 ms  n 51  land x  341.1 y  -88.3 cm at  995 ms  rms 229.2 mm  (674 us)  (too far, ignored)  (not armed)
+t  912 ms  n 52  land x  348.0 y  -91.1 cm at 1008 ms  rms 234.9 mm  (658 us)  (too far, ignored)  (not armed)
+t  921 ms  n 53  land x  357.7 y  -93.7 cm at 1024 ms  rms 242.4 mm  (613 us)  (too far, ignored)  (not armed)
+t  945 ms  n 54  land x  365.1 y  -96.7 cm at 1037 ms  rms 249.5 mm  (625 us)  (too far, ignored)  (not armed)
+t  955 ms  n 55  land x  374.9 y  -99.5 cm at 1053 ms  rms 257.9 mm  (644 us)  (too far, ignored)  (not armed)
+t  979 ms  n 56  land x  383.1 y -102.5 cm at 1066 ms  rms 264.2 mm  (643 us)  (too far, ignored)  (not armed)
+t  989 ms  n 57  land x  392.7 y -105.1 cm at 1082 ms  rms 272.4 mm  (643 us)  (too far, ignored)  (not armed)
+t 1013 ms  n 58  land x  400.8 y -108.1 cm at 1096 ms  rms 281.1 mm  (661 us)  (too far, ignored)  (not armed)
+t 1022 ms  n 59  land x  411.5 y -111.0 cm at 1112 ms  rms 288.5 mm  (669 us)  (too far, ignored)  (not armed)
+t 1056 ms  n 60  land x  422.4 y -113.7 cm at 1129 ms  rms 299.8 mm  (677 us)  (too far, ignored)  (not armed)
+t 1090 ms  n 61  land x  432.9 y -116.5 cm at 1147 ms  rms 315.7 mm  (691 us)  (too far, ignored)  (not armed)
+t 1124 ms  n 62  land x  443.0 y -119.1 cm at 1166 ms  rms 333.3 mm  (699 us)  (too far, ignored)  (not armed)
+== throw 35 ended (nothing seen): 62 observations, A 31 B 31, last landing x 443.0 y -119.1 cm
+obs,A,0.00,131.19,15.81
+obs,A,33.75,136.81,23.88
+obs,A,67.53,140.94,32.06
+obs,A,101.30,145.00,40.44
+obs,B,110.58,77.62,46.50
+obs,A,135.04,148.25,48.38
+obs,B,144.34,83.62,53.19
+obs,A,168.83,150.38,55.69
+obs,B,178.11,88.94,60.00
+obs,A,202.59,152.00,62.94
+obs,B,211.85,93.38,65.69
+obs,A,236.33,154.00,69.25
+obs,B,245.62,97.75,70.44
+obs,A,270.12,155.00,74.50
+obs,B,279.42,101.38,75.88
+obs,A,303.88,155.19,79.31
+obs,B,313.17,104.56,79.31
+obs,A,337.63,157.50,85.25
+obs,B,346.92,107.00,82.38
+obs,A,371.43,158.00,89.25
+obs,B,380.71,109.12,85.06
+obs,A,405.19,158.75,92.88
+obs,B,414.47,110.88,87.56
+obs,A,438.94,159.00,95.00
+obs,B,448.22,113.12,91.31
+obs,A,472.73,160.00,97.25
+obs,B,482.01,115.06,93.69
+obs,A,506.48,160.38,98.62
+obs,B,515.74,117.19,95.38
+obs,A,540.24,161.88,100.44
+obs,B,549.96,119.31,97.75
+obs,A,574.03,163.38,102.12
+obs,B,583.31,121.81,98.62
+obs,A,607.78,164.88,104.06
+obs,B,617.05,124.19,101.94
+obs,A,641.53,166.56,106.31
+obs,B,650.83,126.44,102.44
+obs,A,675.33,167.31,108.38
+obs,B,684.61,128.69,104.31
+obs,A,709.06,169.31,109.00
+obs,B,718.36,130.81,106.75
+obs,A,742.83,170.44,111.56
+obs,B,752.10,132.81,109.06
+obs,A,776.62,170.75,112.56
+obs,B,785.90,134.81,110.56
+obs,A,810.38,171.69,113.25
+obs,B,819.66,135.69,111.44
+obs,A,844.12,171.50,116.88
+obs,B,853.40,136.75,113.81
+obs,A,877.92,171.56,118.62
+obs,B,887.33,137.81,115.62
+obs,A,911.66,171.50,120.38
+obs,B,920.96,138.31,117.88
+obs,A,945.42,171.69,120.94
+obs,B,954.70,138.88,119.69
+obs,A,979.21,170.81,123.31
+obs,B,988.50,139.25,120.25
+obs,A,1012.98,170.50,121.50
+obs,B,1022.24,138.19,123.62
+obs,B,1056.02,138.44,123.62
+obs,B,1089.81,138.81,121.50
+obs,B,1123.56,139.00,123.00
+phone: S -> stop
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 36 started by camera B
+t   58 ms  n  4  land x  -32.2 y   37.4 cm at  545 ms  rms 25.9 mm  (151 us)
+t   68 ms  n  5  land x  -77.8 y   17.4 cm at  397 ms  rms 28.2 mm  (157 us)  (goal kept within reach)
+t   92 ms  n  6  land x  -10.1 y   31.7 cm at  749 ms  rms 28.9 mm  (175 us)
+t  101 ms  n  7  land x  -71.2 y   23.5 cm at  583 ms  rms 30.1 mm  (166 us)  (goal kept within reach)
+t  126 ms  n  8  land x  -19.3 y   26.8 cm at  755 ms  rms 30.3 mm  (192 us)
+t  135 ms  n  9  land x  -54.5 y   24.4 cm at  645 ms  rms 30.3 mm  (203 us)
+t  160 ms  n 10  land x  -22.4 y   24.0 cm at  733 ms  rms 30.7 mm  (196 us)
+t  169 ms  n 11  land x  -41.6 y   20.0 cm at  701 ms  rms 31.3 mm  (201 us)
+t  193 ms  n 12  land x  -22.4 y   19.1 cm at  750 ms  rms 31.2 mm  (231 us)
+t  203 ms  n 13  land x  -33.3 y   16.7 cm at  737 ms  rms 31.1 mm  (234 us)
+t  227 ms  n 14  land x  -17.9 y   15.8 cm at  773 ms  rms 31.3 mm  (231 us)
+t  236 ms  n 15  land x  -27.3 y   14.5 cm at  754 ms  rms 31.2 mm  (252 us)
+t  261 ms  n 16  land x  -15.0 y   14.6 cm at  786 ms  rms 31.5 mm  (248 us)
+t  270 ms  n 17  land x  -22.3 y   14.4 cm at  763 ms  rms 31.2 mm  (286 us)
+t  295 ms  n 18  land x  -14.8 y   16.1 cm at  793 ms  rms 31.5 mm  (306 us)
+t  304 ms  n 19  land x  -20.2 y   16.0 cm at  775 ms  rms 31.2 mm  (284 us)
+t  328 ms  n 20  land x  -17.1 y   16.0 cm at  785 ms  rms 30.7 mm  (292 us)
+t  338 ms  n 21  land x  -21.0 y   15.9 cm at  770 ms  rms 30.5 mm  (1365 us)
+t  362 ms  n 22  land x  -17.3 y   15.4 cm at  775 ms  rms 30.2 mm  (344 us)
+t  371 ms  n 23  land x  -20.3 y   15.1 cm at  767 ms  rms 30.1 mm  (331 us)
+t  396 ms  n 24  land x  -17.2 y   15.1 cm at  775 ms  rms 30.0 mm  (349 us)
+t  405 ms  n 25  land x  -18.9 y   14.7 cm at  775 ms  rms 29.6 mm  (332 us)
+t  430 ms  n 26  land x  -15.6 y   15.3 cm at  787 ms  rms 30.2 mm  (423 us)
+t  439 ms  n 27  land x  -16.5 y   15.4 cm at  782 ms  rms 29.7 mm  (396 us)
+t  473 ms  n 28  land x  -16.7 y   15.7 cm at  776 ms  rms 29.3 mm  (379 us)
+t  497 ms  n 29  land x  -14.9 y   17.8 cm at  798 ms  rms 30.8 mm  (385 us)
+t  507 ms  n 30  land x  -15.3 y   17.9 cm at  792 ms  rms 30.4 mm  (409 us)
+t  531 ms  n 31  land x  -13.4 y   18.5 cm at  801 ms  rms 30.8 mm  (432 us)
+t  540 ms  n 32  land x  -14.0 y   18.3 cm at  801 ms  rms 30.3 mm  (403 us)
+t  565 ms  n 33  land x  -11.5 y   18.6 cm at  807 ms  rms 31.3 mm  (423 us)
+t  574 ms  n 34  land x  -12.1 y   18.3 cm at  809 ms  rms 30.9 mm  (1354 us)
+t  608 ms  n 35  land x  -11.9 y   18.1 cm at  813 ms  rms 30.5 mm  (463 us)
+== throw 36 ended (nothing seen): 35 observations, A 16 B 19, last landing x -11.9 y 18.1 cm
+obs,B,0.00,122.25,91.50
+obs,A,24.52,150.00,83.50
+obs,B,33.80,120.00,81.50
+obs,A,58.26,150.00,75.19
+obs,B,67.56,119.00,73.50
+obs,A,92.03,149.25,67.25
+obs,B,101.31,117.75,65.62
+obs,A,125.81,149.00,59.50
+obs,B,135.21,116.00,58.50
+obs,A,159.58,149.00,52.50
+obs,B,168.85,116.25,51.62
+obs,A,193.33,149.19,45.31
+obs,B,202.61,115.75,45.62
+obs,A,227.12,149.50,39.50
+obs,B,236.40,115.19,39.69
+obs,A,260.85,149.31,34.19
+obs,B,270.14,114.00,34.50
+obs,A,294.64,148.00,28.50
+obs,B,303.92,113.19,29.69
+obs,A,328.41,150.00,22.50
+obs,B,337.70,112.50,24.75
+obs,A,362.17,151.50,18.50
+obs,B,371.44,112.75,20.25
+obs,A,395.92,152.00,14.50
+obs,B,405.21,113.19,17.31
+obs,A,429.71,151.69,12.31
+obs,B,439.00,111.69,14.69
+obs,B,472.75,110.25,11.38
+obs,A,497.21,150.69,5.81
+obs,B,506.51,109.69,8.50
+obs,A,531.01,154.88,2.81
+obs,B,540.30,111.00,5.50
+obs,A,564.76,157.00,2.00
+obs,B,574.05,112.00,3.00
+obs,B,607.80,111.19,0.69
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 37 started by camera A
+t  111 ms  n  6  land x  102.4 y  -17.2 cm at  435 ms  rms 11.0 mm  (150 us)  (too far, ignored)  (not armed)
+t  135 ms  n  7  land x   89.1 y  -14.5 cm at  383 ms  rms 10.5 mm  (162 us)  (goal kept within reach)  (not armed)
+t  144 ms  n  8  land x   87.7 y  -14.6 cm at  392 ms  rms 12.6 mm  (183 us)  (goal kept within reach)  (not armed)
+t  169 ms  n  9  land x   84.8 y  -14.7 cm at  382 ms  rms 12.0 mm  (184 us)  (goal kept within reach)  (not armed)
+t  178 ms  n 10  land x   85.4 y  -15.5 cm at  397 ms  rms 14.8 mm  (199 us)  (goal kept within reach)  (not armed)
+t  203 ms  n 11  land x   83.2 y  -15.9 cm at  392 ms  rms 14.4 mm  (200 us)  (goal kept within reach)  (not armed)
+t  212 ms  n 12  land x   83.5 y  -16.6 cm at  406 ms  rms 17.6 mm  (209 us)  (goal kept within reach)  (not armed)
+t  236 ms  n 13  land x   84.3 y  -17.5 cm at  413 ms  rms 17.3 mm  (235 us)  (goal kept within reach)  (not armed)
+t  246 ms  n 14  land x   84.8 y  -18.3 cm at  427 ms  rms 21.3 mm  (277 us)  (goal kept within reach)  (not armed)
+t  270 ms  n 15  land x   83.4 y  -18.7 cm at  425 ms  rms 21.1 mm  (263 us)  (goal kept within reach)  (not armed)
+t  279 ms  n 16  land x   84.7 y  -19.8 cm at  441 ms  rms 24.9 mm  (255 us)  (goal kept within reach)  (not armed)
+t  304 ms  n 17  land x   86.0 y  -20.9 cm at  450 ms  rms 25.0 mm  (258 us)  (goal kept within reach)  (not armed)
+t  313 ms  n 18  land x   87.7 y  -22.1 cm at  466 ms  rms 28.6 mm  (306 us)  (goal kept within reach)  (not armed)
+t  338 ms  n 19  land x   91.0 y  -23.6 cm at  481 ms  rms 29.2 mm  (297 us)  (goal kept within reach)  (not armed)
+t  347 ms  n 20  land x   92.6 y  -24.7 cm at  496 ms  rms 33.4 mm  (294 us)  (goal kept within reach)  (not armed)
+t  371 ms  n 21  land x   97.5 y  -26.7 cm at  515 ms  rms 34.6 mm  (316 us)  (too far, ignored)  (not armed)
+t  381 ms  n 22  land x   99.9 y  -27.8 cm at  530 ms  rms 38.5 mm  (304 us)  (too far, ignored)  (not armed)
+t  405 ms  n 23  land x  105.0 y  -30.0 cm at  548 ms  rms 39.8 mm  (336 us)  (too far, ignored)  (not armed)
+t  414 ms  n 24  land x  107.5 y  -31.0 cm at  563 ms  rms 44.4 mm  (328 us)  (too far, ignored)  (not armed)
+t  439 ms  n 25  land x  113.5 y  -33.4 cm at  582 ms  rms 46.2 mm  (338 us)  (too far, ignored)  (not armed)
+t  448 ms  n 26  land x  117.1 y  -34.7 cm at  598 ms  rms 50.9 mm  (337 us)  (too far, ignored)  (not armed)
+t  473 ms  n 27  land x  124.0 y  -37.4 cm at  617 ms  rms 52.8 mm  (392 us)  (too far, ignored)  (not armed)
+t  482 ms  n 28  land x  127.9 y  -38.6 cm at  632 ms  rms 55.4 mm  (371 us)  (too far, ignored)  (not armed)
+t  506 ms  n 29  land x  131.6 y  -40.2 cm at  642 ms  rms 55.7 mm  (371 us)  (too far, ignored)  (not armed)
+t  516 ms  n 30  land x  134.5 y  -40.8 cm at  654 ms  rms 61.3 mm  (377 us)  (too far, ignored)  (not armed)
+t  540 ms  n 31  land x  140.8 y  -43.1 cm at  670 ms  rms 63.6 mm  (399 us)  (too far, ignored)  (not armed)
+t  550 ms  n 32  land x  144.1 y  -43.7 cm at  682 ms  rms 69.6 mm  (2646 us)  (too far, ignored)  (not armed)
+t  574 ms  n 33  land x  150.4 y  -45.8 cm at  696 ms  rms 71.5 mm  (435 us)  (too far, ignored)  (not armed)
+t  583 ms  n 34  land x  153.4 y  -46.1 cm at  707 ms  rms 78.8 mm  (417 us)  (too far, ignored)  (not armed)
+t  608 ms  n 35  land x  161.0 y  -48.5 cm at  723 ms  rms 82.3 mm  (450 us)  (too far, ignored)  (not armed)
+t  617 ms  n 36  land x  164.1 y  -48.6 cm at  733 ms  rms 90.7 mm  (489 us)  (too far, ignored)  (not armed)
+t  642 ms  n 37  land x  171.9 y  -50.9 cm at  749 ms  rms 94.6 mm  (443 us)  (too far, ignored)  (not armed)
+t  651 ms  n 38  land x  173.2 y  -50.3 cm at  756 ms  rms 102.9 mm  (462 us)  (too far, ignored)  (not armed)
+t  675 ms  n 39  land x  177.8 y  -51.5 cm at  766 ms  rms 108.1 mm  (506 us)  (too far, ignored)  (not armed)
+t  685 ms  n 40  land x  179.6 y  -51.0 cm at  775 ms  rms 116.1 mm  (488 us)  (too far, ignored)  (not armed)
+t  709 ms  n 41  land x  186.6 y  -52.9 cm at  789 ms  rms 121.0 mm  (494 us)  (too far, ignored)  (not armed)
+t  718 ms  n 42  land x  187.7 y  -52.2 cm at  797 ms  rms 127.9 mm  (498 us)  (too far, ignored)  (not armed)
+t  743 ms  n 43  land x  193.7 y  -53.4 cm at  810 ms  rms 133.3 mm  (506 us)  (too far, ignored)  (not armed)
+t  752 ms  n 44  land x  196.2 y  -53.2 cm at  820 ms  rms 141.9 mm  (519 us)  (too far, ignored)  (not armed)
+t  777 ms  n 45  land x  203.8 y  -55.0 cm at  836 ms  rms 146.0 mm  (537 us)  (too far, ignored)  (not armed)
+t  786 ms  n 46  land x  206.7 y  -54.8 cm at  847 ms  rms 153.3 mm  (541 us)  (too far, ignored)  (not armed)
+t  810 ms  n 47  land x  214.6 y  -56.6 cm at  862 ms  rms 158.0 mm  (580 us)  (too far, ignored)  (not armed)
+t  820 ms  n 48  land x  217.9 y  -56.4 cm at  873 ms  rms 167.1 mm  (569 us)  (too far, ignored)  (not armed)
+t  844 ms  n 49  land x  225.6 y  -58.0 cm at  889 ms  rms 172.0 mm  (571 us)  (too far, ignored)  (not armed)
+t  853 ms  n 50  land x  229.1 y  -58.0 cm at  902 ms  rms 181.0 mm  (578 us)  (too far, ignored)  (not armed)
+t  878 ms  n 51  land x  237.4 y  -59.9 cm at  917 ms  rms 187.7 mm  (584 us)  (too far, ignored)  (not armed)
+t  887 ms  n 52  land x  241.4 y  -59.6 cm at  930 ms  rms 196.6 mm  (603 us)  (too far, ignored)  (not armed)
+t  912 ms  n 53  land x  249.4 y  -61.2 cm at  946 ms  rms 203.7 mm  (601 us)  (too far, ignored)  (not armed)
+t  921 ms  n 54  land x  254.1 y  -61.4 cm at  959 ms  rms 213.1 mm  (625 us)  (too far, ignored)  (not armed)
+t  945 ms  n 55  land x  262.9 y  -63.2 cm at  976 ms  rms 221.7 mm  (628 us)  (too far, ignored)  (not armed)
+t  955 ms  n 56  land x  267.3 y  -62.9 cm at  989 ms  rms 232.1 mm  (642 us)  (too far, ignored)  (not armed)
+t  979 ms  n 57  land x  275.5 y  -64.5 cm at 1005 ms  rms 240.5 mm  (756 us)  (too far, ignored)  (not armed)
+t  989 ms  n 58  land x  281.3 y  -64.9 cm at 1019 ms  rms 251.5 mm  (677 us)  (too far, ignored)  (not armed)
+t 1013 ms  n 59  land x  291.2 y  -66.7 cm at 1037 ms  rms 260.8 mm  (700 us)  (too far, ignored)  (not armed)
+t 1022 ms  n 60  land x  296.2 y  -66.5 cm at 1051 ms  rms 272.2 mm  (863 us)  (too far, ignored)  (not armed)
+t 1047 ms  n 61  land x  305.6 y  -68.5 cm at 1067 ms  rms 281.6 mm  (695 us)  (too far, ignored)  (not armed)
+t 1056 ms  n 62  land x  312.3 y  -68.6 cm at 1083 ms  rms 293.1 mm  (722 us)  (too far, ignored)  (not armed)
+t 1080 ms  n 63  land x  323.5 y  -70.6 cm at 1101 ms  rms 302.4 mm  (708 us)  (too far, ignored)  (not armed)
+t 1090 ms  n 64  land x  328.8 y  -70.5 cm at 1115 ms  rms 314.4 mm  (732 us)  (too far, ignored)  (not armed)
+t 1114 ms  n 65  land x  339.0 y  -72.3 cm at 1132 ms  rms 325.0 mm  (1001 us)  (too far, ignored)  (not armed)
+t 1124 ms  n 66  land x  346.3 y  -72.4 cm at 1148 ms  rms 336.7 mm  (743 us)  (too far, ignored)  (not armed)
+t 1157 ms  n 67  land x  352.7 y  -72.3 cm at 1164 ms  rms 352.5 mm  (767 us)  (too far, ignored)  (not armed)
+== throw 37 ended (nothing seen): 67 observations, A 34 B 33, last landing x 352.7 y -72.3 cm
+obs,A,0.00,153.19,21.00
+obs,A,33.73,153.50,29.56
+obs,A,67.50,153.50,35.75
+obs,B,76.82,82.75,37.56
+obs,A,101.30,157.56,39.50
+obs,B,110.55,86.94,42.00
+obs,A,135.03,160.12,44.62
+obs,B,144.36,91.38,45.50
+obs,A,168.81,163.06,48.25
+obs,B,178.12,95.69,48.31
+obs,A,202.60,166.69,51.88
+obs,B,211.85,99.69,50.94
+obs,A,236.35,168.94,55.00
+obs,B,245.66,103.81,52.88
+obs,A,270.09,173.69,59.12
+obs,B,279.42,108.38,55.88
+obs,A,303.90,175.81,61.94
+obs,B,313.16,112.69,59.06
+obs,A,337.63,177.12,64.88
+obs,B,346.99,116.12,61.44
+obs,A,371.40,177.94,67.62
+obs,B,380.71,119.25,65.25
+obs,A,405.19,179.62,71.44
+obs,B,414.46,121.44,68.06
+obs,A,438.93,180.69,75.06
+obs,B,448.25,123.75,72.25
+obs,A,472.70,180.56,79.94
+obs,B,482.01,127.19,80.12
+obs,A,506.49,181.31,88.00
+obs,B,515.76,126.31,81.69
+obs,A,540.23,179.19,88.81
+obs,B,549.55,127.06,86.31
+obs,A,574.00,178.38,94.56
+obs,B,583.30,126.81,89.75
+obs,A,607.79,175.69,96.56
+obs,B,617.05,126.62,93.19
+obs,A,641.53,173.94,100.75
+obs,B,650.85,126.62,97.12
+obs,A,675.30,171.50,100.94
+obs,B,684.61,126.50,100.62
+obs,A,709.09,169.56,104.56
+obs,B,718.36,126.31,104.94
+obs,A,742.84,167.94,106.69
+obs,B,752.15,125.75,105.62
+obs,A,776.58,165.69,110.06
+obs,B,785.89,125.69,109.12
+obs,A,810.39,164.06,112.94
+obs,B,819.66,125.00,110.44
+obs,A,844.15,162.06,113.69
+obs,B,853.44,124.75,111.50
+obs,A,877.88,160.75,114.31
+obs,B,887.22,124.38,114.12
+obs,A,911.69,159.50,114.44
+obs,B,920.96,123.81,115.19
+obs,A,945.44,158.69,114.56
+obs,B,954.84,123.44,114.88
+obs,A,979.18,157.81,115.69
+obs,B,988.51,123.19,115.56
+obs,A,1012.98,157.56,115.69
+obs,B,1022.25,123.31,115.44
+obs,A,1046.72,157.50,116.62
+obs,B,1056.05,123.06,115.75
+obs,A,1080.50,156.56,118.12
+obs,B,1089.81,123.19,116.38
+obs,A,1114.28,156.31,116.81
+obs,B,1123.55,122.69,118.00
+obs,B,1157.34,122.56,117.12
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 38 started by camera A
+== throw 38 ended (nothing seen): 5 observations, A 5 B 0, no fit
+obs,A,0.00,112.69,31.69
+obs,A,33.74,115.50,23.50
+obs,A,67.51,119.31,15.50
+obs,A,101.30,121.44,7.38
+obs,A,135.05,128.00,0.50
+== throw 39 started by camera A
+t  853 ms  n 24  land x  134.0 y  -68.4 cm at  863 ms  rms 94.7 mm  (324 us)  (too far, ignored)
+t  887 ms  n 25  land x  149.4 y  -76.3 cm at  889 ms  rms 104.4 mm  (340 us)  (too far, ignored)
+== throw 39 ended (nothing seen): 25 observations, A 22 B 3, last landing x 149.4 y -76.3 cm
+obs,A,0.00,94.00,94.62
+obs,A,33.78,97.44,90.25
+obs,A,67.56,101.75,85.44
+obs,A,101.28,105.38,82.50
+obs,A,135.10,107.31,79.12
+obs,A,168.86,111.56,75.25
+obs,A,202.68,114.62,74.38
+obs,A,236.39,118.00,74.50
+obs,A,270.13,119.50,72.50
+obs,A,303.93,118.00,71.50
+obs,A,337.68,124.00,68.50
+obs,A,371.49,125.06,67.75
+obs,A,405.22,128.88,70.50
+obs,A,438.96,132.00,69.75
+obs,A,472.76,136.00,73.44
+obs,A,506.51,140.56,70.00
+obs,A,540.25,146.88,67.81
+obs,A,574.06,151.69,67.00
+obs,A,607.81,161.19,76.31
+obs,A,641.55,171.25,76.88
+obs,A,675.36,181.12,82.81
+obs,A,709.11,188.50,83.25
+obs,B,819.72,160.81,124.06
+obs,B,853.47,166.19,128.62
+obs,B,887.23,171.00,134.50
+G0: CATCHING -> JUDGE
+== throw 40 started by camera B
+t   92 ms  n  5  land x  104.8 y   44.5 cm at  534 ms  rms  8.9 mm  (142 us)  (too far, ignored)  (not armed)
+t  101 ms  n  6  land x   71.0 y   28.1 cm at  466 ms  rms 14.2 mm  (156 us)  (goal kept within reach)  (not armed)
+t  126 ms  n  7  land x   76.5 y   29.2 cm at  467 ms  rms 14.3 mm  (164 us)  (goal kept within reach)  (not armed)
+t  135 ms  n  8  land x   68.2 y   27.4 cm at  418 ms  rms 15.0 mm  (165 us)  (goal kept within reach)  (not armed)
+t  160 ms  n  9  land x   62.2 y   22.8 cm at  388 ms  rms 14.3 mm  (178 us)  (goal kept within reach)  (not armed)
+t  169 ms  n 10  land x   66.4 y   23.6 cm at  401 ms  rms 14.5 mm  (193 us)  (goal kept within reach)  (not armed)
+t  193 ms  n 11  land x   59.3 y   19.6 cm at  374 ms  rms 14.9 mm  (282 us)  (goal kept within reach)  (not armed)
+t  203 ms  n 12  land x   63.1 y   20.2 cm at  395 ms  rms 14.9 mm  (238 us)  (goal kept within reach)  (not armed)
+t  227 ms  n 13  land x   58.9 y   17.9 cm at  380 ms  rms 15.2 mm  (241 us)  (goal kept within reach)  (not armed)
+t  236 ms  n 14  land x   63.2 y   18.5 cm at  402 ms  rms 16.0 mm  (798 us)  (goal kept within reach)  (not armed)
+t  261 ms  n 15  land x   60.4 y   16.8 cm at  392 ms  rms 16.0 mm  (244 us)  (goal kept within reach)  (not armed)
+t  270 ms  n 16  land x   64.4 y   17.2 cm at  414 ms  rms 17.3 mm  (252 us)  (goal kept within reach)  (not armed)
+t  295 ms  n 17  land x   62.5 y   16.0 cm at  407 ms  rms 17.2 mm  (266 us)  (goal kept within reach)  (not armed)
+t  304 ms  n 18  land x   66.5 y   16.3 cm at  428 ms  rms 18.7 mm  (262 us)  (goal kept within reach)  (not armed)
+t  328 ms  n 19  land x   64.4 y   15.2 cm at  423 ms  rms 19.1 mm  (279 us)  (goal kept within reach)  (not armed)
+t  338 ms  n 20  land x   68.6 y   15.4 cm at  443 ms  rms 21.2 mm  (281 us)  (goal kept within reach)  (not armed)
+t  362 ms  n 21  land x   67.3 y   14.7 cm at  442 ms  rms 21.6 mm  (296 us)  (goal kept within reach)  (not armed)
+t  371 ms  n 22  land x   71.4 y   14.8 cm at  461 ms  rms 23.8 mm  (300 us)  (goal kept within reach)  (not armed)
+t  396 ms  n 23  land x   70.4 y   14.3 cm at  462 ms  rms 25.0 mm  (308 us)  (goal kept within reach)  (not armed)
+t  405 ms  n 24  land x   74.3 y   14.4 cm at  481 ms  rms 27.8 mm  (323 us)  (goal kept within reach)  (not armed)
+t  430 ms  n 25  land x   74.1 y   14.2 cm at  486 ms  rms 29.3 mm  (335 us)  (goal kept within reach)  (not armed)
+t  439 ms  n 26  land x   78.1 y   14.4 cm at  505 ms  rms 32.9 mm  (339 us)  (goal kept within reach)  (not armed)
+t  463 ms  n 27  land x   78.7 y   14.5 cm at  513 ms  rms 34.7 mm  (1593 us)  (goal kept within reach)  (not armed)
+t  473 ms  n 28  land x   82.3 y   14.7 cm at  530 ms  rms 39.8 mm  (362 us)  (goal kept within reach)  (not armed)
+t  497 ms  n 29  land x   83.7 y   14.9 cm at  540 ms  rms 42.0 mm  (389 us)  (goal kept within reach)  (not armed)
+t  506 ms  n 30  land x   87.9 y   15.3 cm at  558 ms  rms 46.7 mm  (380 us)  (goal kept within reach)  (not armed)
+t  531 ms  n 31  land x   89.9 y   15.6 cm at  569 ms  rms 49.5 mm  (394 us)  (goal kept within reach)  (not armed)
+t  540 ms  n 32  land x   94.6 y   16.2 cm at  586 ms  rms 54.0 mm  (414 us)  (goal kept within reach)  (not armed)
+t  565 ms  n 33  land x   97.5 y   16.8 cm at  599 ms  rms 57.6 mm  (417 us)  (goal kept within reach)  (not armed)
+t  574 ms  n 34  land x  102.5 y   17.6 cm at  616 ms  rms 62.5 mm  (421 us)  (too far, ignored)  (not armed)
+t  598 ms  n 35  land x  106.2 y   18.4 cm at  630 ms  rms 67.1 mm  (1244 us)  (too far, ignored)  (not armed)
+t  608 ms  n 36  land x  111.7 y   19.4 cm at  646 ms  rms 72.3 mm  (642 us)  (too far, ignored)  (not armed)
+t  632 ms  n 37  land x  116.1 y   20.4 cm at  660 ms  rms 78.3 mm  (466 us)  (too far, ignored)  (not armed)
+t  642 ms  n 38  land x  121.3 y   21.7 cm at  676 ms  rms 85.3 mm  (462 us)  (too far, ignored)  (not armed)
+t  666 ms  n 39  land x  126.7 y   23.0 cm at  691 ms  rms 92.5 mm  (469 us)  (too far, ignored)  (not armed)
+t  675 ms  n 40  land x  132.5 y   24.6 cm at  706 ms  rms 99.7 mm  (472 us)  (too far, ignored)  (not armed)
+t  700 ms  n 41  land x  138.5 y   26.2 cm at  721 ms  rms 108.8 mm  (491 us)  (too far, ignored)  (not armed)
+t  709 ms  n 42  land x  144.5 y   28.0 cm at  736 ms  rms 116.7 mm  (492 us)  (too far, ignored)  (not armed)
+t  734 ms  n 43  land x  151.7 y   30.0 cm at  752 ms  rms 125.7 mm  (511 us)  (too far, ignored)  (not armed)
+t  743 ms  n 44  land x  158.1 y   32.0 cm at  768 ms  rms 133.5 mm  (513 us)  (too far, ignored)  (not armed)
+t  767 ms  n 45  land x  165.8 y   34.1 cm at  784 ms  rms 143.7 mm  (554 us)  (too far, ignored)  (not armed)
+t  777 ms  n 46  land x  172.3 y   36.2 cm at  799 ms  rms 151.9 mm  (593 us)  (too far, ignored)  (not armed)
+t  801 ms  n 47  land x  181.3 y   38.6 cm at  817 ms  rms 161.3 mm  (551 us)  (too far, ignored)  (not armed)
+t  810 ms  n 48  land x  187.5 y   40.7 cm at  832 ms  rms 169.7 mm  (565 us)  (too far, ignored)  (not armed)
+t  835 ms  n 49  land x  196.5 y   43.0 cm at  849 ms  rms 178.8 mm  (569 us)  (too far, ignored)  (not armed)
+t  844 ms  n 50  land x  202.9 y   45.2 cm at  863 ms  rms 187.6 mm  (603 us)  (too far, ignored)  (not armed)
+t  869 ms  n 51  land x  213.4 y   48.1 cm at  882 ms  rms 197.5 mm  (598 us)  (too far, ignored)  (not armed)
+t  878 ms  n 52  land x  219.1 y   50.4 cm at  895 ms  rms 207.1 mm  (588 us)  (too far, ignored)  (not armed)
+t  902 ms  n 53  land x  229.0 y   53.1 cm at  915 ms  rms 217.9 mm  (608 us)  (too far, ignored)  (not armed)
+t  912 ms  n 54  land x  234.8 y   55.5 cm at  928 ms  rms 227.4 mm  (608 us)  (too far, ignored)  (not armed)
+t  936 ms  n 55  land x  245.8 y   58.8 cm at  947 ms  rms 237.7 mm  (630 us)  (too far, ignored)  (not armed)
+t  945 ms  n 56  land x  249.4 y   60.9 cm at  958 ms  rms 247.7 mm  (1147 us)  (too far, ignored)  (not armed)
+t  970 ms  n 57  land x  257.6 y   63.4 cm at  975 ms  rms 258.1 mm  (646 us)  (too far, ignored)  (not armed)
+t  979 ms  n 58  land x  259.9 y   65.2 cm at  985 ms  rms 269.5 mm  (652 us)  (too far, ignored)  (not armed)
+t 1004 ms  n 59  land x  268.3 y   68.2 cm at 1001 ms  rms 281.5 mm  (670 us)  (too far, ignored)  (not armed)
+t 1013 ms  n 60  land x  270.9 y   70.2 cm at 1012 ms  rms 293.4 mm  (671 us)  (too far, ignored)  (not armed)
+t 1037 ms  n 61  land x  280.1 y   73.4 cm at 1029 ms  rms 306.3 mm  (699 us)  (too far, ignored)  (not armed)
+t 1047 ms  n 62  land x  283.1 y   75.9 cm at 1039 ms  rms 319.1 mm  (697 us)  (too far, ignored)  (not armed)
+t 1071 ms  n 63  land x  292.8 y   79.3 cm at 1057 ms  rms 332.5 mm  (704 us)  (too far, ignored)  (not armed)
+t 1081 ms  n 64  land x  295.9 y   81.7 cm at 1068 ms  rms 345.5 mm  (712 us)  (too far, ignored)  (not armed)
+t 1105 ms  n 65  land x  305.9 y   85.6 cm at 1086 ms  rms 360.2 mm  (830 us)  (too far, ignored)  (not armed)
+t 1114 ms  n 66  land x  308.3 y   87.8 cm at 1097 ms  rms 373.1 mm  (2030 us)  (too far, ignored)  (not armed)
+t 1139 ms  n 67  land x  317.9 y   91.4 cm at 1115 ms  rms 387.2 mm  (764 us)  (too far, ignored)  (not armed)
+t 1148 ms  n 68  land x  322.0 y   94.3 cm at 1127 ms  rms 401.1 mm  (754 us)  (too far, ignored)  (not armed)
+t 1173 ms  n 69  land x  328.9 y   97.1 cm at 1145 ms  rms 416.3 mm  (763 us)  (too far, ignored)  (not armed)
+t 1182 ms  n 70  land x  332.6 y   99.7 cm at 1156 ms  rms 430.0 mm  (769 us)  (too far, ignored)  (not armed)
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+t 1206 ms  n 71  land x  342.3 y  103.5 cm at 1176 ms  rms 444.9 mm  (804 us)  (too far, ignored)
+t 1216 ms  n 72  land x  345.7 y  105.9 cm at 1188 ms  rms 457.8 mm  (788 us)  (too far, ignored)
+t 1240 ms  n 73  land x  355.0 y  109.5 cm at 1206 ms  rms 472.4 mm  (803 us)  (too far, ignored)
+t 1249 ms  n 74  land x  360.7 y  112.6 cm at 1220 ms  rms 486.5 mm  (816 us)  (too far, ignored)
+t 1274 ms  n 75  land x  365.8 y  115.0 cm at 1237 ms  rms 500.2 mm  (836 us)  (too far, ignored)
+t 1283 ms  n 76  land x  372.0 y  118.2 cm at 1251 ms  rms 515.1 mm  (837 us)  (too far, ignored)
+t 1308 ms  n 77  land x  376.5 y  120.4 cm at 1268 ms  rms 528.7 mm  (1001 us)  (too far, ignored)
+t 1317 ms  n 78  land x  382.8 y  123.5 cm at 1283 ms  rms 543.3 mm  (849 us)  (too far, ignored)
+t 1341 ms  n 79  land x  389.5 y  126.3 cm at 1301 ms  rms 556.9 mm  (854 us)  (too far, ignored)
+t 1351 ms  n 80  land x  396.9 y  129.6 cm at 1316 ms  rms 571.6 mm  (865 us)  (too far, ignored)
+t 1375 ms  n 81  land x  401.7 y  132.0 cm at 1334 ms  rms 584.4 mm  (905 us)  (too far, ignored)
+t 1384 ms  n 82  land x  410.3 y  135.5 cm at 1351 ms  rms 599.3 mm  (1252 us)  (too far, ignored)
+t 1409 ms  n 83  land x  413.1 y  137.1 cm at 1368 ms  rms 611.5 mm  (895 us)  (too far, ignored)
+t 1418 ms  n 84  land x  422.3 y  140.7 cm at 1385 ms  rms 626.3 mm  (906 us)  (too far, ignored)
+t 1443 ms  n 85  land x  422.8 y  141.5 cm at 1403 ms  rms 637.6 mm  (912 us)  (too far, ignored)
+t 1452 ms  n 86  land x  434.0 y  145.5 cm at 1421 ms  rms 652.4 mm  (924 us)  (too far, ignored)
+== throw 40 ended (time): 86 observations, A 42 B 44, last landing x 434.0 y 145.5 cm
+obs,B,0.00,66.19,74.75
+obs,B,33.74,67.50,64.25
+obs,A,58.22,136.56,59.56
+obs,B,67.54,67.31,58.69
+obs,A,91.96,132.00,54.19
+obs,B,101.28,68.00,51.50
+obs,A,125.89,130.25,51.25
+obs,B,135.05,62.00,57.50
+obs,A,159.52,129.31,49.38
+obs,B,168.83,64.00,58.50
+obs,A,193.26,129.06,47.19
+obs,B,202.60,64.56,56.38
+obs,A,227.07,128.75,48.12
+obs,B,236.37,65.88,58.00
+obs,A,260.82,128.88,51.56
+obs,B,270.13,67.19,59.56
+obs,A,294.56,128.69,55.44
+obs,B,303.90,68.50,63.25
+obs,A,328.36,129.50,58.50
+obs,B,337.64,70.75,67.50
+obs,A,362.12,129.50,63.62
+obs,B,371.43,72.19,71.69
+obs,A,395.86,129.94,66.94
+obs,B,405.19,73.25,73.56
+obs,A,429.77,129.50,71.75
+obs,B,438.93,74.75,76.06
+obs,A,463.42,128.81,76.56
+obs,B,472.73,75.94,77.19
+obs,A,497.17,128.06,80.50
+obs,B,506.50,77.06,82.25
+obs,A,530.96,127.62,84.25
+obs,B,540.23,77.50,87.44
+obs,A,564.72,126.12,87.88
+obs,B,574.03,77.19,91.19
+obs,A,598.46,124.69,91.25
+obs,B,607.79,76.81,95.44
+obs,A,632.26,122.62,93.69
+obs,B,641.53,75.31,96.00
+obs,A,666.02,119.88,95.88
+obs,B,675.44,73.81,100.00
+obs,A,699.75,116.62,96.50
+obs,B,709.08,71.25,101.88
+obs,A,733.56,113.38,99.75
+obs,B,742.84,68.81,104.75
+obs,A,767.31,109.38,99.50
+obs,B,776.82,66.31,106.31
+obs,A,801.05,105.25,102.62
+obs,B,810.38,62.69,108.38
+obs,A,834.86,101.75,104.56
+obs,B,844.13,59.69,110.75
+obs,A,868.62,98.50,105.31
+obs,B,877.92,56.81,112.00
+obs,A,902.35,95.06,103.94
+obs,B,911.67,53.56,113.94
+obs,A,936.16,91.06,107.75
+obs,B,945.45,50.00,115.19
+obs,A,969.92,87.19,108.00
+obs,B,979.23,47.25,115.44
+obs,A,1003.65,84.75,108.12
+obs,B,1012.98,44.94,115.94
+obs,A,1037.45,82.38,108.06
+obs,B,1046.73,43.19,116.06
+obs,A,1071.21,80.94,107.81
+obs,B,1080.53,41.75,116.19
+obs,A,1104.95,80.38,106.94
+obs,B,1114.29,41.25,115.75
+obs,A,1138.75,80.19,107.94
+obs,B,1148.02,42.00,115.19
+obs,A,1172.50,83.50,104.50
+obs,B,1181.82,43.25,115.25
+obs,A,1206.24,84.19,106.06
+obs,B,1215.58,45.31,115.38
+obs,A,1240.05,85.31,107.50
+obs,B,1249.33,47.75,114.56
+obs,A,1273.81,88.38,106.06
+obs,B,1283.12,50.94,114.44
+obs,A,1307.54,91.38,105.56
+obs,B,1316.89,53.81,114.25
+obs,A,1341.35,93.00,108.12
+obs,B,1350.62,56.88,114.19
+obs,A,1375.10,96.12,108.81
+obs,B,1384.42,60.25,114.62
+obs,A,1408.84,98.88,109.38
+obs,B,1418.17,63.81,115.12
+obs,A,1442.64,101.81,110.50
+obs,B,1451.91,66.94,116.25
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 41 started by camera A
+== throw 41 ended (nothing seen): 15 observations, A 15 B 0, no fit
+obs,A,0.00,115.19,121.88
+obs,A,33.77,128.00,130.50
+obs,A,67.52,128.00,133.50
+obs,A,202.60,124.81,68.50
+obs,A,236.36,126.00,61.50
+obs,A,270.10,128.00,56.00
+obs,A,303.90,128.50,48.75
+obs,A,337.66,130.00,43.50
+obs,A,371.40,131.31,37.81
+obs,A,405.20,132.69,32.19
+obs,A,438.95,134.69,26.81
+obs,A,472.71,134.00,21.00
+obs,A,506.50,136.00,16.00
+obs,A,540.26,138.00,10.50
+obs,A,574.00,140.00,4.50
+== throw 42 started by camera A
+t   43 ms  n  4  land x  -10.0 y   -8.0 cm at  508 ms  rms  4.1 mm  (137 us)
+t   68 ms  n  5  land x   16.4 y  -17.0 cm at  433 ms  rms  9.7 mm  (159 us)
+t   77 ms  n  6  land x   -6.7 y   -9.2 cm at  342 ms  rms 11.4 mm  (276 us)
+t  101 ms  n  7  land x   47.5 y   -1.1 cm at  575 ms  rms 19.9 mm  (164 us)
+t  111 ms  n  8  land x   18.5 y   -2.8 cm at  548 ms  rms 21.6 mm  (180 us)
+t  135 ms  n  9  land x   94.6 y    3.4 cm at  691 ms  rms 27.3 mm  (187 us)  (goal kept within reach)
+t  144 ms  n 10  land x   31.5 y    2.9 cm at  591 ms  rms 32.1 mm  (190 us)
+t  169 ms  n 11  land x   74.0 y    3.1 cm at  645 ms  rms 35.3 mm  (206 us)  (goal kept within reach)
+t  178 ms  n 12  land x   29.4 y    1.7 cm at  556 ms  rms 39.2 mm  (520 us)
+t  203 ms  n 13  land x   19.4 y   -1.3 cm at  490 ms  rms 38.7 mm  (265 us)
+t  212 ms  n 14  land x   19.3 y   -5.1 cm at  523 ms  rms 38.6 mm  (264 us)
+t  246 ms  n 15  land x   22.0 y   -7.7 cm at  546 ms  rms 37.8 mm  (259 us)
+t  279 ms  n 16  land x   30.5 y   -8.8 cm at  572 ms  rms 37.3 mm  (275 us)
+t  313 ms  n 17  land x   39.2 y   -9.6 cm at  595 ms  rms 37.1 mm  (279 us)
+t  347 ms  n 18  land x   49.4 y  -10.2 cm at  615 ms  rms 37.8 mm  (274 us)
+t  381 ms  n 19  land x   58.9 y  -11.0 cm at  627 ms  rms 39.3 mm  (300 us)
+t  414 ms  n 20  land x   66.0 y  -11.8 cm at  633 ms  rms 40.5 mm  (291 us)  (goal kept within reach)
+t  448 ms  n 21  land x   69.1 y  -12.6 cm at  618 ms  rms 42.1 mm  (316 us)  (goal kept within reach)
+t  482 ms  n 22  land x   63.6 y  -14.3 cm at  554 ms  rms 44.5 mm  (299 us)  (goal kept within reach)
+t  516 ms  n 23  land x   58.1 y  -15.2 cm at  501 ms  rms 45.7 mm  (362 us)  (goal kept within reach)
+t  550 ms  n 24  land x   59.2 y  -15.7 cm at  508 ms  rms 45.0 mm  (331 us)  (goal kept within reach)
+t  583 ms  n 25  land x   64.5 y  -15.8 cm at  549 ms  rms 43.6 mm  (1483 us)  (goal kept within reach)
+t  651 ms  n 26  land x   67.9 y  -16.3 cm at  599 ms  rms 47.6 mm  (354 us)  (goal kept within reach)
+== throw 42 ended (nothing seen): 26 observations, A 7 B 19, last landing x 67.9 y -16.3 cm
+obs,A,0.00,144.12,110.12
+obs,B,9.28,109.38,111.94
+obs,A,33.73,145.31,101.81
+obs,B,43.04,109.50,102.50
+obs,A,67.51,148.88,95.44
+obs,B,76.84,109.12,93.69
+obs,A,101.30,144.00,87.81
+obs,B,110.60,109.62,85.69
+obs,A,135.06,142.00,83.50
+obs,B,144.33,109.50,77.50
+obs,A,168.81,144.00,79.50
+obs,B,178.14,109.00,70.81
+obs,A,202.60,152.00,65.00
+obs,B,211.90,109.81,67.06
+obs,B,245.66,109.31,62.12
+obs,B,279.44,108.00,59.69
+obs,B,313.18,107.12,56.94
+obs,B,346.94,106.31,56.69
+obs,B,380.74,106.00,57.19
+obs,B,414.49,106.00,57.25
+obs,B,448.23,104.00,59.50
+obs,B,482.04,104.69,64.19
+obs,B,515.79,104.38,67.38
+obs,B,549.53,102.69,69.81
+obs,B,583.34,98.31,69.19
+obs,B,650.85,92.00,66.50
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 43 started by camera B
+t   58 ms  n  4  land x   98.0 y   11.1 cm at  205 ms  rms  1.5 mm  (143 us)  (goal kept within reach)
+t   67 ms  n  5  land x  110.7 y    9.3 cm at  247 ms  rms  5.2 mm  (150 us)  (too far, ignored)
+t   92 ms  n  6  land x  105.5 y    7.7 cm at  239 ms  rms  5.2 mm  (183 us)  (too far, ignored)
+t  101 ms  n  7  land x  117.3 y    5.2 cm at  281 ms  rms 10.6 mm  (171 us)  (too far, ignored)
+t  126 ms  n  8  land x  114.0 y    3.8 cm at  280 ms  rms 10.7 mm  (195 us)  (too far, ignored)
+t  135 ms  n  9  land x  118.3 y    2.9 cm at  292 ms  rms 10.5 mm  (202 us)  (too far, ignored)
+t  159 ms  n 10  land x  117.4 y    1.8 cm at  297 ms  rms 11.7 mm  (214 us)  (too far, ignored)
+t  169 ms  n 11  land x  122.8 y    0.7 cm at  315 ms  rms 14.0 mm  (222 us)  (too far, ignored)
+t  193 ms  n 12  land x  123.3 y   -0.4 cm at  324 ms  rms 16.2 mm  (217 us)  (too far, ignored)
+t  202 ms  n 13  land x  128.0 y   -1.2 cm at  340 ms  rms 17.9 mm  (257 us)  (too far, ignored)
+t  227 ms  n 14  land x  128.5 y   -2.3 cm at  350 ms  rms 21.4 mm  (292 us)  (too far, ignored)
+t  236 ms  n 15  land x  134.2 y   -3.5 cm at  367 ms  rms 23.9 mm  (252 us)  (too far, ignored)
+t  261 ms  n 16  land x  135.7 y   -4.5 cm at  379 ms  rms 27.6 mm  (259 us)  (too far, ignored)
+t  270 ms  n 17  land x  141.1 y   -6.0 cm at  398 ms  rms 32.8 mm  (258 us)  (too far, ignored)
+t  294 ms  n 18  land x  138.9 y   -7.1 cm at  402 ms  rms 35.4 mm  (274 us)  (too far, ignored)
+t  304 ms  n 19  land x  143.8 y   -8.5 cm at  419 ms  rms 40.3 mm  (282 us)  (too far, ignored)
+t  328 ms  n 20  land x  143.8 y   -9.5 cm at  427 ms  rms 43.1 mm  (298 us)  (too far, ignored)
+t  338 ms  n 21  land x  147.2 y  -11.0 cm at  442 ms  rms 49.3 mm  (301 us)  (too far, ignored)
+t  362 ms  n 22  land x  147.7 y  -11.8 cm at  451 ms  rms 53.3 mm  (345 us)  (too far, ignored)
+t  371 ms  n 23  land x  149.9 y  -13.1 cm at  464 ms  rms 59.8 mm  (318 us)  (too far, ignored)
+t  396 ms  n 24  land x  152.1 y  -13.9 cm at  475 ms  rms 63.1 mm  (338 us)  (too far, ignored)
+t  405 ms  n 25  land x  148.8 y  -14.0 cm at  481 ms  rms 71.9 mm  (336 us)  (too far, ignored)
+t  429 ms  n 26  land x  151.9 y  -14.6 cm at  494 ms  rms 77.0 mm  (353 us)  (too far, ignored)
+t  439 ms  n 27  land x  148.7 y  -14.6 cm at  500 ms  rms 84.6 mm  (378 us)  (too far, ignored)
+t  463 ms  n 28  land x  152.7 y  -15.2 cm at  513 ms  rms 89.8 mm  (403 us)  (too far, ignored)
+t  473 ms  n 29  land x  150.0 y  -15.3 cm at  519 ms  rms 96.8 mm  (376 us)  (too far, ignored)
+t  497 ms  n 30  land x  152.7 y  -15.5 cm at  530 ms  rms 104.4 mm  (420 us)  (too far, ignored)
+t  506 ms  n 31  land x  147.4 y  -15.0 cm at  532 ms  rms 111.6 mm  (479 us)  (too far, ignored)
+t  531 ms  n 32  land x  152.7 y  -15.5 cm at  546 ms  rms 120.3 mm  (1274 us)  (too far, ignored)
+t  540 ms  n 33  land x  144.5 y  -14.4 cm at  544 ms  rms 127.5 mm  (420 us)  (too far, ignored)
+t  565 ms  n 34  land x  149.4 y  -14.7 cm at  558 ms  rms 138.0 mm  (418 us)  (too far, ignored)
+t  574 ms  n 35  land x  138.4 y  -13.2 cm at  552 ms  rms 144.3 mm  (436 us)  (too far, ignored)
+t  598 ms  n 36  land x  145.1 y  -13.7 cm at  569 ms  rms 156.0 mm  (444 us)  (too far, ignored)
+t  608 ms  n 37  land x  133.1 y  -11.9 cm at  562 ms  rms 160.5 mm  (454 us)  (too far, ignored)
+t  632 ms  n 38  land x  137.9 y  -11.8 cm at  577 ms  rms 171.4 mm  (466 us)  (too far, ignored)
+t  641 ms  n 39  land x  114.7 y   -8.2 cm at  555 ms  rms 171.7 mm  (471 us)  (too far, ignored)
+t  666 ms  n 40  land x  116.4 y   -7.3 cm at  567 ms  rms 180.2 mm  (514 us)  (too far, ignored)
+t  675 ms  n 41  land x   99.3 y   -5.0 cm at  552 ms  rms 180.8 mm  (496 us)  (goal kept within reach)
+t  700 ms  n 42  land x  101.9 y   -4.2 cm at  568 ms  rms 187.7 mm  (510 us)  (too far, ignored)
+t  709 ms  n 43  land x   86.7 y   -2.6 cm at  555 ms  rms 189.4 mm  (514 us)  (goal kept within reach)
+t  733 ms  n 44  land x   87.8 y   -1.4 cm at  570 ms  rms 195.4 mm  (528 us)  (goal kept within reach)
+t  743 ms  n 45  land x   80.2 y   -1.1 cm at  573 ms  rms 199.9 mm  (543 us)  (goal kept within reach)
+t  767 ms  n 46  land x   82.4 y   -0.0 cm at  593 ms  rms 205.7 mm  (568 us)  (goal kept within reach)
+t  776 ms  n 47  land x   81.7 y   -0.5 cm at  608 ms  rms 211.5 mm  (552 us)  (goal kept within reach)
+t  801 ms  n 48  land x   86.4 y    0.3 cm at  632 ms  rms 217.3 mm  (583 us)  (goal kept within reach)
+t  810 ms  n 49  land x   87.0 y   -0.1 cm at  645 ms  rms 223.0 mm  (581 us)  (goal kept within reach)
+t  844 ms  n 50  land x   88.1 y   -0.5 cm at  658 ms  rms 230.6 mm  (1433 us)  (goal kept within reach)
+t  878 ms  n 51  land x   88.1 y   -0.6 cm at  669 ms  rms 240.2 mm  (590 us)  (goal kept within reach)
+t  912 ms  n 52  land x   87.5 y   -0.9 cm at  681 ms  rms 252.6 mm  (726 us)  (goal kept within reach)
+t  945 ms  n 53  land x   86.8 y   -1.4 cm at  694 ms  rms 267.3 mm  (610 us)  (goal kept within reach)
+t  979 ms  n 54  land x   85.7 y   -2.1 cm at  706 ms  rms 284.1 mm  (617 us)  (goal kept within reach)
+t 1013 ms  n 55  land x   84.9 y   -3.2 cm at  719 ms  rms 302.9 mm  (622 us)  (goal kept within reach)
+t 1047 ms  n 56  land x   85.2 y   -4.7 cm at  736 ms  rms 323.8 mm  (650 us)  (goal kept within reach)
+t 1080 ms  n 57  land x   87.3 y   -6.0 cm at  757 ms  rms 346.4 mm  (654 us)  (goal kept within reach)
+t 1114 ms  n 58  land x   91.1 y   -7.1 cm at  782 ms  rms 370.8 mm  (678 us)  (goal kept within reach)
+t 1148 ms  n 59  land x   97.1 y   -7.7 cm at  808 ms  rms 397.2 mm  (674 us)  (goal kept within reach)
+t 1182 ms  n 60  land x  104.4 y   -7.8 cm at  834 ms  rms 426.6 mm  (703 us)  (too far, ignored)
+t 1215 ms  n 61  land x  113.5 y   -7.4 cm at  859 ms  rms 460.9 mm  (694 us)  (too far, ignored)
+t 1249 ms  n 62  land x  123.9 y   -6.5 cm at  883 ms  rms 499.9 mm  (700 us)  (too far, ignored)
+t 1283 ms  n 63  land x  135.2 y   -5.2 cm at  906 ms  rms 544.0 mm  (725 us)  (too far, ignored)
+t 1317 ms  n 64  land x  148.3 y   -3.4 cm at  932 ms  rms 591.6 mm  (718 us)  (too far, ignored)
+t 1350 ms  n 65  land x  160.9 y   -1.4 cm at  957 ms  rms 640.4 mm  (749 us)  (too far, ignored)
+t 1384 ms  n 66  land x  174.0 y    1.0 cm at  985 ms  rms 688.1 mm  (761 us)  (too far, ignored)
+t 1418 ms  n 67  land x  186.4 y    3.3 cm at 1011 ms  rms 737.0 mm  (796 us)  (too far, ignored)
+t 1452 ms  n 68  land x  198.3 y    5.7 cm at 1037 ms  rms 786.9 mm  (767 us)  (too far, ignored)
+== throw 43 ended (time): 68 observations, A 24 B 44, last landing x 198.3 y 5.7 cm
+obs,B,0.00,50.50,60.81
+obs,A,24.31,109.25,59.31
+obs,B,33.60,55.75,68.44
+obs,A,58.07,113.19,68.75
+obs,B,67.34,62.00,74.75
+obs,A,91.80,118.00,75.50
+obs,B,101.15,69.06,79.38
+obs,A,125.60,122.94,80.50
+obs,B,134.91,74.19,87.75
+obs,A,159.35,127.25,86.44
+obs,B,168.65,79.69,91.00
+obs,A,193.12,131.25,90.38
+obs,B,202.45,84.31,95.69
+obs,A,226.90,134.94,93.38
+obs,B,236.21,89.62,98.44
+obs,A,260.65,137.69,95.94
+obs,B,269.95,94.62,98.25
+obs,A,294.40,142.56,99.38
+obs,B,303.75,99.19,100.31
+obs,A,328.20,145.44,101.00
+obs,B,337.51,103.88,100.38
+obs,A,361.94,148.50,100.50
+obs,B,371.24,107.81,100.44
+obs,A,395.71,151.00,102.44
+obs,B,405.05,108.81,97.25
+obs,A,429.49,152.44,100.12
+obs,B,438.81,110.94,97.50
+obs,A,463.24,154.44,100.31
+obs,B,472.56,114.00,97.94
+obs,A,496.99,155.19,97.12
+obs,B,506.38,114.94,96.00
+obs,A,530.80,155.06,97.19
+obs,B,540.11,114.50,93.94
+obs,A,564.56,155.44,94.56
+obs,B,573.85,114.94,91.56
+obs,A,598.30,154.69,93.19
+obs,B,607.64,114.12,90.50
+obs,A,632.09,152.81,90.12
+obs,B,641.40,108.44,84.31
+obs,A,665.84,149.00,86.19
+obs,B,675.15,109.44,84.38
+obs,A,699.60,148.88,84.75
+obs,B,709.05,105.19,81.19
+obs,A,733.45,146.31,81.50
+obs,B,742.71,102.19,79.25
+obs,A,767.14,144.44,78.44
+obs,B,776.44,98.00,78.56
+obs,A,800.89,144.00,74.00
+obs,B,810.43,93.56,77.44
+obs,B,844.01,88.94,76.44
+obs,B,877.77,83.69,77.69
+obs,B,911.54,77.56,78.44
+obs,B,945.30,74.38,79.25
+obs,B,979.04,68.75,79.56
+obs,B,1012.84,65.38,81.06
+obs,B,1046.60,61.81,84.00
+obs,B,1080.35,58.31,84.88
+obs,B,1114.14,56.25,87.56
+obs,B,1147.89,54.00,91.25
+obs,B,1181.65,52.31,93.56
+obs,B,1215.43,50.19,98.38
+obs,B,1249.19,49.00,101.69
+obs,B,1282.95,46.50,106.00
+obs,B,1316.73,44.00,111.00
+obs,B,1350.49,41.69,112.19
+obs,B,1384.25,40.00,115.00
+obs,B,1418.09,38.00,115.00
+obs,B,1451.80,38.00,115.50
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: R -> 不在停止狀態
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+phone: C -> 開始接球，這裡設為原位
+G0: STOP -> CATCHING
+== throw 44 started by camera A
+t   77 ms  n  5  land x  -29.1 y   -1.4 cm at  482 ms  rms 17.9 mm  (144 us)
+t  101 ms  n  6  land x   19.4 y    2.7 cm at  706 ms  rms 18.0 mm  (172 us)
+t  111 ms  n  7  land x  -19.3 y    2.5 cm at  545 ms  rms 18.5 mm  (169 us)
+t  135 ms  n  8  land x    6.4 y    3.7 cm at  645 ms  rms 19.3 mm  (206 us)
+t  144 ms  n  9  land x  -12.3 y    3.4 cm at  548 ms  rms 19.7 mm  (184 us)
+t  169 ms  n 10  land x    0.6 y    4.1 cm at  601 ms  rms 20.2 mm  (226 us)
+t  178 ms  n 11  land x   -7.9 y    3.5 cm at  557 ms  rms 20.3 mm  (204 us)
+t  203 ms  n 12  land x   -1.9 y    4.6 cm at  590 ms  rms 20.1 mm  (757 us)
+t  212 ms  n 13  land x   -6.5 y    4.0 cm at  568 ms  rms 20.0 mm  (228 us)
+t  236 ms  n 14  land x   -2.9 y    5.1 cm at  592 ms  rms 19.8 mm  (243 us)
+t  246 ms  n 15  land x   -6.2 y    4.4 cm at  579 ms  rms 19.8 mm  (255 us)
+t  270 ms  n 16  land x   -4.3 y    5.1 cm at  593 ms  rms 19.4 mm  (265 us)
+t  279 ms  n 17  land x   -6.6 y    4.7 cm at  581 ms  rms 19.3 mm  (257 us)
+t  304 ms  n 18  land x   -5.2 y    5.2 cm at  592 ms  rms 19.1 mm  (353 us)
+t  313 ms  n 19  land x   -7.2 y    4.7 cm at  584 ms  rms 19.2 mm  (1437 us)
+t  338 ms  n 20  land x   -4.5 y    4.8 cm at  593 ms  rms 19.7 mm  (313 us)
+t  347 ms  n 21  land x   -5.6 y    4.7 cm at  585 ms  rms 19.6 mm  (298 us)
+== throw 44 ended (nothing seen): 21 observations, A 11 B 10, last landing x -5.6 y 4.7 cm
+obs,A,0.00,124.00,70.00
+obs,A,33.76,125.44,62.38
+obs,B,43.11,89.25,63.12
+obs,A,67.55,126.69,55.31
+obs,B,76.88,89.12,55.25
+obs,A,101.31,127.44,47.06
+obs,B,110.63,88.94,47.94
+obs,A,135.05,129.00,40.50
+obs,B,144.41,88.50,40.81
+obs,A,168.85,130.44,33.62
+obs,B,178.18,88.44,34.19
+obs,A,202.61,131.38,26.00
+obs,B,211.93,88.38,27.62
+obs,A,236.35,132.38,19.00
+obs,B,245.68,88.25,20.94
+obs,A,270.15,134.19,11.69
+obs,B,279.48,87.50,14.25
+obs,A,303.90,136.38,4.88
+obs,B,313.21,87.62,7.00
+obs,A,337.66,140.00,0.50
+obs,B,347.00,86.69,1.19
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 45 started by camera A
+== throw 45 ended (time): 44 observations, A 44 B 0, no fit
+obs,A,0.00,24.44,149.19
+obs,A,33.73,31.06,143.56
+obs,A,67.53,36.44,139.25
+obs,A,101.28,41.75,134.44
+obs,A,135.03,46.31,130.06
+obs,A,168.82,50.44,126.19
+obs,A,202.58,54.56,122.25
+obs,A,236.33,57.44,119.81
+obs,A,270.12,61.06,116.38
+obs,A,303.87,63.69,114.44
+obs,A,337.64,65.94,109.88
+obs,A,371.42,68.44,108.44
+obs,A,405.18,70.00,107.12
+obs,A,438.92,72.44,106.19
+obs,A,472.81,73.94,106.38
+obs,A,506.47,75.38,107.25
+obs,A,540.22,76.75,108.19
+obs,A,574.02,78.25,109.06
+obs,A,607.77,79.19,110.19
+obs,A,641.53,80.56,109.12
+obs,A,675.31,81.88,109.75
+obs,A,709.08,82.81,111.00
+obs,A,742.82,83.44,110.50
+obs,A,776.78,84.06,111.31
+obs,A,810.37,85.94,110.69
+obs,A,844.11,87.06,111.81
+obs,A,877.91,87.88,112.81
+obs,A,911.67,89.25,113.00
+obs,A,945.43,90.12,114.06
+obs,A,979.21,91.12,114.81
+obs,A,1012.98,91.31,117.38
+obs,A,1046.71,94.00,120.44
+obs,A,1080.51,93.12,122.19
+obs,A,1114.26,94.00,125.00
+obs,A,1148.02,94.50,126.25
+obs,A,1181.81,95.19,130.69
+obs,A,1215.57,94.69,130.81
+obs,A,1249.31,96.38,133.88
+obs,A,1283.11,96.69,134.69
+obs,A,1316.86,96.81,136.88
+obs,A,1350.62,97.00,137.00
+obs,A,1384.42,96.88,137.81
+obs,A,1418.16,96.75,138.50
+obs,A,1451.91,97.00,139.00
+== throw 46 started by camera B
+== throw 46 ended (nothing seen): 2 observations, A 0 B 2, no fit
+obs,B,0.00,94.00,18.00
+obs,B,33.77,94.00,11.50
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 47 started by camera B
+== throw 47 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,83.25,80.88
+== throw 48 started by camera B
+== throw 48 ended (nothing seen): 3 observations, A 0 B 3, no fit
+obs,B,0.00,111.00,106.00
+obs,B,33.80,111.00,104.00
+obs,B,67.54,118.00,85.00
+== throw 49 started by camera A
+== throw 49 ended (nothing seen): 14 observations, A 14 B 0, no fit
+obs,A,0.00,162.81,107.88
+obs,A,33.80,165.31,104.69
+obs,A,67.57,161.31,102.00
+obs,A,101.30,158.00,104.19
+obs,A,135.10,166.50,93.50
+obs,A,168.85,168.00,97.50
+obs,A,270.15,154.00,105.50
+obs,A,371.45,156.00,108.50
+obs,A,405.21,156.00,107.00
+obs,A,439.00,156.00,108.50
+obs,A,472.76,155.00,107.00
+obs,A,506.49,154.00,105.50
+obs,A,574.05,155.00,107.00
+obs,A,675.35,156.00,108.50
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 50 started by camera A
+t   43 ms  n  4  land x   -4.4 y  -16.5 cm at  374 ms  rms 18.5 mm  (133 us)
+t   68 ms  n  5  land x   20.9 y  -21.9 cm at  454 ms  rms 17.9 mm  (164 us)
+t   77 ms  n  6  land x    1.5 y  -15.5 cm at  370 ms  rms 18.5 mm  (148 us)
+t  101 ms  n  7  land x   13.8 y  -18.3 cm at  442 ms  rms 18.3 mm  (172 us)
+t  111 ms  n  8  land x    4.7 y  -14.3 cm at  389 ms  rms 18.4 mm  (183 us)
+t  135 ms  n  9  land x   11.4 y  -16.0 cm at  411 ms  rms 18.4 mm  (198 us)
+t  145 ms  n 10  land x    7.1 y  -15.7 cm at  396 ms  rms 18.3 mm  (196 us)
+t  169 ms  n 11  land x   11.2 y  -16.9 cm at  409 ms  rms 18.3 mm  (228 us)
+t  178 ms  n 12  land x    9.0 y  -15.4 cm at  390 ms  rms 18.0 mm  (265 us)
+t  212 ms  n 13  land x    8.7 y  -15.8 cm at  392 ms  rms 17.4 mm  (219 us)
+t  246 ms  n 14  land x   11.9 y  -17.5 cm at  425 ms  rms 18.5 mm  (257 us)
+t  280 ms  n 15  land x   13.1 y  -17.8 cm at  443 ms  rms 18.5 mm  (242 us)
+t  313 ms  n 16  land x   13.3 y  -17.8 cm at  449 ms  rms 18.1 mm  (257 us)
+== throw 50 ended (nothing seen): 16 observations, A 6 B 10, last landing x 13.3 y -17.8 cm
+obs,A,0.00,144.38,72.25
+obs,B,9.42,105.69,71.25
+obs,A,33.80,147.19,65.06
+obs,B,43.21,106.25,64.44
+obs,A,67.56,150.19,57.69
+obs,B,76.95,107.06,56.81
+obs,A,101.29,152.75,50.44
+obs,B,110.72,107.31,49.69
+obs,A,135.10,157.12,43.50
+obs,B,144.51,108.81,42.50
+obs,A,168.86,162.00,36.00
+obs,B,178.25,108.56,34.81
+obs,B,212.02,108.88,27.19
+obs,B,245.80,109.00,24.00
+obs,B,279.56,106.69,14.69
+obs,B,313.31,104.00,2.81
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 51 started by camera B
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 51 ended (nothing seen): 12 observations, A 0 B 12, no fit
+obs,B,0.00,75.44,93.06
+obs,B,33.80,75.44,86.38
+obs,B,67.55,70.00,90.00
+obs,B,101.30,71.50,83.00
+obs,B,135.22,69.50,80.75
+obs,B,168.85,67.44,78.94
+obs,B,202.60,64.31,76.81
+obs,B,236.40,63.00,74.19
+obs,B,270.15,62.25,73.56
+obs,B,303.89,61.81,72.00
+obs,B,337.79,61.62,71.38
+obs,B,371.45,62.81,71.94
+== throw 52 started by camera A
+t   43 ms  n  4  land x  116.4 y   -3.5 cm at  379 ms  rms 16.3 mm  (133 us)  (too far, ignored)  (not armed)
+t   68 ms  n  5  land x  106.3 y   -2.4 cm at  327 ms  rms 15.1 mm  (145 us)  (too far, ignored)  (not armed)
+t   77 ms  n  6  land x  133.0 y   -9.5 cm at  437 ms  rms 17.6 mm  (163 us)  (too far, ignored)  (not armed)
+t  101 ms  n  7  land x  131.8 y   -8.7 cm at  427 ms  rms 16.4 mm  (168 us)  (too far, ignored)  (not armed)
+t  111 ms  n  8  land x  137.2 y  -10.3 cm at  462 ms  rms 18.2 mm  (177 us)  (too far, ignored)  (not armed)
+t  135 ms  n  9  land x  135.8 y  -10.8 cm at  461 ms  rms 17.2 mm  (269 us)  (too far, ignored)  (not armed)
+t  144 ms  n 10  land x  139.4 y  -11.7 cm at  485 ms  rms 18.8 mm  (199 us)  (too far, ignored)  (not armed)
+t  169 ms  n 11  land x  144.5 y  -11.9 cm at  501 ms  rms 18.1 mm  (204 us)  (too far, ignored)  (not armed)
+t  178 ms  n 12  land x  143.6 y  -11.6 cm at  513 ms  rms 21.3 mm  (217 us)  (too far, ignored)  (not armed)
+t  203 ms  n 13  land x  145.4 y  -12.3 cm at  522 ms  rms 20.8 mm  (214 us)  (too far, ignored)  (not armed)
+t  212 ms  n 14  land x  142.4 y  -11.4 cm at  528 ms  rms 24.6 mm  (287 us)  (too far, ignored)  (not armed)
+t  236 ms  n 15  land x  138.5 y  -12.5 cm at  524 ms  rms 24.8 mm  (254 us)  (too far, ignored)  (not armed)
+t  246 ms  n 16  land x  135.9 y  -11.7 cm at  531 ms  rms 29.1 mm  (259 us)  (too far, ignored)  (not armed)
+t  270 ms  n 17  land x  136.0 y  -12.7 cm at  537 ms  rms 29.5 mm  (271 us)  (too far, ignored)  (not armed)
+t  280 ms  n 18  land x  134.2 y  -12.1 cm at  545 ms  rms 34.0 mm  (270 us)  (too far, ignored)  (not armed)
+t  304 ms  n 19  land x  138.1 y  -12.9 cm at  560 ms  rms 34.4 mm  (271 us)  (too far, ignored)  (not armed)
+t  313 ms  n 20  land x  135.0 y  -12.1 cm at  564 ms  rms 39.9 mm  (291 us)  (too far, ignored)  (not armed)
+t  338 ms  n 21  land x  140.8 y  -13.0 cm at  583 ms  rms 40.7 mm  (328 us)  (too far, ignored)  (not armed)
+t  347 ms  n 22  land x  137.4 y  -12.1 cm at  587 ms  rms 46.7 mm  (312 us)  (too far, ignored)  (not armed)
+t  371 ms  n 23  land x  141.2 y  -13.2 cm at  603 ms  rms 48.7 mm  (313 us)  (too far, ignored)  (not armed)
+t  381 ms  n 24  land x  137.6 y  -12.2 cm at  606 ms  rms 54.5 mm  (329 us)  (too far, ignored)  (not armed)
+t  405 ms  n 25  land x  146.6 y  -13.1 cm at  631 ms  rms 56.6 mm  (334 us)  (too far, ignored)  (not armed)
+t  415 ms  n 26  land x  143.0 y  -12.1 cm at  633 ms  rms 62.8 mm  (335 us)  (too far, ignored)  (not armed)
+t  439 ms  n 27  land x  151.9 y  -13.1 cm at  657 ms  rms 64.9 mm  (1114 us)  (too far, ignored)  (not armed)
+t  448 ms  n 28  land x  149.0 y  -12.2 cm at  660 ms  rms 71.1 mm  (382 us)  (too far, ignored)  (not armed)
+t  473 ms  n 29  land x  159.3 y  -13.2 cm at  686 ms  rms 76.1 mm  (374 us)  (too far, ignored)  (not armed)
+t  482 ms  n 30  land x  156.6 y  -12.2 cm at  689 ms  rms 82.7 mm  (391 us)  (too far, ignored)  (not armed)
+t  507 ms  n 31  land x  158.1 y  -12.1 cm at  701 ms  rms 95.2 mm  (389 us)  (too far, ignored)  (not armed)
+t  516 ms  n 32  land x  161.6 y  -11.8 cm at  713 ms  rms 99.8 mm  (700 us)  (too far, ignored)  (not armed)
+t  550 ms  n 33  land x  167.8 y  -11.5 cm at  730 ms  rms 107.6 mm  (421 us)  (too far, ignored)  (not armed)
+== throw 52 ended (nothing seen): 33 observations, A 16 B 17, last landing x 167.8 y -11.5 cm
+obs,A,0.00,157.56,21.94
+obs,B,9.43,92.75,25.25
+obs,A,33.76,155.06,31.81
+obs,B,43.17,94.81,34.00
+obs,A,67.56,154.50,38.38
+obs,B,76.98,98.56,39.94
+obs,A,101.32,153.75,43.44
+obs,B,110.74,100.38,45.12
+obs,A,135.05,154.12,46.88
+obs,B,144.48,102.38,49.50
+obs,A,168.86,152.75,50.69
+obs,B,178.27,103.25,51.94
+obs,A,202.60,153.38,53.50
+obs,B,212.01,103.69,54.44
+obs,A,236.36,155.62,56.38
+obs,B,245.78,104.50,56.31
+obs,A,270.15,155.69,58.56
+obs,B,279.57,105.44,58.19
+obs,A,303.91,154.69,61.00
+obs,B,313.33,105.62,59.19
+obs,A,337.66,153.88,62.81
+obs,B,347.07,106.00,60.25
+obs,A,371.46,155.75,62.88
+obs,B,380.87,105.81,61.69
+obs,A,405.21,152.00,65.31
+obs,B,414.62,105.75,62.94
+obs,A,438.95,152.19,67.88
+obs,B,448.37,105.44,65.06
+obs,A,472.75,150.38,66.19
+obs,B,482.36,104.94,66.50
+obs,A,506.51,148.00,56.50
+obs,B,515.93,105.19,71.19
+obs,B,549.68,103.81,73.31
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 53 started by camera B
+== throw 53 ended (nothing seen): 10 observations, A 0 B 10, no fit
+obs,B,0.00,114.25,67.38
+obs,B,33.78,114.38,60.56
+obs,B,67.57,114.69,54.38
+obs,B,101.32,114.88,48.19
+obs,B,135.06,114.88,42.19
+obs,B,168.86,114.88,36.19
+obs,B,202.60,114.88,30.62
+obs,B,236.37,115.00,26.00
+obs,B,270.16,115.00,20.00
+obs,B,303.89,114.00,14.50
+camera A lost
+G0: CATCHING -> STOP
+STOPPED: a camera was lost
+camera A connected
+== throw 54 started by camera A
+== throw 54 ended (nothing seen): 22 observations, A 22 B 0, no fit
+obs,A,0.00,113.00,100.50
+obs,A,33.78,116.00,97.50
+obs,A,67.53,116.00,94.50
+obs,A,101.29,113.88,100.69
+obs,A,135.10,111.25,107.75
+obs,A,168.86,114.31,98.25
+obs,A,202.59,113.38,101.12
+obs,A,236.36,113.00,99.31
+obs,A,270.13,114.12,95.12
+obs,A,303.89,113.62,94.25
+obs,A,337.66,113.88,91.38
+obs,A,371.43,112.69,91.56
+obs,A,405.19,111.50,91.94
+obs,A,438.98,111.88,90.31
+obs,A,472.75,110.19,88.38
+obs,A,506.49,108.19,90.62
+obs,A,540.26,109.81,85.31
+obs,A,574.03,108.25,83.31
+obs,A,607.79,106.12,85.19
+obs,A,641.57,101.50,95.75
+obs,A,675.35,100.00,93.50
+obs,A,709.16,100.00,91.50
+== throw 55 started by camera B
+t   67 ms  n  4  land x  126.3 y   56.5 cm at  430 ms  rms 13.1 mm  (131 us)  (too far, ignored)  (not armed)
+t   85 ms  n  5  land x  115.9 y   49.3 cm at  401 ms  rms 11.8 mm  (151 us)  (too far, ignored)  (not armed)
+t  101 ms  n  6  land x  119.9 y   53.9 cm at  433 ms  rms 13.3 mm  (151 us)  (too far, ignored)  (not armed)
+t  119 ms  n  7  land x  118.7 y   53.9 cm at  443 ms  rms 13.2 mm  (174 us)  (too far, ignored)  (not armed)
+t  135 ms  n  8  land x  118.9 y   56.1 cm at  455 ms  rms 13.9 mm  (178 us)  (too far, ignored)  (not armed)
+t  169 ms  n  9  land x  122.4 y   61.2 cm at  482 ms  rms 16.1 mm  (182 us)  (too far, ignored)  (not armed)
+t  203 ms  n 10  land x  134.0 y   71.2 cm at  532 ms  rms 19.4 mm  (200 us)  (too far, ignored)  (not armed)
+t  236 ms  n 11  land x  148.5 y   83.2 cm at  582 ms  rms 21.6 mm  (225 us)  (too far, ignored)  (not armed)
+phone: S -> stop
+== throw 55 ended (nothing seen): 11 observations, A 4 B 7, last landing x 148.5 y 83.2 cm
+obs,B,0.00,48.38,21.69
+obs,A,17.30,114.44,22.38
+obs,A,51.09,110.94,29.88
+obs,B,67.49,49.75,35.81
+obs,A,84.83,108.00,34.50
+obs,B,101.29,49.81,41.06
+obs,A,118.60,105.00,36.50
+obs,B,135.06,48.75,44.88
+obs,B,168.79,47.00,47.75
+obs,B,202.60,46.81,49.69
+obs,B,236.35,46.00,53.00
+== throw 56 started by camera A
+== throw 56 ended (nothing seen): 13 observations, A 13 B 0, no fit
+obs,A,0.00,101.00,70.50
+obs,A,33.77,98.00,65.50
+obs,A,67.55,96.69,63.81
+obs,A,101.30,100.00,65.50
+obs,A,135.07,96.00,63.50
+obs,A,168.83,100.00,65.50
+obs,A,270.16,95.00,64.00
+obs,A,337.66,96.00,69.50
+obs,A,371.43,96.00,67.50
+obs,A,405.19,96.00,68.50
+obs,A,438.96,98.00,73.00
+obs,A,472.73,103.31,69.81
+obs,A,506.49,100.00,80.50
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 57 started by camera B
+t   51 ms  n  4  land x   64.2 y   33.7 cm at  427 ms  rms 56.9 mm  (149 us)  (goal kept within reach)
+t   68 ms  n  5  land x    0.2 y   -2.9 cm at  225 ms  rms 60.8 mm  (167 us)
+t   85 ms  n  6  land x   36.0 y   21.8 cm at  520 ms  rms 59.4 mm  (190 us)
+t  101 ms  n  7  land x   -9.1 y    1.1 cm at  370 ms  rms 61.2 mm  (195 us)
+t  119 ms  n  8  land x   24.8 y   14.4 cm at  563 ms  rms 60.5 mm  (192 us)
+t  135 ms  n  9  land x   -7.3 y    4.0 cm at  424 ms  rms 61.1 mm  (188 us)
+t  152 ms  n 10  land x   14.0 y   11.5 cm at  541 ms  rms 60.7 mm  (205 us)
+t  169 ms  n 11  land x   -4.4 y    4.0 cm at  472 ms  rms 61.2 mm  (201 us)
+t  186 ms  n 12  land x   11.3 y    9.6 cm at  560 ms  rms 61.0 mm  (217 us)
+t  203 ms  n 13  land x   -1.7 y    4.9 cm at  511 ms  rms 61.0 mm  (232 us)
+t  220 ms  n 14  land x   10.4 y    9.3 cm at  576 ms  rms 61.0 mm  (258 us)
+t  236 ms  n 15  land x    0.9 y    5.5 cm at  546 ms  rms 60.9 mm  (246 us)
+t  254 ms  n 16  land x    9.5 y    8.4 cm at  592 ms  rms 60.6 mm  (249 us)
+t  270 ms  n 17  land x    2.1 y    5.6 cm at  566 ms  rms 60.5 mm  (260 us)
+t  287 ms  n 18  land x    8.7 y    8.5 cm at  606 ms  rms 60.5 mm  (296 us)
+t  304 ms  n 19  land x    3.4 y    6.6 cm at  588 ms  rms 60.0 mm  (295 us)
+t  321 ms  n 20  land x    8.7 y    9.1 cm at  621 ms  rms 60.1 mm  (288 us)
+t  338 ms  n 21  land x    4.3 y    7.5 cm at  606 ms  rms 59.7 mm  (315 us)
+t  355 ms  n 22  land x    8.1 y    9.5 cm at  632 ms  rms 59.6 mm  (307 us)
+== throw 57 ended (nothing seen): 22 observations, A 11 B 11, last landing x 8.1 y 9.5 cm
+obs,B,0.00,113.12,69.19
+obs,A,17.31,145.25,70.75
+obs,B,33.75,112.19,61.12
+obs,A,51.05,145.25,62.75
+obs,B,67.50,111.00,54.00
+obs,A,84.81,145.12,55.19
+obs,B,101.30,110.88,46.81
+obs,A,118.60,145.12,48.19
+obs,B,135.05,109.00,39.50
+obs,A,152.36,145.44,41.50
+obs,B,168.80,108.88,32.81
+obs,A,186.11,145.25,34.75
+obs,B,202.60,107.44,26.50
+obs,A,219.91,145.00,28.50
+obs,B,236.36,107.00,20.50
+obs,A,253.65,146.00,22.00
+obs,B,270.09,106.00,14.00
+obs,A,287.41,145.50,15.50
+obs,B,303.90,104.69,8.19
+obs,A,321.20,146.00,9.50
+obs,B,337.65,104.00,1.50
+obs,A,354.95,147.50,2.50
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 58 started by camera B
+== throw 58 ended (nothing seen): 9 observations, A 0 B 9, no fit
+obs,B,0.00,117.31,90.19
+obs,B,33.76,116.69,84.19
+obs,B,67.50,122.00,76.50
+obs,B,101.30,112.00,72.50
+obs,B,135.05,110.00,67.00
+obs,B,168.79,110.00,62.50
+obs,B,202.60,110.00,59.50
+obs,B,236.36,112.00,56.50
+obs,B,270.09,106.00,43.00
+== throw 59 started by camera A
+== throw 59 ended (nothing seen): 19 observations, A 19 B 0, no fit
+obs,A,0.00,164.88,31.50
+obs,A,33.77,165.00,37.06
+obs,A,101.30,166.44,47.12
+obs,A,135.07,167.94,51.50
+obs,A,168.81,168.56,56.06
+obs,A,202.60,169.75,60.19
+obs,A,236.36,171.69,63.62
+obs,A,270.09,172.94,67.00
+obs,A,303.90,172.88,70.19
+obs,A,337.66,172.19,73.38
+obs,A,371.39,171.38,76.25
+obs,A,405.20,169.38,79.00
+obs,A,438.96,168.44,81.25
+obs,A,472.69,167.12,83.25
+obs,A,506.49,166.69,85.31
+obs,A,641.55,167.88,92.50
+obs,A,675.29,167.69,93.56
+obs,A,709.09,166.62,94.88
+obs,A,810.39,174.00,113.50
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 60 started by camera A
+t   84 ms  n  5  land x  -85.0 y  -12.2 cm at  643 ms  rms 50.1 mm  (143 us)  (goal kept within reach)
+t  101 ms  n  6  land x  280.2 y  -54.2 cm at 1193 ms  rms 54.8 mm  (176 us)  (too far, ignored)
+t  118 ms  n  7  land x   -5.8 y  -16.7 cm at  790 ms  rms 55.1 mm  (169 us)
+t  135 ms  n  8  land x  161.9 y  -27.5 cm at 1040 ms  rms 57.9 mm  (182 us)  (too far, ignored)
+t  152 ms  n  9  land x    4.6 y   -6.1 cm at  744 ms  rms 58.0 mm  (183 us)
+t  169 ms  n 10  land x   78.0 y   -7.7 cm at  883 ms  rms 59.1 mm  (228 us)  (goal kept within reach)
+t  185 ms  n 11  land x    9.3 y   -1.9 cm at  723 ms  rms 59.2 mm  (201 us)
+t  203 ms  n 12  land x   50.5 y   -0.5 cm at  814 ms  rms 60.1 mm  (240 us)
+t  219 ms  n 13  land x   14.1 y    1.3 cm at  717 ms  rms 59.7 mm  (235 us)
+t  237 ms  n 14  land x   40.7 y    2.8 cm at  777 ms  rms 60.5 mm  (255 us)
+t  253 ms  n 15  land x   18.0 y    2.9 cm at  714 ms  rms 60.3 mm  (256 us)
+t  270 ms  n 16  land x   34.6 y    3.3 cm at  750 ms  rms 60.3 mm  (273 us)
+t  287 ms  n 17  land x   20.4 y    2.8 cm at  710 ms  rms 60.0 mm  (288 us)
+t  304 ms  n 18  land x   32.2 y    3.3 cm at  736 ms  rms 59.9 mm  (295 us)
+t  320 ms  n 19  land x   23.0 y    2.6 cm at  711 ms  rms 59.4 mm  (344 us)
+t  338 ms  n 20  land x   32.2 y    3.8 cm at  735 ms  rms 59.6 mm  (346 us)
+t  354 ms  n 21  land x   24.3 y    3.3 cm at  710 ms  rms 59.2 mm  (289 us)
+t  371 ms  n 22  land x   30.8 y    3.8 cm at  726 ms  rms 59.0 mm  (358 us)
+t  388 ms  n 23  land x   25.0 y    3.0 cm at  710 ms  rms 58.8 mm  (322 us)
+t  405 ms  n 24  land x   30.8 y    3.7 cm at  725 ms  rms 58.8 mm  (363 us)
+t  422 ms  n 25  land x   26.5 y    3.2 cm at  712 ms  rms 58.4 mm  (344 us)
+t  455 ms  n 26  land x   24.0 y    1.9 cm at  712 ms  rms 58.1 mm  (348 us)
+t  473 ms  n 27  land x   28.7 y    3.0 cm at  729 ms  rms 58.1 mm  (352 us)
+t  489 ms  n 28  land x   26.7 y    2.1 cm at  730 ms  rms 57.6 mm  (379 us)
+t  506 ms  n 29  land x   30.3 y    3.0 cm at  743 ms  rms 57.7 mm  (442 us)
+== throw 60 ended (nothing seen): 29 observations, A 15 B 14, last landing x 30.3 y 3.0 cm
+obs,A,0.00,144.00,88.81
+obs,A,33.79,143.69,81.19
+obs,B,50.49,113.69,73.31
+obs,A,67.55,143.19,73.69
+obs,B,84.04,112.81,66.31
+obs,A,101.29,143.19,66.69
+obs,B,117.86,113.19,59.69
+obs,A,135.09,143.19,60.69
+obs,B,151.59,111.50,53.50
+obs,A,168.85,143.50,54.50
+obs,B,185.35,111.19,47.69
+obs,A,202.58,143.00,49.00
+obs,B,219.13,110.00,42.75
+obs,A,236.58,142.81,44.31
+obs,B,252.90,109.00,38.00
+obs,A,270.15,143.31,39.50
+obs,B,286.64,107.69,33.69
+obs,A,303.88,143.00,35.00
+obs,B,320.43,106.25,29.62
+obs,A,337.69,141.31,30.81
+obs,B,354.20,104.00,24.81
+obs,A,371.45,142.00,26.00
+obs,B,387.94,103.00,20.00
+obs,A,405.22,141.00,22.00
+obs,B,421.73,100.00,15.50
+obs,B,455.48,101.00,10.00
+obs,A,472.75,141.50,10.50
+obs,B,489.25,99.00,5.00
+obs,A,506.49,142.00,5.00
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 61 started by camera B
+== throw 61 ended (nothing seen): 23 observations, A 0 B 23, no fit
+obs,B,0.00,83.81,17.94
+obs,B,33.81,91.25,27.00
+obs,B,67.54,97.25,33.19
+obs,B,101.31,104.31,40.44
+obs,B,135.10,110.75,47.00
+obs,B,202.63,120.56,58.75
+obs,B,236.40,124.56,64.88
+obs,B,270.16,127.00,69.69
+obs,B,303.90,129.19,74.06
+obs,B,337.70,130.38,78.00
+obs,B,371.46,132.00,81.69
+obs,B,405.20,132.12,84.25
+obs,B,439.19,132.88,87.12
+obs,B,472.77,132.44,89.06
+obs,B,506.50,132.62,91.19
+obs,B,540.30,132.12,92.94
+obs,B,574.06,132.12,94.19
+obs,B,607.79,132.00,95.50
+obs,B,641.60,132.00,96.25
+obs,B,675.35,132.00,97.25
+obs,B,709.09,131.81,98.25
+obs,B,742.90,131.88,99.06
+obs,B,776.65,132.12,99.69
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 62 started by camera B
+t   51 ms  n  4  land x   66.6 y   31.6 cm at  539 ms  rms 46.2 mm  (138 us)  (goal kept within reach)
+t   68 ms  n  5  land x  -29.7 y   -2.0 cm at  278 ms  rms 50.7 mm  (150 us)
+t   85 ms  n  6  land x   59.3 y   12.7 cm at  690 ms  rms 50.7 mm  (177 us)  (goal kept within reach)
+t  101 ms  n  7  land x  -37.1 y    2.8 cm at  433 ms  rms 52.4 mm  (168 us)
+t  119 ms  n  8  land x   25.5 y    6.3 cm at  648 ms  rms 52.8 mm  (182 us)
+t  135 ms  n  9  land x  -24.6 y   -0.0 cm at  524 ms  rms 53.6 mm  (185 us)
+t  152 ms  n 10  land x   17.3 y   -0.6 cm at  649 ms  rms 53.4 mm  (214 us)
+t  169 ms  n 11  land x  -13.2 y   -2.0 cm at  569 ms  rms 52.9 mm  (209 us)
+t  186 ms  n 12  land x   17.4 y   -2.6 cm at  658 ms  rms 53.0 mm  (245 us)
+t  203 ms  n 13  land x   -3.4 y   -3.4 cm at  605 ms  rms 52.4 mm  (232 us)
+t  220 ms  n 14  land x   22.0 y   -3.6 cm at  674 ms  rms 53.1 mm  (233 us)
+t  236 ms  n 15  land x    5.3 y   -3.8 cm at  630 ms  rms 52.7 mm  (255 us)
+t  254 ms  n 16  land x   22.8 y   -3.7 cm at  681 ms  rms 52.9 mm  (255 us)
+t  270 ms  n 17  land x   11.6 y   -4.6 cm at  657 ms  rms 52.5 mm  (304 us)
+t  287 ms  n 18  land x   25.1 y   -4.4 cm at  696 ms  rms 52.8 mm  (269 us)
+t  304 ms  n 19  land x   16.6 y   -6.2 cm at  684 ms  rms 52.8 mm  (345 us)
+t  321 ms  n 20  land x   26.5 y   -6.3 cm at  710 ms  rms 52.7 mm  (469 us)
+t  338 ms  n 21  land x   20.3 y   -6.7 cm at  698 ms  rms 52.2 mm  (359 us)
+t  355 ms  n 22  land x   28.7 y   -6.9 cm at  717 ms  rms 52.3 mm  (299 us)
+t  371 ms  n 23  land x   24.2 y   -7.5 cm at  710 ms  rms 51.8 mm  (328 us)
+t  389 ms  n 24  land x   30.8 y   -7.4 cm at  729 ms  rms 51.9 mm  (387 us)
+t  405 ms  n 25  land x   27.0 y   -7.7 cm at  723 ms  rms 51.3 mm  (351 us)
+t  422 ms  n 26  land x   33.1 y   -7.6 cm at  738 ms  rms 51.7 mm  (342 us)
+t  439 ms  n 27  land x   30.5 y   -8.2 cm at  737 ms  rms 51.2 mm  (382 us)
+t  456 ms  n 28  land x   36.1 y   -8.1 cm at  750 ms  rms 51.8 mm  (364 us)
+t  473 ms  n 29  land x   33.9 y   -9.1 cm at  752 ms  rms 51.5 mm  (388 us)
+t  490 ms  n 30  land x   38.1 y   -9.1 cm at  764 ms  rms 51.7 mm  (379 us)
+t  506 ms  n 31  land x   36.6 y   -9.8 cm at  766 ms  rms 51.3 mm  (438 us)
+t  540 ms  n 32  land x   35.5 y  -10.5 cm at  768 ms  rms 50.7 mm  (425 us)
+t  557 ms  n 33  land x   40.3 y  -10.1 cm at  784 ms  rms 51.6 mm  (416 us)
+t  574 ms  n 34  land x   39.4 y  -10.9 cm at  787 ms  rms 51.1 mm  (435 us)
+t  608 ms  n 35  land x   38.9 y  -11.6 cm at  791 ms  rms 50.6 mm  (428 us)
+t  625 ms  n 36  land x   42.4 y  -11.1 cm at  808 ms  rms 51.2 mm  (453 us)
+== throw 62 ended (nothing seen): 36 observations, A 17 B 19, last landing x 42.4 y -11.1 cm
+obs,B,0.00,124.00,92.81
+obs,A,17.22,151.44,91.50
+obs,B,33.76,122.81,85.31
+obs,A,50.98,151.00,84.00
+obs,B,67.50,122.81,78.31
+obs,A,84.72,150.81,77.31
+obs,B,101.30,122.00,71.50
+obs,A,118.51,151.31,71.19
+obs,B,135.05,122.00,65.50
+obs,A,152.27,152.38,64.88
+obs,B,168.81,121.00,60.00
+obs,A,186.01,152.81,59.31
+obs,B,202.60,120.81,54.69
+obs,A,219.81,152.81,54.69
+obs,B,236.36,120.31,49.69
+obs,A,253.58,153.00,49.50
+obs,B,270.12,120.31,45.31
+obs,A,287.32,153.00,45.00
+obs,B,303.90,121.00,41.00
+obs,A,321.11,154.00,40.50
+obs,B,337.66,119.19,37.31
+obs,A,354.85,154.69,37.19
+obs,B,371.40,118.81,33.69
+obs,A,388.62,154.00,33.00
+obs,B,405.19,117.31,29.81
+obs,A,422.41,154.00,30.00
+obs,B,438.95,117.00,26.50
+obs,A,456.18,154.00,27.00
+obs,B,472.70,117.50,22.75
+obs,A,489.91,155.00,22.50
+obs,B,506.49,116.00,19.50
+obs,B,540.25,114.81,14.31
+obs,A,557.46,156.00,15.00
+obs,B,574.03,114.50,10.50
+obs,B,607.79,113.12,4.19
+obs,A,625.01,160.00,3.00
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: S -> stop
+G0: CATCHING -> STOP
+STOPPED: stop pressed
+== throw 63 started by camera A
+== throw 63 ended (nothing seen): 5 observations, A 5 B 0, no fit
+obs,A,0.00,96.00,107.00
+obs,A,33.80,91.44,101.38
+obs,A,67.53,89.12,95.50
+obs,A,101.32,90.44,87.38
+obs,A,135.09,86.00,80.50
+== throw 64 started by camera A
+t   84 ms  n  5  land x  178.7 y   37.4 cm at  515 ms  rms  7.5 mm  (139 us)  (too far, ignored)  (not armed)
+t  101 ms  n  6  land x  166.4 y   33.9 cm at  485 ms  rms  7.1 mm  (165 us)  (too far, ignored)  (not armed)
+t  118 ms  n  7  land x  155.1 y   33.7 cm at  474 ms  rms 10.9 mm  (1129 us)  (too far, ignored)  (not armed)
+t  135 ms  n  8  land x  157.4 y   33.8 cm at  482 ms  rms 10.2 mm  (196 us)  (too far, ignored)  (not armed)
+t  152 ms  n  9  land x  154.1 y   34.7 cm at  491 ms  rms 15.6 mm  (212 us)  (too far, ignored)  (not armed)
+t  169 ms  n 10  land x  159.8 y   35.8 cm at  509 ms  rms 15.0 mm  (183 us)  (too far, ignored)  (not armed)
+t  185 ms  n 11  land x  154.3 y   36.1 cm at  512 ms  rms 21.2 mm  (204 us)  (too far, ignored)  (not armed)
+t  203 ms  n 12  land x  159.1 y   37.0 cm at  527 ms  rms 20.5 mm  (212 us)  (too far, ignored)  (not armed)
+t  219 ms  n 13  land x  152.2 y   37.0 cm at  526 ms  rms 25.6 mm  (231 us)  (too far, ignored)  (not armed)
+t  236 ms  n 14  land x  160.7 y   39.3 cm at  551 ms  rms 25.7 mm  (223 us)  (too far, ignored)  (not armed)
+t  253 ms  n 15  land x  152.1 y   38.7 cm at  546 ms  rms 32.7 mm  (251 us)  (too far, ignored)  (not armed)
+t  270 ms  n 16  land x  160.9 y   41.3 cm at  573 ms  rms 33.4 mm  (249 us)  (too far, ignored)  (not armed)
+t  287 ms  n 17  land x  150.0 y   40.1 cm at  562 ms  rms 39.2 mm  (250 us)  (too far, ignored)  (not armed)
+t  304 ms  n 18  land x  157.9 y   42.4 cm at  588 ms  rms 40.4 mm  (261 us)  (too far, ignored)  (not armed)
+t  320 ms  n 19  land x  149.9 y   41.7 cm at  581 ms  rms 45.3 mm  (304 us)  (too far, ignored)  (not armed)
+t  338 ms  n 20  land x  156.3 y   43.4 cm at  602 ms  rms 46.5 mm  (288 us)  (too far, ignored)  (not armed)
+t  354 ms  n 21  land x  146.7 y   42.1 cm at  593 ms  rms 52.1 mm  (301 us)  (too far, ignored)  (not armed)
+t  371 ms  n 22  land x  150.5 y   42.7 cm at  609 ms  rms 53.6 mm  (302 us)  (too far, ignored)  (not armed)
+t  388 ms  n 23  land x  144.4 y   42.1 cm at  606 ms  rms 59.4 mm  (309 us)  (too far, ignored)  (not armed)
+t  405 ms  n 24  land x  142.6 y   40.6 cm at  612 ms  rms 62.3 mm  (322 us)  (too far, ignored)  (not armed)
+t  422 ms  n 25  land x  139.6 y   40.5 cm at  615 ms  rms 68.6 mm  (1899 us)  (too far, ignored)  (not armed)
+t  456 ms  n 26  land x  143.7 y   42.1 cm at  633 ms  rms 77.9 mm  (364 us)  (too far, ignored)  (not armed)
+t  489 ms  n 27  land x  153.8 y   44.8 cm at  662 ms  rms 91.5 mm  (354 us)  (too far, ignored)  (not armed)
+t  506 ms  n 28  land x  160.3 y   45.6 cm at  684 ms  rms 93.9 mm  (363 us)  (too far, ignored)  (not armed)
+t  523 ms  n 29  land x  173.3 y   48.9 cm at  714 ms  rms 106.5 mm  (386 us)  (too far, ignored)  (not armed)
+t  540 ms  n 30  land x  153.1 y   40.3 cm at  692 ms  rms 106.1 mm  (388 us)  (too far, ignored)  (not armed)
+t  557 ms  n 31  land x  170.1 y   44.6 cm at  727 ms  rms 116.4 mm  (397 us)  (too far, ignored)  (not armed)
+t  591 ms  n 32  land x  184.0 y   48.2 cm at  759 ms  rms 129.3 mm  (406 us)  (too far, ignored)  (not armed)
+t  624 ms  n 33  land x  192.7 y   49.5 cm at  785 ms  rms 146.1 mm  (421 us)  (too far, ignored)  (not armed)
+t  658 ms  n 34  land x  185.2 y   45.1 cm at  792 ms  rms 162.1 mm  (440 us)  (too far, ignored)  (not armed)
+t  692 ms  n 35  land x  151.7 y   32.7 cm at  763 ms  rms 172.2 mm  (425 us)  (too far, ignored)  (not armed)
+t  726 ms  n 36  land x   91.1 y   13.0 cm at  679 ms  rms 177.2 mm  (456 us)  (goal kept within reach)  (not armed)
+t  759 ms  n 37  land x   41.2 y   -0.4 cm at  573 ms  rms 190.1 mm  (477 us)  (not armed)
+t  793 ms  n 38  land x   25.5 y   -3.8 cm at  522 ms  rms 202.0 mm  (459 us)  (not armed)
+t  827 ms  n 39  land x   21.1 y   -4.5 cm at  505 ms  rms 211.7 mm  (468 us)  (not armed)
+t  861 ms  n 40  land x   19.9 y   -4.7 cm at  518 ms  rms 224.0 mm  (777 us)  (not armed)
+t  895 ms  n 41  land x   20.0 y   -4.9 cm at  551 ms  rms 237.5 mm  (500 us)  (not armed)
+t  928 ms  n 42  land x   21.8 y   -5.2 cm at  607 ms  rms 252.9 mm  (509 us)  (not armed)
+t  962 ms  n 43  land x   25.6 y   -5.4 cm at  673 ms  rms 270.1 mm  (538 us)  (not armed)
+t  996 ms  n 44  land x   39.9 y   -3.7 cm at  759 ms  rms 286.9 mm  (521 us)  (not armed)
+t 1030 ms  n 45  land x   62.3 y   -0.5 cm at  830 ms  rms 303.5 mm  (1365 us)  (goal kept within reach)  (not armed)
+t 1063 ms  n 46  land x   77.8 y    2.2 cm at  871 ms  rms 325.4 mm  (557 us)  (goal kept within reach)  (not armed)
+t 1131 ms  n 47  land x   87.8 y    4.3 cm at  902 ms  rms 359.6 mm  (557 us)  (goal kept within reach)  (not armed)
+== throw 64 ended (nothing seen): 47 observations, A 15 B 32, last landing x 87.8 y 4.3 cm
+obs,A,0.00,119.31,33.12
+obs,A,33.89,117.62,42.69
+obs,B,50.35,53.75,49.88
+obs,A,67.56,116.56,50.12
+obs,B,84.14,58.44,56.62
+obs,A,101.30,116.12,55.38
+obs,B,117.89,60.12,60.12
+obs,A,135.11,115.06,59.19
+obs,B,151.65,61.75,62.19
+obs,A,168.86,114.00,61.62
+obs,B,185.44,62.50,63.38
+obs,A,202.60,113.06,64.19
+obs,B,219.20,62.44,65.62
+obs,A,236.41,111.31,64.75
+obs,B,252.95,62.12,65.19
+obs,A,270.15,110.00,64.75
+obs,B,286.74,60.50,66.44
+obs,A,303.91,108.88,65.19
+obs,B,320.49,59.81,67.81
+obs,A,337.70,108.50,67.00
+obs,B,354.25,58.00,67.94
+obs,A,371.46,109.19,68.12
+obs,B,388.04,57.75,68.75
+obs,A,405.20,112.00,67.50
+obs,B,421.79,58.19,68.75
+obs,B,455.57,59.88,69.81
+obs,B,489.34,64.38,69.94
+obs,A,506.49,110.00,76.50
+obs,B,523.09,68.06,72.56
+obs,A,540.30,122.00,79.00
+obs,B,556.85,71.12,77.88
+obs,B,590.63,76.44,77.56
+obs,B,624.39,83.38,75.94
+obs,B,658.15,89.69,73.50
+obs,B,691.93,92.25,69.81
+obs,B,725.69,96.31,67.25
+obs,B,759.44,101.12,68.00
+obs,B,793.23,106.00,70.12
+obs,B,827.00,109.25,71.88
+obs,B,860.76,111.94,73.81
+obs,B,894.53,113.69,74.88
+obs,B,928.30,115.50,76.50
+obs,B,962.05,116.69,78.38
+obs,B,995.83,117.81,83.31
+obs,B,1029.58,118.44,87.06
+obs,B,1063.34,117.50,86.25
+obs,B,1130.89,120.00,85.00
+phone: R -> 已解除，回到待機
+G0: STOP -> IDLE
+phone: C -> 開始接球，這裡設為原位
+G0: IDLE -> CATCHING
+== throw 65 started by camera A
+t   50 ms  n  4  land x  -81.9 y  -10.8 cm at  701 ms  rms 39.2 mm  (141 us)  (goal kept within reach)
+t   68 ms  n  5  land x  469.8 y  -46.7 cm at 1286 ms  rms 42.0 mm  (144 us)  (too far, ignored)
+t   84 ms  n  6  land x  -24.0 y    5.5 cm at  681 ms  rms 41.7 mm  (167 us)
+t  101 ms  n  7  land x  145.5 y    2.7 cm at  935 ms  rms 42.9 mm  (171 us)  (too far, ignored)
+t  118 ms  n  8  land x    0.2 y    7.8 cm at  697 ms  rms 43.2 mm  (183 us)
+t  135 ms  n  9  land x   80.6 y    7.9 cm at  836 ms  rms 43.4 mm  (209 us)  (goal kept within reach)
+t  152 ms  n 10  land x   14.4 y    8.3 cm at  715 ms  rms 43.3 mm  (196 us)
+t  169 ms  n 11  land x   55.5 y    9.0 cm at  796 ms  rms 42.8 mm  (231 us)
+t  185 ms  n 12  land x   16.3 y    8.8 cm at  716 ms  rms 42.7 mm  (246 us)
+t  203 ms  n 13  land x   46.0 y    8.3 cm at  766 ms  rms 43.0 mm  (227 us)
+t  219 ms  n 14  land x   25.3 y    7.7 cm at  725 ms  rms 42.5 mm  (264 us)
+t  236 ms  n 15  land x   47.3 y    8.2 cm at  767 ms  rms 42.8 mm  (249 us)
+t  253 ms  n 16  land x   31.8 y    7.8 cm at  734 ms  rms 42.4 mm  (249 us)
+t  270 ms  n 17  land x   44.2 y    6.5 cm at  747 ms  rms 42.5 mm  (263 us)
+t  287 ms  n 18  land x   32.7 y    5.9 cm at  722 ms  rms 42.3 mm  (288 us)
+t  304 ms  n 19  land x   42.6 y    5.6 cm at  738 ms  rms 42.2 mm  (303 us)
+t  321 ms  n 20  land x   34.1 y    5.2 cm at  720 ms  rms 42.1 mm  (301 us)
+t  338 ms  n 21  land x   42.1 y    4.8 cm at  731 ms  rms 42.2 mm  (308 us)
+t  354 ms  n 22  land x   35.8 y    4.6 cm at  716 ms  rms 41.8 mm  (328 us)
+t  371 ms  n 23  land x   42.0 y    4.8 cm at  728 ms  rms 41.8 mm  (341 us)
+t  388 ms  n 24  land x   38.1 y    4.2 cm at  722 ms  rms 41.5 mm  (2949 us)
+t  405 ms  n 25  land x   43.2 y    4.4 cm at  733 ms  rms 41.5 mm  (369 us)
+t  439 ms  n 26  land x   46.2 y    4.0 cm at  737 ms  rms 41.0 mm  (354 us)
+t  456 ms  n 27  land x   42.0 y    3.3 cm at  731 ms  rms 41.2 mm  (416 us)
+t  473 ms  n 28  land x   45.2 y    3.4 cm at  739 ms  rms 40.9 mm  (378 us)
+t  489 ms  n 29  land x   43.6 y    2.7 cm at  742 ms  rms 40.7 mm  (386 us)
+t  506 ms  n 30  land x   46.3 y    2.8 cm at  748 ms  rms 40.4 mm  (389 us)
+t  523 ms  n 31  land x   45.0 y    2.5 cm at  748 ms  rms 40.0 mm  (409 us)
+t  540 ms  n 32  land x   47.8 y    3.4 cm at  760 ms  rms 40.2 mm  (409 us)
+t  557 ms  n 33  land x   46.5 y    3.0 cm at  761 ms  rms 39.8 mm  (412 us)
+t  574 ms  n 34  land x   48.7 y    3.2 cm at  767 ms  rms 39.8 mm  (425 us)
+t  591 ms  n 35  land x   48.5 y    2.5 cm at  773 ms  rms 39.5 mm  (433 us)
+t  608 ms  n 36  land x   51.0 y    2.8 cm at  781 ms  rms 39.8 mm  (447 us)
+t  624 ms  n 37  land x   51.0 y    2.4 cm at  786 ms  rms 39.5 mm  (511 us)
+t  642 ms  n 38  land x   53.2 y    2.9 cm at  795 ms  rms 39.9 mm  (467 us)
+t  658 ms  n 39  land x   52.7 y    2.1 cm at  801 ms  rms 39.9 mm  (472 us)
+t  692 ms  n 40  land x   52.9 y    1.8 cm at  806 ms  rms 39.6 mm  (500 us)
+== throw 65 ended (nothing seen): 40 observations, A 20 B 20, last landing x 52.9 y 1.8 cm
+obs,A,0.00,144.00,95.81
+obs,B,16.61,115.75,91.19
+obs,A,33.76,144.00,88.81
+obs,B,50.36,115.12,84.19
+obs,A,67.54,143.62,81.88
+obs,B,84.16,114.00,77.81
+obs,A,101.31,143.19,75.69
+obs,B,117.91,113.69,71.69
+obs,A,135.04,143.19,69.69
+obs,B,151.68,113.00,66.50
+obs,A,168.87,143.19,63.69
+obs,B,185.46,112.31,61.31
+obs,A,202.60,143.69,59.69
+obs,B,219.21,111.75,57.38
+obs,A,236.36,143.00,55.50
+obs,B,252.95,111.00,53.50
+obs,A,270.14,144.69,51.69
+obs,B,286.76,110.56,49.50
+obs,A,303.90,144.38,47.88
+obs,B,320.50,110.00,45.81
+obs,A,337.64,145.19,44.69
+obs,B,354.25,109.00,42.50
+obs,A,371.44,145.00,41.00
+obs,B,388.06,108.81,39.31
+obs,A,405.20,145.31,37.50
+obs,A,438.93,147.00,33.50
+obs,B,455.55,108.00,31.50
+obs,A,472.74,147.00,30.00
+obs,B,489.36,107.12,29.19
+obs,A,506.50,148.00,26.50
+obs,B,523.11,105.00,25.50
+obs,A,540.24,146.00,22.50
+obs,B,556.86,104.00,21.00
+obs,A,574.04,150.00,18.50
+obs,B,590.66,104.25,17.88
+obs,A,607.80,150.75,15.50
+obs,B,624.42,102.00,14.00
+obs,A,641.55,151.00,10.38
+obs,B,658.15,102.00,7.19
+obs,B,691.95,96.19,1.88
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+== throw 66 started by camera A
+== throw 66 ended (nothing seen): 4 observations, A 4 B 0, no fit
+obs,A,0.00,97.62,100.12
+obs,A,33.74,93.31,95.81
+obs,A,67.71,92.00,87.88
+obs,A,101.30,90.00,80.50
+== throw 67 started by camera B
+t   85 ms  n  5  land x  111.6 y   11.6 cm at  350 ms  rms 11.1 mm  (147 us)  (too far, ignored)
+t  101 ms  n  6  land x  130.0 y   18.9 cm at  425 ms  rms 13.1 mm  (148 us)  (too far, ignored)
+t  118 ms  n  7  land x  109.0 y   11.8 cm at  362 ms  rms 12.4 mm  (173 us)  (too far, ignored)
+t  135 ms  n  8  land x  117.7 y   15.2 cm at  405 ms  rms 15.3 mm  (176 us)  (too far, ignored)
+t  152 ms  n  9  land x  111.6 y   13.0 cm at  391 ms  rms 14.6 mm  (179 us)  (too far, ignored)
+t  169 ms  n 10  land x  118.4 y   15.4 cm at  425 ms  rms 18.2 mm  (216 us)  (too far, ignored)
+t  186 ms  n 11  land x  116.0 y   14.3 cm at  423 ms  rms 17.7 mm  (353 us)  (too far, ignored)
+t  203 ms  n 12  land x  120.0 y   16.4 cm at  447 ms  rms 21.4 mm  (202 us)  (too far, ignored)
+t  220 ms  n 13  land x  117.1 y   15.1 cm at  444 ms  rms 21.2 mm  (249 us)  (too far, ignored)
+t  236 ms  n 14  land x  119.2 y   16.9 cm at  463 ms  rms 26.5 mm  (234 us)  (too far, ignored)
+t  253 ms  n 15  land x  117.6 y   15.9 cm at  466 ms  rms 26.9 mm  (247 us)  (too far, ignored)
+t  270 ms  n 16  land x  123.2 y   17.5 cm at  490 ms  rms 30.5 mm  (258 us)  (too far, ignored)
+t  287 ms  n 17  land x  121.1 y   16.4 cm at  492 ms  rms 31.7 mm  (270 us)  (too far, ignored)
+t  304 ms  n 18  land x  126.3 y   17.9 cm at  515 ms  rms 36.7 mm  (266 us)  (too far, ignored)
+t  321 ms  n 19  land x  123.7 y   16.6 cm at  517 ms  rms 38.6 mm  (302 us)  (too far, ignored)
+t  338 ms  n 20  land x  128.2 y   17.9 cm at  538 ms  rms 44.8 mm  (310 us)  (too far, ignored)
+t  355 ms  n 21  land x  123.7 y   16.1 cm at  536 ms  rms 47.2 mm  (306 us)  (too far, ignored)
+t  371 ms  n 22  land x  130.2 y   17.4 cm at  560 ms  rms 53.0 mm  (320 us)  (too far, ignored)
+t  389 ms  n 23  land x  125.1 y   15.5 cm at  556 ms  rms 55.7 mm  (310 us)  (too far, ignored)
+t  422 ms  n 24  land x  121.4 y   13.9 cm at  559 ms  rms 62.0 mm  (921 us)  (too far, ignored)
+t  439 ms  n 25  land x  128.9 y   15.1 cm at  585 ms  rms 71.4 mm  (3562 us)  (too far, ignored)
+t  456 ms  n 26  land x  124.2 y   13.4 cm at  585 ms  rms 76.5 mm  (395 us)  (too far, ignored)
+t  473 ms  n 27  land x  131.4 y   14.4 cm at  610 ms  rms 85.3 mm  (353 us)  (too far, ignored)
+t  490 ms  n 28  land x  125.9 y   12.7 cm at  608 ms  rms 90.2 mm  (388 us)  (too far, ignored)
+t  506 ms  n 29  land x  132.0 y   13.5 cm at  629 ms  rms 99.4 mm  (430 us)  (too far, ignored)
+t  524 ms  n 30  land x  124.9 y   11.5 cm at  625 ms  rms 103.9 mm  (471 us)  (too far, ignored)
+t  540 ms  n 31  land x  129.0 y   11.9 cm at  643 ms  rms 113.6 mm  (399 us)  (too far, ignored)
+t  557 ms  n 32  land x  122.7 y   10.1 cm at  640 ms  rms 118.1 mm  (397 us)  (too far, ignored)
+t  574 ms  n 33  land x  125.9 y   10.1 cm at  656 ms  rms 127.5 mm  (407 us)  (too far, ignored)
+t  591 ms  n 34  land x  118.5 y    8.4 cm at  651 ms  rms 131.8 mm  (416 us)  (too far, ignored)
+t  608 ms  n 35  land x  120.6 y    8.0 cm at  665 ms  rms 140.6 mm  (440 us)  (too far, ignored)
+t  625 ms  n 36  land x  113.8 y    6.5 cm at  663 ms  rms 145.1 mm  (444 us)  (too far, ignored)
+t  642 ms  n 37  land x  114.8 y    5.9 cm at  676 ms  rms 153.2 mm  (451 us)  (too far, ignored)
+t  659 ms  n 38  land x  110.2 y    4.9 cm at  677 ms  rms 158.0 mm  (455 us)  (too far, ignored)
+t  675 ms  n 39  land x  112.3 y    4.2 cm at  692 ms  rms 165.6 mm  (473 us)  (too far, ignored)
+t  692 ms  n 40  land x  110.4 y    3.5 cm at  699 ms  rms 170.2 mm  (482 us)  (too far, ignored)
+t  709 ms  n 41  land x  114.1 y    2.8 cm at  717 ms  rms 177.3 mm  (501 us)  (too far, ignored)
+t  726 ms  n 42  land x  116.3 y    2.2 cm at  732 ms  rms 181.6 mm  (523 us)  (too far, ignored)
+t  743 ms  n 43  land x  122.0 y    1.6 cm at  753 ms  rms 188.3 mm  (560 us)  (too far, ignored)
+t  760 ms  n 44  land x  126.1 y    0.8 cm at  770 ms  rms 192.1 mm  (776 us)  (too far, ignored)
+t  777 ms  n 45  land x  133.1 y    0.3 cm at  792 ms  rms 198.5 mm  (533 us)  (too far, ignored)
+t  794 ms  n 46  land x  138.6 y   -0.6 cm at  811 ms  rms 202.3 mm  (650 us)  (too far, ignored)
+t  810 ms  n 47  land x  145.6 y   -1.3 cm at  832 ms  rms 209.1 mm  (567 us)  (too far, ignored)
+t  827 ms  n 48  land x  152.5 y   -2.2 cm at  851 ms  rms 212.8 mm  (593 us)  (too far, ignored)
+t  861 ms  n 49  land x  162.5 y   -3.2 cm at  875 ms  rms 218.8 mm  (579 us)  (too far, ignored)
+t  878 ms  n 50  land x  172.8 y   -3.8 cm at  901 ms  rms 227.0 mm  (579 us)  (too far, ignored)
+t  895 ms  n 51  land x  182.7 y   -4.9 cm at  923 ms  rms 232.4 mm  (648 us)  (too far, ignored)
+t  912 ms  n 52  land x  193.5 y   -5.6 cm at  947 ms  rms 240.4 mm  (597 us)  (too far, ignored)
+t  929 ms  n 53  land x  204.1 y   -6.7 cm at  968 ms  rms 245.4 mm  (748 us)  (too far, ignored)
+t  945 ms  n 54  land x  215.0 y   -7.2 cm at  992 ms  rms 252.7 mm  (623 us)  (too far, ignored)
+t  963 ms  n 55  land x  226.1 y   -8.3 cm at 1012 ms  rms 257.4 mm  (618 us)  (too far, ignored)
+t  979 ms  n 56  land x  237.7 y   -8.7 cm at 1035 ms  rms 263.9 mm  (632 us)  (too far, ignored)
+t  996 ms  n 57  land x  249.1 y   -9.8 cm at 1055 ms  rms 268.6 mm  (642 us)  (too far, ignored)
+t 1013 ms  n 58  land x  260.0 y  -10.2 cm at 1076 ms  rms 275.3 mm  (758 us)  (too far, ignored)
+t 1030 ms  n 59  land x  271.9 y  -11.1 cm at 1095 ms  rms 280.0 mm  (761 us)  (too far, ignored)
+t 1047 ms  n 60  land x  282.4 y  -11.1 cm at 1114 ms  rms 286.5 mm  (685 us)  (too far, ignored)
+t 1064 ms  n 61  land x  295.1 y  -11.6 cm at 1133 ms  rms 291.7 mm  (1550 us)  (too far, ignored)
+t 1081 ms  n 62  land x  304.9 y  -11.6 cm at 1152 ms  rms 298.8 mm  (719 us)  (too far, ignored)
+t 1098 ms  n 63  land x  317.1 y  -12.4 cm at 1170 ms  rms 304.5 mm  (751 us)  (too far, ignored)
+t 1114 ms  n 64  land x  325.2 y  -12.2 cm at 1188 ms  rms 312.0 mm  (937 us)  (too far, ignored)
+t 1131 ms  n 65  land x  337.4 y  -12.9 cm at 1206 ms  rms 318.2 mm  (753 us)  (too far, ignored)
+t 1148 ms  n 66  land x  346.1 y  -12.6 cm at 1223 ms  rms 326.8 mm  (760 us)  (too far, ignored)
+t 1165 ms  n 67  land x  358.1 y  -13.1 cm at 1240 ms  rms 335.2 mm  (1764 us)  (too far, ignored)
+t 1182 ms  n 68  land x  365.6 y  -12.7 cm at 1256 ms  rms 344.0 mm  (745 us)  (too far, ignored)
+t 1199 ms  n 69  land x  375.5 y  -13.8 cm at 1274 ms  rms 354.4 mm  (771 us)  (too far, ignored)
+t 1216 ms  n 70  land x  381.7 y  -13.2 cm at 1289 ms  rms 365.3 mm  (770 us)  (too far, ignored)
+t 1249 ms  n 71  land x  388.6 y  -12.2 cm at 1304 ms  rms 379.1 mm  (783 us)  (too far, ignored)
+t 1266 ms  n 72  land x  398.5 y  -13.1 cm at 1322 ms  rms 392.1 mm  (788 us)  (too far, ignored)
+t 1283 ms  n 73  land x  404.4 y  -12.5 cm at 1338 ms  rms 405.5 mm  (802 us)  (too far, ignored)
+t 1300 ms  n 74  land x  410.9 y  -13.3 cm at 1353 ms  rms 422.5 mm  (806 us)  (too far, ignored)
+t 1317 ms  n 75  land x  416.2 y  -12.2 cm at 1368 ms  rms 435.3 mm  (826 us)  (too far, ignored)
+t 1334 ms  n 76  land x  422.2 y  -14.0 cm at 1384 ms  rms 452.0 mm  (829 us)  (too far, ignored)
+t 1351 ms  n 77  land x  429.3 y  -13.0 cm at 1400 ms  rms 466.0 mm  (1028 us)  (too far, ignored)
+t 1384 ms  n 78  land x  438.4 y  -12.0 cm at 1417 ms  rms 481.3 mm  (866 us)  (too far, ignored)
+t 1402 ms  n 79  land x  448.0 y  -13.7 cm at 1436 ms  rms 498.2 mm  (879 us)  (too far, ignored)
+t 1435 ms  n 80  land x  459.0 y  -15.1 cm at 1455 ms  rms 518.1 mm  (898 us)  (too far, ignored)
+t 1452 ms  n 81  land x  470.6 y  -14.1 cm at 1473 ms  rms 534.1 mm  (1113 us)  (too far, ignored)
+t 1469 ms  n 82  land x  486.7 y  -14.7 cm at 1493 ms  rms 548.5 mm  (886 us)  (too far, ignored)
+== throw 67 ended (time): 82 observations, A 41 B 41, last landing x 486.7 y -14.7 cm
+obs,B,0.00,72.00,23.50
+obs,B,33.75,73.50,32.75
+obs,A,50.90,144.00,36.38
+obs,B,67.56,77.88,40.81
+obs,A,84.66,142.00,42.94
+obs,B,101.29,78.12,47.62
+obs,A,118.40,140.69,49.56
+obs,B,135.03,79.00,52.75
+obs,A,152.39,139.12,54.00
+obs,B,168.84,80.00,56.62
+obs,A,185.96,137.44,57.81
+obs,B,202.66,79.69,60.06
+obs,A,219.73,136.56,61.44
+obs,B,236.36,79.19,61.69
+obs,A,253.50,135.75,63.06
+obs,B,270.11,81.19,65.69
+obs,A,287.27,135.62,65.25
+obs,B,303.90,82.00,66.62
+obs,A,321.00,136.00,66.44
+obs,B,337.63,82.69,66.94
+obs,A,354.80,137.50,67.81
+obs,B,371.43,85.19,69.31
+obs,A,388.54,138.94,69.44
+obs,A,422.32,141.00,69.69
+obs,B,438.96,88.00,71.00
+obs,A,456.09,142.50,70.56
+obs,B,472.73,89.88,71.94
+obs,A,489.83,144.06,70.75
+obs,B,506.48,91.38,71.75
+obs,A,523.61,146.94,71.38
+obs,B,540.23,93.50,70.69
+obs,A,557.39,148.62,71.56
+obs,B,574.03,96.12,70.69
+obs,A,591.16,151.69,70.94
+obs,B,607.78,97.88,70.62
+obs,A,624.90,153.38,69.81
+obs,B,641.53,99.75,70.44
+obs,A,658.69,154.00,69.56
+obs,B,675.33,101.62,71.88
+obs,A,692.44,155.56,71.94
+obs,B,709.09,104.44,74.31
+obs,A,726.20,156.62,77.25
+obs,B,742.84,107.44,77.81
+obs,A,759.99,158.12,82.44
+obs,B,776.63,109.12,81.12
+obs,A,793.74,158.44,86.81
+obs,B,810.39,110.31,82.88
+obs,A,827.49,158.06,91.12
+obs,A,861.29,157.12,94.25
+obs,B,877.92,111.94,90.38
+obs,A,895.05,156.44,97.56
+obs,B,911.68,112.50,93.94
+obs,A,928.81,154.50,101.31
+obs,B,945.43,112.94,97.06
+obs,A,962.59,152.06,103.56
+obs,B,979.22,111.69,101.31
+obs,A,996.34,150.19,105.69
+obs,B,1012.98,110.44,103.25
+obs,A,1030.09,147.44,107.69
+obs,B,1046.73,109.50,106.31
+obs,A,1063.89,141.62,109.19
+obs,B,1080.52,108.06,107.56
+obs,A,1097.64,143.19,108.88
+obs,B,1114.29,105.62,108.19
+obs,A,1131.39,141.62,109.56
+obs,B,1148.03,104.56,110.62
+obs,A,1165.18,140.38,109.38
+obs,B,1181.82,103.12,110.88
+obs,A,1198.95,142.69,105.25
+obs,B,1215.58,101.75,110.38
+obs,B,1249.35,101.44,112.75
+obs,A,1266.48,141.00,107.25
+obs,B,1283.12,99.88,112.00
+obs,A,1300.25,143.00,103.50
+obs,B,1316.88,99.31,113.69
+obs,A,1334.01,148.00,103.00
+obs,B,1350.62,99.88,113.19
+obs,B,1384.41,100.94,115.38
+obs,A,1401.55,146.00,107.50
+obs,A,1435.31,146.00,109.00
+obs,B,1451.95,102.19,118.44
+obs,A,1469.06,138.31,115.81
+G0: CATCHING -> JUDGE
+G0: JUDGE -> HOMING
+G0: HOMING -> CATCHING
+phone: q -> CATCHING  V 12.35  cams A ok B ok  x 0.0 y -0.0 cm  throws 67  caught 0 missed 0
+== throw 68 started by camera A
+== throw 68 ended (nothing seen): 1 observations, A 1 B 0, no fit
+obs,A,0.00,129.31,84.50
+phone: I -> 回到待機
+G0: CATCHING -> IDLE
+phone: q -> IDLE  V 12.28  cams A ok B ok  x 0.8 y 4.6 cm  throws 68  caught 0 missed 0
