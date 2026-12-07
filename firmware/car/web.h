@@ -12,6 +12,7 @@
 #include <WebServer.h>
 #include <esp_netif.h>
 #include <dhcpserver/dhcpserver.h>
+#include <ArduinoOTA.h>
 #if __has_include("secrets.h")
 #include "secrets.h"  // LAB_SSID, LAB_PASS (ignored by Git; see secrets.example.h)
 #endif
@@ -27,6 +28,19 @@
 #define LAB_WAIT_MS 10000
 
 static WebServer server(80);
+
+// Over-the-air update (12-07): tools/ota.sh sends a new build to port 3232 (host trashcatcher,
+// password AP_PASS), on either network. Only taken in IDLE or STOP, and the motors are stopped
+// first: while flash is written, code in flash (the control task) stalls and the PWM would keep
+// its last duty.
+static void otaSetup() {
+  ArduinoOTA.setHostname("trashcatcher");
+  ArduinoOTA.setPassword(AP_PASS);
+  ArduinoOTA.onStart([] { joyActive = false; stopDrive(); Log.println("OTA: receiving a new build"); });
+  ArduinoOTA.onEnd([] { Log.println("OTA: done, restarting"); });
+  ArduinoOTA.onError([](ota_error_t e) { Log.printf("OTA: error %u\n", e); });
+  ArduinoOTA.begin();
+}
 
 static const char PAGE[] PROGMEM = R"HTML(<!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
@@ -214,10 +228,12 @@ static void webSetup() {
   });
   server.onNotFound([] { server.send(404, "text/plain", "not found"); });
   server.begin();
+  otaSetup();
 }
 
 static void webLoop() {
   server.handleClient();
+  if (X[X1_IDLE] || X[X5_STOP]) ArduinoOTA.handle();
 #ifdef LAB_SSID
   if (labStart) {
     if (WiFi.status() == WL_CONNECTED) {

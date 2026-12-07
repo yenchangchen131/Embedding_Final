@@ -39,6 +39,9 @@
 //   w ssid pass    save the Wi-Fi network and restart; 'w' alone clears it (back to WIFI_SSID)
 //   W              Wi-Fi on/off at boot, saved to NVS, and restart (default off)
 //
+// Over-the-air update (12-07): with Wi-Fi on, the board accepts a new build on port 3232 (host
+// xiao-a / xiao-b, password OTA_PASS). On the car: 'A W' from the phone, tools/ota.sh, 'A W' again.
+//
 // From the main board over UART: SET_COLOR (U/V range), SET_CAMERA (exposure, gain) and
 // SET_DETECT ('b' and 'v' from the main board, for its 'L' check; not saved, on again at boot).
 // CMD (12-07): any of the commands above as text, typed on the phone ('A <command>' on the main
@@ -61,6 +64,7 @@
 #if WIFI_VIEW
 #include <WiFi.h>
 #include "esp_http_server.h"
+#include <ArduinoOTA.h>
 #include "img_converters.h"
 #endif
 
@@ -681,6 +685,18 @@ static void startView() {
   startServer(81, "/stream", streamHandler);
 }
 
+#define OTA_PASS "catch1234"
+
+static void startOta() {
+  String mac = WiFi.macAddress();
+  ArduinoOTA.setHostname(mac == "E0:72:A1:FC:03:74" ? "xiao-a" : mac == "E0:72:A1:FC:01:EC" ? "xiao-b" : "xiao");
+  ArduinoOTA.setPassword(OTA_PASS);
+  ArduinoOTA.onStart([] { Out.println("OTA: receiving a new build"); });
+  ArduinoOTA.onEnd([] { Out.println("OTA: done, restarting"); });
+  ArduinoOTA.onError([](ota_error_t e) { Out.printf("OTA: error %u\n", e); });
+  ArduinoOTA.begin();
+}
+
 // Called once a second from loop(): prints the address once joined, and starts over every 10 s
 // while not joined (also after the network drops).
 static void checkWifi() {
@@ -688,8 +704,10 @@ static void checkWifi() {
   static uint32_t since = millis();
   if (!wifiSsid.length()) return;
   if (WiFi.status() == WL_CONNECTED) {
+    static bool otaStarted = false;
     if (!joined) Out.printf("Wi-Fi view: on %s, open http://%s/\n", wifiSsid.c_str(),
                                WiFi.localIP().toString().c_str());
+    if (!otaStarted) { startOta(); otaStarted = true; }
     joined = true;
     since = millis();
     return;
@@ -955,6 +973,9 @@ void loop() {
 
   readUart();
   readUsb();
+#if WIFI_VIEW
+  if (WiFi.status() == WL_CONNECTED) ArduinoOTA.handle();
+#endif
 
   camera_fb_t *fb = esp_camera_fb_get();
   if (!fb) {
