@@ -4,7 +4,7 @@ Each point: the can's position in the car frame (x forward from the rim center, 
 from the rim, metres) and the unmirrored (u, v) each camera reported for it. The intrinsics and
 camera centers are those in firmware/car/cameras.h. With one or two points only tilt and yaw
 are fitted (roll 0).
-  uv run --no-project --with numpy --with scipy python tools/fit_cam_pose.py points.json
+  uv run --no-project --with numpy --with scipy python tools/fit_cam_pose.py points.json [--no-roll]
 points.json: [{"p": [x, y, z], "A": [u, v], "B": [u, v]}, ...]
 """
 import json, sys
@@ -38,11 +38,13 @@ def project(k, R, c, p):
     yd = y * rad + p1 * (r2 + 2 * y * y) + 2 * p2 * x * y
     return np.array([fx * xd + cx, fy * yd + cy])
 
+NOROLL = '--no-roll' in sys.argv
+
 def main():
     pts = json.load(open(sys.argv[1]))
     for name, (k, c) in CAMS.items():
         obs = [(p["p"], p[name]) for p in pts if p.get(name)]
-        withRoll = len(obs) >= 3
+        withRoll = len(obs) >= 3 and not NOROLL
         def res(th):
             tilt, yaw, roll = th[0], th[1], th[2] if withRoll else 0.0
             R = rot(tilt, yaw, roll)

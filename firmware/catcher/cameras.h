@@ -13,7 +13,10 @@
 // 11 cm above the rim) gave A tilt 37.7, yaw +3.0 and B tilt 36.3, yaw +0.9. Aimed a little
 // higher again; a third point (125 cm ahead, center line, 11 cm above the rim) gave A 39.1 / +2.3
 // and B 41.6 / -1.0. With a fourth point (115 cm ahead, 30 cm left, 31 cm above the rim) fitted
-// together with the third: A 39.6 / +1.4, B 43.1 / -2.7 (residual 2.0 and 4.2 px rms), used now.
+// together with the third: A 39.6 / +1.4, B 43.1 / -2.7 (residual 2.0 and 4.2 px rms). The fourth
+// point's height was 21 cm, not 31 (typo); with it corrected and a fifth point (115 cm ahead,
+// 30 cm right, 21 cm above the rim), three points fit tilt / yaw / roll: A 37.3 / +2.7 / -5.0,
+// B 40.8 / -2.8 / +0.8, residual 2.2 and 2.1 px rms. Used now.
 // Delta: capture -> frame pulse, from the LED test (E06), measured with the LED mid-frame.
 // Mirror: the XIAOs' frames are mirrored left to right (12-03 L check: with A on the left, a ball
 // between the cameras showed left of center in A and right of center in B). The main board flips
@@ -28,13 +31,20 @@ constexpr float FRAME_W = 240;
 inline float unmirrorU(float u) { return FRAME_W - 1 - u; }
 
 constexpr float BASELINE = 0.273f, TILT_DEG = 45.0f, X_BAR = 0.175f, Z_BAR = -0.315f;
-constexpr float TILT_A_DEG = 39.6f, YAW_A_DEG = 1.4f, TILT_B_DEG = 43.1f, YAW_B_DEG = -2.7f;
+constexpr float TILT_A_DEG = 37.3f, YAW_A_DEG = 2.7f, ROLL_A_DEG = -5.0f;
+constexpr float TILT_B_DEG = 40.8f, YAW_B_DEG = -2.8f, ROLL_B_DEG = 0.8f;
 
-// Camera looking toward the thrower (+x), tilted up by tiltDeg, turned left by yawDeg, no roll.
-inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg, float yawDeg = 0) {
-  float a = tiltDeg * (float)M_PI / 180, b = yawDeg * (float)M_PI / 180;
-  fit::Vec3 fwd = {cosf(a) * cosf(b), cosf(a) * sinf(b), sinf(a)}, right = {sinf(b), -cosf(b), 0};
-  fit::Vec3 down = fit::cross(fwd, right);
+// Camera looking toward the thrower (+x), tilted up by tiltDeg, rolled by rollDeg about its own
+// axis (+ turns the image's right edge down), then turned left by yawDeg
+// (tools/fit_cam_pose.py uses the same order).
+inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg, float yawDeg = 0,
+                    float rollDeg = 0) {
+  float a = tiltDeg * (float)M_PI / 180, b = yawDeg * (float)M_PI / 180, r = rollDeg * (float)M_PI / 180;
+  fit::Vec3 f0 = {cosf(a), 0, sinf(a)}, r0 = {0, -1, 0};
+  fit::Vec3 d0 = fit::cross(f0, r0);
+  fit::Vec3 r1 = r0 * cosf(r) + d0 * sinf(r), d1 = d0 * cosf(r) - r0 * sinf(r);
+  auto turn = [&](fit::Vec3 v) { return fit::Vec3{v.x * cosf(b) - v.y * sinf(b), v.x * sinf(b) + v.y * cosf(b), v.z}; };
+  fit::Vec3 fwd = turn(f0), right = turn(r1), down = turn(d1);
   fit::Vec3 col[3] = {right, down, fwd};
   for (int j = 0; j < 3; j++) {
     k.R[0][j] = col[j].x;
@@ -44,17 +54,19 @@ inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg, fl
   k.c = {x, y, z};
 }
 
-inline fit::Camera cameraA(float tiltDeg = TILT_A_DEG, float yawDeg = YAW_A_DEG) {
+inline fit::Camera cameraA(float tiltDeg = TILT_A_DEG, float yawDeg = YAW_A_DEG,
+                           float rollDeg = ROLL_A_DEG) {
   fit::Camera k = {138.9326f, 136.3249f, 121.5550f, 83.8453f,
                    -0.116818f, 0.148155f, -0.001784f, -0.003819f, -0.082783f};
-  setPose(k, X_BAR, BASELINE / 2, Z_BAR, tiltDeg, yawDeg);
+  setPose(k, X_BAR, BASELINE / 2, Z_BAR, tiltDeg, yawDeg, rollDeg);
   return k;
 }
 
-inline fit::Camera cameraB(float tiltDeg = TILT_B_DEG, float yawDeg = YAW_B_DEG) {
+inline fit::Camera cameraB(float tiltDeg = TILT_B_DEG, float yawDeg = YAW_B_DEG,
+                           float rollDeg = ROLL_B_DEG) {
   fit::Camera k = {134.8461f, 132.0717f, 120.8994f, 81.8601f,
                    -0.094376f, 0.074354f, -0.002350f, 0.002398f, -0.030995f};
-  setPose(k, X_BAR, -BASELINE / 2, Z_BAR, tiltDeg, yawDeg);
+  setPose(k, X_BAR, -BASELINE / 2, Z_BAR, tiltDeg, yawDeg, rollDeg);
   return k;
 }
 
