@@ -64,7 +64,8 @@ struct Pose { int64_t t; float x, y, th; };
 static Pose hist[HIST_N];
 static volatile uint32_t histHead = 0;   // next slot; entries below it are complete
 
-struct Sample { float x, y, v; };
+struct Sample { float x, y, v, th, encTh; };
+static volatile float encTh = 0;  // heading from the wheels alone, without the strafe correction
 static Sample logBuf[LOG_N];
 static volatile int logN = -1;
 
@@ -176,6 +177,7 @@ static void controlLoop(void *) {
     // wheel motion the car went 20.3 cm and turned 12.1 deg right more than the wheels show.
     // Put that into the odometry, so the heading hold (kTheta) sees the turn and corrects it, and
     // the planner keeps going until the real sideways distance is reached.
+    encTh += dth;
     dth += strafeYaw * dyc;
     dyc *= strafeScale;
     float th = odoTh + dth / 2;
@@ -247,7 +249,7 @@ static void controlLoop(void *) {
     }
 
     int n = logN;
-    if (n >= 0 && n < LOG_N) { logBuf[n] = {odoX, odoY, sqrtf(vx * vx + vy * vy)}; logN = n + 1; }
+    if (n >= 0 && n < LOG_N) { logBuf[n] = {odoX, odoY, sqrtf(vx * vx + vy * vy), odoTh, encTh}; logN = n + 1; }
   }
 }
 
@@ -271,7 +273,7 @@ static void printSettings() {
 static void stopDrive() { mode = M_IDLE; delay(5); }
 
 static void zeroOdometry() {
-  odoX = odoY = odoTh = 0;
+  odoX = odoY = odoTh = encTh = 0;
   setGoal(0, 0);
 }
 
@@ -313,9 +315,10 @@ static void moveTest(float dxcm, float dycm) {
     if (t90 < 0 && rem <= 0.1f * dist) t90 = i + 1;
     if (t1cm < 0 && rem <= 0.01f) t1cm = i + 1;
   }
-  Log.printf("move %.0f cm forward, %.0f cm left; every 20 ms: t_ms  x_cm  y_cm  v_plan_m/s\n", dxcm, dycm);
+  Log.printf("move %.0f cm forward, %.0f cm left; every 20 ms: t_ms  x_cm  y_cm  v_plan_m/s  heading_deg  wheel_heading_deg\n", dxcm, dycm);
   for (int i = 19; i < logN; i += 20)
-    Log.printf("%5d  %6.1f  %6.1f  %5.2f\n", i + 1, logBuf[i].x * 100, logBuf[i].y * 100, logBuf[i].v);
+    Log.printf("%5d  %6.1f  %6.1f  %5.2f  %6.1f  %6.1f\n", i + 1, logBuf[i].x * 100, logBuf[i].y * 100, logBuf[i].v,
+               logBuf[i].th * 180 / PI, logBuf[i].encTh * 180 / PI);
   if (stalled) Log.println("STOPPED: a wheel stalled");
   Log.printf("90 %% at %d ms, within 1 cm at %d ms (gate: 30 cm <= 550 ms); end x %.1f y %.1f cm, heading %.1f deg\n",
                 t90, t1cm, odoX * 100, odoY * 100, odoTh * 180 / PI);
