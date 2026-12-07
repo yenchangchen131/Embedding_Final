@@ -14,7 +14,7 @@
 | 洞洞板接線表 | `mechanical/perfboard_wiring.md` |
 | 板子位置、板上孔位、走線的圖 | `mechanical/plate_layout.png`、`mainboard_layout.png`、`driver_layout.png`、`routing_layout.png` |
 | 每次上機做了什麼、量到什麼 | `logs/` |
-| 實驗（目的、設定、結果、結論） | `notes/experiments/E01～E11.md` |
+| 實驗（目的、設定、結果、結論） | `notes/experiments/E01～E12.md` |
 | 11-09 以後的決定和原因 | `notes/decisions.md` |
 | 照片 | `photos/`（檔名開頭是日期） |
 | 程式和量測的原始輸出 | `firmware/<程式>/`、`firmware/<程式>/results/` |
@@ -68,7 +68,7 @@
 5. **記錄**，寫在 repo 裡：
     - `logs/YYYY-MM-DD_<主題>.md`：做了什麼、量到的數字、照片檔名。遇到問題寫現象、原因、解法。
     - 程式的序列埠輸出原樣存到 `firmware/<程式>/results/YYYY-MM-DD_runN.txt`。
-    - 有目的、有量測結果的實驗，另寫 `notes/experiments/E<編號>.md`，固定寫目的、設定、結果、結論、限制、原始資料位置。下一號是 E12（E05 保留給找球上機測試）。
+    - 有目的、有量測結果的實驗，另寫 `notes/experiments/E<編號>.md`，固定寫目的、設定、結果、結論、限制、原始資料位置。下一號是 E13（E05 保留給找球上機測試）。
     - 做了決定（改設計、改接法），寫一列到 `notes/decisions.md`：日期、決定、原因、出處。
 6. **更新這份**的〈目前進度〉和〈接下來〉，commit 並 push。設計有改的話也改 `feasibility_and_design.md`，然後重建網頁。
 
@@ -335,6 +335,7 @@
 | E09 | 11-11 | 兩台接主控在桌上試丟：流程通了，沒有雙眼校正所以不準 |
 | E10 | 11-16～17 | 馬達和編碼器：每圈 936.5 個計數、空載約 400 rpm；編碼器 3.3 V 直接接主控 |
 | E11 | 11-17 | 單輪速度控制：0 → 350 rpm 93 ms 到 90% |
+| E12 | 12-07 | 打滑和移動 30 cm：FL 鎖緊、a 3.0、1.1 A 時前進、左移 516～532 ms |
 
 ### 其他
 
