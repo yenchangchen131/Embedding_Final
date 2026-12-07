@@ -6,7 +6,8 @@
 #                                    'A W' again afterwards turns Wi-Fi off
 # The laptop must be on the same network. The board connects back to the laptop to fetch the
 # file, so macOS may ask once to allow incoming connections for python.
-# The main board takes an update only in IDLE or STOP.
+# The main board takes an update only in IDLE or STOP. About 40 s for the main board on KsLab
+# (12-07); the first try once timed out at 16 %, run it again if so.
 set -eu
 sketch=$1 ip=$2
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -18,4 +19,4 @@ esac
 build=${TMPDIR:-/tmp}/ota_build_$sketch
 arduino-cli compile -b "$fqbn" --build-path "$build" "$root/firmware/$sketch"
 espota=$(ls ~/Library/Arduino15/packages/esp32/hardware/esp32/*/tools/espota.py | tail -1)
-uv run --no-project python -I "$espota" -i "$ip" -p 3232 -a catch1234 -f "$build/$sketch.ino.bin" -r
+uv run --no-project python -I "$espota" -i "$ip" -p 3232 -a catch1234 -f "$build/$sketch.ino.bin"
