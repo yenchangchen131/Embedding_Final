@@ -29,12 +29,15 @@ static volatile float kp = 0.02f, ki = 0.6f, kv = 1.0f / (W0_PER_VOLT * 12.4f), 
 static volatile float iLim = 0.9f, rLoop = 4.0f, vBat = 12.4f;
 // accel 2.0 since 12-07: at 2.5 the car slid about 2 cm and turned right 1-6 deg on a 30 cm move,
 // at 2.0 about 1 cm and 1 deg for 10-20 ms more (logs/2026-12-07_無線控制與OTA.md)
-static volatile float accel = 2.0f, vMax = 1.2f, kTheta = 3.0f;
+// kTheta 8 since 12-07 (was 3): in strafes the wheels turned the car 8-9 deg before the heading hold
+// pulled it back; 8 held it to about 2-4 deg, no oscillation.
+static volatile float accel = 2.0f, vMax = 1.2f, kTheta = 8.0f;
 // Strafe slip correction for the odometry (12-07, see the encoder loop): real sideways distance
 // per sideways wheel distance, and extra turn (rad, + = left) per metre of sideways wheel motion.
-// From three 30 cm left strafes: 20.3 cm and 13.0 deg right while the wheels showed 0.9 deg.
-// 'e <scale> <yaw>' changes them until restart; 'e 1 0' turns the correction off.
-static volatile float strafeScale = 0.678f, strafeYaw = -0.704f;
+// Off (1, 0) since 12-07: the 0.678 / -0.704 measured that day (20.3 cm and 13 deg right for
+// 30 cm) came from the front left wheel being loose on its shaft; tightened, a 30 cm strafe went
+// 29 cm and 2 deg. 'e <scale> <yaw>' sets them until restart if a floor ever needs it.
+static volatile float strafeScale = 1.0f, strafeYaw = 0.0f;
 static int motDir[NW] = {1, 1, 1, 1}, encSign[NW] = {1, 1, 1, 1};
 
 enum DriveMode { M_IDLE, M_RAW, M_WHEEL, M_VEL, M_MOVE };
@@ -177,10 +180,8 @@ static void controlLoop(void *) {
     float dxc = R_WHEEL * (dphi[FL] + dphi[FR] + dphi[RL] + dphi[RR]) / 4;
     float dyc = R_WHEEL * (-dphi[FL] + dphi[FR] + dphi[RL] - dphi[RR]) / 4;
     float dth = R_WHEEL * (-dphi[FL] + dphi[FR] - dphi[RL] + dphi[RR]) / (4 * L_SUM);
-    // Strafe slip (12-07, lab floor, a 2.0, weight evened left-right): for 30 cm of sideways
-    // wheel motion the car went 20.3 cm and turned 12.1 deg right more than the wheels show.
-    // Put that into the odometry, so the heading hold (kTheta) sees the turn and corrects it, and
-    // the planner keeps going until the real sideways distance is reached.
+    // Strafe slip correction (off by default, see strafeScale): puts a known sideways slip into
+    // the odometry, so the heading hold sees the turn and the planner goes the real distance.
     encTh += dth;
     dth += strafeYaw * dyc;
     dyc *= strafeScale;

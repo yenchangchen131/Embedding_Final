@@ -34,7 +34,7 @@
 //   j <vx> <vy> (m/s, stops 0.5 s after the last one: phone drive), s stop moving
 //   a, u, g, f, i, b, k as in base_test
 //   e <scale> <yaw>  strafe slip correction of the odometry (drive.h; 'e 1 0' off)
-//   t <k>          heading hold gain kTheta (rad/s per rad of heading, default 3)
+//   t <k>          heading hold gain kTheta (rad/s per rad of heading, default 8)
 //   A <cmd>, B <cmd>, AB <cmd>  send a trash_detect command (M 0 / M 1, e x g, a, q, p, ...) to
 //                  XIAO A, B or both; the reply is printed as "XIAO A: ..." (any step)
 
