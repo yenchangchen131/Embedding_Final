@@ -6,7 +6,7 @@ Times New Roman with 標楷體, thin transition bars, sub-GRAFCETs as boxes with
     # then export the PNGs (draw.io desktop's CLI):
     tools/export_charts.sh
 
-Writes diagrams/idef0.drawio and diagrams/grafcet.drawio. The step numbers, conditions and function
+Writes diagrams/idef0.drawio, diagrams/grafcet.drawio and diagrams/system.drawio (hardware blocks). The step numbers, conditions and function
 names follow firmware/car/g0.h, g2.h and firmware/trash_detect/g1.h. If a .drawio is later edited
 by hand in draw.io, that file becomes the source; do not run this again over it.
 """
@@ -638,7 +638,75 @@ def grafcet_pages():
     return pages
 
 
+# =====================================================================================
+# System architecture (hardware blocks and links)
+# =====================================================================================
+
+def block(page, x, y, w, h, label, fs=19):
+    style = (f"rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth={LW};"
+             f"fontFamily={FONT};fontSize={fs};fontColor=#000000;")
+    page.cell(style, label, (x, y, w, h))
+    return (x, y, w, h)
+
+
+def wire(page, pts, both=False, width=LW, dashed=False):
+    style = ("html=1;rounded=0;endArrow=block;endFill=1;endSize=7;"
+             + ("startArrow=block;startFill=1;startSize=7;" if both else "startArrow=none;")
+             + f"strokeColor=#000000;strokeWidth={width};edgeStyle=none;"
+             + ("dashed=1;dashPattern=6 4;" if dashed else ""))
+    page.cell(style, vertex=False, sp=pts[0], tp=pts[-1], points=pts[1:-1])
+
+
+def system_pages():
+    """Hardware blocks: thin lines are signals, thick lines power, the dashed line Wi-Fi."""
+    p = Page("system", "系統架構", 1760, 900)
+    PW = 3.2   # power lines
+    camA = block(p, 40, 110, 330, 120, "鏡頭 A<br>XIAO ESP32S3 Sense（OV3660）<br>Grafcet1：拍照、找罐子")
+    camB = block(p, 40, 370, 330, 120, "鏡頭 B<br>XIAO ESP32S3 Sense（OV3660）<br>Grafcet1：拍照、找罐子")
+    main = block(p, 600, 90, 420, 420, "主控<br>ESP32-S3-DevKitM-1<br><br>G0、Grafcet2、Grafcet3<br>"
+                 "落點擬合<br>1 kHz 輪速 PID、里程計<br>BOOT 鍵、RGB LED")
+    drvL = block(p, 1200, 110, 200, 100, "驅動板 L<br>TB6612")
+    drvR = block(p, 1200, 390, 200, 100, "驅動板 R<br>TB6612")
+    motL = block(p, 1500, 110, 230, 100, "馬達 FL、RL<br>JGA25-370＋編碼器")
+    motR = block(p, 1500, 390, 230, 100, "馬達 FR、RR<br>JGA25-370＋編碼器")
+    phone = block(p, 600, 690, 420, 100, "手機、筆電<br>網頁、指令、序列埠輸出、OTA")
+    bank = block(p, 40, 690, 330, 100, "行動電源 5 V")
+    batt = block(p, 1200, 690, 530, 100, "18650 ×3 串聯（11.1 V）<br>保險絲 7.5 A、開關")
+
+    # cameras to the main board: UART both ways, frame pulse one way
+    for (x, y, w, h) in (camA, camB):
+        wire(p, [(x + w, y + 40), (600, y + 40)], both=True)
+        p.text(485, y + 22, "UART：BLOB 封包、設定", "center", 17)
+        wire(p, [(x + w, y + 88), (600, y + 88)])
+        p.text(485, y + 70, "影格脈衝", "center", 17)
+    # main board to the drivers (PWM), drivers to the motors
+    for (x, y, w, h), (mx, my, mw, mh) in ((drvL, motL), (drvR, motR)):
+        wire(p, [(1020, y + 35), (x, y + 35)])
+        p.text(1110, y + 17, "PWM ×4", "center", 17)
+        wire(p, [(x + w, y + h / 2), (mx, my + mh / 2)], width=PW)
+    # encoders back to the main board, both over the top so they cross no power line
+    wire(p, [(1615, 110), (1615, 50), (990, 50), (990, 90)])
+    p.text(1300, 68, "編碼器（FL、RL）", "center", 17)
+    wire(p, [(1730, 440), (1750, 440), (1750, 20), (960, 20), (960, 90)])
+    p.text(1300, 4, "編碼器（FR、RR）", "center", 17)
+    # Wi-Fi
+    wire(p, [(810, 690), (810, 510)], both=True, dashed=True)
+    p.text(826, 600, "Wi-Fi", "left", 17)
+    # power: battery to both drivers' VM, a divider to the ADC; power bank to the three boards
+    wire(p, [(1300, 690), (1300, 490)], width=PW)
+    wire(p, [(1300, 600), (1170, 600), (1170, 180), (1200, 180)], width=PW)
+    p.text(1316, 645, "VM", "left", 17)
+    wire(p, [(1200, 760), (1100, 760), (1100, 470), (1020, 470)])
+    p.text(1088, 640, "分壓 1/6<br>→ ADC", "right", 17)
+    wire(p, [(370, 740), (540, 740), (540, 490), (600, 490)], width=PW)
+    wire(p, [(205, 690), (205, 490)], width=PW)
+    wire(p, [(160, 690), (160, 600), (20, 600), (20, 170), (40, 170)], width=PW)
+    p.text(556, 620, "5 V", "left", 17)
+    return [p]
+
+
 if __name__ == "__main__":
     write(os.path.join(ROOT, "diagrams", "idef0.drawio"), idef0_pages())
     write(os.path.join(ROOT, "diagrams", "grafcet.drawio"), grafcet_pages())
-    print("wrote diagrams/idef0.drawio, diagrams/grafcet.drawio")
+    write(os.path.join(ROOT, "diagrams", "system.drawio"), system_pages())
+    print("wrote diagrams/idef0.drawio, diagrams/grafcet.drawio, diagrams/system.drawio")
