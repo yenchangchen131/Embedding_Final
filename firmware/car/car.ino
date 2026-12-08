@@ -99,10 +99,14 @@ static bool camerasOk() { return cams[0].alive && cams[1].alive; }
 // moveDone alone counted, so at 3.0 m/s2 the car reached home still moving, the motors were let go
 // and it coasted on after the odometry was zeroed (the page then showed about 12, 7 cm and
 // -17 deg). The speed loop keeps braking toward the goal while this waits.
+// moveDone counts only when (x, y) is the goal the planner drove to: enterIdle() asks atHome()
+// after catching or a stop too, and there moveDone may be about a landing point. Before 12-08 only
+// homing zeroed the odometry on entering X1, and this keeps it that way.
 static bool stoppedAt(float x, float y) {
   float ex = x - odoX, ey = y - odoY;
   bool still = fabsf(wNow[FL]) + fabsf(wNow[FR]) + fabsf(wNow[RL]) + fabsf(wNow[RR]) < 2;
-  return still && (moveDone || sqrtf(ex * ex + ey * ey) < 0.01f);
+  bool reached = moveDone && goalX == x && goalY == y;
+  return still && (reached || sqrtf(ex * ex + ey * ey) < 0.01f);
 }
 static bool atHome() { return stoppedAt(0, 0); }
 static bool atGoal() { return stoppedAt(goalX, goalY); }
