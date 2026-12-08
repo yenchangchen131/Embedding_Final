@@ -4,26 +4,23 @@
 // monitor (115200).
 // Board: ESP32S3 Dev Module.
 //
-//   drive.h   1 kHz control loop, planner, odometry, pose history (from firmware/base_test)
-//   vision.h  both cameras, throws, the fit; moves the goal while armed (from firmware/catcher)
-//   web.h     Wi-Fi access point and the phone page; /l reads the serial output (log.h)
-//   car.ino   main chart G0 (design doc 5.3, 6.2), commands, BOOT key, LED, battery
+// The controllers are synthesized from the GRAFCETs in design doc 6.2 as in chapter 4, and kept
+// apart from the datapath they drive:
+//   steps.h   the step flags of the three charts (X[k] is step k of the drawings)
+//   g0.h      G0, the main controller (IDEF0 A0), and Grafcet3, driving to the landing point (A3)
+//   g2.h      Grafcet2, the landing point (A2); runs in the vision task
+// Datapath:
+//   drive.h   1 kHz control loop, planner, odometry, pose history (from firmware/base_test): A3's
+//             functions, and the stall and battery checks of A4
+//   vision.h  both cameras, the rays and the fit (from firmware/catcher): A2's functions
+//   web.h     Wi-Fi access point and the phone page; /l reads the serial output (log.h): A5
+//   car.ino   G0's and Grafcet3's conditions and actions, commands, BOOT key, LED
+// test/sim_charts.cpp runs g0.h and g2.h on a computer against a simple model of the car.
 //
-// G0, written as in chapter 4 (one flag per step, transitions then actions):
-//   X0 INIT      white    1 s after power-up -> X1
-//   X1 IDLE      green    motors off; manual commands allowed (wheel check, moves, phone drive)
-//                         start (short press, 'C') -> X2 if both cameras are connected:
-//                         here becomes home (odometry zeroed)
-//                         home (long press, 'H') -> X4, back to X1 there
-//   X2 CATCHING  blue     each fit of a throw moves the goal; the throw ends -> X3 (no fit: stay)
-//                         short press, 'I' -> X1
-//   X3 JUDGE     blue blinking  1.5 s for the ball to settle, mark caught or missed ('Y', 'N')
-//                         -> X4
-//   X4 HOMING    cyan     back to (0, 0), odometry zeroed there -> X2 (or X1 if it came from X1)
-//   X5 STOP      red      motors off; from any step on 'S', a stalled wheel, low battery, or a
-//                         camera lost while catching. Start (short press, 'C') -> X2 straight away
-//                         if it can start (here becomes home); long press or 'R' -> X1.
-//                         Neither on low battery: charge, then power up again.
+// G0 in short (the full list is in g0.h): X0 INIT (white) -> X1 IDLE (green) -> start -> X6 SET
+// HOME -> X2 PREDICT and X3 MOVE together (blue) -> X4 JUDGE (blue blinking, 1.5 s) -> X5 HOMING
+// (cyan) -> X6 ... ; X8 HOMING from IDLE (cyan); X7 STOP (red) on 'S', a stalled wheel, low
+// battery, a camera lost while catching or homing over 4 s.
 // A start that cannot go ahead answers why (battery switch off, battery low, a camera missing).
 // Battery under 10.5 V: the LED blinks yellow in X1 (design doc 5.2).
 //
@@ -39,26 +36,20 @@
 //                  XIAO A, B or both; the reply is printed as "XIAO A: ..." (any step)
 
 #include "log.h"
+#include "steps.h"
 #include "drive.h"
 #include "vision.h"
 
 #define PIN_LED 48
 #define PIN_BOOT 0
-#define JUDGE_MS 1500
-#define HOME_TIMEOUT_MS 4000
 #define JOY_TIMEOUT_MS 500
 #define WARN_V 10.5f
 
-enum { X0_INIT, X1_IDLE, X2_CATCH, X3_JUDGE, X4_HOME, X5_STOP, NSTEP };
-static bool X[NSTEP] = {true};
-static const char *STEP_NAME[NSTEP] = {"INIT", "IDLE", "CATCHING", "JUDGE", "HOMING", "STOP"};
-static uint32_t stepSince = 0;
-static bool homeToCatch = false;           // X4 returns to X2 (true) or X1
-static String stopReason = "";
-
-// requests from commands and the BOOT key, consumed by the transitions
+// G0's inputs: requests from commands and the BOOT key, true for one tick
 static bool reqCatch, reqIdle, reqHome, reqStop, reqReset;
 static bool btnShort, btnLong;
+
+#include "g0.h"
 
 // phone drive
 static bool joyActive = false;
@@ -67,12 +58,26 @@ static uint32_t lastJoyMs = 0;
 // catch count, marked by hand from the phone or 'Y' / 'N'
 static uint32_t caught = 0, missed = 0, markedThrow = 0;
 
-static int step() {
-  for (int i = 0; i < NSTEP; i++) if (X[i]) return i;
-  return X0_INIT;
+// Name of the mode for the phone page and the status line.
+static const char *stepName() {
+  if (X[X0_INIT]) return "INIT";
+  if (X[X1_IDLE]) return "IDLE";
+  if (X[X4_JUDGE]) return "JUDGE";
+  if (X[X5_HOMING] || X[X8_HOMING_IDLE]) return "HOMING";
+  if (X[X7_STOP]) return "STOP";
+  return "CATCHING";   // X2 and X3, or X6 for one tick
 }
 
-static bool camsOk() { return cams[0].alive && cams[1].alive; }
+static String stopReason() {
+  switch (stopCause) {
+    case STOP_PRESSED: return "stop pressed";
+    case STOP_STALL: return "a wheel stalled";
+    case STOP_BATTERY: return "battery under " + String(vCut, 1) + " V (clears at 11.0 V or with the switch off)";
+    case STOP_CAMERA: return "a camera was lost";
+    case STOP_HOME_TIME: return "homing timed out";
+    default: return "";
+  }
+}
 
 // Why catching cannot start now; empty if it can.
 static String startBlock() {
@@ -84,114 +89,25 @@ static String startBlock() {
   return "";
 }
 
-static void go(int from, int to) {
-  X[from] = false;
-  X[to] = true;
-  stepSince = millis();
-  Log.printf("G0: %s -> %s\n", STEP_NAME[from], STEP_NAME[to]);
-}
+// ---- G0's and Grafcet3's conditions ----
+static bool canStart() { return startBlock() == ""; }
+static bool wheelStalled() { return stalled; }
+static bool batteryLow() { return lowBat; }
+static bool camerasOk() { return cams[0].alive && cams[1].alive; }
 
-// ---- transition conditions ----
-static bool tStop() {
-  if (X[X5_STOP]) return false;
-  if (reqStop) { stopReason = "stop pressed"; return true; }
-  if (stalled) { stopReason = "a wheel stalled"; return true; }
-  if (lowBat) { stopReason = "battery under " + String(vCut, 1) + " V (clears at 11.0 V or with the switch off)"; return true; }
-  if (X[X2_CATCH] && !camsOk()) { stopReason = "a camera was lost"; return true; }
-  if (X[X4_HOME] && millis() - stepSince > HOME_TIMEOUT_MS) { stopReason = "homing timed out"; return true; }
-  return false;
-}
-static bool t01() { return X[X0_INIT] && millis() - stepSince >= 1000; }
-static bool t12() { return X[X1_IDLE] && (btnShort || reqCatch) && startBlock() == ""; }
-static bool t14() { return X[X1_IDLE] && (btnLong || reqHome); }
-static bool t21() { return X[X2_CATCH] && (btnShort || reqIdle); }
-static bool t23() { return X[X2_CATCH] && throwEnded && lastThrow.fitted; }
-static bool t34() { return X[X3_JUDGE] && millis() - stepSince >= JUDGE_MS; }
-// Home once the planner is there (or within 1 cm) and the wheels have stopped. Until 12-07 moveDone
-// alone counted, so at 3.0 m/s2 the car reached home still moving, the motors were let go and it
-// coasted on after the odometry was zeroed (the page then showed about 12, 7 cm and -17 deg).
-// The speed loop keeps braking toward (0, 0) while this waits.
-static bool atHome() {
-  float d = sqrtf(odoX * odoX + odoY * odoY);
+// The car is at (x, y) (planner there, or within 1 cm) and the wheels have stopped. Until 12-07
+// moveDone alone counted, so at 3.0 m/s2 the car reached home still moving, the motors were let go
+// and it coasted on after the odometry was zeroed (the page then showed about 12, 7 cm and
+// -17 deg). The speed loop keeps braking toward the goal while this waits.
+static bool stoppedAt(float x, float y) {
+  float ex = x - odoX, ey = y - odoY;
   bool still = fabsf(wNow[FL]) + fabsf(wNow[FR]) + fabsf(wNow[RL]) + fabsf(wNow[RR]) < 2;
-  return still && (moveDone || d < 0.01f);
+  return still && (moveDone || sqrtf(ex * ex + ey * ey) < 0.01f);
 }
-static bool t42() { return X[X4_HOME] && atHome() && homeToCatch; }
-static bool t41() { return X[X4_HOME] && ((atHome() && !homeToCatch) || reqIdle); }
-static bool t52() { return X[X5_STOP] && (btnShort || reqCatch) && startBlock() == ""; }
-static bool t51() { return X[X5_STOP] && (btnLong || reqReset) && !lowBat; }
+static bool atHome() { return stoppedAt(0, 0); }
+static bool atGoal() { return stoppedAt(goalX, goalY); }
 
-// Entering CATCHING from IDLE or STOP: here becomes home.
-static void enterCatch(int from) {
-  joyActive = false;
-  stopDrive();
-  stalled = false;
-  stopReason = "";
-  zeroOdometry();
-  if (lookUntil) lookOff();
-  throwEnded = false;
-  goalFresh = false;
-  armed = true;
-  go(from, X2_CATCH);
-}
-
-// ---- G0 transitions ----
-static void grafcet0() {
-  int s = step();
-  if (tStop()) {
-    armed = false;
-    stopDrive();
-    go(s, X5_STOP);
-    Log.printf("STOPPED: %s\n", stopReason.c_str());
-  } else if (t01()) {
-    go(X0_INIT, X1_IDLE);
-  } else if (t12()) {
-    enterCatch(X1_IDLE);
-  } else if (t14()) {
-    joyActive = false;
-    homeToCatch = false;
-    setGoal(0, 0);
-    stalled = false;
-    mode = M_MOVE;
-    go(X1_IDLE, X4_HOME);
-  } else if (t21()) {
-    armed = false;
-    stopDrive();
-    go(X2_CATCH, X1_IDLE);
-  } else if (t23()) {
-    armed = false;
-    throwEnded = false;
-    go(X2_CATCH, X3_JUDGE);
-  } else if (t34()) {
-    homeToCatch = true;
-    setGoal(0, 0);
-    mode = M_MOVE;
-    go(X3_JUDGE, X4_HOME);
-  } else if (t42()) {
-    stopDrive();
-    zeroOdometry();
-    throwEnded = false;
-    goalFresh = false;
-    armed = true;
-    go(X4_HOME, X2_CATCH);
-  } else if (t41()) {
-    stopDrive();
-    if (atHome()) zeroOdometry();
-    go(X4_HOME, X1_IDLE);
-  } else if (t52()) {
-    enterCatch(X5_STOP);
-  } else if (t51()) {
-    stalled = false;
-    stopReason = "";
-    go(X5_STOP, X1_IDLE);
-  }
-  if ((X[X1_IDLE] || X[X5_STOP]) && (btnShort || reqCatch))
-    Log.printf("not started: %s\n", startBlock().c_str());
-  if (X[X2_CATCH] && throwEnded && !lastThrow.fitted) throwEnded = false;   // a throw with no fit: stay armed
-  reqCatch = reqIdle = reqHome = reqStop = reqReset = btnShort = btnLong = false;
-}
-
-// ---- G0 actions ----
+// ---- G0's and Grafcet3's actions ----
 static void led(uint8_t r, uint8_t g, uint8_t b) {
   static uint32_t last = 0xFFFFFFFF;
   uint32_t v = r << 16 | g << 8 | b;
@@ -199,26 +115,62 @@ static void led(uint8_t r, uint8_t g, uint8_t b) {
   last = v;
   neopixelWrite(PIN_LED, r, g, b);
 }
+static bool blinkOn() { return (millis() / 250) % 2; }
 
-static void action0() {
-  bool blink = (millis() / 250) % 2;
-  if (X[X0_INIT]) led(20, 20, 20);
-  if (X[X1_IDLE]) {
-    if (batteryOn && vBat < WARN_V && blink) led(25, 18, 0);
-    else led(0, 20, 0);
-    if (joyActive && millis() - lastJoyMs > JOY_TIMEOUT_MS) {   // phone went quiet: stop
-      joyActive = false;
-      stopDrive();
-    }
-  }
-  if (X[X2_CATCH]) {
-    led(0, 0, 25);
-    if (goalFresh) { goalFresh = false; stalled = false; mode = M_MOVE; }
-  }
-  if (X[X3_JUDGE]) led(0, 0, blink ? 25 : 0);
-  if (X[X4_HOME]) led(0, 18, 18);
-  if (X[X5_STOP]) { led(25, 0, 0); mode = M_IDLE; }
+static void showInit() { led(20, 20, 20); }
+static void showIdle() {
+  if (batteryOn && vBat < WARN_V && blinkOn()) led(25, 18, 0);
+  else led(0, 20, 0);
 }
+static void showCatching() { led(0, 0, 25); }
+static void showJudge() { led(0, 0, blinkOn() ? 25 : 0); }
+static void showHoming() { led(0, 18, 18); }
+static void showStop() { led(25, 0, 0); }
+
+// X1 starts: motors off; if the car came back home, here is exactly home again.
+static void enterIdle() {
+  joyActive = false;
+  stopDrive();
+  if (atHome()) zeroOdometry();
+  stalled = false;
+  stopCause = STOP_NONE;
+}
+
+// Phone drive in X1: stop if the phone has gone quiet (dropped connection).
+static void checkPhoneDrive() {
+  if (joyActive && millis() - lastJoyMs > JOY_TIMEOUT_MS) {
+    joyActive = false;
+    stopDrive();
+  }
+}
+
+// X6: here is home for the throws to come.
+static void setHome() {
+  joyActive = false;
+  stopDrive();
+  stalled = false;
+  stopCause = STOP_NONE;
+  zeroOdometry();
+  goalFresh = false;
+  if (lookUntil) lookOff();
+}
+
+// X31 starts: the 1 kHz loop drives toward goalX, goalY (set by Grafcet2's A24).
+static void moveToGoal() { mode = M_MOVE; }
+
+// X5, X8 start: drive back to (0, 0).
+static void driveHome() {
+  joyActive = false;
+  stalled = false;
+  setGoal(0, 0);
+  mode = M_MOVE;
+}
+
+static void motorsOff() { mode = M_IDLE; }
+
+static void reportNotStarted() { Log.printf("not started: %s\n", startBlock().c_str()); }
+static void reportStop() { Log.printf("STOPPED: %s\n", stopReason().c_str()); }
+static void reportStep(int k) { Log.printf("G0: X%d %s\n", k, stepName()); }
 
 // ---- BOOT key: 30 ms debounce, held 0.8 s = long press (design doc 5.3) ----
 static void readButton() {
@@ -240,7 +192,7 @@ static void readButton() {
 static String statusLine() {
   char b[200];
   snprintf(b, sizeof b, "%s  V %.2f%s  cams A %s B %s  x %.1f y %.1f cm  throws %u  caught %u missed %u",
-           STEP_NAME[step()], vBat, batteryOn ? "" : " (switch off)", cams[0].alive ? "ok" : "--",
+           stepName(), vBat, batteryOn ? "" : " (switch off)", cams[0].alive ? "ok" : "--",
            cams[1].alive ? "ok" : "--", odoX * 100, odoY * 100, lastThrow.no, caught, missed);
   return b;
 }
@@ -265,7 +217,8 @@ static String command(String line) {
   }
   switch (c) {
     case 'C': {
-      if (X[X2_CATCH] || X[X3_JUDGE] || X[X4_HOME]) return "已經在接球";
+      if (X[X8_HOMING_IDLE]) return "回原位中，到了再開始";
+      if (!X[X1_IDLE] && !X[X7_STOP] && !X[X0_INIT]) return "已經在接球";
       if (X[X0_INIT]) return "開機中，稍等一秒";
       String why = startBlock();
       if (why.length()) return "不能開始：" + why;
@@ -279,7 +232,7 @@ static String command(String line) {
     case 'H': reqHome = true; return "home";
     case 'S': reqStop = true; return "stop";
     case 'R':
-      if (!X[X5_STOP]) return "不在停止狀態";
+      if (!X[X7_STOP]) return "不在停止狀態";
       if (lowBat) return "電池電壓太低：關掉電池開關、充電後再打開";
       reqReset = true;
       return "已解除，回到待機";
@@ -335,11 +288,11 @@ void setup() {
   Serial.begin(115200);
   Serial.setTxBufferSize(4096);
   pinMode(PIN_BOOT, INPUT_PULLUP);
+  X[X0_INIT] = X[X20_WAIT] = X[X30_WAIT] = true;   // the initial steps (before the vision task)
   led(20, 20, 20);
   driveSetup();
   visionSetup();
   webSetup();
-  stepSince = millis();
   delay(300);
   Log.printf("car: G0 in INIT; Wi-Fi \"%s\", open http://%s/\n", AP_SSID, WiFi.softAPIP().toString().c_str());
   printSettings();

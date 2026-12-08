@@ -4,6 +4,9 @@
 // Board: XIAO_ESP32S3, PSRAM: OPI PSRAM. USB serial monitor 115200 for tuning and stats.
 // Design doc 5.1 and 5.4: 240x176 YUV422, XCLK 24 MHz, frame pulse on D0, BLOB packets on
 // UART (D3 TX, D7 RX; D6 until 12-02; XIAO A uses D2 since 12-03) at 921600 bps.
+// Since 12-08 loop() runs Grafcet1 (g1.h; IDEF0 A1, design doc 6.2), synthesized as in chapter 4:
+// grab a frame (A11), frame pulse (A12), find the can (A13), send the BLOB (A14). The datapath it
+// calls is just before setup().
 //
 // WIFI_VIEW 1 (testing only; the design has no Wi-Fi on the XIAO): Wi-Fi is off at boot unless
 // turned on with 'W' (saved to NVS; off by default since 12-02: the car does not use it, and it
@@ -931,73 +934,55 @@ static void runCommand(char *line) {
   }
 }
 
-void setup() {
-  Serial.begin(115200);
-  Out.owner = xTaskGetCurrentTaskHandle();
-  esp_log_set_vprintf(countLog);
-  uint8_t mac[6];
-  esp_read_mac(mac, ESP_MAC_WIFI_STA);
-  bool isA = mac[4] == 0x03 && mac[5] == 0x74;  // A e0:72:a1:fc:03:74, B e0:72:a1:fc:01:ec
-  int txPin = isA ? PIN_UART_TX_A : PIN_UART_TX;
-  Serial1.begin(UART_BAUD, SERIAL_8N1, PIN_UART_RX, txPin);
-  pinMode(PIN_PULSE, OUTPUT);
-  digitalWrite(PIN_PULSE, LOW);
-  delay(2000);
+// ---- Grafcet1's datapath (the controller is g1.h) ----
+static bool camReady = false;          // the camera started in setup()
+static camera_fb_t *fb = nullptr;      // the frame of this pass
+static Blob blob = {};                 // what A13 found in it
+static uint32_t findUs = 0;            // time A13 took
+// once-a-second stats
+static uint32_t statStart = 0, frames = 0, seenFrames = 0, procUs = 0, procMaxUs = 0;
+static uint32_t blobFrames = 0;
+static Blob lastSeenBlob = {};
 
-  prefs.begin("can");  // the orange ball's range stays under "ball"
-  if (prefs.getBytesLength("color") == sizeof color) prefs.getBytes("color", &color, sizeof color);
-  saturation = prefs.getChar("sat", saturation);
-  motionMode = prefs.getBool("motion", motionMode);
-  diffMin = prefs.getUChar("diff", diffMin);
-  maxPixels = prefs.getUShort("maxpx", maxPixels);
-  if (!initCamera()) {
-    errCode = ERR_GRAB;
-    return;
-  }
-  printColor("");
-  Out.printf("XIAO %s, TX on %s\n", isA ? "A" : "B (or unknown)", txPin == PIN_UART_TX_A ? "D2" : "D3");
-#if WIFI_VIEW
-  Preferences w;
-  w.begin("wifi", true);
-  bool wifiOn = w.getBool("on", false);
-  w.end();
-  if (wifiOn) startView();
-  else Out.println("Wi-Fi off ('W' turns it on and restarts)");
-#endif
-}
+static bool frameReady() { return fb != nullptr; }
 
-void loop() {
-  static uint32_t statStart = millis(), frames = 0, seenFrames = 0, procUs = 0, procMaxUs = 0;
-  static uint32_t blobFrames = 0;
-  static Blob last = {};
-
+// Commands from the main board (UART), from the USB serial monitor, and OTA updates.
+static void readCommands() {
   readUart();
   readUsb();
 #if WIFI_VIEW
   if (WiFi.status() == WL_CONNECTED) ArduinoOTA.handle();
 #endif
+}
 
-  camera_fb_t *fb = esp_camera_fb_get();
-  if (!fb) {
-    errCode = ERR_GRAB;
-    return;
-  }
-  // frame pulse: the main board timestamps the rising edge
+// A11: the next frame (waits until the camera has one).
+static void a11Grab() { fb = esp_camera_fb_get(); }
+
+// A12: frame pulse; the main board timestamps its rising edge.
+static void a12Pulse() {
   digitalWrite(PIN_PULSE, HIGH);
   delayMicroseconds(10);
   digitalWrite(PIN_PULSE, LOW);
   frameSeq++;
+}
 
+// A13: find the can in the frame.
+static void a13FindCan() {
   uint32_t t0 = micros();
-  Blob b = findBall(fb->buf);
-  uint32_t dt = micros() - t0;
-  sendBlob(b);
+  blob = findBall(fb->buf);
+  findUs = micros() - t0;
+}
+
+// A14: send the BLOB, then the extras (tuning prints, Wi-Fi view, snapshot), give the frame back,
+// and once a second the status packet and the stats.
+static void a14Send() {
+  sendBlob(blob);
 
   if (pending == 'p') printCenter(fb->buf);
   if (pending == 'm') printMask(fb->buf);
   pending = 0;
 #if WIFI_VIEW
-  offerView(fb->buf, b);
+  offerView(fb->buf, blob);
   if (snapWant) {
     for (int i = 0; i < W * H; i++) snapBuf[i] = fb->buf[i * 2];  // YUYV: Y at even bytes
     snapSeq = frameSeq;
@@ -1006,13 +991,14 @@ void loop() {
   }
 #endif
   esp_camera_fb_return(fb);
+  fb = nullptr;
 
   frames++;
-  seenFrames += b.seen;
+  seenFrames += blob.seen;
   blobFrames += blobCount > 0;
-  procUs += dt;
-  if (dt > procMaxUs) procMaxUs = dt;
-  if (b.seen) last = b;
+  procUs += findUs;
+  if (findUs > procMaxUs) procMaxUs = findUs;
+  if (blob.seen) lastSeenBlob = blob;
 
   uint32_t now = millis();
   if (now - statStart >= 1000) {
@@ -1021,8 +1007,8 @@ void loop() {
     if (printStats) {
       Out.printf("%.1f fps, find %.2f ms (max %.2f), seen %u/%u, last u %.1f v %.1f px %u, "
                     "frames with blobs %u, static cells %u", fps, procUs / 1000.0f / frames,
-                    procMaxUs / 1000.0f, seenFrames, frames, last.u16 / 16.0f, last.v16 / 16.0f,
-                    last.pixels, blobFrames, staticCells);
+                    procMaxUs / 1000.0f, seenFrames, frames, lastSeenBlob.u16 / 16.0f,
+                    lastSeenBlob.v16 / 16.0f, lastSeenBlob.pixels, blobFrames, staticCells);
 #if WIFI_VIEW
       Out.printf(", view %u fps", viewSent);
       viewSent = 0;
@@ -1045,3 +1031,49 @@ void loop() {
     errCode = ERR_NONE;
   }
 }
+
+// X15: no frame came; reported in the next status packet.
+static void noteGrabError() { errCode = ERR_GRAB; }
+
+#include "g1.h"
+
+void setup() {
+  rst1();
+  Serial.begin(115200);
+  Out.owner = xTaskGetCurrentTaskHandle();
+  esp_log_set_vprintf(countLog);
+  uint8_t mac[6];
+  esp_read_mac(mac, ESP_MAC_WIFI_STA);
+  bool isA = mac[4] == 0x03 && mac[5] == 0x74;  // A e0:72:a1:fc:03:74, B e0:72:a1:fc:01:ec
+  int txPin = isA ? PIN_UART_TX_A : PIN_UART_TX;
+  Serial1.begin(UART_BAUD, SERIAL_8N1, PIN_UART_RX, txPin);
+  pinMode(PIN_PULSE, OUTPUT);
+  digitalWrite(PIN_PULSE, LOW);
+  delay(2000);
+
+  prefs.begin("can");  // the orange ball's range stays under "ball"
+  if (prefs.getBytesLength("color") == sizeof color) prefs.getBytes("color", &color, sizeof color);
+  saturation = prefs.getChar("sat", saturation);
+  motionMode = prefs.getBool("motion", motionMode);
+  diffMin = prefs.getUChar("diff", diffMin);
+  maxPixels = prefs.getUShort("maxpx", maxPixels);
+  if (!initCamera()) {
+    errCode = ERR_GRAB;
+    return;   // Grafcet1 stays in X10
+  }
+  camReady = true;
+  statStart = millis();
+  printColor("");
+  Out.printf("XIAO %s, TX on %s\n", isA ? "A" : "B (or unknown)", txPin == PIN_UART_TX_A ? "D2" : "D3");
+#if WIFI_VIEW
+  Preferences w;
+  w.begin("wifi", true);
+  bool wifiOn = w.getBool("on", false);
+  w.end();
+  if (wifiOn) startView();
+  else Out.println("Wi-Fi off ('W' turns it on and restarts)");
+#endif
+}
+
+// Chapter 4: main() { while (1) grafcet(); } -- loop() is the while (1).
+void loop() { grafcet1(); }

@@ -1,0 +1,156 @@
+PASS  1 normal catch: start, a throw seen by both cameras, judge, home, ready again
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1502 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+      2000 ms  G0 X2+X3    G2 X21  G3 X30   car   0.0,   0.0 cm
+      2050 ms  G0 X2+X3    G2 X22  G3 X31   car   0.0,   0.0 cm
+      2831 ms  G0 X2+X3    G2 X23  G3 X31   car  30.0,  10.0 cm
+      2832 ms  G0 X2+X3    G2 X24  G3 X32   car  30.0,  10.0 cm
+      2834 ms  G0 X4       G2 X24  G3 X30   car  30.0,  10.0 cm
+      2835 ms  G0 X4       G2 X20  G3 X30   car  30.0,  10.0 cm
+      4334 ms  G0 X5       G2 X20  G3 X30   car  30.0,  10.0 cm
+      4740 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      4742 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+    note: 2831 ms  throw 1 over: 37 rays (A 19, B 18), fit
+    G0 order: 0 1 6 2 3 4 5 6 2 3 (expected 0 1 6 2 3 4 5 6 2 3 )
+    end: X2+X3 / X20 / X30 (expected X2+X3 / X20 / X30)
+
+PASS  2 seen by one camera only: no fit, G0 keeps catching
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1502 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+      2000 ms  G0 X2+X3    G2 X21  G3 X30   car   0.0,   0.0 cm
+      2831 ms  G0 X2+X3    G2 X23  G3 X30   car   0.0,   0.0 cm
+      2832 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+    note: 2831 ms  throw 1 over: 19 rays (A 19, B 0), no fit
+    G0 order: 0 1 6 2 3 (expected 0 1 6 2 3 )
+    end: X2+X3 / X20 / X30 (expected X2+X3 / X20 / X30)
+
+PASS  3 landing beyond 1 m: fit but no goal, the car stays, judge and home at once
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1502 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+      2000 ms  G0 X2+X3    G2 X21  G3 X30   car   0.0,   0.0 cm
+      2050 ms  G0 X2+X3    G2 X22  G3 X30   car   0.0,   0.0 cm
+      2831 ms  G0 X2+X3    G2 X23  G3 X30   car   0.0,   0.0 cm
+      2832 ms  G0 X2+X3    G2 X24  G3 X32   car   0.0,   0.0 cm
+      2834 ms  G0 X4       G2 X24  G3 X30   car   0.0,   0.0 cm
+      2835 ms  G0 X4       G2 X20  G3 X30   car   0.0,   0.0 cm
+      4334 ms  G0 X5       G2 X20  G3 X30   car   0.0,   0.0 cm
+      4336 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      4338 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+    note: 2831 ms  throw 1 over: 37 rays (A 19, B 18), fit
+    G0 order: 0 1 6 2 3 4 5 6 2 3 (expected 0 1 6 2 3 4 5 6 2 3 )
+    end: X2+X3 / X20 / X30 (expected X2+X3 / X20 / X30)
+
+PASS  4 a camera lost while catching: STOP; both sub-charts reset; restart when it is back
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1502 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+      2000 ms  G0 X2+X3    G2 X21  G3 X30   car   0.0,   0.0 cm
+      2050 ms  G0 X2+X3    G2 X22  G3 X31   car   0.0,   0.0 cm
+      2300 ms  G0 X7       G2 X22  G3 X30   car  19.0,   6.3 cm
+      2301 ms  G0 X7       G2 X20  G3 X30   car  19.0,   6.3 cm
+      3500 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      3502 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+    note: 2300 ms  STOPPED: a camera was lost
+    G0 order: 0 1 6 2 3 7 6 2 3 (expected 0 1 6 2 3 7 6 2 3 )
+    end: X2+X3 / X20 / X30 (expected X2+X3 / X20 / X30)
+
+PASS  5 'I' in the middle of a throw: back to IDLE, sub-charts reset, no goal after that
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1502 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+      2000 ms  G0 X2+X3    G2 X21  G3 X30   car   0.0,   0.0 cm
+      2050 ms  G0 X2+X3    G2 X22  G3 X31   car   0.0,   0.0 cm
+      2200 ms  G0 X1       G2 X22  G3 X30   car  11.4,   3.8 cm
+      2201 ms  G0 X1       G2 X20  G3 X30   car  11.4,   3.8 cm
+    G0 order: 0 1 6 2 3 1 (expected 0 1 6 2 3 1 )
+    end: X1 / X20 / X30 (expected X1 / X20 / X30)
+
+PASS  6 homing blocked for 4 s: STOP (homing timed out)
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1502 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+      2000 ms  G0 X2+X3    G2 X21  G3 X30   car   0.0,   0.0 cm
+      2050 ms  G0 X2+X3    G2 X22  G3 X31   car   0.0,   0.0 cm
+      2831 ms  G0 X2+X3    G2 X23  G3 X31   car  30.0,  10.0 cm
+      2832 ms  G0 X2+X3    G2 X24  G3 X32   car  30.0,  10.0 cm
+      2834 ms  G0 X4       G2 X24  G3 X30   car  30.0,  10.0 cm
+      2835 ms  G0 X4       G2 X20  G3 X30   car  30.0,  10.0 cm
+      4334 ms  G0 X5       G2 X20  G3 X30   car  30.0,  10.0 cm
+      8334 ms  G0 X7       G2 X20  G3 X30   car  30.0,  10.0 cm
+    note: 2831 ms  throw 1 over: 37 rays (A 19, B 18), fit
+    note: 8334 ms  STOPPED: homing timed out
+    G0 order: 0 1 6 2 3 4 5 7 (expected 0 1 6 2 3 4 5 7 )
+    end: X7 / X20 / X30 (expected X7 / X20 / X30)
+
+PASS  7 start with the battery switch off: stays in IDLE and says why
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+    note: 1500 ms  not started
+    G0 order: 0 1 (expected 0 1 )
+    end: X1 / X20 / X30 (expected X1 / X20 / X30)
+
+PASS  8 low battery in IDLE: STOP; reset refused while low, accepted after
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X7       G2 X20  G3 X30   car   0.0,   0.0 cm
+      3500 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+    note: 1500 ms  STOPPED: battery low
+    G0 order: 0 1 7 1 (expected 0 1 7 1 )
+    end: X1 / X20 / X30 (expected X1 / X20 / X30)
+
+PASS  9 long press in IDLE away from home: X8 drives home, back to IDLE
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X8       G2 X20  G3 X30   car  20.0, -10.0 cm
+      1790 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+    G0 order: 0 1 8 1 (expected 0 1 8 1 )
+    end: X1 / X20 / X30 (expected X1 / X20 / X30)
+
+PASS  10 the car never settles at the goal: Grafcet3 gives up after 2 s in X31, G0 judges
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1502 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+      2000 ms  G0 X2+X3    G2 X21  G3 X30   car   0.0,   0.0 cm
+      2050 ms  G0 X2+X3    G2 X22  G3 X31   car   0.0,   0.0 cm
+      2831 ms  G0 X2+X3    G2 X23  G3 X31   car  27.0,   9.9 cm
+      2832 ms  G0 X2+X3    G2 X24  G3 X31   car  27.0,   9.9 cm
+      4050 ms  G0 X2+X3    G2 X24  G3 X32   car  27.2,  11.0 cm
+      4052 ms  G0 X4       G2 X24  G3 X30   car  27.2,  10.9 cm
+      4053 ms  G0 X4       G2 X20  G3 X30   car  27.1,  10.9 cm
+      5552 ms  G0 X5       G2 X20  G3 X30   car  30.0,  10.0 cm
+      5958 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      5960 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+    note: 2831 ms  throw 1 over: 37 rays (A 19, B 18), fit
+    G0 order: 0 1 6 2 3 4 5 6 2 3 (expected 0 1 6 2 3 4 5 6 2 3 )
+    end: X2+X3 / X20 / X30 (expected X2+X3 / X20 / X30)
+
+PASS  11 something moving in view from before the start: ignored; the throw after 300 ms quiet counts
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1502 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+      2500 ms  G0 X2+X3    G2 X21  G3 X30   car   0.0,   0.0 cm
+      2550 ms  G0 X2+X3    G2 X22  G3 X31   car   0.0,   0.0 cm
+      3331 ms  G0 X2+X3    G2 X23  G3 X31   car  30.0,  10.0 cm
+      3332 ms  G0 X2+X3    G2 X24  G3 X32   car  30.0,  10.0 cm
+      3334 ms  G0 X4       G2 X24  G3 X30   car  30.0,  10.0 cm
+      3335 ms  G0 X4       G2 X20  G3 X30   car  30.0,  10.0 cm
+      4834 ms  G0 X5       G2 X20  G3 X30   car  30.0,  10.0 cm
+      5240 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      5242 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+    note: 3331 ms  throw 1 over: 37 rays (A 19, B 18), fit
+    G0 order: 0 1 6 2 3 4 5 6 2 3 (expected 0 1 6 2 3 4 5 6 2 3 )
+    end: X2+X3 / X20 / X30 (expected X2+X3 / X20 / X30)
+
+PASS  12 a wheel stalls while moving to the goal: STOP
+      1000 ms  G0 X1       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1500 ms  G0 X6       G2 X20  G3 X30   car   0.0,   0.0 cm
+      1502 ms  G0 X2+X3    G2 X20  G3 X30   car   0.0,   0.0 cm
+      2000 ms  G0 X2+X3    G2 X21  G3 X30   car   0.0,   0.0 cm
+      2050 ms  G0 X2+X3    G2 X22  G3 X31   car   0.0,   0.0 cm
+      2150 ms  G0 X7       G2 X22  G3 X30   car   7.6,   2.5 cm
+      2151 ms  G0 X7       G2 X20  G3 X30   car   7.6,   2.5 cm
+    note: 2150 ms  STOPPED: a wheel stalled
+    G0 order: 0 1 6 2 3 7 (expected 0 1 6 2 3 7 )
+    end: X7 / X20 / X30 (expected X7 / X20 / X30)
+
+12 of 12 scenarios passed

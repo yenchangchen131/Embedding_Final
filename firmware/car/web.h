@@ -178,7 +178,7 @@ static void sendStatus() {
            "\"x\":%.1f,\"y\":%.1f,\"th\":%.1f,"
            "\"t\":{\"no\":%u,\"n\":%d,\"na\":%d,\"nb\":%d,\"fit\":%s,\"x\":%.1f,\"y\":%.1f,\"cl\":%s,\"ig\":%s},"
            "\"cg\":%u,\"ms\":%u,\"rpm\":[%.1f,%.1f,%.1f,%.1f]}",
-           STEP_NAME[step()], stopReason.c_str(), vBat, batteryOn ? "true" : "false",
+           stepName(), stopReason().c_str(), vBat, batteryOn ? "true" : "false",
            batteryOn && vBat < WARN_V ? "true" : "false",
            cams[0].alive ? "true" : "false", cams[0].blobsPerS, cams[1].alive ? "true" : "false",
            cams[1].blobsPerS, odoX * 100, odoY * 100, odoTh * 180 / PI,
@@ -233,7 +233,7 @@ static void webSetup() {
 
 static void webLoop() {
   server.handleClient();
-  if (X[X1_IDLE] || X[X5_STOP]) ArduinoOTA.handle();
+  if (X[X1_IDLE] || X[X7_STOP]) ArduinoOTA.handle();
 #ifdef LAB_SSID
   if (labStart) {
     if (WiFi.status() == WL_CONNECTED) {

@@ -1,9 +1,11 @@
-// Both cameras: BLOB packets, frame pulses, throw detection and the landing-point fit
-// (design doc 5.2, 5.4, 5.5). Taken from firmware/catcher; the difference is that the car moves,
-// so each ray is put into world coordinates with the car's pose at its capture time (from the
-// pose history in drive.h), and while armed every fit is sent to the drive as the goal.
-// Runs in its own task on core 0 (design doc 5.7, cam_rx_task + fit_task in one).
+// Both cameras: BLOB packets, frame pulses, and Grafcet2, which predicts the landing point
+// (IDEF0 A2; design doc 5.2, 5.4, 5.5, 6.2). Taken from firmware/catcher; the difference is that
+// the car moves, so each ray is put into world coordinates with the car's pose at its capture time
+// (from the pose history in drive.h), and while G0 is in step 2 every fit is sent to the drive as
+// the goal. Runs in its own task on core 0 (design doc 5.7, cam_rx_task + fit_task in one).
+// Since 12-08 the throw logic is Grafcet2 in the chapter 4 form (steps 20-24, see below).
 #pragma once
+#include "steps.h"
 #include "cameras.h"
 #include "stereo_fit.h"
 
@@ -74,10 +76,8 @@ static uint16_t crc16(const uint8_t *d, size_t n) {
   return crc;
 }
 
-// ---- shared with the main state machine (car.ino) ----
-static volatile bool armed = false;        // set by G0 in CATCHING: fits become goals
-static volatile bool goalFresh = false;    // a fit has set a new goal (cleared by G0)
-static volatile bool throwEnded = false;   // a throw just ended (cleared by G0)
+// ---- shared with G0 and Grafcet3 (car.ino) ----
+static volatile bool goalFresh = false;    // Grafcet2 has set a new goal (cleared by Grafcet3)
 struct ThrowInfo {
   uint32_t no;
   int nObs, perCam[2];
@@ -89,15 +89,21 @@ struct ThrowInfo {
 static volatile ThrowInfo lastThrow = {};
 static portMUX_TYPE throwMux = portMUX_INITIALIZER_UNLOCKED;
 
-// ---- the current throw ----
+// ---- the current throw (Grafcet2's data) ----
 static fit::ParabolaFit pf;
-static bool inThrow = false;
 static int64_t throwStart = 0, lastSeen = 0;  // us
 static uint32_t throwNo = 0;
 static float rawU[fit::ParabolaFit::MAX_OBS], rawV[fit::ParabolaFit::MAX_OBS];
 static fit::Result lastFit;
 static bool lastClamped = false, lastIgnored = false;
 static int perCam[2];
+
+// One observation handed from the receiving code to Grafcet2: the event its conditions wait for.
+static bool obsNew = false;     // an observation is waiting
+static bool obsQuiet = false;   // nothing was seen for QUIET_START_MS before it
+static int obsCam;
+static int64_t obsUs;           // capture time, us
+static float obsU, obsV;        // px, mirror undone
 
 static void publishThrow() {
   ThrowInfo t = {};
@@ -125,11 +131,76 @@ static void resetThrows() {
   portEXIT_CRITICAL(&throwMux);
 }
 
-static void endThrow(const char *why) {
-  inThrow = false;
+// Camera center and ray direction from the car frame into the world frame at pose p.
+static void toWorld(const Pose &p, fit::Vec3 c, fit::Vec3 d, fit::Vec3 &cw, fit::Vec3 &dw) {
+  float co = cosf(p.th), si = sinf(p.th);
+  cw = {p.x + co * c.x - si * c.y, p.y + si * c.x + co * c.y, c.z};
+  dw = {co * d.x - si * d.y, si * d.x + co * d.y, d.z};
+}
+
+// ---- Grafcet2's actions: the datapath of IDEF0 A2 (A21 is a21CaptureTime() further down) ----
+
+// Step 21 starts: a new throw from this observation on.
+static void startThrow() {
+  throwStart = obsUs;
+  throwNo++;
+  pf.clear();
+  lastFit = {};
+  lastClamped = lastIgnored = false;
+  perCam[0] = perCam[1] = 0;
+  Log.printf("== throw %u started by camera %s\n", throwNo, cams[obsCam].name);
+}
+
+// A22: the observation as a ray in world coordinates, with the car's pose at its capture time.
+// False when the fit is full (MAX_OBS), as before 12-08.
+static bool a22AddRay() {
+  Cam &c = cams[obsCam];
+  float t = (obsUs - throwStart) / 1e6f;
+  int i = pf.size();
+  fit::Vec3 cw, dw;
+  toWorld(poseAt(obsUs), c.model.c, fit::ray(c.model, obsU, obsV), cw, dw);
+  fit::Obs o = {t, cw, dw, (uint8_t)obsCam};
+  if (!pf.add(o)) return false;
+  rawU[i] = obsU;
+  rawV[i] = obsV;
+  perCam[obsCam]++;
+  return true;
+}
+
+// A24: the landing point becomes the goal, kept within REACH_M of home; farther than IGNORE_M
+// it is not used.
+static void a24SetGoal(const fit::Result &r, uint32_t us) {
+  float gx = r.xLand, gy = r.yLand, d = sqrtf(gx * gx + gy * gy);
+  lastIgnored = d > IGNORE_M;
+  lastClamped = !lastIgnored && d > REACH_M;
+  if (lastClamped) { gx *= REACH_M / d; gy *= REACH_M / d; }
+  if (!lastIgnored) {
+    setGoal(gx, gy);
+    goalFresh = true;
+  }
   publishThrow();
-  Log.printf("== throw %u ended (%s): %d observations, A %d B %d", throwNo, why, pf.size(),
-                lastThrow.perCam[0], lastThrow.perCam[1]);
+  Log.printf("t %4.0f ms  n %2d  land x %6.1f y %6.1f cm at %4.0f ms  rms %4.1f mm  (%u us)%s\n",
+                (obsUs - throwStart) / 1000.0f, pf.size(), r.xLand * 100, r.yLand * 100,
+                r.tLand * 1000, r.rmsMm, us,
+                lastIgnored ? "  (too far, ignored)" : lastClamped ? "  (goal kept within reach)" : "");
+}
+
+// A23: fit the trajectory to all the rays so far; on a fit, A24.
+static void a23Fit() {
+  uint32_t t0 = micros();
+  fit::Result r = pf.solve();
+  uint32_t us = micros() - t0;
+  if (!r.ok) return;
+  lastFit = r;
+  a24SetGoal(r, us);
+}
+
+// Step 23 starts: the throw is over; publish it and print every observation.
+static void recordThrow() {
+  publishThrow();
+  bool timeUp = esp_timer_get_time() - throwStart > MAX_THROW_MS * 1000LL;
+  Log.printf("== throw %u ended (%s): %d observations, A %d B %d", throwNo,
+                timeUp ? "time" : "nothing seen", pf.size(), perCam[0], perCam[1]);
   if (lastFit.ok)
     Log.printf(", last landing x %.1f y %.1f cm\n", lastFit.xLand * 100, lastFit.yLand * 100);
   else
@@ -138,61 +209,46 @@ static void endThrow(const char *why) {
     const fit::Obs &o = pf.obs(i);
     Log.printf("obs,%c,%.2f,%.2f,%.2f\n", 'A' + o.cam, o.t * 1000, rawU[i], rawV[i]);
   }
-  throwEnded = true;
 }
 
-// Camera center and ray direction from the car frame into the world frame at pose p.
-static void toWorld(const Pose &p, fit::Vec3 c, fit::Vec3 d, fit::Vec3 &cw, fit::Vec3 &dw) {
-  float co = cosf(p.th), si = sinf(p.th);
-  cw = {p.x + co * c.x - si * c.y, p.y + si * c.x + co * c.y, c.z};
-  dw = {co * d.x - si * d.y, si * d.x + co * d.y, d.z};
+// ---- Grafcet2's conditions (datapath) ----
+// The throw is over: nothing seen for QUIET_END_MS (plus a frame of slack), or MAX_THROW_MS since
+// the first observation.
+static bool throwOver() {
+  int64_t now = esp_timer_get_time();
+  return now - lastSeen > (QUIET_END_MS + 30) * 1000LL || now - throwStart > MAX_THROW_MS * 1000LL;
 }
 
+static bool enoughRays() {
+  return pf.size() >= MIN_OBS && perCam[0] >= MIN_PER_CAM && perCam[1] >= MIN_PER_CAM;
+}
+
+static bool fitOk() { return lastFit.ok; }
+
+#include "g2.h"
+
+// One observation (a BLOB with the object seen): note whether it follows a quiet spell, then run
+// Grafcet2 on it.
 static void onSeen(int ci, int64_t captureUs, float u, float v) {
-  Cam &c = cams[ci];
-  if (!inThrow) {
-    if (captureUs - lastSeen < QUIET_START_MS * 1000LL && lastSeen) {
-      lastSeen = captureUs;
-      return;
-    }
-    inThrow = true;
-    throwStart = captureUs;
-    throwNo++;
-    pf.clear();
-    lastFit = {};
-    lastClamped = lastIgnored = false;
-    perCam[0] = perCam[1] = 0;
-    Log.printf("== throw %u started by camera %s\n", throwNo, c.name);
-  }
+  obsQuiet = !lastSeen || captureUs - lastSeen >= QUIET_START_MS * 1000LL;
   lastSeen = captureUs;
-  float t = (captureUs - throwStart) / 1e6f;
-  int i = pf.size();
-  fit::Vec3 cw, dw;
-  toWorld(poseAt(captureUs), c.model.c, fit::ray(c.model, u, v), cw, dw);
-  fit::Obs o = {t, cw, dw, (uint8_t)ci};
-  if (!pf.add(o)) return;
-  rawU[i] = u;
-  rawV[i] = v;
-  perCam[ci]++;
-  if (pf.size() < MIN_OBS || perCam[0] < MIN_PER_CAM || perCam[1] < MIN_PER_CAM) return;
-  uint32_t t0 = micros();
-  fit::Result r = pf.solve();
-  uint32_t us = micros() - t0;
-  if (!r.ok) return;
-  lastFit = r;
-  float gx = r.xLand, gy = r.yLand, d = sqrtf(gx * gx + gy * gy);
-  lastIgnored = d > IGNORE_M;
-  lastClamped = !lastIgnored && d > REACH_M;
-  if (lastClamped) { gx *= REACH_M / d; gy *= REACH_M / d; }
-  if (armed && !lastIgnored) {
-    setGoal(gx, gy);
-    goalFresh = true;
-  }
-  publishThrow();
-  Log.printf("t %4.0f ms  n %2d  land x %6.1f y %6.1f cm at %4.0f ms  rms %4.1f mm  (%u us)%s%s\n",
-                t * 1000, pf.size(), r.xLand * 100, r.yLand * 100, r.tLand * 1000, r.rmsMm, us,
-                lastIgnored ? "  (too far, ignored)" : lastClamped ? "  (goal kept within reach)" : "",
-                armed ? "" : "  (not armed)");
+  obsCam = ci;
+  obsUs = captureUs;
+  obsU = u;
+  obsV = v;
+  obsNew = true;
+  grafcet2();
+  obsNew = false;
+}
+
+// A21: capture time of the frame a BLOB describes. The XIAO pulses, finds the blob and sends
+// within about 7-9 ms (E06), well inside a frame, so the last pulse before the packet is its
+// frame; the capture was deltaS (E06) before that pulse.
+static int64_t a21CaptureTime(Cam &c) {
+  noInterrupts();
+  int64_t pulse = c.lastPulse;
+  interrupts();
+  return pulse - (int64_t)(c.deltaS * 1e6f);
 }
 
 static void onBlob(int ci, const uint8_t *p) {
@@ -208,12 +264,7 @@ static void onBlob(int ci, const uint8_t *p) {
   c.lastU = u;
   c.lastV = v16 / 16.0f;
   c.lastSeenUs = esp_timer_get_time();
-  // The XIAO pulses, finds the blob and sends within about 7-9 ms (E06), well inside a frame,
-  // so the last pulse before this packet is the frame it describes.
-  noInterrupts();
-  int64_t pulse = c.lastPulse;
-  interrupts();
-  onSeen(ci, pulse - (int64_t)(c.deltaS * 1e6f), u, v16 / 16.0f);
+  onSeen(ci, a21CaptureTime(c), u, v16 / 16.0f);
 }
 
 // Reply of a command sent with sendCamCommand(), printed as "XIAO A: ..." line by line.
@@ -267,13 +318,10 @@ static void readCam(int ci) {
 static void visionTask(void *) {
   int64_t lastStat = 0;
   for (;;) {
-    readCam(0);
+    readCam(0);   // each observation runs Grafcet2 once (onSeen)
     readCam(1);
+    grafcet2();   // and once per pass, for the time-outs and the hand-over with G0
     int64_t now = esp_timer_get_time();
-    if (inThrow) {
-      if (now - lastSeen > (QUIET_END_MS + 30) * 1000LL) endThrow("nothing seen");
-      else if (now - throwStart > MAX_THROW_MS * 1000LL) endThrow("time");
-    }
     // once a second: camera health, printed only when something is off or changed
     if (now - lastStat >= 1000000) {
       lastStat = now;
