@@ -21,7 +21,7 @@ from markdown.extensions.toc import slugify_unicode
 
 ROOT = Path(__file__).resolve().parent.parent
 TITLE = '自動接垃圾桶'
-REPO = 'https://github.com/yenchangchen131/Embedding_Final'
+REPO = 'https://github.com/yenchangchen131/esp32-trash-catcher'
 DATE = '2026-12-08'
 MAX_W = 1400  # px, width of the diagrams on the page
 AUTHOR = '陳彥璋 (114522125)'
