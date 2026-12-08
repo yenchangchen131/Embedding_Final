@@ -1,18 +1,20 @@
 """Build the project page (two tabs) and its PDF from the Markdown in this repo.
 
-Tab "實作紀錄": implementation.md, then notes/decisions.md, notes/experiments/E*.md and logs/
-folded at the end. Tab "設計": feasibility_and_design.md with the four figures in
-blueprint.html and the SVGs under figures/, and discussion_summary.md as the appendix. The
-<!-- fig:... --> blocks in the design doc are replaced by the drawings; in plain Markdown they
-still show the ASCII sketches. PNGs under mechanical/ are embedded; other relative links point
-to the GitHub repo, so the page stays readable without a checkout.
+Tab "實作紀錄": implementation.md, then notes/experiments/E*.md folded at the end. Tab "設計":
+feasibility_and_design.md without its version log, with the four figures in blueprint.html and
+the SVGs under figures/. The build logs, the decision log and discussion_summary.md stay in the
+repo only (12-08: the page keeps the current state and the key results). The <!-- fig:... -->
+blocks in the design doc are replaced by the drawings; in plain Markdown they still show the
+ASCII sketches. PNGs under mechanical/ and diagrams/ are embedded (diagrams scaled down to
+MAX_W pixels wide with macOS sips); other relative links point to the GitHub repo, so the page
+stays readable without a checkout.
 
     uv run --no-project --with markdown --with pypdf python tools/build_design_doc.py OUT_DIR [PDF]
 
 OUT_DIR gets design_document.html (artifact page, no <html> skeleton) and
 design_document_print.html (light theme, used for the PDF). With PDF, Chrome prints it there.
 """
-import base64, re, subprocess, sys
+import base64, re, subprocess, sys, tempfile
 from pathlib import Path
 import markdown
 from markdown.extensions.toc import slugify_unicode
@@ -20,7 +22,8 @@ from markdown.extensions.toc import slugify_unicode
 ROOT = Path(__file__).resolve().parent.parent
 TITLE = '自動接垃圾桶'
 REPO = 'https://github.com/yenchangchen131/Embedding_Final'
-DATE = '2026-11-30'
+DATE = '2026-12-08'
+MAX_W = 1400  # px, width of the diagrams on the page
 AUTHOR = '陳彥璋 (114522125)'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 
@@ -97,13 +100,27 @@ def figures(blueprint):
     }
 
 
+def image_bytes(path):
+    """The file's bytes; diagrams (exported at 2x) are scaled down to MAX_W pixels wide."""
+    f = ROOT / path
+    if path.startswith('diagrams/') and f.suffix == '.png':
+        info = subprocess.run(['sips', '-g', 'pixelWidth', str(f)], capture_output=True, text=True).stdout
+        if int(re.search(r'pixelWidth: (\d+)', info).group(1)) > MAX_W:
+            with tempfile.TemporaryDirectory() as d:
+                out = Path(d) / f.name
+                subprocess.run(['sips', '--resampleWidth', str(MAX_W), str(f), '--out', str(out)],
+                               check=True, capture_output=True)
+                return out.read_bytes()
+    return f.read_bytes()
+
+
 def inline_svg(m):
     """Replace a Markdown image of figures/*.svg, mechanical/*.png|jpg or diagrams/*.png with a data URI.
 
     An <img> keeps the page's CSS from restyling the drawing; PNGs and JPGs get their alt as a caption."""
     alt, path = m.group(1), m.group(2)
     mime = {'.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg'}[Path(path).suffix]
-    data = base64.b64encode((ROOT / path).read_bytes()).decode()
+    data = base64.b64encode(image_bytes(path)).decode()
     cap = f'<figcaption>{alt}</figcaption>' if mime != 'image/svg+xml' else ''
     return (f'<figure class="sheet"><img alt="{alt}" style="display:block;width:100%;height:auto" '
             f'src="data:{mime};base64,{data}">{cap}</figure>')
@@ -145,8 +162,16 @@ def md_to_html(text, prefix='', base='.', keep_title=False):
     return html
 
 
+SPEC = """<dl class="spec">
+    <div><dt>接住</dt><dd>丟紅色可樂空罐 10 次接到 7 次（12-07，E13）</dd></div>
+    <div><dt>鏡頭</dt><dd>240×176、29.6 fps，拍下到主控收到約 28 ms</dd></div>
+    <div><dt>移動</dt><dd>30 cm 到 90% 516～532 ms（門檻 550 ms）</dd></div>
+    <div><dt>花費</dt><dd>實付 <span class="num">NT$4,689</span>（含運），加桶子和棋盤格約 <span class="num">NT$4,750</span></dd></div>
+    <div><dt>版次</dt><dd><span class="num">2026-12-08</span></dd></div>
+  </dl>"""
+
 # sections the page folds away (opened in the printed version): background and history
-FOLDED = ('6.', '7.', '8.', '9.', '10.', '13.', '版本紀錄')
+FOLDED = ('7.', '8.', '9.', '10.', '11.')
 
 
 def fold(html, folded=FOLDED):
@@ -168,25 +193,20 @@ def build(out_dir, pdf=None):
     bp = (ROOT / 'blueprint.html').read_text(encoding='utf-8')
     style = re.search(r'<style>(.*?)</style>', bp, re.S).group(1)
     fonts = re.search(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[^>]*>', bp).group(0)
-    spec = re.search(r'<dl class="spec">.*?</dl>', bp, re.S).group(0)
+    spec = SPEC
 
     doc_md = (ROOT / 'feasibility_and_design.md').read_text(encoding='utf-8')
-    sum_md = (ROOT / 'discussion_summary.md').read_text(encoding='utf-8')
-    sum_md = re.sub(r'整體圖在\[藍圖頁\]\([^)]*\)', '整體圖在設計文件第 2 節', sum_md)
+    doc_md = re.sub(r'\n## 版本紀錄\n.*\Z', '\n', doc_md, flags=re.S)  # history stays in the repo
 
     doc = md_to_html(doc_md)
     for key, fig in figures(bp).items():
         doc = doc.replace(f'<p>FIG{key}</p>', fig)
     doc = fold(doc)
-    appendix = md_to_html(sum_md, prefix='a-')
 
     impl = md_to_html((ROOT / 'implementation.md').read_text(encoding='utf-8'), prefix='i-')
-    impl = fold(impl, ('待解決', '紀錄索引'))
-    # the records behind implementation.md, folded: decisions, experiments, build logs
-    records = [('每天做了什麼（11-05～11-19）', ROOT / 'notes' / 'timeline.md'),
-               ('決策紀錄（11-09 以後）', ROOT / 'notes' / 'decisions.md')]
-    records += [(None, f) for f in sorted((ROOT / 'notes' / 'experiments').glob('E*.md'))]
-    records += [(None, f) for f in sorted((ROOT / 'logs').glob('*.md'))]
+    impl = fold(impl, ('紀錄索引',))
+    # the experiments behind implementation.md, folded
+    records = [(None, f) for f in sorted((ROOT / 'notes' / 'experiments').glob('E*.md'))]
     rec_html = ''
     for title, f in records:
         text = f.read_text(encoding='utf-8')
@@ -210,35 +230,29 @@ def build(out_dir, pdf=None):
   <div class="intro">
     <p class="eyebrow">嵌入式系統設計　期末專題</p>
     <h1>{TITLE}</h1>
-    <p class="lede">丟的人站在桶子前方約 2&nbsp;m，把紅色可樂空罐丟向桶子。底板前面的兩台攝影機拍下罐子的路徑，車上的主控在落下前算出落點，四個麥克納姆輪把桶子移過去接。「實作紀錄」寫做到哪、接下來怎麼做，「設計」是設計文件。原始檔、程式、照片都在 <a href="{REPO}">GitHub repo</a>。</p>
+    <p class="lede">丟的人站在桶子前方約 2&nbsp;m，把紅色可樂空罐丟向桶子。底板前面的兩台攝影機拍下罐子的路徑，車上的主控在落下前算出落點，四個麥克納姆輪把桶子移過去接。「實作紀錄」是成果、遇到的問題和未來優化，「設計」是設計文件。程式、上機紀錄、照片和期末報告都在 <a href="{REPO}">GitHub repo</a>。</p>
   </div>
   {spec}
 </header>
 <nav class="tabs" role="tablist"><a href="#impl" id="tab-btn-impl" role="tab" aria-selected="true">實作紀錄</a><a href="#design" id="tab-btn-design" role="tab" aria-selected="false">設計</a></nav>
 <section class="tab" id="tab-impl" role="tabpanel">
 <span id="impl"></span>
-{toc(impl, '<li><a href="#records">實驗、決策、上機紀錄全文</a></li>')}
+{toc(impl, '<li><a href="#records">實驗紀錄全文</a></li>')}
 <article class="doc">
 {impl}
-<h2 id="records">實驗、決策、上機紀錄全文</h2>
-<p>點開看全文。新的紀錄照〈每一步怎麼做〉寫進 repo，重建網頁後會出現在這裡。</p>
+<h2 id="records">實驗紀錄全文</h2>
+<p>點開看每個實驗的目的、設定、結果和結論。每次上機的紀錄和決策紀錄在 repo 的 <a href="{REPO}/tree/main/logs"><code>logs/</code></a> 和 <a href="{REPO}/blob/main/notes/decisions.md"><code>notes/decisions.md</code></a>。</p>
 {rec_html}
 </article>
 </section>
 <section class="tab" id="tab-design" role="tabpanel" hidden>
 <span id="design"></span>
-{toc(doc, '<li><a href="#appendix">附錄：討論紀錄與結論</a></li>')}
+{toc(doc)}
 <article class="doc">
 {doc}
 </article>
-<article class="doc">
-<details class="fold"><summary><h1 class="part-title" id="appendix">附錄：討論紀錄與結論</h1></summary>
-<div class="fold-body">
-{appendix}
-</div></details>
-</article>
 </section>
-<footer>版次 {DATE}。原始檔是 repo 裡的 <code>implementation.md</code>、<code>feasibility_and_design.md</code>、<code>discussion_summary.md</code>、<code>notes/</code> 和 <code>logs/</code>，用 <code>tools/build_design_doc.py</code> 產生這一頁。</footer>
+<footer>版次 {DATE}。原始檔是 repo 裡的 <code>implementation.md</code>、<code>feasibility_and_design.md</code> 和 <code>notes/experiments/</code>，用 <code>tools/build_design_doc.py</code> 產生這一頁。</footer>
 </div>
 <script>
 (function () {{
