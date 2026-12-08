@@ -98,7 +98,7 @@ def figures(blueprint):
 
 
 def inline_svg(m):
-    """Replace a Markdown image of figures/*.svg or mechanical/*.png|jpg with a data URI.
+    """Replace a Markdown image of figures/*.svg, mechanical/*.png|jpg or diagrams/*.png with a data URI.
 
     An <img> keeps the page's CSS from restyling the drawing; PNGs and JPGs get their alt as a caption."""
     alt, path = m.group(1), m.group(2)
@@ -110,7 +110,7 @@ def inline_svg(m):
 
 
 def github_links(text, base):
-    """Point relative Markdown links (not mechanical PNGs/JPGs or figures, which get embedded) at the repo."""
+    """Point relative Markdown links (not the mechanical, figures or diagrams images, which get embedded) at the repo."""
     def fix(m):
         bang, label, target = m.groups()
         if re.match(r'[a-z]+:|#', target):
@@ -123,7 +123,7 @@ def github_links(text, base):
             elif seg not in ('', '.'):
                 parts.append(seg)
         path = '/'.join(parts)
-        if bang and re.match(r'(mechanical/[^/]+\.(?:png|jpg)|figures/[^/]+\.svg)$', path):
+        if bang and re.match(r'(mechanical/[^/]+\.(?:png|jpg)|figures/[^/]+\.svg|diagrams/[^/]+\.png)$', path):
             return f'![{label}]({path})'
         return f'{bang}[{label}]({REPO}/blob/main/{path})'
     return re.sub(r'(!?)\[([^\]]*)\]\(([^)\s]+)\)', fix, text)
@@ -138,7 +138,7 @@ def md_to_html(text, prefix='', base='.', keep_title=False):
     md = markdown.Markdown(extensions=['tables', 'fenced_code', 'toc'], extension_configs={
         'toc': {'slugify': lambda v, sep: prefix + slugify_unicode(v, sep)}})
     html = md.convert(text)
-    html = re.sub(r'<p><img alt="([^"]*)" src="((?:figures/[^"]+\.svg)|(?:mechanical/[^"]+\.(?:png|jpg)))" ?/?></p>', inline_svg, html)
+    html = re.sub(r'<p><img alt="([^"]*)" src="((?:figures/[^"]+\.svg)|(?:mechanical/[^"]+\.(?:png|jpg))|(?:diagrams/[^"]+\.png))" ?/?></p>', inline_svg, html)
     # any other image (photos): a link to the file on GitHub instead of embedding it
     html = re.sub(r'<img alt="([^"]*)" src="([^"]+)" ?/?>', lambda m: f'<a href="{m.group(2)}">照片：{m.group(1)}</a>', html)
     html = html.replace('<table>', '<div class="table-wrap"><table>').replace('</table>', '</table></div>')
