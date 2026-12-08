@@ -17,9 +17,9 @@
 //   car.ino   G0's and Grafcet3's conditions and actions, commands, BOOT key, LED
 // test/sim_charts.cpp runs g0.h and g2.h on a computer against a simple model of the car.
 //
-// G0 in short (the full list is in g0.h): X0 INIT (white) -> X1 IDLE (green) -> start -> X6 SET
-// HOME -> X2 PREDICT and X3 MOVE together (blue) -> X4 JUDGE (blue blinking, 1.5 s) -> X5 HOMING
-// (cyan) -> X6 ... ; X8 HOMING from IDLE (cyan); X7 STOP (red) on 'S', a stalled wheel, low
+// G0 in short (the full list is in g0.h): X0 INIT (white) -> X1 IDLE (green) -> start -> X2 CATCH
+// (blue; here is home; Grafcet2 and Grafcet3 run) -> X4 JUDGE (blue blinking, 1.5 s) -> X5 HOMING
+// (cyan) -> X2 ... ; X6 HOMING from IDLE (cyan); X7 STOP (red) on 'S', a stalled wheel, low
 // battery, a camera lost while catching or homing over 4 s.
 // A start that cannot go ahead answers why (battery switch off, battery low, a camera missing).
 // Battery under 10.5 V: the LED blinks yellow in X1 (design doc 5.2).
@@ -63,9 +63,9 @@ static const char *stepName() {
   if (X[X0_INIT]) return "INIT";
   if (X[X1_IDLE]) return "IDLE";
   if (X[X4_JUDGE]) return "JUDGE";
-  if (X[X5_HOMING] || X[X8_HOMING_IDLE]) return "HOMING";
+  if (X[X5_HOMING] || X[X6_HOMING_IDLE]) return "HOMING";
   if (X[X7_STOP]) return "STOP";
-  return "CATCHING";   // X2 and X3, or X6 for one tick
+  return "CATCHING";   // X2
 }
 
 static String stopReason() {
@@ -144,7 +144,7 @@ static void checkPhoneDrive() {
   }
 }
 
-// X6: here is home for the throws to come.
+// X2 starts: here is home for the throws to come.
 static void setHome() {
   joyActive = false;
   stopDrive();
@@ -158,7 +158,7 @@ static void setHome() {
 // X31 starts: the 1 kHz loop drives toward goalX, goalY (set by Grafcet2's A24).
 static void moveToGoal() { mode = M_MOVE; }
 
-// X5, X8 start: drive back to (0, 0).
+// X5, X6 start: drive back to (0, 0).
 static void driveHome() {
   joyActive = false;
   stalled = false;
@@ -217,7 +217,7 @@ static String command(String line) {
   }
   switch (c) {
     case 'C': {
-      if (X[X8_HOMING_IDLE]) return "回原位中，到了再開始";
+      if (X[X6_HOMING_IDLE]) return "回原位中，到了再開始";
       if (!X[X1_IDLE] && !X[X7_STOP] && !X[X0_INIT]) return "已經在接球";
       if (X[X0_INIT]) return "開機中，稍等一秒";
       String why = startBlock();

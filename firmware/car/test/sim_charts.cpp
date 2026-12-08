@@ -220,7 +220,7 @@ struct Scenario {
 
 static bool run(const Scenario &sc, bool quiet) {
   resetAll();
-  std::string g2Prev = stepsNow(20, 24), g3Prev = stepsNow(30, 32), g0Prev = stepsNow(0, 8);
+  std::string g2Prev = stepsNow(20, 24), g3Prev = stepsNow(30, 32), g0Prev = stepsNow(0, 7);
   std::vector<std::string> trace;
   for (nowMs = 0; nowMs <= sc.endMs; nowMs++) {
     carStep();
@@ -242,10 +242,10 @@ static bool run(const Scenario &sc, bool quiet) {
       grafcet0();
       action0();
     }
-    std::string g0 = stepsNow(0, 8), g2 = stepsNow(20, 24), g3 = stepsNow(30, 32);
+    std::string g0 = stepsNow(0, 7), g2 = stepsNow(20, 24), g3 = stepsNow(30, 32);
     if (g0 != g0Prev || g2 != g2Prev || g3 != g3Prev) {
       char b[160];
-      snprintf(b, sizeof b, "%6u ms  G0 %-8s G2 %-4s G3 %-4s  car %5.1f, %5.1f cm", nowMs,
+      snprintf(b, sizeof b, "%6u ms  G0 %-4s G2 %-4s G3 %-4s  car %5.1f, %5.1f cm", nowMs,
                g0.c_str(), g2.c_str(), g3.c_str(), car.x * 100, car.y * 100);
       trace.push_back(b);
       g0Prev = g0;
@@ -253,7 +253,7 @@ static bool run(const Scenario &sc, bool quiet) {
       g3Prev = g3;
     }
   }
-  std::string end = stepsNow(0, 8) + " / " + stepsNow(20, 24) + " / " + stepsNow(30, 32);
+  std::string end = stepsNow(0, 7) + " / " + stepsNow(20, 24) + " / " + stepsNow(30, 32);
   bool ok = g0Order == sc.expectOrder && end == sc.expectEnd;
   printf("%s  %s\n", ok ? "PASS" : "FAIL", sc.name);
   if (!quiet || !ok) {
@@ -277,34 +277,34 @@ int main(int argc, char **argv) {
       {"1 normal catch: start, a throw seen by both cameras, judge, home, ready again", 6000,
        {{2000, 600, 3}},
        {at(1500, press(&reqCatch))},
-       {0, 1, 6, 2, 3, 4, 5, 6, 2, 3},
-       "X2+X3 / X20 / X30"},
+       {0, 1, 2, 4, 5, 2},
+       "X2 / X20 / X30"},
       {"2 seen by one camera only: no fit, G0 keeps catching", 4000,
        {{2000, 600, 1}},
        {at(1500, press(&reqCatch))},
-       {0, 1, 6, 2, 3},
-       "X2+X3 / X20 / X30"},
+       {0, 1, 2},
+       "X2 / X20 / X30"},
       {"3 landing beyond 1 m: fit but no goal, the car stays, judge and home at once", 5000,
        {{2000, 600, 3}},
        {at(0, [] { plan.gx = 1.5; plan.gy = 0; }), at(1500, press(&reqCatch))},
-       {0, 1, 6, 2, 3, 4, 5, 6, 2, 3},
-       "X2+X3 / X20 / X30"},
+       {0, 1, 2, 4, 5, 2},
+       "X2 / X20 / X30"},
       {"4 a camera lost while catching: STOP; both sub-charts reset; restart when it is back",
        4500,
        {{2000, 600, 3}},
        {at(1500, press(&reqCatch)), at(2300, [] { camOk[1] = false; }),
         at(3000, [] { camOk[1] = true; }), at(3500, press(&reqCatch))},
-       {0, 1, 6, 2, 3, 7, 6, 2, 3},
-       "X2+X3 / X20 / X30"},
+       {0, 1, 2, 7, 2},
+       "X2 / X20 / X30"},
       {"5 'I' in the middle of a throw: back to IDLE, sub-charts reset, no goal after that", 4000,
        {{2000, 600, 3}},
        {at(1500, press(&reqCatch)), at(2200, press(&reqIdle))},
-       {0, 1, 6, 2, 3, 1},
+       {0, 1, 2, 1},
        "X1 / X20 / X30"},
       {"6 homing blocked for 4 s: STOP (homing timed out)", 9000,
        {{2000, 600, 3}},
        {at(1500, press(&reqCatch)), at(3000, [] { car.blocked = true; })},
-       {0, 1, 6, 2, 3, 4, 5, 7},
+       {0, 1, 2, 4, 5, 7},
        "X7 / X20 / X30"},
       {"7 start with the battery switch off: stays in IDLE and says why", 3000,
        {},
@@ -317,27 +317,27 @@ int main(int argc, char **argv) {
         at(3000, [] { lowBat = false; }), at(3500, press(&reqReset))},
        {0, 1, 7, 1},
        "X1 / X20 / X30"},
-      {"9 long press in IDLE away from home: X8 drives home, back to IDLE", 4000,
+      {"9 long press in IDLE away from home: X6 drives home, back to IDLE", 4000,
        {},
        {at(1200, [] { car.x = 0.2; car.y = -0.1; }), at(1500, press(&btnLong))},
-       {0, 1, 8, 1},
+       {0, 1, 6, 1},
        "X1 / X20 / X30"},
       {"10 the car never settles at the goal: Grafcet3 gives up after 2 s in X31, G0 judges", 6500,
        {{2000, 600, 3}},
        {at(1500, press(&reqCatch)), at(2100, [] { car.wobble = true; }),
         at(4500, [] { car.wobble = false; })},
-       {0, 1, 6, 2, 3, 4, 5, 6, 2, 3},
-       "X2+X3 / X20 / X30"},
+       {0, 1, 2, 4, 5, 2},
+       "X2 / X20 / X30"},
       {"11 something moving in view from before the start: ignored; the throw after 300 ms quiet counts",
        6000,
        {{1200, 600, 1}, {2500, 600, 3}},
        {at(1500, press(&reqCatch))},
-       {0, 1, 6, 2, 3, 4, 5, 6, 2, 3},
-       "X2+X3 / X20 / X30"},
+       {0, 1, 2, 4, 5, 2},
+       "X2 / X20 / X30"},
       {"12 a wheel stalls while moving to the goal: STOP", 4000,
        {{2000, 600, 3}},
        {at(1500, press(&reqCatch)), at(2150, [] { stalled = true; })},
-       {0, 1, 6, 2, 3, 7},
+       {0, 1, 2, 7},
        "X7 / X20 / X30"},
   };
   int pass = 0;
