@@ -15,7 +15,7 @@
   --line: #d2d9e0;
   --grid: #eaeef2;
   --blue: #2255a2;
-  --ball: #dc6610;
+  --ball: #c62828;
   --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -23,13 +23,13 @@
   :root:not([data-theme="light"]) {
     --paper: #0e141a; --sheet: #141c24; --fill: #1a2430; --carfill: #1f3048;
     --ink: #dce4eb; --muted: #9aa9b7; --line: #2a3744; --grid: #19222b;
-    --blue: #84acea; --ball: #f2903e; color-scheme: dark;
+    --blue: #84acea; --ball: #ef5350; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #0e141a; --sheet: #141c24; --fill: #1a2430; --carfill: #1f3048;
   --ink: #dce4eb; --muted: #9aa9b7; --line: #2a3744; --grid: #19222b;
-  --blue: #84acea; --ball: #f2903e; color-scheme: dark;
+  --blue: #84acea; --ball: #ef5350; color-scheme: dark;
 }
 
 body {
@@ -162,7 +162,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
   <div class="intro">
     <p class="eyebrow">嵌入式系統設計　期末專題</p>
     <h1>自動接垃圾桶藍圖</h1>
-    <p class="lede">丟的人站在桶子前方約 2 m，把橘色樂樂棒球丟向桶子。底板前面的兩台攝影機拍下球的路徑，車上的主控在球落下前算出落點，四個麥克納姆輪把桶子移過去接。所有東西都裝在車上，場地不用另外架設備。</p>
+    <p class="lede">丟的人站在桶子前方約 2 m，把紅色可樂空罐丟向桶子。底板前面的兩台攝影機拍下罐子的路徑，車上的主控在罐子落下前算出落點，四個麥克納姆輪把桶子移過去接。所有東西都裝在車上，場地不用另外架設備。</p>
   </div>
   <dl class="spec">
     <div><dt>接住率</dt><dd>半徑 30 cm 內 98～100%<br>目前的設計 30–40 cm 99%、40–50 cm 85%（模擬，用到貨鏡頭的實測值，攝影機在底板前面兩個角）</dd></div>
@@ -192,8 +192,8 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
           <text class="note" x="400" y="128">視野仰角 6°～74°</text>
 
           <path class="ball-path" d="M590,70 Q330,-60 210,150"/>
-          <circle class="ball" cx="469" cy="27" r="21.5"/>
-          <text class="note" x="486" y="69" text-anchor="middle">樂樂棒球，直徑 8.6 cm</text>
+          <rect class="ball" x="438.5" y="13.5" width="61" height="33" rx="4" transform="rotate(-20 469 30)"/>
+          <text class="note" x="486" y="74" text-anchor="middle">紅色可樂空罐（330 ml）</text>
 
           <line class="ground" x1="20" y1="400" x2="330" y2="400"/>
           <rect class="part" x="178" y="374" width="64" height="18" rx="2"/>
@@ -233,7 +233,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
           <text class="note" x="210" y="425" text-anchor="middle">底板下方：馬達、電池盒、洞洞板、行動電源</text>
         </svg>
       </div>
-      <figcaption><b>圖 1　側視。</b>桶子鎖在底板上，桶口套紙板漏斗；攝影機裝在底板前面兩個角，往上傾 40°。馬達、電池、電路都在底板下方，重心低。尺寸照比例畫，漏斗高度和球的路徑只是示意。</figcaption>
+      <figcaption><b>圖 1　側視。</b>桶子鎖在底板上，桶口套紙板漏斗；攝影機裝在底板前面兩個角，往上傾 40°。馬達、電池、電路都在底板下方，重心低。尺寸照比例畫，漏斗高度和罐子的路徑只是示意。</figcaption>
     </figure>
 
     <figure class="sheet">
@@ -485,14 +485,14 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
         <tr><td>加紙板漏斗（開口 45 cm）</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">94%</td><td class="n">62%</td></tr>
         <tr><td>399 轉＋漏斗</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">96%</td><td class="n">77%</td></tr>
         <tr><td>再換 60 fps 鏡頭（OV5640，多 NT$858）</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">90%</td></tr>
-        <tr><td>399 轉＋漏斗＋拍到 4 張就出發、樂樂棒球、往上 40°、OV3660 實測（攝影機在桶口）</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">98%</td><td class="n">83%</td></tr>
+        <tr><td>399 轉＋漏斗＋拍到 4 張就出發、8.6 cm 的球、往上 40°、OV3660 實測（攝影機在桶口）</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">98%</td><td class="n">83%</td></tr>
         <tr class="now"><td>目前的設計：同上，攝影機改裝底板前面兩個角、相距 26 cm</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td><td class="n">99%</td><td class="n">85%</td></tr>
       </tbody>
     </table>
   </div>
   <ul class="notes sub">
     <li>距離是球落到桶口高度時，離桶子原位的水平距離。每格模擬 600 次，每列用同一批丟擲。</li>
-    <li>前五列用 7 cm 的球、攝影機往上 45°、OV2640 的假設（320×240、25 fps）。後兩列是 11-09 用到貨的 OV3660 實測值（240×176、29.6 fps、視角約 85°×68°）重算，最後一列再把攝影機改到底板前面兩個角、相距 26 cm（11-16）。改成往上 40°，30–40 cm 約多 6 個百分點；改丟樂樂棒球約少 2 個百分點。</li>
+    <li>前五列用 7 cm 的球、攝影機往上 45°、OV2640 的假設（320×240、25 fps）。後兩列是 11-09 用到貨的 OV3660 實測值（240×176、29.6 fps、視角約 85°×68°）重算，最後一列再把攝影機改到底板前面兩個角、相距 26 cm（11-16）。改成往上 40°，30–40 cm 約多 6 個百分點；球改成 8.6 cm 約少 2 個百分點。</li>
     <li>模擬沒有算動態模糊、背景誤判、球從桶裡彈出來，實際會低一些。</li>
   </ul>
 </section>
@@ -515,7 +515,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
       </tbody>
     </table>
   </div>
-  <p class="sub">課堂或手邊已有，不用買：DevKitM-1（主控）、行動電源、Type-C 線、樂樂棒球、紙板。陀螺儀先不裝，第 4 週測試不行再買 MPU6050 模組；VL53L0X 做到階段 3 再買。每一項的賣場連結和下單前要問的事在 <code>shopping_list_final.xlsx</code>。</p>
+  <p class="sub">課堂或手邊已有，不用買：DevKitM-1（主控）、行動電源、Type-C 線、紙板。陀螺儀先不裝，第 4 週測試不行再買 MPU6050 模組；VL53L0X 做到階段 3 再買。每一項的賣場連結和下單前要問的事在 <code>shopping_list_final.xlsx</code>。</p>
 </section>
 
 <section>
@@ -559,7 +559,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
     <ul class="plain">
       <li>控制台：拿掉，改用主控板上的 BOOT 鍵和 RGB LED，要看統計就接筆電。</li>
       <li>舵輪：30–40 cm 90%，但要多做 4 組轉向機構；紙板漏斗 94%，不用花錢。</li>
-      <li>1 台朝上的魚眼（HTX Studio 的擺法）：30–40 cm 約 62%，兩台一般鏡頭 85%（樂樂棒球、往上 40°）。</li>
+      <li>1 台朝上的魚眼（HTX Studio 的擺法）：30–40 cm 約 62%，兩台一般鏡頭 85%（8.6 cm 的球、往上 40°）。</li>
       <li>樹莓派加魚眼相機：約 NT$4,000～7,200；兩片 XIAO 是 924。</li>
       <li>壓克力底板：同尺寸約 535 g，合板約 225 g，鎖螺絲處也容易裂。</li>
       <li>賣場常見的 280 轉（1260 款）和更快的 885 轉：扭力不夠。標 400 轉的馬達，12 V 堵轉扭力要 2 kg·cm 以上。</li>
@@ -570,7 +570,7 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; 
     <h2>還沒定的事</h2>
     <ul class="plain">
       <li>陀螺儀：第 4 週運動學測試，車頭偏超過 5° 再加。</li>
-      <li>樂樂棒球的重量、直徑，是不是低彈跳款。</li>
+      <li>要丟的東西的重量、大小，會不會彈。</li>
       <li>繳交期限和形式、兩人怎麼分工。</li>
       <li>零件到貨後，把馬達、車重、幀率的實測值填回模擬重跑。</li>
     </ul>
