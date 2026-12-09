@@ -3,5 +3,6 @@
   {"note": "front 120 from plate edge, center, 48 above floor", "p": [1.35, 0.0, 0.09], "A": [142, 132], "B": [108, 130]},
   {"note": "front 120 from plate edge, left 30 (camera's left, +y), 48 above floor", "p": [1.35, 0.3, 0.09], "A": [112, 130], "B": [77, 131]},
   {"note": "front 120 from plate edge, right 60 (camera's right, -y), 80 above floor", "p": [1.35, -0.6, 0.41], "A": [178, 89], "B": [144, 86]},
-  {"note": "front 107 from plate edge, right 70 (camera's right, -y), 75 above floor", "p": [1.22, -0.7, 0.36], "A": [222, 102], "B": [183, 95]}
+  {"note": "front 107 from plate edge, right 70 (camera's right, -y), 75 above floor", "p": [1.22, -0.7, 0.36], "A": [222, 102], "B": [183, 95]},
+  {"note": "validation, not in the 12-09 fit: front 120 from plate edge, left 62 from plate center (+y), 56 above floor", "p": [1.35, 0.62, 0.17], "A": [65, 119], "B": [28, 125]}
 ]

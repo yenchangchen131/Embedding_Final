@@ -24,3 +24,6 @@ secrets.h
 
 # Generated PDF of the design doc (rebuild with tools/build_design_doc.py)
 design_document.pdf
+
+# Calibration photos may show faces; the repo is public (12-08)
+calibration/images/
