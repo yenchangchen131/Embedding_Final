@@ -91,7 +91,7 @@ pre{font-size:12px;height:220px;overflow:auto;background:var(--bg);padding:6px;m
 <div id="msg"></div>
 </header>
 <div class="card span"><div class="grid">
-<button class="go" id="bC" onclick="cmd('C')">開始接球</button><button id="bI" onclick="cmd('I')">待機</button>
+<button class="go" id="bC" onclick="cmd('C')">開始接罐子</button><button id="bI" onclick="cmd('I')">待機</button>
 <button id="bH" onclick="cmd('H')">回原位</button><button id="bR" onclick="cmd('R')">解除停止</button>
 </div></div>
 <div class="card"><h2>車子</h2><div class="grid">
@@ -125,7 +125,7 @@ pre{font-size:12px;height:220px;overflow:auto;background:var(--bg);padding:6px;m
 <input id="sp" type="range" min="0.1" max="0.8" step="0.1" value="0.3" style="width:100%">
 </div>
 <div class="card"><h2>鏡頭畫面</h2>
-<div class="k">看的時候 XIAO 會掉幾 fps，測接球前關掉</div>
+<div class="k">看的時候 XIAO 會掉幾 fps，測接罐子前關掉</div>
 <button id="vb" class="wide" onclick="views()">顯示畫面</button>
 <div id="vw" class="grid" style="margin-top:8px;display:none">
 <div><div class="k">A</div><img id="va" style="width:100%;background:#ddd" alt="A"></div>

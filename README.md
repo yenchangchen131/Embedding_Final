@@ -41,8 +41,8 @@ The rest of this README and the project notes are in Chinese.
 ## 怎麼用
 
 - **編譯**：Arduino esp32 core 2.0.14。主控選 ESP32S3 Dev Module（`esp32:esp32:esp32s3`），XIAO 選 XIAO_ESP32S3、PSRAM 選 OPI（`esp32:esp32:XIAO_ESP32S3:PSRAM=opi`），序列埠都是 115200。`secrets.h`（實驗室 Wi-Fi，不進 Git）從同資料夾的 `secrets.example.h` 複製。
-- **手機**：連車子的 Wi-Fi `TrashCatcher`（密碼 `catch1234`），開 <http://192.168.4.1/>。看狀態、電池、兩台鏡頭、落點和接住次數，開始接球、待機、回原位、停止，待機時可以遙控。
-- **BOOT 鍵**：短按開始接球或待機，長按回原位，停止後長按解除。開機時不要按著，不然會進燒錄模式。
+- **手機**：連車子的 Wi-Fi `TrashCatcher`（密碼 `catch1234`），開 <http://192.168.4.1/>。看狀態、電池、兩台鏡頭、落點和接住次數，開始接罐子、待機、回原位、停止，待機時可以遙控。
+- **BOOT 鍵**：短按開始接罐子或待機，長按回原位，停止後長按解除。開機時不要按著，不然會進燒錄模式。
 - **RGB 燈**：白 開機、綠 待機（電池低於 10.5 V 黃閃）、藍 接球中、藍閃 判斷、青 回原位、紅 停止。
 - **無線燒錄**：主控在待機或停止時 `tools/ota.sh car <IP>`。XIAO 先在手機送 `A W`（或 `B W`）開 Wi-Fi，再 `tools/ota.sh trash_detect <IP>`，燒完再送一次關掉。
 - 主控和 XIAO 的指令寫在 `firmware/car/car.ino` 和 `firmware/trash_detect/trash_detect.ino` 開頭，操作流程和停止條件在設計文件 5.3 節。

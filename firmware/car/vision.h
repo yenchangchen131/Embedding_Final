@@ -383,7 +383,7 @@ static String lookCheck() {
   sendDetect(false);  // again each time, in case a XIAO restarted
   lookUntil = millis() + LOOK_MS;
   if (!lookUntil) lookUntil = 1;
-  if (first) return "兩台改成靜止的球也回報（60 秒），球拿著不動，1 秒後再按一次";
+  if (first) return "兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次";
   int64_t now = esp_timer_get_time();
   String r;
   for (Cam &c : cams) {
@@ -392,7 +392,7 @@ static String lookCheck() {
   }
   if (!(cams[0].lastSeenUs && cams[1].lastSeenUs && now - cams[0].lastSeenUs < 300000 &&
         now - cams[1].lastSeenUs < 300000))
-    return r + "（兩台都要看到球）";
+    return r + "（兩台都要看到罐子）";
   fit::Vec3 c1 = cams[0].model.c, d1 = fit::ray(cams[0].model, cams[0].lastU, cams[0].lastV);
   fit::Vec3 c2 = cams[1].model.c, d2 = fit::ray(cams[1].model, cams[1].lastU, cams[1].lastV);
   // closest points of the two rays
@@ -402,7 +402,7 @@ static String lookCheck() {
   if (fabsf(den) < 1e-6f) return r + "（兩條射線平行）";
   float s = (b * e - cc * d) / den, t = (a * e - b * d) / den;
   fit::Vec3 p1 = c1 + d1 * s, p2 = c2 + d2 * t, m = (p1 + p2) * 0.5f, g = p1 - p2;
-  return r + "→ 球在 x " + String(m.x * 100, 0) + " y " + String(m.y * 100, 0) + " z " +
+  return r + "→ 罐子在 x " + String(m.x * 100, 0) + " y " + String(m.y * 100, 0) + " z " +
          String(m.z * 100, 0) + " cm（兩條射線差 " + String(sqrtf(fit::dot(g, g)) * 100, 0) +
          " cm" + (s < 0 || t < 0 ? "，在鏡頭後面" : "") + "）";
 }

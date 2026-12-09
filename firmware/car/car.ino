@@ -222,12 +222,12 @@ static String command(String line) {
   switch (c) {
     case 'C': {
       if (X[X6_HOMING_IDLE]) return "回原位中，到了再開始";
-      if (!X[X1_IDLE] && !X[X7_STOP] && !X[X0_INIT]) return "已經在接球";
+      if (!X[X1_IDLE] && !X[X7_STOP] && !X[X0_INIT]) return "已經在接罐子";
       if (X[X0_INIT]) return "開機中，稍等一秒";
       String why = startBlock();
       if (why.length()) return "不能開始：" + why;
       reqCatch = true;
-      return "開始接球，這裡設為原位";
+      return "開始接罐子，這裡設為原位";
     }
     case 'I':
       if (X[X1_IDLE]) { joyActive = false; stopDrive(); return "已停止移動"; }
@@ -243,7 +243,7 @@ static String command(String line) {
     case 'X':
       resetThrows();
       caught = missed = markedThrow = 0;
-      return "丟球紀錄和接住次數已歸零";
+      return "丟擲紀錄和接住次數已歸零";
     case 'Y': case 'N':
       if (!lastThrow.no || markedThrow == lastThrow.no) return "nothing to mark";
       markedThrow = lastThrow.no;
