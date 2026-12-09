@@ -27,3 +27,6 @@ design_document.pdf
 
 # Calibration photos may show faces; the repo is public (12-08)
 calibration/images/**/*.png
+
+# Uncut original videos that show faces: keep locally, never commit
+photos/*_original.MOV
