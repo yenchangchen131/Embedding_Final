@@ -26,4 +26,4 @@ secrets.h
 design_document.pdf
 
 # Calibration photos may show faces; the repo is public (12-08)
-calibration/images/
+calibration/images/**/*.png
