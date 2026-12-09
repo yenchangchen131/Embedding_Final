@@ -1,0 +1,680 @@
+# 2026-12-09 run1: after OTA of the 12-08 Grafcet firmware (main 2bd8d55), L check then catch test
+ 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A lost
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A: 1 bytes, 0 BLOBs, 0 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera A connected
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 27 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 10 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+phone: s -> stopped
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+phone: s -> stopped
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 29 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 27 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 0 bytes, 0 BLOBs, 28 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B: 3 bytes, 0 BLOBs, 30 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+camera B connected
+camera B: 347 bytes, 21 BLOBs, 23 pulses, 0 CRC errors, 2 frame jumps, cam 29 fps
+camera B: 379 bytes, 23 BLOBs, 11 pulses, 0 CRC errors, 1 frame jumps, cam 29 fps
+camera B: 395 bytes, 24 BLOBs, 20 pulses, 0 CRC errors, 2 frame jumps, cam 30 fps
+camera B: 432 bytes, 27 BLOBs, 29 pulses, 0 CRC errors, 1 frame jumps, cam 30 fps
+phone: s -> stopped
+phone: X -> 丟球紀錄和接住次數已歸零
+phone: L -> 兩台改成靜止的球也回報（60 秒），球拿著不動，1 秒後再按一次
+L check over: cameras back to moving objects only
+STOPPED: battery under 9.9 V (clears at 11.0 V or with the switch off)
+G0: X7 STOP
+battery switch off: low-battery stop cleared
+camera A lost
+camera A: 5 bytes, 0 BLOBs, 402 pulses, 0 CRC errors, 0 frame jumps, cam 28 fps
+camera B: 427 bytes, 26 BLOBs, 18 pulses, 0 CRC errors, 1 frame jumps, cam 29 fps
+camera A connected
+phone: R -> 已解除，回到待機
+G0: X1 IDLE
+camera B: 427 bytes, 26 BLOBs, 16 pulses, 0 CRC errors, 1 frame jumps, cam 29 fps
+camera B: 267 bytes, 16 BLOBs, 21 pulses, 0 CRC errors, 1 frame jumps, cam 30 fps
+camera B lost
+camera B connected
+phone: z -> here is home
+phone: z -> here is home
+phone: L -> 兩台改成靜止的球也回報（60 秒），球拿著不動，1 秒後再按一次
+phone: L -> A u 105 v 172  B u 93 v 172  → 球在 x 368 y 41 z -6 cm（兩條射線差 19 cm）
+phone: L -> A u 104 v 173  B u 93 v 173  → 球在 x 356 y 41 z -8 cm（兩條射線差 21 cm）
+phone: L -> A u 106 v 172  B u 92 v 173  → 球在 x 420 y 47 z -2 cm（兩條射線差 15 cm）
+L check over: cameras back to moving objects only
+camera A lost
+camera A connected
+phone: L -> 兩台改成靜止的球也回報（60 秒），球拿著不動，1 秒後再按一次
+phone: L -> A u 65 v 91  B 沒看到  （兩台都要看到球）
+phone: L -> A u 90 v 85  B 沒看到  （兩台都要看到球）
+phone: L -> A u 108 v 169  B 沒看到  （兩台都要看到球）
+L check over: cameras back to moving objects only
+phone: L -> 兩台改成靜止的球也回報（60 秒），球拿著不動，1 秒後再按一次
+phone: L -> A u 142 v 132  B u 108 v 130  → 球在 x 159 y -6 z 18 cm（兩條射線差  6 cm）
+phone: L -> A u 142 v 132  B u 108 v 130  → 球在 x 160 y -6 z 18 cm（兩條射線差  6 cm）
+phone: L -> A u 142 v 132  B u 108 v 130  → 球在 x 159 y -6 z 18 cm（兩條射線差  6 cm）
+L check over: cameras back to moving objects only
+car: G0 in INIT; Wi-Fi "TrashCatcher", open http://192.168.4.1/
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 1.10 A  R 4.0 ohm  V_bat 12.40 V  a 3.00 m/s2  v_max 1.20 m/s
+  strafe scale 1.000, yaw 0.000 rad/m, heading gain 8.0
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+G0: X0 INIT
+Wi-Fi: also on KsLab-2.4G, open http://192.168.10.54/
+camera A connected
+camera B connected
+G0: X1 IDLE
+phone: s -> stopped
+phone: L -> 兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次
+phone: L -> A u 112 v 130  B u 77 v 131  → 罐子在 x 154 y 26 z 16 cm（兩條射線差  4 cm）
+phone: L -> A u 111 v 130  B u 77 v 131  → 罐子在 x 155 y 26 z 16 cm（兩條射線差  4 cm）
+phone: L -> A u 112 v 130  B u 77 v 131  → 罐子在 x 153 y 25 z 15 cm（兩條射線差  4 cm）
+L check over: cameras back to moving objects only
+phone: L -> 兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次
+phone: L -> A u 178 v 92  B u 145 v 89  → 罐子在 x 144 y -46 z 62 cm（兩條射線差  7 cm）
+phone: L -> A u 177 v 88  B u 144 v 85  → 罐子在 x 141 y -46 z 66 cm（兩條射線差  8 cm）
+phone: L -> A u 178 v 89  B u 144 v 86  → 罐子在 x 135 y -44 z 60 cm（兩條射線差  8 cm）
+L check over: cameras back to moving objects only
+phone: L -> 兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次
+phone: L -> A u 222 v 102  B u 183 v 95  → 罐子在 x 121 y -76 z 38 cm（兩條射線差  9 cm）
+phone: L -> A u 222 v 102  B u 183 v 95  → 罐子在 x 122 y -77 z 38 cm（兩條射線差  9 cm）
+phone: L -> A u 222 v 102  B u 183 v 95  → 罐子在 x 122 y -77 z 38 cm（兩條射線差  8 cm）
+car: G0 in INIT; Wi-Fi "TrashCatcher", open http://192.168.4.1/
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 1.10 A  R 4.0 ohm  V_bat 12.40 V  a 3.00 m/s2  v_max 1.20 m/s
+  strafe scale 1.000, yaw 0.000 rad/m, heading gain 8.0
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+G0: X0 INIT
+phone: s -> stopped
+Wi-Fi: also on KsLab-2.4G, open http://192.168.10.54/
+camera A connected
+camera B connected
+G0: X1 IDLE
+phone: L -> 兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次
+phone: L -> A u 222 v 102  B u 183 v 94  → 罐子在 x 122 y -69 z 36 cm（兩條射線差  1 cm）
+phone: L -> A u 222 v 102  B u 183 v 94  → 罐子在 x 122 y -69 z 36 cm（兩條射線差  1 cm）
+L check over: cameras back to moving objects only
+phone: L -> 兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次
+phone: L -> A u 65 v 118  B u 28 v 125  → 罐子在 x 113 y 60 z  7 cm（兩條射線差  1 cm）
+phone: L -> A u 65 v 119  B u 28 v 125  → 罐子在 x 112 y 60 z  7 cm（兩條射線差  1 cm）
+phone: L -> A u 65 v 119  B u 28 v 125  → 罐子在 x 113 y 61 z  7 cm（兩條射線差  1 cm）
+L check over: cameras back to moving objects only
+phone: s -> stopped
+phone: s -> stopped
+phone: AB e 60 24 -> 已送給 A、B：e 60 24
+XIAO B: > e 60 24
+XIAO B: exposure 60 gain 24 (saved)
+XIAO A: > e 60 24
+XIAO A: exposure 60 gain 24 (saved)
+XIAO B: 29.6 fps, find 6.61 ms (max 7.75), seen 0/30, last u 77.0 v 64.0 px 4, frames with blobs 8, static cells 0, view 0 fps
+XIAO A: 26.7 fps, find 6.80 ms (max 7.67), seen 0/28, last u 133.0 v 67.5 px 2, frames with blobs 5, static cells 0, view 0 fps
+XIAO B: 28.7 fps, find 6.73 ms (max 7.62), seen 0/29, last u 77.0 v 64.0 px 4, frames with blobs 0, static cells 0, view 0 fps
+phone: AB e 150 12 -> 已送給 A、B：e 150 12
+XIAO B: > e 150 12
+XIAO B: exposure 150 gain 12 (saved)
+XIAO A: > e 150 12
+XIAO A: exposure 150 gain 12 (saved)
+XIAO A: 29.6 fps, find 6.34 ms (max 6.40), seen 0/30, last u 133.0 v 67.5 px 2, frames with blobs 3, static cells 0, view 0 fps
+XIAO B: 29.6 fps, find 6.33 ms (max 6.39), seen 0/30, last u 77.0 v 64.0 px 4, frames with blobs 0, static cells 0, view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.41), seen 0/30, last u 133.0 v 67.5 px 2, frames with blobs 11, static cells 1, view 0 fps
+camera A lost
+camera A connected
+phone: AB e 100 10 -> 已送給 A、B：e 100 10
+XIAO A: > e 100 10
+XIAO B: > e 100 10
+XIAO A: exposure 100 gain 10 (saved)
+XIAO B: exposure 100 gain 10 (saved)
+XIAO A: 28.6 fps, find 6.76 ms (max 7.78), seen 0/29, last u 87.8 v 103.1 px 10, frames with blobs 2, static cells 1, view 0 fps
+XIAO B: 28.7 fps, find 6.69 ms (max 7.71), seen 0/29, last u 169.0 v 54.0 px 4, frames with blobs 1, static cells 1, view 0 fps
+XIAO A: 26.7 fps, find 6.57 ms (max 7.55), seen 0/27, last u 87.8 v 103.1 px 10, frames with blobs 2, static cells 0, view 0 fps
+XIAO B: 28.6 fps, find 6.60 ms (max 7.74), seen 0/29, last u 169.0 v 54.0 px 4, frames with blobs 2, static cells 0, view 0 fps
+camera A lost
+camera A connected
+camera A lost
+camera A connected
+camera A lost
+camera A connected
+camera A lost
+camera A: 0 bytes, 0 BLOBs, 1 pulses, 0 CRC errors, 0 frame jumps, cam 29 fps
+camera A connected
+phone: AB e 150 12 -> 已送給 A、B：e 150 12
+XIAO A: > e 150 12
+XIAO A: exposure 150 gain 12 (saved)
+XIAO B: > e 150 12
+XIAO B: exposure 150 gain 12 (saved)
+XIAO A: 26.7 fps, find 6.48 ms (max 7.55), seen 0/27, last u 0.0 v 0.0 px 0, frames with blobs 2, static cells 0, view 0 fps
+XIAO B: 29.6 fps, find 6.36 ms (max 7.14), seen 0/30, last u 95.0 v 67.5 px 2, frames with blobs 3, static cells 0, view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.39), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 10, static cells 1, view 0 fps
+car: G0 in INIT; Wi-Fi "TrashCatcher", open http://192.168.4.1/
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 1.10 A  R 4.0 ohm  V_bat 12.40 V  a 3.00 m/s2  v_max 1.20 m/s
+  strafe scale 1.000, yaw 0.000 rad/m, heading gain 8.0
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+G0: X0 INIT
+Wi-Fi: also on KsLab-2.4G, open http://192.168.10.54/
+camera A connected
+camera B connected
+G0: X1 IDLE
+phone: s -> stopped
+phone: q -> IDLE  V 12.30  cams A ok B ok  x 0.0 y 0.0 cm  throws 0  caught 0 missed 0
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 1 started by camera B
+t  117 ms  n  6  land x   32.1 y   -2.1 cm at  707 ms  rms  3.5 mm  (145 us)
+t  135 ms  n  7  land x   22.5 y   -4.6 cm at  691 ms  rms  3.7 mm  (152 us)
+t  151 ms  n  8  land x   19.9 y   -5.7 cm at  674 ms  rms  4.0 mm  (230 us)
+t  169 ms  n  9  land x   23.0 y   -7.5 cm at  690 ms  rms  4.2 mm  (218 us)
+t  185 ms  n 10  land x   29.2 y   -7.0 cm at  709 ms  rms  4.2 mm  (194 us)
+t  203 ms  n 11  land x   31.3 y   -7.5 cm at  716 ms  rms  4.1 mm  (199 us)
+t  218 ms  n 12  land x   37.8 y   -7.8 cm at  728 ms  rms  5.3 mm  (217 us)
+t  236 ms  n 13  land x   35.3 y   -6.3 cm at  713 ms  rms  5.7 mm  (228 us)
+t  252 ms  n 14  land x   38.4 y   -6.4 cm at  719 ms  rms  5.9 mm  (251 us)
+t  286 ms  n 15  land x   41.9 y   -6.4 cm at  729 ms  rms  5.9 mm  (269 us)
+t  304 ms  n 16  land x   40.6 y   -6.0 cm at  723 ms  rms  5.8 mm  (264 us)
+t  320 ms  n 17  land x   40.2 y   -6.6 cm at  716 ms  rms  6.2 mm  (272 us)
+t  338 ms  n 18  land x   40.5 y   -7.2 cm at  721 ms  rms  6.3 mm  (295 us)
+t  353 ms  n 19  land x   41.8 y   -7.1 cm at  726 ms  rms  6.2 mm  (311 us)
+t  371 ms  n 20  land x   41.8 y   -7.0 cm at  726 ms  rms  6.1 mm  (291 us)
+t  387 ms  n 21  land x   42.7 y   -7.3 cm at  726 ms  rms  6.3 mm  (313 us)
+t  405 ms  n 22  land x   44.6 y   -8.3 cm at  738 ms  rms  7.4 mm  (310 us)
+t  421 ms  n 23  land x   44.7 y   -8.7 cm at  735 ms  rms  7.7 mm  (372 us)
+t  439 ms  n 24  land x   44.0 y   -9.0 cm at  735 ms  rms  7.9 mm  (334 us)
+t  455 ms  n 25  land x   45.5 y   -8.8 cm at  743 ms  rms  8.2 mm  (336 us)
+t  473 ms  n 26  land x   45.5 y   -9.4 cm at  748 ms  rms  8.6 mm  (382 us)
+t  488 ms  n 27  land x   46.7 y   -9.5 cm at  751 ms  rms  8.9 mm  (412 us)
+t  507 ms  n 28  land x   47.8 y  -10.2 cm at  759 ms  rms  9.6 mm  (377 us)
+t  522 ms  n 29  land x   49.1 y  -10.0 cm at  765 ms  rms  9.9 mm  (385 us)
+t  541 ms  n 30  land x   49.3 y  -10.2 cm at  767 ms  rms  9.9 mm  (386 us)
+t  574 ms  n 31  land x   49.3 y  -10.2 cm at  767 ms  rms  9.7 mm  (401 us)
+t  608 ms  n 32  land x   51.1 y  -10.3 cm at  774 ms  rms 10.6 mm  (417 us)
+== throw 1 ended (nothing seen): 32 observations, A 14 B 18, last landing x 51.1 y -10.3 cm
+obs,B,0.00,115.75,83.19
+obs,B,33.81,115.00,76.50
+obs,B,67.54,115.00,70.50
+obs,A,83.29,145.00,69.50
+obs,B,101.29,114.00,64.81
+obs,A,117.08,145.19,63.69
+obs,B,135.11,114.00,59.50
+obs,A,150.82,146.25,58.62
+obs,B,168.84,114.00,54.81
+obs,A,184.55,146.25,54.00
+obs,B,202.59,113.44,50.50
+obs,A,218.39,147.00,50.50
+obs,B,236.41,112.00,46.50
+obs,A,252.14,147.19,46.31
+obs,A,285.86,147.00,42.50
+obs,B,303.91,110.38,39.00
+obs,A,319.69,148.00,38.50
+obs,B,337.71,110.00,35.19
+obs,A,353.42,147.00,34.50
+obs,B,371.43,108.00,31.50
+obs,A,387.15,148.00,31.00
+obs,B,405.20,108.56,28.50
+obs,A,420.98,149.12,27.19
+obs,B,439.01,106.44,22.81
+obs,A,454.73,148.00,23.00
+obs,B,472.73,106.00,19.00
+obs,A,488.45,150.00,19.00
+obs,B,506.52,105.06,16.12
+obs,A,522.28,150.00,14.50
+obs,B,540.51,102.19,10.69
+obs,B,574.03,99.56,4.06
+obs,B,607.77,97.50,0.75
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X2 CATCHING
+phone: Y -> caught
+== throw 2 started by camera B
+== throw 2 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,101.88,116.94
+== throw 3 started by camera B
+== throw 3 ended (nothing seen): 9 observations, A 0 B 9, no fit
+obs,B,0.00,101.00,80.50
+obs,B,33.76,104.00,77.00
+obs,B,168.82,104.00,71.00
+obs,B,202.53,110.00,66.50
+obs,B,236.35,103.00,69.50
+obs,B,270.08,107.00,65.00
+obs,B,303.83,108.00,61.50
+obs,B,337.65,98.00,71.50
+obs,B,506.47,58.00,114.50
+phone: q -> CATCHING  V 12.28  cams A ok B ok  x 0.1 y -0.0 cm  throws 3  caught 1 missed 0
+== throw 4 started by camera B
+t   49 ms  n  4  land x   48.7 y   -6.6 cm at  747 ms  rms  7.4 mm  (148 us)
+t   68 ms  n  5  land x   56.8 y   -1.0 cm at  730 ms  rms  7.4 mm  (135 us)
+t   83 ms  n  6  land x   43.9 y    1.2 cm at  719 ms  rms  7.4 mm  (148 us)
+t  101 ms  n  7  land x   57.1 y    3.9 cm at  725 ms  rms  8.2 mm  (154 us)
+t  117 ms  n  8  land x   44.5 y    5.9 cm at  708 ms  rms  8.7 mm  (163 us)
+t  135 ms  n  9  land x   50.3 y    7.7 cm at  707 ms  rms  9.1 mm  (172 us)
+t  151 ms  n 10  land x   47.2 y    8.3 cm at  703 ms  rms  8.8 mm  (186 us)
+t  169 ms  n 11  land x   51.1 y   10.1 cm at  696 ms  rms  9.8 mm  (204 us)
+t  185 ms  n 12  land x   44.0 y    9.2 cm at  673 ms  rms  9.6 mm  (219 us)
+t  203 ms  n 13  land x   48.7 y    8.8 cm at  689 ms  rms  9.4 mm  (225 us)
+t  236 ms  n 14  land x   51.0 y    9.1 cm at  694 ms  rms  9.1 mm  (245 us)
+t  252 ms  n 15  land x   46.1 y    8.0 cm at  674 ms  rms  9.1 mm  (252 us)
+t  270 ms  n 16  land x   48.8 y    7.9 cm at  682 ms  rms  9.0 mm  (283 us)
+t  286 ms  n 17  land x   46.4 y    8.1 cm at  676 ms  rms  9.0 mm  (286 us)
+t  304 ms  n 18  land x   49.0 y    8.1 cm at  683 ms  rms  9.2 mm  (287 us)
+t  320 ms  n 19  land x   46.7 y    8.0 cm at  676 ms  rms  9.2 mm  (283 us)
+t  338 ms  n 20  land x   49.9 y    7.7 cm at  689 ms  rms  9.6 mm  (2037 us)
+t  353 ms  n 21  land x   50.6 y    8.7 cm at  697 ms  rms 10.0 mm  (308 us)
+t  371 ms  n 22  land x   48.9 y    8.6 cm at  692 ms  rms 10.0 mm  (321 us)
+t  387 ms  n 23  land x   48.4 y    9.2 cm at  693 ms  rms 10.1 mm  (322 us)
+t  405 ms  n 24  land x   49.8 y    9.0 cm at  701 ms  rms 10.1 mm  (334 us)
+t  421 ms  n 25  land x   49.5 y    9.9 cm at  705 ms  rms 10.7 mm  (340 us)
+t  439 ms  n 26  land x   50.2 y    9.7 cm at  710 ms  rms 10.6 mm  (348 us)
+t  455 ms  n 27  land x   50.2 y   10.1 cm at  712 ms  rms 10.6 mm  (399 us)
+t  488 ms  n 28  land x   50.6 y   10.5 cm at  716 ms  rms 10.6 mm  (371 us)
+t  506 ms  n 29  land x   52.8 y   10.3 cm at  727 ms  rms 11.4 mm  (1742 us)
+t  522 ms  n 30  land x   52.4 y   11.2 cm at  730 ms  rms 12.0 mm  (434 us)
+t  540 ms  n 31  land x   52.8 y   11.0 cm at  736 ms  rms 12.2 mm  (389 us)
+t  556 ms  n 32  land x   53.7 y   11.5 cm at  741 ms  rms 12.6 mm  (413 us)
+== throw 4 ended (nothing seen): 32 observations, A 16 B 16, last landing x 53.7 y 11.5 cm
+obs,B,0.00,116.00,75.00
+obs,A,15.75,146.25,72.62
+obs,B,33.80,115.75,69.38
+obs,A,49.46,146.31,66.81
+obs,B,67.53,114.81,63.69
+obs,A,83.30,146.00,61.50
+obs,B,101.30,113.75,59.19
+obs,A,117.05,145.44,56.50
+obs,B,135.09,112.25,54.62
+obs,A,150.77,145.00,52.50
+obs,B,168.82,110.69,51.00
+obs,A,184.60,145.00,48.50
+obs,B,202.60,110.00,46.50
+obs,B,236.39,108.00,43.00
+obs,A,252.10,144.00,40.81
+obs,B,270.12,106.56,39.38
+obs,A,285.89,143.00,36.50
+obs,B,303.91,104.69,36.00
+obs,A,319.64,143.00,32.50
+obs,B,337.69,103.81,32.31
+obs,A,353.43,141.25,29.25
+obs,B,371.42,101.25,26.25
+obs,A,387.17,141.81,24.12
+obs,B,405.20,100.19,23.44
+obs,A,420.90,141.00,19.50
+obs,B,438.99,98.00,18.50
+obs,A,454.72,142.00,15.19
+obs,A,488.45,142.88,10.19
+obs,B,506.47,94.25,10.62
+obs,A,522.23,142.00,3.75
+obs,B,540.29,91.62,2.50
+obs,A,556.02,144.00,0.50
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X2 CATCHING
+phone: Y -> caught
+== throw 5 started by camera B
+== throw 5 ended (nothing seen): 1 observations, A 0 B 1, no fit
+obs,B,0.00,52.69,2.19
+== throw 6 started by camera B
+t  218 ms  n  8  land x  172.0 y   11.8 cm at  632 ms  rms  6.3 mm  (165 us)  (too far, ignored)
+t  236 ms  n  9  land x  172.6 y   12.0 cm at  634 ms  rms  5.9 mm  (174 us)  (too far, ignored)
+t  252 ms  n 10  land x  169.4 y   11.3 cm at  630 ms  rms  7.7 mm  (185 us)  (too far, ignored)
+t  270 ms  n 11  land x  171.9 y   11.5 cm at  637 ms  rms  7.5 mm  (200 us)  (too far, ignored)
+t  286 ms  n 12  land x  168.8 y   10.6 cm at  634 ms  rms 10.6 mm  (206 us)  (too far, ignored)
+t  304 ms  n 13  land x  172.0 y   11.4 cm at  644 ms  rms 10.6 mm  (229 us)  (too far, ignored)
+t  320 ms  n 14  land x  171.0 y   11.0 cm at  645 ms  rms 13.1 mm  (232 us)  (too far, ignored)
+t  338 ms  n 15  land x  174.8 y   11.8 cm at  656 ms  rms 13.4 mm  (250 us)  (too far, ignored)
+t  353 ms  n 16  land x  174.2 y   11.3 cm at  658 ms  rms 15.7 mm  (265 us)  (too far, ignored)
+t  371 ms  n 17  land x  178.6 y   11.9 cm at  669 ms  rms 16.2 mm  (249 us)  (too far, ignored)
+t  387 ms  n 18  land x  177.9 y   11.4 cm at  671 ms  rms 20.1 mm  (268 us)  (too far, ignored)
+t  405 ms  n 19  land x  182.6 y   12.2 cm at  683 ms  rms 21.1 mm  (268 us)  (too far, ignored)
+t  421 ms  n 20  land x  183.5 y   12.0 cm at  688 ms  rms 24.8 mm  (322 us)  (too far, ignored)
+t  439 ms  n 21  land x  188.5 y   12.4 cm at  700 ms  rms 25.4 mm  (290 us)  (too far, ignored)
+t  455 ms  n 22  land x  189.6 y   12.1 cm at  705 ms  rms 29.7 mm  (312 us)  (too far, ignored)
+t  473 ms  n 23  land x  195.0 y   12.5 cm at  717 ms  rms 30.6 mm  (335 us)  (too far, ignored)
+t  488 ms  n 24  land x  196.0 y   12.1 cm at  722 ms  rms 35.4 mm  (324 us)  (too far, ignored)
+t  522 ms  n 25  land x  199.5 y   12.0 cm at  732 ms  rms 41.9 mm  (332 us)  (too far, ignored)
+t  540 ms  n 26  land x  207.9 y   12.4 cm at  749 ms  rms 45.3 mm  (336 us)  (too far, ignored)
+t  556 ms  n 27  land x  211.2 y   12.2 cm at  758 ms  rms 51.7 mm  (355 us)  (too far, ignored)
+t  574 ms  n 28  land x  218.9 y   12.5 cm at  773 ms  rms 54.5 mm  (353 us)  (too far, ignored)
+t  590 ms  n 29  land x  221.6 y   12.2 cm at  781 ms  rms 61.7 mm  (373 us)  (too far, ignored)
+t  624 ms  n 30  land x  225.9 y   12.1 cm at  792 ms  rms 72.0 mm  (384 us)  (too far, ignored)
+t  642 ms  n 31  land x  237.1 y   12.5 cm at  812 ms  rms 76.4 mm  (417 us)  (too far, ignored)
+t  657 ms  n 32  land x  244.4 y   12.1 cm at  828 ms  rms 85.0 mm  (443 us)  (too far, ignored)
+t  675 ms  n 33  land x  255.7 y   12.6 cm at  848 ms  rms 89.1 mm  (405 us)  (too far, ignored)
+t  691 ms  n 34  land x  262.0 y   12.1 cm at  861 ms  rms 98.6 mm  (420 us)  (too far, ignored)
+t  709 ms  n 35  land x  274.8 y   12.1 cm at  881 ms  rms 102.6 mm  (422 us)  (too far, ignored)
+t  725 ms  n 36  land x  283.0 y   11.1 cm at  896 ms  rms 112.3 mm  (465 us)  (too far, ignored)
+t  743 ms  n 37  land x  272.0 y    7.2 cm at  899 ms  rms 172.3 mm  (454 us)  (too far, ignored)
+t  759 ms  n 38  land x  279.8 y    5.7 cm at  913 ms  rms 176.9 mm  (464 us)  (too far, ignored)
+t  777 ms  n 39  land x  251.1 y    2.0 cm at  900 ms  rms 205.3 mm  (496 us)  (too far, ignored)
+t  810 ms  n 40  land x  226.9 y   -0.4 cm at  895 ms  rms 220.0 mm  (637 us)  (too far, ignored)
+t  844 ms  n 41  land x  190.0 y   -2.4 cm at  876 ms  rms 230.1 mm  (489 us)  (too far, ignored)
+t  878 ms  n 42  land x  158.6 y   -2.9 cm at  857 ms  rms 241.0 mm  (786 us)  (too far, ignored)
+t  912 ms  n 43  land x  139.2 y   -3.4 cm at  852 ms  rms 254.1 mm  (505 us)  (too far, ignored)
+t  945 ms  n 44  land x  128.9 y   -3.8 cm at  858 ms  rms 270.0 mm  (517 us)  (too far, ignored)
+t  979 ms  n 45  land x  131.8 y   -4.1 cm at  886 ms  rms 287.2 mm  (551 us)  (too far, ignored)
+t 1013 ms  n 46  land x  135.3 y   -4.3 cm at  915 ms  rms 304.7 mm  (540 us)  (too far, ignored)
+t 1047 ms  n 47  land x  162.1 y   -4.0 cm at  973 ms  rms 323.7 mm  (542 us)  (too far, ignored)
+t 1081 ms  n 48  land x  200.1 y   -3.5 cm at 1039 ms  rms 345.6 mm  (559 us)  (too far, ignored)
+t 1148 ms  n 49  land x  250.4 y   -2.5 cm at 1109 ms  rms 381.6 mm  (565 us)  (too far, ignored)
+t 1249 ms  n 50  land x  316.6 y   -1.1 cm at 1186 ms  rms 445.2 mm  (615 us)  (too far, ignored)
+t 1283 ms  n 51  land x  367.6 y    0.2 cm at 1246 ms  rms 498.6 mm  (586 us)  (too far, ignored)
+t 1452 ms  n 52  land x  446.3 y    2.0 cm at 1325 ms  rms 612.0 mm  (635 us)  (too far, ignored)
+== throw 6 ended (time): 52 observations, A 18 B 34, last landing x 446.3 y 2.0 cm
+obs,B,0.00,88.00,18.81
+obs,B,33.73,94.06,25.38
+obs,B,67.56,95.25,32.19
+obs,B,101.30,96.88,38.75
+obs,B,135.02,97.81,45.00
+obs,B,168.88,98.94,50.00
+obs,A,184.57,152.50,50.88
+obs,A,218.35,150.62,55.88
+obs,B,236.37,99.25,58.75
+obs,A,252.06,149.00,60.44
+obs,B,270.15,100.00,63.12
+obs,A,285.95,147.94,64.44
+obs,B,303.91,99.88,67.25
+obs,A,319.62,146.06,68.62
+obs,B,337.63,100.19,71.38
+obs,A,353.37,144.56,73.19
+obs,B,371.45,101.06,75.75
+obs,A,387.19,144.31,76.94
+obs,B,405.20,101.06,79.44
+obs,A,420.92,142.62,80.62
+obs,B,438.92,102.56,84.38
+obs,A,454.66,142.19,84.75
+obs,B,472.75,103.06,88.31
+obs,A,488.48,142.19,89.12
+obs,A,522.22,141.38,92.56
+obs,B,540.27,106.25,94.94
+obs,A,555.95,141.12,95.75
+obs,B,574.05,107.25,98.75
+obs,A,589.78,141.62,98.81
+obs,A,623.51,141.44,101.19
+obs,B,641.56,108.56,103.75
+obs,A,657.25,142.12,103.81
+obs,B,675.35,109.31,106.00
+obs,A,691.08,142.38,106.00
+obs,B,709.09,110.00,107.50
+obs,A,724.81,142.88,107.81
+obs,B,742.83,122.31,73.19
+obs,A,758.55,143.19,108.69
+obs,B,776.65,120.38,76.12
+obs,B,810.40,116.31,80.69
+obs,B,844.15,116.56,79.38
+obs,B,877.94,113.00,81.50
+obs,B,911.68,113.19,84.88
+obs,B,945.41,110.69,86.69
+obs,B,979.24,110.38,88.88
+obs,B,1013.01,110.00,89.00
+obs,B,1046.72,110.00,93.00
+obs,B,1080.55,110.00,95.50
+obs,B,1148.05,110.00,98.00
+obs,B,1249.31,110.00,101.50
+obs,B,1283.14,110.00,101.50
+obs,B,1451.95,112.00,106.00
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X2 CATCHING
+== throw 7 started by camera A
+t  119 ms  n  6  land x   34.2 y   26.4 cm at  761 ms  rms  8.2 mm  (144 us)
+t  135 ms  n  7  land x    3.8 y   25.5 cm at  685 ms  rms  8.6 mm  (195 us)
+t  153 ms  n  8  land x   14.7 y   24.5 cm at  719 ms  rms  8.2 mm  (177 us)
+t  169 ms  n  9  land x   -0.3 y   22.3 cm at  671 ms  rms  8.9 mm  (192 us)
+t  187 ms  n 10  land x   13.3 y   21.3 cm at  713 ms  rms  9.2 mm  (200 us)
+t  203 ms  n 11  land x    5.7 y   22.3 cm at  697 ms  rms  9.3 mm  (203 us)
+t  221 ms  n 12  land x   16.5 y   21.5 cm at  731 ms  rms 10.0 mm  (206 us)
+t  236 ms  n 13  land x   12.3 y   21.1 cm at  719 ms  rms  9.8 mm  (407 us)
+t  288 ms  n 14  land x   16.9 y   20.9 cm at  734 ms  rms  9.7 mm  (261 us)
+t  304 ms  n 15  land x   12.1 y   19.9 cm at  717 ms  rms 10.1 mm  (265 us)
+t  322 ms  n 16  land x   13.4 y   20.0 cm at  720 ms  rms  9.9 mm  (258 us)
+t  338 ms  n 17  land x   11.5 y   22.3 cm at  727 ms  rms 10.9 mm  (334 us)
+t  356 ms  n 18  land x   11.6 y   22.2 cm at  730 ms  rms 10.7 mm  (274 us)
+t  390 ms  n 19  land x   14.6 y   22.4 cm at  737 ms  rms 11.2 mm  (286 us)
+t  405 ms  n 20  land x   13.7 y   23.7 cm at  744 ms  rms 11.4 mm  (293 us)
+t  423 ms  n 21  land x   15.6 y   24.0 cm at  741 ms  rms 12.2 mm  (303 us)
+t  439 ms  n 22  land x   15.2 y   26.0 cm at  753 ms  rms 13.0 mm  (354 us)
+t  457 ms  n 23  land x   16.4 y   26.1 cm at  757 ms  rms 13.1 mm  (324 us)
+t  507 ms  n 24  land x   16.4 y   26.5 cm at  760 ms  rms 12.9 mm  (334 us)
+t  525 ms  n 25  land x   17.2 y   26.6 cm at  764 ms  rms 12.9 mm  (338 us)
+== throw 7 ended (nothing seen): 25 observations, A 13 B 12, last landing x 17.2 y 26.6 cm
+obs,A,0.00,142.44,88.38
+obs,A,34.02,141.62,80.81
+obs,A,67.56,141.00,73.00
+obs,B,85.60,109.12,70.19
+obs,A,101.29,140.19,66.12
+obs,B,119.40,107.56,63.62
+obs,A,135.13,140.00,60.00
+obs,B,153.12,106.19,57.12
+obs,A,168.87,140.00,53.50
+obs,B,186.93,104.88,51.81
+obs,A,202.61,138.88,47.81
+obs,B,220.70,103.81,46.69
+obs,A,236.43,138.88,42.81
+obs,B,288.21,100.31,36.50
+obs,A,303.96,138.50,32.00
+obs,B,321.99,98.31,31.19
+obs,A,337.73,136.00,27.00
+obs,B,355.72,97.00,25.50
+obs,B,389.51,95.50,22.75
+obs,A,405.24,137.25,17.50
+obs,B,423.30,93.00,18.50
+obs,A,439.02,136.19,13.38
+obs,B,457.02,92.81,13.31
+obs,A,506.54,140.69,2.81
+obs,B,524.60,90.00,2.00
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X2 CATCHING
+phone: Y -> caught
+phone: q -> CATCHING  V 12.29  cams A ok B ok  x -0.2 y -0.2 cm  throws 7  caught 3 missed 0
+phone: S -> stop
+STOPPED: stop pressed
+G0: X7 STOP
+phone: X -> 丟擲紀錄和接住次數已歸零
+phone: R -> 已解除，回到待機
+G0: X1 IDLE
+phone: I -> 已停止移動
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+phone: S -> stop
+STOPPED: stop pressed
+G0: X7 STOP
+# end of run1. Trial after the 12-09 calibration: throws 1, 4, 7 were real (3 caught); 2, 3, 5, 6 false starts while picking up the can. After the three catches the car was really 6 cm to the camera's right (-y) and 4 cm back of home although the odometry said x -0.2 y -0.2 cm (wheel slip the encoders do not see).
