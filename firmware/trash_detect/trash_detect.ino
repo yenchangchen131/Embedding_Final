@@ -28,7 +28,11 @@
 //   n k            smallest blob that can start a track (default 6 px), saved to NVS
 //   x k            largest blob that can be the object (default 150 px), saved to NVS
 //   e x g          fixed exposure x (aec_value) and gain g, saved to NVS; default 150 12
-//   a              back to auto exposure and gain, saved to NVS
+//   a              back to the sensor's auto exposure and gain, saved to NVS
+//   E [0|1|n]      our auto exposure (12-09): keeps the frame's mean Y near a target by
+//                  changing the fixed exposure and gain while nothing is tracked; no number
+//                  switches, 1 on, 0 off (keeps the values it reached), n >= 40 sets the target
+//                  and turns it on (default 120); saved to NVS. 'e' turns it off.
 //   q              print the current settings
 //   s              stats every second on/off
 //   b              ignore areas that stay detected (faces, shirts, a held can) on/off; turn off
@@ -218,6 +222,60 @@ static void setSaturation(int level) {
   sensor_t *s = esp_camera_sensor_get();
   if (s->set_saturation(s, level) == 0) saturation = level;
   else Out.printf("saturation %d rejected\n", level);
+}
+
+// Our auto exposure ('E', 12-09). The sensor's own auto exposure blurred the falling ball and
+// lowered the frame rate in a dark room (11-10), so the exposure stays fixed while a throw can
+// happen and only moves in quiet spells: every AE_STEP_MS, if nothing was seen for AE_QUIET_MS,
+// the frame's mean Y is compared with the target. Too dark: longer exposure up to AE_AEC_MAX
+// (the 11-10 value; longer blurs), then more gain. Too bright: less gain down to AE_GAIN_FLOOR,
+// then shorter exposure. A bright frame washes the red out; a dark one fails yMin.
+#define AE_AEC_MIN 20
+#define AE_AEC_MAX 150
+#define AE_GAIN_FLOOR 4
+#define AE_GAIN_MAX 30
+#define AE_BAND 12       // no change within target +- AE_BAND
+#define AE_STEP_MS 500
+#define AE_QUIET_MS 1000
+static bool autoExp = false;
+static uint8_t aeTarget = 120;
+static uint8_t meanY = 0;              // last frame's mean Y, every 16th pixel
+static uint32_t aeLastStep = 0, aeLastSeen = 0;
+
+static uint8_t frameMeanY(const uint8_t *img) {
+  uint32_t sum = 0;
+  for (int i = 0; i < W * H * 2; i += 32) sum += img[i];  // even bytes are Y
+  return sum / (W * H * 2 / 32);
+}
+
+static void autoExposureStep(uint32_t now) {
+  if (!autoExp || now - aeLastSeen < AE_QUIET_MS || now - aeLastStep < AE_STEP_MS) return;
+  aeLastStep = now;
+  int err = (int)aeTarget - meanY;
+  if (abs(err) <= AE_BAND) return;
+  uint16_t aec = exposure ? exposure : AE_AEC_MAX;
+  int agc = exposure ? gain : 12;
+  float f = meanY ? (float)aeTarget / meanY : 1.25f;
+  f = f < 0.8f ? 0.8f : f > 1.25f ? 1.25f : f;
+  if (err > 0) {
+    if (aec < AE_AEC_MAX) aec = min(AE_AEC_MAX, (int)(aec * f) + 1);
+    else if (agc < AE_GAIN_MAX) agc += err > 40 ? 2 : 1;
+  } else {
+    if (agc > AE_GAIN_FLOOR) agc -= err < -40 ? 2 : 1;
+    else if (aec > AE_AEC_MIN) aec = max(AE_AEC_MIN, (int)(aec * f));
+  }
+  agc = constrain(agc, 0, AE_GAIN_MAX);
+  if (aec != exposure || agc != gain) setExposure(aec, agc);
+}
+
+static void setAutoExposure(bool on) {
+  autoExp = on;
+  if (on && exposure == 0) setExposure(AE_AEC_MAX, 12);  // from the sensor's auto: start here
+  prefs.putBool("autoexp", autoExp);
+  prefs.putUChar("aetarget", aeTarget);
+  if (!on) saveExposure();
+  Out.printf("auto exposure %s, target Y %u, now exposure %u gain %u, mean Y %u (saved)\n",
+             on ? "on" : "off", aeTarget, exposure, gain, meanY);
 }
 
 static void setExposure(uint16_t aec, uint8_t agc) {
@@ -805,9 +863,10 @@ static void sendStatus(uint8_t fps) {
 
 static void printColor(const char *note) {
   Out.printf("detect by %s, color U %u-%u V %u-%u hue %u Ymin %u, diff %u, pixels %u-%u, "
-                "saturation %d, exposure %u gain %u%s\n", motionMode ? "motion" : "color",
+                "saturation %d, exposure %u gain %u%s%s\n", motionMode ? "motion" : "color",
                 color.uMin, color.uMax, color.vMin, color.vMax, color.hueK, color.yMin, diffMin,
-                color.minPixels, maxPixels, saturation, exposure, gain, note);
+                color.minPixels, maxPixels, saturation, exposure, gain,
+                autoExp ? " (auto exposure on)" : "", note);
 }
 
 static void saveColor() {
@@ -846,6 +905,7 @@ static void readUart() {
       color.uMin = p[0]; color.uMax = p[1]; color.vMin = p[2]; color.vMax = p[3];
       saveColor();
     } else if (type == T_SET_CAMERA && len == 3) {
+      autoExp = false;   // not saved: the main board's setting holds until the next restart
       setExposure(p[0] | p[1] << 8, p[2]);
     } else if (type == T_SET_DETECT && len == 1) {
       ignoreStatic = p[0] & 1;
@@ -901,12 +961,22 @@ static void runCommand(char *line) {
       case 'S': if (sscanf(line + 1, "%d", &a) == 1) { setSaturation(a); saveColor(); } break;
       case 'e':
         if (sscanf(line + 1, "%d %d", &a, &b) == 2) {
+          if (autoExp) { autoExp = false; prefs.putBool("autoexp", false); }
           setExposure(a, b);
           saveExposure();
           Out.printf("exposure %d gain %d (saved)\n", a, b);
         }
         break;
-      case 'a': setExposure(0, 0); saveExposure(); Out.println("auto exposure (saved)"); break;
+      case 'E':
+        if (sscanf(line + 1, "%d", &a) == 1) {
+          if (a >= 40 && a <= 230) aeTarget = a;
+          setAutoExposure(a != 0);
+        } else {
+          setAutoExposure(!autoExp);
+        }
+        break;
+      case 'a': if (autoExp) { autoExp = false; prefs.putBool("autoexp", false); }
+        setExposure(0, 0); saveExposure(); Out.println("auto exposure (saved)"); break;
       case 's': printStats = !printStats; break;
       case 't': trace = !trace; break;
       case 'M':  // 'M' toggles, 'M 0' color, 'M 1' motion (12-07: the phone sends both cameras)
@@ -977,6 +1047,7 @@ static void a13FindCan() {
 // and once a second the status packet and the stats.
 static void a14Send() {
   sendBlob(blob);
+  meanY = frameMeanY(fb->buf);
 
   if (pending == 'p') printCenter(fb->buf);
   if (pending == 'm') printMask(fb->buf);
@@ -1001,14 +1072,17 @@ static void a14Send() {
   if (blob.seen) lastSeenBlob = blob;
 
   uint32_t now = millis();
+  if (blob.seen) aeLastSeen = now;
+  autoExposureStep(now);
   if (now - statStart >= 1000) {
     float fps = frames * 1000.0f / (now - statStart);
     sendStatus((uint8_t)(fps + 0.5f));
     if (printStats) {
       Out.printf("%.1f fps, find %.2f ms (max %.2f), seen %u/%u, last u %.1f v %.1f px %u, "
-                    "frames with blobs %u, static cells %u", fps, procUs / 1000.0f / frames,
+                    "frames with blobs %u, static cells %u, Y %u, exp %u/%u%s", fps, procUs / 1000.0f / frames,
                     procMaxUs / 1000.0f, seenFrames, frames, lastSeenBlob.u16 / 16.0f,
-                    lastSeenBlob.v16 / 16.0f, lastSeenBlob.pixels, blobFrames, staticCells);
+                    lastSeenBlob.v16 / 16.0f, lastSeenBlob.pixels, blobFrames, staticCells, meanY,
+                    exposure, gain, autoExp ? " auto" : "");
 #if WIFI_VIEW
       Out.printf(", view %u fps", viewSent);
       viewSent = 0;
@@ -1057,6 +1131,8 @@ void setup() {
   motionMode = prefs.getBool("motion", motionMode);
   diffMin = prefs.getUChar("diff", diffMin);
   maxPixels = prefs.getUShort("maxpx", maxPixels);
+  autoExp = prefs.getBool("autoexp", false);
+  aeTarget = prefs.getUChar("aetarget", aeTarget);
   if (!initCamera()) {
     errCode = ERR_GRAB;
     return;   // Grafcet1 stays in X10

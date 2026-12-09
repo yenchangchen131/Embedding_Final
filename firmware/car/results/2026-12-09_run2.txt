@@ -5157,3 +5157,136 @@ G0: X4 JUDGE
 G0: X5 HOMING
 G0: X1 IDLE
 phone: Y -> caught
+camera A lost
+camera A connected
+camera B lost
+camera B connected
+phone: q -> IDLE  V 12.32  cams A ok B ok  x -5.9 y 7.7 cm  throws 13  caught 9 missed 1
+# --- auto exposure: XIAOs flashed with 'E' (12-09), test in the lab
+phone: AB E 1 -> 已送給 A、B：E 1
+XIAO B: > E 1
+XIAO A: > E 1
+XIAO A: auto exposure on, target Y 120, now exposure 150 gain 12, mean Y 192 (saved)
+XIAO B: auto exposure on, target Y 120, now exposure 150 gain 12, mean Y 178 (saved)
+XIAO B: 27.6 fps, find 6.32 ms (max 6.38), seen 0/28, last u 0.0 v 0.0 px 0, frames with blobs 5, static cells 0, Y 166, exp 150/10 auto
+XIAO B: , view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.40), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 3, Y 163, exp 150/8 auto,
+XIAO A:  view 0 fps
+phone: AB s -> 已送給 A、B：s
+XIAO B: > s
+XIAO A: > s
+phone: AB s -> 已送給 A、B：s
+XIAO A: > s
+XIAO B: > s
+XIAO A: 29.6 fps, find 6.34 ms (max 6.39), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, Y 121, exp 150/4 auto,
+XIAO A:  view 0 fps
+XIAO B: 29.6 fps, find 6.32 ms (max 6.36), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 1, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.56), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 1, static cells 0, Y 122, exp 150/4 auto,
+XIAO A:  view 0 fps
+phone: AB q -> 已送給 A、B：q
+XIAO B: > q
+XIAO B: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 5 (auto exposur
+XIAO B: e on)
+XIAO A: > q
+XIAO A: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 4 (auto exposur
+XIAO A: e on)
+XIAO B: 29.6 fps, find 6.32 ms (max 6.40), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 6, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.45), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 2, static cells 0, Y 121, exp 150/4 auto,
+XIAO A:  view 0 fps
+XIAO B: 29.6 fps, find 6.33 ms (max 6.55), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 3, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+phone: AB q -> 已送給 A、B：q
+XIAO B: > q
+XIAO B: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 5 (auto exposur
+XIAO B: e on)
+XIAO A: > q
+XIAO A: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 4 (auto exposur
+XIAO A: e on)
+XIAO A: 29.6 fps, find 6.34 ms (max 6.39), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 2, static cells 0, Y 122, exp 150/4 auto,
+XIAO A:  view 0 fps
+XIAO B: 29.6 fps, find 6.32 ms (max 6.39), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 2, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.35 ms (max 6.49), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 4, static cells 0, Y 121, exp 150/4 auto,
+XIAO A:  view 0 fps
+phone: AB q -> 已送給 A、B：q
+XIAO A: > q
+XIAO A: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 4 (auto exposur
+XIAO A: e on)
+XIAO B: > q
+XIAO B: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 5 (auto exposur
+XIAO B: e on)
+XIAO B: 29.6 fps, find 6.32 ms (max 6.38), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 3, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.40), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 4, static cells 0, Y 121, exp 150/4 auto,
+XIAO A:  view 0 fps
+XIAO B: 29.6 fps, find 6.32 ms (max 6.37), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 3, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+phone: AB q -> 已送給 A、B：q
+XIAO A: > q
+XIAO A: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 4 (auto exposur
+XIAO A: e on)
+XIAO B: > q
+XIAO B: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 5 (auto exposur
+XIAO B: e on)
+XIAO A: 29.6 fps, find 6.34 ms (max 6.39), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 1, static cells 0, Y 121, exp 150/4 auto,
+XIAO A:  view 0 fps
+XIAO B: 29.6 fps, find 6.32 ms (max 6.38), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 2, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.42), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 5, static cells 0, Y 121, exp 150/4 auto,
+XIAO A:  view 0 fps
+phone: AB q -> 已送給 A、B：q
+XIAO A: > q
+XIAO A: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 4 (auto exposur
+XIAO A: e on)
+XIAO B: > q
+XIAO B: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 5 (auto exposur
+XIAO B: e on)
+XIAO B: 29.6 fps, find 6.32 ms (max 6.42), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 1, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.41), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 2, static cells 0, Y 121, exp 150/4 auto,
+XIAO A:  view 0 fps
+XIAO B: 29.6 fps, find 6.32 ms (max 6.38), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 2, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+phone: AB q -> 已送給 A、B：q
+XIAO B: > q
+XIAO B: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 5 (auto exposur
+XIAO B: e on)
+XIAO A: > q
+XIAO A: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 4 (auto exposur
+XIAO A: e on)
+XIAO B: 29.6 fps, find 6.32 ms (max 6.40), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 0, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.35 ms (max 6.47), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 7, static cells 0, Y 122, exp 150/4 auto,
+XIAO A:  view 0 fps
+phone: AB q -> 已送給 A、B：q
+XIAO B: > q
+XIAO B: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 5 (auto exposur
+XIAO B: e on)
+XIAO A: > q
+XIAO A: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 4 (auto exposur
+XIAO A: e on)
+XIAO B: 29.6 fps, find 6.32 ms (max 6.47), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 4, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.39), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 1, static cells 0, Y 122, exp 150/4 auto,
+XIAO A:  view 0 fps
+XIAO B: 29.6 fps, find 6.32 ms (max 6.54), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 1, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.39), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 2, static cells 0, Y 121, exp 150/4 auto,
+XIAO A:  view 0 fps
+phone: AB q -> 已送給 A、B：q
+XIAO A: > q
+XIAO A: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 4 (auto exposur
+XIAO A: e on)
+XIAO B: > q
+XIAO B: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 5 (auto exposur
+XIAO B: e on)
+XIAO B: 29.6 fps, find 6.32 ms (max 6.38), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 4, static cells 0, Y 124, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.35 ms (max 6.57), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 3, static cells 0, Y 121, exp 150/4 auto,
+XIAO A:  view 0 fps
+phone: H -> home
+G0: X6 HOMING
+G0: X1 IDLE
+phone: s -> stopped
