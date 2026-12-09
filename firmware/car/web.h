@@ -138,7 +138,7 @@ pre{font-size:12px;height:220px;overflow:auto;background:var(--bg);padding:6px;m
 <select id="cm" style="padding:10px"><option value="AB">兩台</option><option value="A">A</option><option value="B">B</option></select>
 <button onclick="cam('q')">目前設定</button>
 <button onclick="cam('M 0')">顏色模式</button><button onclick="cam('M 1')">移動模式</button>
-<button onclick="cam('a')">自動曝光</button><button onclick="cam('e 150 12')">固定曝光 150 12</button>
+<button onclick="cam('E 1')">自動曝光</button><button onclick="cam('e 150 12')">固定曝光 150 12</button>
 <button onclick="cam('p')">畫面中心的顏色</button><button onclick="cam('s')">每秒統計開／關</button>
 </div>
 <div class="row"><input id="ct" placeholder="例如 e 200 16、y 40、d 25"><button onclick="cam($('ct').value)">送出</button></div>

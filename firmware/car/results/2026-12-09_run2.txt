@@ -5552,3 +5552,31 @@ G0: X4 JUDGE
 G0: X5 HOMING
 G0: X1 IDLE
 phone: Y -> caught
+STOPPED: battery under 9.9 V (clears at 11.0 V or with the switch off)
+G0: X7 STOP
+battery back at 12.29 V
+phone: R -> 已解除，回到待機
+G0: X1 IDLE
+phone: X -> 丟擲紀錄和接住次數已歸零
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+camera A lost
+STOPPED: a camera was lost
+G0: X7 STOP
+camera A connected
+phone: R -> 已解除，回到待機
+G0: X1 IDLE
+phone: q -> IDLE  V 12.28  cams A ok B ok  x -3.5 y -26.8 cm  throws 0  caught 0 missed 0
+car: G0 in INIT; Wi-Fi "TrashCatcher", open http://192.168.4.1/
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 1.10 A  R 4.0 ohm  V_bat 12.40 V  a 3.00 m/s2  v_max 1.20 m/s
+  strafe scale 1.000, yaw 0.000 rad/m, heading gain 8.0
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+G0: X0 INIT
+Wi-Fi: also on KsLab-2.4G, open http://192.168.10.54/
+camera A connected
+camera B connected
+G0: X1 IDLE
