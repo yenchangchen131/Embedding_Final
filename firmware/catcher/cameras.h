@@ -29,7 +29,10 @@
 // (122 cm ahead 70 right 36 up; 135 ahead center 9 up) fit B 36.6 / +0.9 with roll kept at
 // +1.9 (1.0 px rms); A unchanged. A third point (135 ahead, 70 left, 11 up) and all three
 // fit both again: A 36.9 / +4.7 / -7.7, B 36.1 / +1.4 / -0.6 (1.0 and 0.8 px rms), the three
-// points computed back within 2 cm. Used now.
+// points computed back within 2 cm. Throws then had 44-51 mm fit residuals and B dropped out
+// again; B was pressed and held in place and four stand points, one high (135 ahead, center,
+// 54 above the rim), fit A 37.3 / +4.5 / -7.9, B 38.7 / +1.9 / -0.6 (1.2 and 1.1 px rms; each
+// point left out comes back within 6 cm). Used now.
 // Delta: capture -> frame pulse, from the LED test (E06), measured with the LED mid-frame.
 // Mirror: the XIAOs' frames are mirrored left to right (12-03 L check: with A on the left, a ball
 // between the cameras showed left of center in A and right of center in B). The main board flips
@@ -44,8 +47,8 @@ constexpr float FRAME_W = 240;
 inline float unmirrorU(float u) { return FRAME_W - 1 - u; }
 
 constexpr float BASELINE = 0.273f, TILT_DEG = 45.0f, X_BAR = 0.175f, Z_BAR = -0.315f;
-constexpr float TILT_A_DEG = 36.9f, YAW_A_DEG = 4.7f, ROLL_A_DEG = -7.7f;
-constexpr float TILT_B_DEG = 36.1f, YAW_B_DEG = 1.4f, ROLL_B_DEG = -0.6f;
+constexpr float TILT_A_DEG = 37.3f, YAW_A_DEG = 4.5f, ROLL_A_DEG = -7.9f;
+constexpr float TILT_B_DEG = 38.7f, YAW_B_DEG = 1.9f, ROLL_B_DEG = -0.6f;
 
 // Camera looking toward the thrower (+x), tilted up by tiltDeg, rolled by rollDeg about its own
 // axis (+ turns the image's right edge down), then turned left by yawDeg

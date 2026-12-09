@@ -7,5 +7,9 @@
   {"note": "validation, not in the 12-09 fit: front 120 from plate edge, left 62 from plate center (+y), 56 above floor", "p": [1.35, 0.62, 0.17], "A": [65, 119], "B": [28, 125]},
   {"note": "12-09 afternoon, after B D3 pressed again (B pose refit from these two): front 107 from plate edge, right 70, 75 above floor", "p": [1.22, -0.7, 0.36], "A": [225, 103], "B": [182, 89]},
   {"note": "12-09 afternoon, after B D3 pressed again: front 120 from plate edge, center, 48 above floor", "p": [1.35, 0.0, 0.09], "A": [143, 133], "B": [104, 125]},
-  {"note": "12-09 afternoon: front 120 from plate edge, left 70 from plate center, 50 above floor (with the two before, A and B refit)", "p": [1.35, 0.7, 0.11], "A": [66, 120], "B": [28, 120]}
+  {"note": "12-09 afternoon: front 120 from plate edge, left 70 from plate center, 50 above floor (with the two before, A and B refit)", "p": [1.35, 0.7, 0.11], "A": [66, 120], "B": [28, 120]},
+  {"note": "12-09 pm2 (B held in place): front 107, right 70, 75 above floor (assumed, to confirm)", "p": [1.22, -0.7, 0.36], "A": [224, 104], "B": [183, 94]},
+  {"note": "12-09 pm2: front 120, center, 48 above floor", "p": [1.35, 0.0, 0.09], "A": [142, 133], "B": [105, 131]},
+  {"note": "12-09 pm2: front 120, left 70, 50 above floor", "p": [1.35, 0.7, 0.11], "A": [66, 120], "B": [28, 126]},
+  {"note": "12-09 pm2: front 120, center, 93 above floor (high point)", "p": [1.35, 0.0, 0.54], "A": [143, 93], "B": [108, 91]}
 ]
