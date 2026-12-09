@@ -27,7 +27,9 @@
 // were redone with the cameras on the car (12-09, 35 and 31 images, more of the corners, RMS
 // 0.14 and 0.12 px, calibration/images/2026-12-09/) and the four stand points fit again:
 // A 37.7 / +2.8 / -4.6, B 38.9 / +0.8 / +1.9 (residual 3.6 and 4.4 px rms, every point within
-// 10 cm). Used now.
+// 10 cm). 12-09 afternoon B's D3 was pressed again and B tipped down: two stand points
+// (122 cm ahead 70 right 36 up; 135 ahead center 9 up) fit B 36.6 / +0.9 with roll kept at
+// +1.9 (1.0 px rms); A unchanged. Used now.
 // Delta: capture -> frame pulse, from the LED test (E06), measured with the LED mid-frame.
 // Mirror: the XIAOs' frames are mirrored left to right (12-03 L check: with A on the left, a ball
 // between the cameras showed left of center in A and right of center in B). The main board flips
@@ -43,7 +45,7 @@ inline float unmirrorU(float u) { return FRAME_W - 1 - u; }
 
 constexpr float BASELINE = 0.273f, TILT_DEG = 45.0f, X_BAR = 0.175f, Z_BAR = -0.315f;
 constexpr float TILT_A_DEG = 37.7f, YAW_A_DEG = 2.8f, ROLL_A_DEG = -4.6f;
-constexpr float TILT_B_DEG = 38.9f, YAW_B_DEG = 0.8f, ROLL_B_DEG = 1.9f;
+constexpr float TILT_B_DEG = 36.6f, YAW_B_DEG = 0.9f, ROLL_B_DEG = 1.9f;
 
 // Camera looking toward the thrower (+x), tilted up by tiltDeg, rolled by rollDeg about its own
 // axis (+ turns the image's right edge down), then turned left by yawDeg
