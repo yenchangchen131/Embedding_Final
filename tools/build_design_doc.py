@@ -22,7 +22,7 @@ from markdown.extensions.toc import slugify_unicode
 ROOT = Path(__file__).resolve().parent.parent
 TITLE = '自動接垃圾桶'
 REPO = 'https://github.com/yenchangchen131/esp32-trash-catcher'
-DATE = '2026-12-08'
+DATE = '2026-12-09'
 MAX_W = 1400  # px, width of the diagrams on the page
 AUTHOR = '陳彥璋 (114522125)'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
@@ -163,11 +163,11 @@ def md_to_html(text, prefix='', base='.', keep_title=False):
 
 
 SPEC = """<dl class="spec">
-    <div><dt>接住</dt><dd>丟紅色可樂空罐 10 次接到 7 次（12-07，E13）</dd></div>
+    <div><dt>接住</dt><dd>丟紅色可樂空罐，連續 10 次接到 7 次（E14）。回原位後先待機，10 次接到 9 次（E15）。丟法沒固定</dd></div>
     <div><dt>鏡頭</dt><dd>240×176、29.6 fps，拍下到主控收到約 28 ms</dd></div>
     <div><dt>移動</dt><dd>30 cm 到 90% 516～532 ms（門檻 550 ms）</dd></div>
     <div><dt>花費</dt><dd>實付 <span class="num">NT$4,689</span>（含運），加桶子和棋盤格約 <span class="num">NT$4,750</span></dd></div>
-    <div><dt>版次</dt><dd><span class="num">2026-12-08</span></dd></div>
+    <div><dt>版次</dt><dd><span class="num">2026-12-09</span></dd></div>
   </dl>"""
 
 # sections the page folds away (opened in the printed version): background and history
