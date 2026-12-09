@@ -3,7 +3,8 @@
 // the orange ball) or by motion (three-frame difference, any object; see "motion mode").
 // Board: XIAO_ESP32S3, PSRAM: OPI PSRAM. USB serial monitor 115200 for tuning and stats.
 // Design doc 5.1 and 5.4: 240x176 YUV422, XCLK 24 MHz, frame pulse on D0, BLOB packets on
-// UART (D3 TX, D7 RX; D6 until 12-02; XIAO A uses D2 since 12-03) at 921600 bps.
+// UART (D3 TX, D7 RX; D6 until 12-02; XIAO A uses D2 since 12-03; TX on both D2 and D3 since
+// 12-09) at 921600 bps.
 // Since 12-08 loop() runs Grafcet1 (g1.h; IDEF0 A1, design doc 6.2), synthesized as in chapter 4:
 // grab a frame (A11), frame pulse (A12), find the can (A13), send the BLOB (A14). The datapath it
 // calls is just before setup().
@@ -68,6 +69,8 @@
 #include "esp_camera.h"
 #include <Preferences.h>
 #include <esp_mac.h>
+#include <esp_rom_gpio.h>
+#include <soc/gpio_sig_map.h>
 #if WIFI_VIEW
 #include <WiFi.h>
 #include "esp_http_server.h"
@@ -78,7 +81,9 @@
 #define PIN_PULSE 1        // D0
 #define PIN_UART_TX 4      // D3 (was D6 = GPIO 43 until 12-02: nothing came out of XIAO B's D6)
 #define PIN_UART_TX_A 3    // D2 on XIAO A only (12-03: A's D3 sent nothing on the main board's
-                           // 5 V); chosen by MAC in setup(), B stays on D3
+                           // 5 V); chosen by MAC in setup(), B stays on D3. Since 12-09 TX goes
+                           // out on both D2 and D3 on both boards, so B's wire can move to D2
+                           // (its D3 kept coming loose) without another build.
 #define PIN_UART_RX 44     // D7
 #define UART_BAUD 921600
 
@@ -1133,6 +1138,10 @@ void setup() {
   bool isA = mac[4] == 0x03 && mac[5] == 0x74;  // A e0:72:a1:fc:03:74, B e0:72:a1:fc:01:ec
   int txPin = isA ? PIN_UART_TX_A : PIN_UART_TX;
   Serial1.begin(UART_BAUD, SERIAL_8N1, PIN_UART_RX, txPin);
+  // the same TX signal on the other pin as well (the GPIO matrix can drive several pins)
+  int txOther = txPin == PIN_UART_TX_A ? PIN_UART_TX : PIN_UART_TX_A;
+  pinMode(txOther, OUTPUT);
+  esp_rom_gpio_connect_out_signal(txOther, U1TXD_OUT_IDX, false, false);
   pinMode(PIN_PULSE, OUTPUT);
   digitalWrite(PIN_PULSE, LOW);
   delay(2000);
@@ -1152,7 +1161,7 @@ void setup() {
   camReady = true;
   statStart = millis();
   printColor("");
-  Out.printf("XIAO %s, TX on %s\n", isA ? "A" : "B (or unknown)", txPin == PIN_UART_TX_A ? "D2" : "D3");
+  Out.printf("XIAO %s, TX on D2 and D3\n", isA ? "A" : "B (or unknown)");
 #if WIFI_VIEW
   Preferences w;
   w.begin("wifi", true);
