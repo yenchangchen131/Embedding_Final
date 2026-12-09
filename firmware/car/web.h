@@ -97,6 +97,7 @@ pre{font-size:12px;height:220px;overflow:auto;background:var(--bg);padding:6px;m
 <div class="card"><h2>車子</h2><div class="grid">
 <div><div class="k">電池</div><div class="v" id="bat">-</div></div>
 <div><div class="k">鏡頭 A／B（每秒幾筆）</div><div class="v" id="cam">-</div></div>
+<div style="grid-column:1/-1"><div class="k">自動曝光（平均亮度 Y，目標 120）</div><div class="v" id="ae">-</div></div>
 <div><div class="k">位置 x, y（cm）</div><div class="v" id="pos">-</div></div>
 <div><div class="k">車頭</div><div class="v" id="hd">-</div></div>
 </div></div>
@@ -183,6 +184,9 @@ const act=(s.step in ACT)?ACT[s.step]:'CIHR';for(const c of 'CIHR')$('b'+c).disa
 $('bat').innerHTML=s.on?s.v.toFixed(2)+' V'+(s.low?' <span class=bad>低</span>':''):'<span class=bad>開關沒開</span>';
 const c=x=>x.ok?'<span class=ok>'+x.fps+'</span>':'<span class=bad>無</span>';
 $('cam').innerHTML=c(s.a)+'／'+c(s.b);
+const AE=['<span class=bad>關</span>','調整中','<span class=ok>已調好</span>','<span class=bad>太暗，已到上限</span>','<span class=bad>太亮，已到下限</span>'];
+const ae=(k,x)=>k+' '+(x.ok&&x.ae<5?AE[x.ae]+'（Y '+x.y+'）':'-');
+$('ae').innerHTML=ae('A',s.a)+'　'+ae('B',s.b);
 $('pos').textContent=s.x.toFixed(1)+', '+s.y.toFixed(1);$('hd').textContent=s.th.toFixed(1)+'°';
 $('thr').textContent=s.t.no?('#'+s.t.no+'：'+s.t.n+' 筆（A '+s.t.na+'、B '+s.t.nb+'）'+(s.t.fit?'，落點 '+s.t.x.toFixed(0)+', '+s.t.y.toFixed(0)+' cm'+(s.t.ig?'（太遠，不去）':s.t.cl?'（拉回 60 cm）':''):'，沒算出落點')):'還沒有';
 const tot=s.cg+s.ms;$('rate').textContent=s.cg+' / '+tot;$('pct').textContent=tot?Math.round(100*s.cg/tot)+'%':'';
@@ -217,14 +221,15 @@ static void sendStatus() {
   char b[640];
   snprintf(b, sizeof b,
            "{\"step\":\"%s\",\"why\":\"%s\",\"v\":%.2f,\"on\":%s,\"low\":%s,"
-           "\"a\":{\"ok\":%s,\"fps\":%u},\"b\":{\"ok\":%s,\"fps\":%u},"
+           "\"a\":{\"ok\":%s,\"fps\":%u,\"y\":%u,\"ae\":%u},\"b\":{\"ok\":%s,\"fps\":%u,\"y\":%u,\"ae\":%u},"
            "\"x\":%.1f,\"y\":%.1f,\"th\":%.1f,"
            "\"t\":{\"no\":%u,\"n\":%d,\"na\":%d,\"nb\":%d,\"fit\":%s,\"x\":%.1f,\"y\":%.1f,\"cl\":%s,\"ig\":%s},"
            "\"cg\":%u,\"ms\":%u,\"rpm\":[%.1f,%.1f,%.1f,%.1f]}",
            stepName(), stopReason().c_str(), vBat, batteryOn ? "true" : "false",
            batteryOn && vBat < WARN_V ? "true" : "false",
-           cams[0].alive ? "true" : "false", cams[0].blobsPerS, cams[1].alive ? "true" : "false",
-           cams[1].blobsPerS, odoX * 100, odoY * 100, odoTh * 180 / PI,
+           cams[0].alive ? "true" : "false", cams[0].blobsPerS, cams[0].camY, cams[0].camAe,
+           cams[1].alive ? "true" : "false", cams[1].blobsPerS, cams[1].camY, cams[1].camAe,
+           odoX * 100, odoY * 100, odoTh * 180 / PI,
            t.no, t.nObs, t.perCam[0], t.perCam[1], t.fitted ? "true" : "false", t.xLand * 100,
            t.yLand * 100, t.clamped ? "true" : "false", t.ignored ? "true" : "false", caught, missed,
            rpm(wNow[FL]), rpm(wNow[FR]), rpm(wNow[RL]), rpm(wNow[RR]));

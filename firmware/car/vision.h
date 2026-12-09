@@ -51,6 +51,7 @@ struct Cam {
   uint32_t blobs, crcErrors, seqJumps, rxBytes, pulsesSeen;
   uint16_t lastFrameSeq;
   uint8_t camFps;
+  volatile uint8_t camGain, camY, camAe;  // from CAM_STATUS since 12-09; camAe 255: not sent
   bool alive;
   volatile float lastU, lastV;     // last ball seen, for the 'L' check
   volatile int64_t lastSeenUs;
@@ -310,7 +311,10 @@ static void readCam(int ci) {
     c.n = 0;
     if (crc != crc16(c.buf + 2, len + 3)) { c.crcErrors++; continue; }
     if (type == T_BLOB && len == 9) onBlob(ci, c.buf + 5);
-    else if (type == T_CAM_STATUS && len == 4) c.camFps = c.buf[5];
+    else if (type == T_CAM_STATUS && len >= 4) {
+      c.camFps = c.buf[5];
+      if (len >= 7) { c.camGain = c.buf[9]; c.camY = c.buf[10]; c.camAe = c.buf[11]; }
+    }
     else if (type == T_TEXT) onText(c, c.buf + 5, len);
   }
 }
@@ -408,6 +412,7 @@ static String lookCheck() {
 }
 
 static void visionSetup() {
+  cams[0].camAe = cams[1].camAe = 255;  // shown as - until a 12-09 XIAO reports
 #ifdef BENCH_TILT_DEG
   cams[0].model = camcfg::cameraA(BENCH_TILT_DEG);
   cams[1].model = camcfg::cameraB(BENCH_TILT_DEG);

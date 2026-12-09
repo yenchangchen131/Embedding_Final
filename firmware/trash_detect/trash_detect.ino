@@ -855,8 +855,20 @@ static void sendBlob(const Blob &b) {
   sendPacket(T_BLOB, p, sizeof p);
 }
 
+// Auto exposure state for the phone page (12-09): 0 off, 1 adjusting, 2 settled, 3 too dark
+// at the longest exposure and highest gain, 4 too bright at the shortest exposure and lowest gain.
+static uint8_t aeState() {
+  if (!autoExp) return 0;
+  int err = (int)aeTarget - meanY;
+  if (abs(err) <= AE_BAND) return 2;
+  if (err > 0 && exposure >= AE_AEC_MAX && gain >= AE_GAIN_MAX) return 3;
+  if (err < 0 && exposure <= AE_AEC_MIN && gain <= AE_GAIN_FLOOR) return 4;
+  return 1;
+}
+
+// fps, exposure, error code; since 12-09 also gain, mean Y and the auto exposure state.
 static void sendStatus(uint8_t fps) {
-  uint8_t p[4] = {fps, 0, 0, errCode};
+  uint8_t p[7] = {fps, 0, 0, errCode, gain, meanY, aeState()};
   put16(p + 1, exposure);
   sendPacket(T_CAM_STATUS, p, sizeof p);
 }

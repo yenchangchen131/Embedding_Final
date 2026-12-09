@@ -316,7 +316,7 @@ UART 921600 bps。封包：同步字 `0xA5 0x5A`、長度、類型、序號、�
 | 類型 | 方向 | 名稱 | 酬載 | 頻率 |
 |---|---|---|---|---|
 | `0x31` | XIAO → 主控 | `BLOB` | uint16 影格序號；int16 u、v（1/16 像素）；uint16 像素數；uint8 旗標（有沒有看到） | 每張 |
-| `0x32` | XIAO → 主控 | `CAM_STATUS` | uint8 實際 fps；uint16 曝光值；uint8 錯誤碼 | 1 Hz，兼心跳 |
+| `0x32` | XIAO → 主控 | `CAM_STATUS` | uint8 實際 fps；uint16 曝光值；uint8 錯誤碼；uint8 增益；uint8 平均亮度；uint8 自動曝光狀態（0 關、1 調整中、2 已調好、3 太暗、4 太亮，12-09 加） | 1 Hz，兼心跳 |
 | `0x40` | 主控 → XIAO | `SET_COLOR` | uint8 U 下限、U 上限、V 下限、V 上限 | 校正時 |
 | `0x41` | 主控 → XIAO | `SET_CAMERA` | uint16 曝光；uint8 增益 | 校正時 |
 
