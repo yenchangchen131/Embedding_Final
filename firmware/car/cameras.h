@@ -22,12 +22,17 @@
 // points were about 9 px off in u): the can on a fixed stand at three points (135 cm ahead at
 // the center and 30 cm left, 9 cm above the rim; 122 cm ahead, 70 cm right, 36 cm above) fit
 // A 38.2 / +4.5 / -5.5, B 39.3 / +0.9 / +1.4, residual 1.6 and 0.9 px rms
-// (results/2026-12-09_L_points.json; a hand-held point 60 cm right was left out). Used now.
+// (results/2026-12-09_L_points.json; a hand-held point 60 cm right was left out). A fourth
+// point near the frame edge (135 cm ahead, 62 cm left) came out 22 cm short, so the intrinsics
+// were redone with the cameras on the car (12-09, 35 and 31 images, more of the corners, RMS
+// 0.14 and 0.12 px, calibration/images/2026-12-09/) and the four stand points fit again:
+// A 37.7 / +2.8 / -4.6, B 38.9 / +0.8 / +1.9 (residual 3.6 and 4.4 px rms, every point within
+// 10 cm). Used now.
 // Delta: capture -> frame pulse, from the LED test (E06), measured with the LED mid-frame.
 // Mirror: the XIAOs' frames are mirrored left to right (12-03 L check: with A on the left, a ball
 // between the cameras showed left of center in A and right of center in B). The main board flips
 // u back with unmirrorU() as soon as a BLOB arrives. E07 calibrated on the mirrored frames, so the
-// intrinsics below are E07's with cx -> 239 - cx and p2 -> -p2 (the same lens seen unmirrored).
+// intrinsics below (12-09 since then, same conversion) are E07's with cx -> 239 - cx and p2 -> -p2 (the same lens seen unmirrored).
 #pragma once
 #include "stereo_fit.h"
 
@@ -37,8 +42,8 @@ constexpr float FRAME_W = 240;
 inline float unmirrorU(float u) { return FRAME_W - 1 - u; }
 
 constexpr float BASELINE = 0.273f, TILT_DEG = 45.0f, X_BAR = 0.175f, Z_BAR = -0.315f;
-constexpr float TILT_A_DEG = 38.2f, YAW_A_DEG = 4.5f, ROLL_A_DEG = -5.5f;
-constexpr float TILT_B_DEG = 39.3f, YAW_B_DEG = 0.9f, ROLL_B_DEG = 1.4f;
+constexpr float TILT_A_DEG = 37.7f, YAW_A_DEG = 2.8f, ROLL_A_DEG = -4.6f;
+constexpr float TILT_B_DEG = 38.9f, YAW_B_DEG = 0.8f, ROLL_B_DEG = 1.9f;
 
 // Camera looking toward the thrower (+x), tilted up by tiltDeg, rolled by rollDeg about its own
 // axis (+ turns the image's right edge down), then turned left by yawDeg
@@ -62,16 +67,16 @@ inline void setPose(fit::Camera &k, float x, float y, float z, float tiltDeg, fl
 
 inline fit::Camera cameraA(float tiltDeg = TILT_A_DEG, float yawDeg = YAW_A_DEG,
                            float rollDeg = ROLL_A_DEG) {
-  fit::Camera k = {138.9326f, 136.3249f, 121.5550f, 83.8453f,
-                   -0.116818f, 0.148155f, -0.001784f, -0.003819f, -0.082783f};
+  fit::Camera k = {137.8260f, 134.7081f, 122.8124f, 85.8236f,
+                   -0.104854f, 0.111167f, 0.000572f, -0.001712f, -0.054699f};
   setPose(k, X_BAR, BASELINE / 2, Z_BAR, tiltDeg, yawDeg, rollDeg);
   return k;
 }
 
 inline fit::Camera cameraB(float tiltDeg = TILT_B_DEG, float yawDeg = YAW_B_DEG,
                            float rollDeg = ROLL_B_DEG) {
-  fit::Camera k = {134.8461f, 132.0717f, 120.8994f, 81.8601f,
-                   -0.094376f, 0.074354f, -0.002350f, 0.002398f, -0.030995f};
+  fit::Camera k = {137.1957f, 134.0887f, 117.3636f, 82.7181f,
+                   -0.089953f, 0.077945f, -0.000076f, -0.004286f, -0.033468f};
   setPose(k, X_BAR, -BASELINE / 2, Z_BAR, tiltDeg, yawDeg, rollDeg);
   return k;
 }

@@ -7,6 +7,10 @@ two cameras both are fetched together, so hold the board still while saving a st
     uv run --no-project --with opencv-python --with numpy python tools/calib_capture.py \
         --cam A=192.168.10.53 --cam B=192.168.10.45 [--board 9x6] [--out calibration/images/<date>]
 
+With --auto each camera saves on its own when the board is found, has held still for two frames
+and is not where a saved board already was (for intrinsics, one person holding the board, 12-09).
+Every save prints which ninths of the frame (3 x 3, rows top to bottom) have a corner yet.
+
 Keys: Space save, q quit. The outlines of the boards already saved are drawn in blue, to see which
 parts of the frame still need one. Images go to <out>/<cam>/NNN.png (the same NNN for one set).
 A frame is saved even when no corners are found; calib_intrinsics.py skips those.
@@ -52,6 +56,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cam", action="append", required=True, help="NAME=address, e.g. A=192.168.10.53")
     ap.add_argument("--board", default="9x6", help="squares, columns x rows (default 9x6)")
+    ap.add_argument("--auto", action="store_true", help="save each camera by itself when still and new")
     ap.add_argument("--out", default=f"calibration/images/{datetime.date.today()}")
     args = ap.parse_args()
 
@@ -66,6 +71,27 @@ def main():
 
     saved = {name: [] for name in cams}  # outlines of the boards saved so far, drawn on the preview
     pool = ThreadPoolExecutor(len(cams))
+    prev = {name: None for name in cams}   # corners in the previous frame (--auto)
+    kept = {name: [] for name in cams}     # corners of the saved boards (--auto)
+    count = {name: len(list((out / name).glob("*.png"))) for name in cams}
+    cover = {name: np.zeros((3, 3), int) for name in cams}
+
+    def autosave(name, img, c):
+        c = c.reshape(-1, 2)
+        if prev[name] is None or np.abs(c - prev[name]).max() > 0.7:
+            return
+        if any(np.linalg.norm(c - k, axis=1).mean() < 12 for k in kept[name]):
+            return
+        kept[name].append(c.copy())
+        cv2.imwrite(str(out / name / f"{count[name]:03d}.png"), img)
+        ends = [0, board[0] - 1, len(c) - 1, len(c) - board[0]]
+        saved[name].append(c[ends].astype(np.int32))
+        for u, v in c:
+            cover[name][min(int(v * 3 / 176), 2), min(int(u * 3 / 240), 2)] += 1
+        grid = " / ".join("".join("#" if x else "." for x in row) for row in cover[name])
+        print(f"{name} {count[name]:03d} saved, {len(kept[name])} this run, coverage {grid}", flush=True)
+        count[name] += 1
+
     while True:
         shots = dict(zip(cams, pool.map(snap, cams.values())))
         tiles = []
@@ -80,6 +106,9 @@ def main():
                 corners = find(img, board)
                 if corners is not None:
                     cv2.drawChessboardCorners(tile, board, corners, True)
+                    if args.auto:
+                        autosave(name, img, corners)
+                prev[name] = None if corners is None else corners.reshape(-1, 2)
                 label = f"{name} #{frame} {'OK' if corners is not None else '--'}"
                 cv2.putText(tile, label, (5, 15), 0, 0.45, (0, 255, 0), 1)
             tiles.append(cv2.resize(tile, None, fx=3, fy=3, interpolation=cv2.INTER_NEAREST))
