@@ -5290,3 +5290,265 @@ phone: H -> home
 G0: X6 HOMING
 G0: X1 IDLE
 phone: s -> stopped
+phone: s -> stopped
+phone: s -> stopped
+phone: H -> home
+G0: X6 HOMING
+G0: X1 IDLE
+phone: AB q -> 已送給 A、B：q
+XIAO B: > q
+XIAO B: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 5 (auto exposur
+XIAO B: e on)
+XIAO A: > q
+XIAO A: detect by color, color U 80-135 V 140-255 hue 15 Ymin 30, diff 25, pixels 3-150, saturation 2, exposure 150 gain 5 (auto exposur
+XIAO A: e on)
+XIAO B: 29.6 fps, find 6.32 ms (max 6.37), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 1, static cells 0, Y 123, exp 150/5 auto,
+XIAO B:  view 0 fps
+XIAO A: 29.6 fps, find 6.34 ms (max 6.42), seen 0/30, last u 0.0 v 0.0 px 0, frames with blobs 3, static cells 0, Y 120, exp 150/4 auto,
+XIAO A:  view 0 fps
+# --- throws with auto exposure on (target 120; A 150/4, B 150/5 at the start)
+phone: X -> 丟擲紀錄和接住次數已歸零
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 1 started by camera B
+t   45 ms  n  4  land x   30.6 y   -5.7 cm at  728 ms  rms  2.2 mm  (125 us)
+t   68 ms  n  5  land x  -19.7 y    3.2 cm at  595 ms  rms  3.1 mm  (159 us)
+t   78 ms  n  6  land x   -4.7 y    3.7 cm at  634 ms  rms  3.4 mm  (141 us)
+t  101 ms  n  7  land x  -14.0 y    4.9 cm at  605 ms  rms  3.3 mm  (154 us)
+t  112 ms  n  8  land x   -4.5 y    5.2 cm at  631 ms  rms  3.8 mm  (164 us)
+t  135 ms  n  9  land x   -4.4 y    1.9 cm at  651 ms  rms  5.1 mm  (195 us)
+t  146 ms  n 10  land x   -1.5 y    1.2 cm at  653 ms  rms  5.1 mm  (232 us)
+t  169 ms  n 11  land x   -3.6 y    1.8 cm at  644 ms  rms  4.9 mm  (232 us)
+t  180 ms  n 12  land x   -1.5 y    2.8 cm at  658 ms  rms  5.0 mm  (225 us)
+t  203 ms  n 13  land x   -0.8 y    0.8 cm at  673 ms  rms  6.0 mm  (242 us)
+t  213 ms  n 14  land x   -1.7 y    0.2 cm at  665 ms  rms  5.9 mm  (235 us)
+t  236 ms  n 15  land x    0.1 y   -0.3 cm at  673 ms  rms  5.9 mm  (250 us)
+t  247 ms  n 16  land x    0.8 y   -0.2 cm at  677 ms  rms  5.8 mm  (253 us)
+t  270 ms  n 17  land x    3.0 y   -0.7 cm at  685 ms  rms  5.9 mm  (265 us)
+t  281 ms  n 18  land x    3.1 y    0.2 cm at  694 ms  rms  6.4 mm  (273 us)
+t  304 ms  n 19  land x    4.9 y    0.5 cm at  695 ms  rms  6.7 mm  (290 us)
+t  315 ms  n 20  land x    7.4 y    1.8 cm at  714 ms  rms  8.8 mm  (348 us)
+t  338 ms  n 21  land x    8.0 y    1.7 cm at  717 ms  rms  8.7 mm  (313 us)
+t  349 ms  n 22  land x    9.6 y    1.8 cm at  722 ms  rms  8.8 mm  (359 us)
+t  371 ms  n 23  land x   10.8 y    1.7 cm at  724 ms  rms  8.8 mm  (393 us)
+t  382 ms  n 24  land x   12.0 y    1.3 cm at  723 ms  rms  9.1 mm  (375 us)
+t  405 ms  n 25  land x   12.6 y    0.9 cm at  727 ms  rms  9.2 mm  (373 us)
+t  416 ms  n 26  land x   13.2 y    0.8 cm at  728 ms  rms  9.1 mm  (362 us)
+t  439 ms  n 27  land x   13.9 y    0.7 cm at  731 ms  rms  9.1 mm  (346 us)
+t  450 ms  n 28  land x   14.8 y    0.6 cm at  733 ms  rms  9.3 mm  (438 us)
+t  473 ms  n 29  land x   15.2 y    0.6 cm at  734 ms  rms  9.2 mm  (381 us)
+t  484 ms  n 30  land x   15.8 y    1.2 cm at  742 ms  rms 10.1 mm  (427 us)
+t  507 ms  n 31  land x   16.0 y    0.5 cm at  750 ms  rms 10.6 mm  (401 us)
+t  540 ms  n 32  land x   16.5 y   -0.2 cm at  759 ms  rms 11.5 mm  (459 us)
+== throw 1 ended (nothing seen): 32 observations, A 15 B 17, last landing x 16.5 y -0.2 cm
+obs,B,0.00,118.25,96.81
+obs,A,10.91,146.81,96.31
+obs,B,33.77,117.75,89.19
+obs,A,44.67,147.00,88.50
+obs,B,67.54,116.25,81.62
+obs,A,78.44,147.19,81.31
+obs,B,101.30,115.00,74.50
+obs,A,112.21,147.19,74.31
+obs,B,135.07,115.00,67.50
+obs,A,146.00,148.00,67.50
+obs,B,168.84,113.44,61.38
+obs,A,179.73,147.69,60.69
+obs,B,202.60,114.00,55.00
+obs,A,213.50,149.50,54.50
+obs,B,236.37,113.19,49.69
+obs,A,247.28,150.00,49.00
+obs,B,270.14,113.19,44.69
+obs,A,281.03,150.00,43.50
+obs,B,303.90,111.69,40.19
+obs,A,314.80,149.00,40.00
+obs,B,337.67,111.31,35.38
+obs,A,348.58,151.19,35.69
+obs,B,371.44,110.19,31.56
+obs,A,382.33,153.00,31.50
+obs,B,405.20,110.00,27.00
+obs,A,416.11,153.50,26.50
+obs,B,439.03,108.19,22.62
+obs,A,449.93,154.00,22.50
+obs,B,472.79,106.00,17.50
+obs,A,483.66,152.00,17.00
+obs,B,506.50,106.25,12.00
+obs,B,540.28,104.88,6.19
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X1 IDLE
+phone: Y -> caught
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 2 started by camera A
+t   57 ms  n  4  land x   24.4 y   12.7 cm at  817 ms  rms  1.7 mm  (168 us)
+t   68 ms  n  5  land x   80.6 y   10.8 cm at  891 ms  rms  3.2 mm  (135 us)  (goal kept within reach)
+t   90 ms  n  6  land x   46.2 y   13.0 cm at  847 ms  rms  3.5 mm  (200 us)
+t  101 ms  n  7  land x   49.4 y   10.1 cm at  841 ms  rms  3.8 mm  (178 us)
+t  124 ms  n  8  land x   51.3 y    9.3 cm at  847 ms  rms  3.6 mm  (183 us)
+t  135 ms  n  9  land x   41.8 y    7.1 cm at  821 ms  rms  4.0 mm  (173 us)
+t  158 ms  n 10  land x   43.2 y    7.3 cm at  821 ms  rms  3.8 mm  (195 us)
+t  169 ms  n 11  land x   41.1 y    5.3 cm at  807 ms  rms  4.4 mm  (193 us)
+t  192 ms  n 12  land x   36.6 y    6.1 cm at  796 ms  rms  4.4 mm  (216 us)
+t  203 ms  n 13  land x   39.2 y    4.6 cm at  794 ms  rms  5.0 mm  (242 us)
+t  225 ms  n 14  land x   38.5 y    4.5 cm at  793 ms  rms  4.9 mm  (232 us)
+t  236 ms  n 15  land x   38.8 y    3.2 cm at  786 ms  rms  5.5 mm  (263 us)
+t  259 ms  n 16  land x   38.8 y    3.3 cm at  785 ms  rms  5.3 mm  (249 us)
+t  270 ms  n 17  land x   41.5 y    3.4 cm at  792 ms  rms  5.4 mm  (282 us)
+t  293 ms  n 18  land x   42.6 y    2.5 cm at  799 ms  rms  5.8 mm  (271 us)
+t  304 ms  n 19  land x   40.1 y    1.1 cm at  784 ms  rms  7.0 mm  (311 us)
+t  327 ms  n 20  land x   40.4 y    1.2 cm at  784 ms  rms  6.8 mm  (287 us)
+t  361 ms  n 21  land x   41.2 y    0.8 cm at  788 ms  rms  6.8 mm  (350 us)
+t  371 ms  n 22  land x   41.6 y    0.5 cm at  787 ms  rms  6.8 mm  (314 us)
+t  394 ms  n 23  land x   43.4 y    0.1 cm at  793 ms  rms  7.0 mm  (425 us)
+t  405 ms  n 24  land x   44.1 y    1.4 cm at  803 ms  rms  8.2 mm  (527 us)
+t  428 ms  n 25  land x   44.4 y    1.7 cm at  801 ms  rms  8.3 mm  (1001 us)
+t  439 ms  n 26  land x   46.3 y    2.6 cm at  813 ms  rms  9.6 mm  (361 us)
+t  462 ms  n 27  land x   46.8 y    2.1 cm at  818 ms  rms  9.7 mm  (372 us)
+t  540 ms  n 28  land x   48.9 y    2.8 cm at  830 ms  rms 10.3 mm  (416 us)
+t  574 ms  n 29  land x   50.9 y    3.9 cm at  844 ms  rms 12.1 mm  (429 us)
+== throw 2 ended (nothing seen): 29 observations, A 15 B 14, last landing x 50.9 y 3.9 cm
+obs,A,0.00,146.00,102.19
+obs,B,22.85,118.00,94.50
+obs,A,33.76,145.69,93.69
+obs,B,56.61,116.88,86.81
+obs,A,67.52,145.00,86.50
+obs,B,90.38,116.00,79.75
+obs,A,101.33,145.00,79.50
+obs,B,124.16,115.19,73.69
+obs,A,135.05,145.00,73.00
+obs,B,157.91,114.00,68.00
+obs,A,168.82,145.00,67.50
+obs,B,191.68,112.81,62.31
+obs,A,202.61,144.81,62.31
+obs,B,225.45,112.00,57.19
+obs,A,236.36,145.00,57.00
+obs,B,259.23,110.81,52.31
+obs,A,270.16,144.00,52.00
+obs,B,293.00,110.81,47.31
+obs,A,303.90,146.00,46.50
+obs,B,326.75,109.00,42.50
+obs,B,360.51,108.81,37.31
+obs,A,371.41,146.00,36.50
+obs,B,394.28,108.00,33.00
+obs,A,405.19,144.00,31.00
+obs,B,428.04,105.50,27.50
+obs,A,438.96,144.00,27.00
+obs,B,461.81,106.00,22.00
+obs,A,540.25,146.81,8.31
+obs,A,574.01,146.00,2.50
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X1 IDLE
+phone: Y -> caught
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 3 started by camera A
+t  124 ms  n  6  land x   12.4 y    7.5 cm at  803 ms  rms  2.5 mm  (168 us)
+t  135 ms  n  7  land x   26.7 y    4.2 cm at  820 ms  rms  2.9 mm  (153 us)
+t  158 ms  n  8  land x   27.8 y    3.0 cm at  827 ms  rms  3.0 mm  (182 us)
+t  169 ms  n  9  land x   29.4 y    0.2 cm at  819 ms  rms  3.6 mm  (177 us)
+t  192 ms  n 10  land x   32.1 y   -2.4 cm at  834 ms  rms  4.9 mm  (198 us)
+t  203 ms  n 11  land x   27.9 y   -5.5 cm at  808 ms  rms  6.6 mm  (191 us)
+t  225 ms  n 12  land x   22.6 y   -3.9 cm at  794 ms  rms  6.5 mm  (226 us)
+t  236 ms  n 13  land x   22.2 y   -3.7 cm at  794 ms  rms  6.3 mm  (221 us)
+t  259 ms  n 14  land x   20.2 y   -2.7 cm at  786 ms  rms  6.3 mm  (235 us)
+t  270 ms  n 15  land x   21.5 y   -2.5 cm at  790 ms  rms  6.2 mm  (270 us)
+t  293 ms  n 16  land x   20.6 y   -1.9 cm at  785 ms  rms  6.1 mm  (279 us)
+t  304 ms  n 17  land x   22.3 y   -2.2 cm at  787 ms  rms  6.1 mm  (277 us)
+t  327 ms  n 18  land x   23.1 y   -1.9 cm at  786 ms  rms  6.2 mm  (301 us)
+t  338 ms  n 19  land x   24.0 y   -2.9 cm at  780 ms  rms  6.8 mm  (285 us)
+t  361 ms  n 20  land x   23.8 y   -3.5 cm at  784 ms  rms  6.9 mm  (326 us)
+t  394 ms  n 21  land x   23.4 y   -3.4 cm at  783 ms  rms  6.8 mm  (314 us)
+t  405 ms  n 22  land x   24.7 y   -2.6 cm at  795 ms  rms  7.6 mm  (317 us)
+t  428 ms  n 23  land x   25.1 y   -2.4 cm at  794 ms  rms  7.6 mm  (312 us)
+t  439 ms  n 24  land x   25.6 y   -2.5 cm at  794 ms  rms  7.5 mm  (887 us)
+t  462 ms  n 25  land x   26.3 y   -2.4 cm at  795 ms  rms  7.5 mm  (392 us)
+t  473 ms  n 26  land x   27.0 y   -2.3 cm at  800 ms  rms  7.7 mm  (443 us)
+t  496 ms  n 27  land x   27.1 y   -2.3 cm at  800 ms  rms  7.5 mm  (407 us)
+t  506 ms  n 28  land x   27.9 y   -2.1 cm at  805 ms  rms  8.0 mm  (356 us)
+t  529 ms  n 29  land x   28.1 y   -2.5 cm at  809 ms  rms  8.1 mm  (449 us)
+t  540 ms  n 30  land x   28.7 y   -2.6 cm at  809 ms  rms  8.2 mm  (393 us)
+== throw 3 ended (nothing seen): 30 observations, A 16 B 14, last landing x 28.7 y -2.6 cm
+obs,A,0.00,148.25,106.50
+obs,A,33.76,148.00,97.19
+obs,A,67.53,147.75,89.19
+obs,B,90.39,117.69,81.94
+obs,A,101.29,147.44,81.50
+obs,B,124.15,116.81,74.69
+obs,A,135.07,147.44,74.50
+obs,B,157.93,116.31,68.31
+obs,A,168.82,148.00,68.00
+obs,B,191.69,116.38,62.12
+obs,A,202.60,149.31,61.81
+obs,B,225.45,114.81,56.31
+obs,A,236.36,148.69,55.81
+obs,B,259.22,113.62,50.88
+obs,A,270.12,148.50,50.50
+obs,B,292.98,112.50,45.50
+obs,A,303.89,148.81,45.31
+obs,B,326.75,111.19,40.69
+obs,A,337.66,150.00,40.00
+obs,B,360.52,111.31,34.50
+obs,B,394.28,109.19,28.69
+obs,A,405.19,148.00,28.50
+obs,B,428.05,107.00,23.50
+obs,A,438.96,150.00,22.00
+obs,B,461.82,105.50,17.50
+obs,A,472.72,150.00,16.00
+obs,B,495.58,104.00,10.00
+obs,A,506.49,150.81,9.31
+obs,B,529.35,103.50,2.75
+obs,A,540.26,154.00,1.00
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X1 IDLE
+phone: N -> missed
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 4 started by camera A
+t  124 ms  n  6  land x    1.4 y  -20.3 cm at  846 ms  rms  2.5 mm  (147 us)
+t  135 ms  n  7  land x    2.1 y  -27.4 cm at  808 ms  rms  5.9 mm  (156 us)
+t  158 ms  n  8  land x   -2.2 y  -24.1 cm at  791 ms  rms  5.8 mm  (166 us)
+t  169 ms  n  9  land x   11.6 y  -22.4 cm at  846 ms  rms  8.9 mm  (192 us)
+t  192 ms  n 10  land x   12.9 y  -20.5 cm at  838 ms  rms  8.9 mm  (182 us)
+t  203 ms  n 11  land x   20.9 y  -22.5 cm at  852 ms  rms  8.8 mm  (209 us)
+t  225 ms  n 12  land x   20.2 y  -22.0 cm at  849 ms  rms  8.5 mm  (237 us)
+t  236 ms  n 13  land x   31.4 y  -25.0 cm at  865 ms  rms  9.5 mm  (229 us)
+t  259 ms  n 14  land x   31.3 y  -24.3 cm at  862 ms  rms  9.3 mm  (805 us)
+t  270 ms  n 15  land x   35.6 y  -25.1 cm at  870 ms  rms  9.2 mm  (259 us)
+t  293 ms  n 16  land x   32.6 y  -24.8 cm at  866 ms  rms  9.2 mm  (246 us)
+t  327 ms  n 17  land x   31.4 y  -26.0 cm at  868 ms  rms  9.6 mm  (295 us)
+t  338 ms  n 18  land x   30.7 y  -26.7 cm at  854 ms  rms 10.1 mm  (280 us)
+t  361 ms  n 19  land x   28.7 y  -24.9 cm at  843 ms  rms 10.3 mm  (291 us)
+t  394 ms  n 20  land x   29.8 y  -25.9 cm at  848 ms  rms 10.2 mm  (293 us)
+t  428 ms  n 21  land x   30.8 y  -26.6 cm at  852 ms  rms 10.2 mm  (312 us)
+t  462 ms  n 22  land x   33.1 y  -27.7 cm at  860 ms  rms 10.4 mm  (321 us)
+t  631 ms  n 23  land x   42.3 y  -32.6 cm at  898 ms  rms 14.1 mm  (343 us)
+== throw 4 ended (nothing seen): 23 observations, A 10 B 13, last landing x 42.3 y -32.6 cm
+obs,A,0.00,153.00,98.00
+obs,A,33.77,153.19,89.31
+obs,A,67.54,153.50,81.50
+obs,B,90.38,124.81,74.31
+obs,A,101.29,154.00,74.50
+obs,B,124.16,124.50,67.25
+obs,A,135.06,156.00,67.50
+obs,B,157.92,124.00,61.00
+obs,A,168.84,154.00,61.50
+obs,B,191.68,123.19,55.69
+obs,A,202.60,155.31,56.19
+obs,B,225.47,123.31,50.19
+obs,A,236.36,156.00,52.00
+obs,B,259.22,123.00,46.00
+obs,A,270.14,156.00,47.00
+obs,B,292.98,123.00,41.00
+obs,B,326.76,123.00,36.50
+obs,A,337.66,158.00,37.50
+obs,B,360.52,120.00,32.50
+obs,B,394.28,120.50,28.50
+obs,B,428.07,119.19,24.31
+obs,B,461.82,118.00,21.00
+obs,B,630.68,114.00,0.50
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X1 IDLE
+phone: Y -> caught
