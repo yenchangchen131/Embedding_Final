@@ -104,7 +104,7 @@ static void recordThrow() {
   note(b);
 }
 static bool throwOver() { return nowMs - lastSeenMs > 230 || nowMs - throwStartMs > 1500; }
-static bool enoughRays() { return nRays >= 4 && perCamN[0] >= 2 && perCamN[1] >= 2; }
+static bool enoughRays() { return nRays >= 8 && perCamN[0] >= 4 && perCamN[1] >= 4; }  // vision.h (12-09)
 static bool fitOk() { return fitGood; }
 
 #include "../g2.h"

@@ -20,8 +20,9 @@
 #define QUIET_START_MS 300  // nothing seen this long before a throw can start
 #define QUIET_END_MS 200    // nothing seen this long ends the throw
 #define MAX_THROW_MS 1500
-#define MIN_OBS 4           // and both cameras (design doc 5.2)
-#define MIN_PER_CAM 2       // each camera needs this many before a fit (12-02: one stray point
+#define MIN_OBS 8           // and both cameras (design doc 5.2; 4 until 12-09, when the first
+                            // fits jumped 15 cm sideways and the car set off the wrong way)
+#define MIN_PER_CAM 4       // (2 until 12-09) each camera needs this many before a fit (12-02: one stray point
                             // from one camera gave landings 22 m away)
 #define REACH_M 0.60f       // goals are kept within this distance of home
 #define IGNORE_M 1.00f      // fits landing farther than this are not used as goals: with the
