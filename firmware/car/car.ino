@@ -221,7 +221,7 @@ static String command(String line) {
   }
   switch (c) {
     case 'C': {
-      if (X[X6_HOMING_IDLE]) return "回原位中，到了再開始";
+      if (X[X5_HOMING] || X[X6_HOMING_IDLE]) return "回原位中，到了再開始";
       if (!X[X1_IDLE] && !X[X7_STOP] && !X[X0_INIT]) return "已經在接罐子";
       if (X[X0_INIT]) return "開機中，稍等一秒";
       String why = startBlock();

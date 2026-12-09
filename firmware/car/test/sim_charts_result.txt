@@ -1,4 +1,4 @@
-PASS  1 normal catch: start, a throw seen by both cameras, judge, home, ready again
+PASS  1 normal catch: start, a throw seen by both cameras, judge, home, then IDLE
       1000 ms  G0 X1   G2 X20  G3 X30   car   0.0,   0.0 cm
       1500 ms  G0 X2   G2 X20  G3 X30   car   0.0,   0.0 cm
       2000 ms  G0 X2   G2 X21  G3 X30   car   0.0,   0.0 cm
@@ -8,10 +8,10 @@ PASS  1 normal catch: start, a throw seen by both cameras, judge, home, ready ag
       2834 ms  G0 X4   G2 X24  G3 X30   car  30.0,  10.0 cm
       2835 ms  G0 X4   G2 X20  G3 X30   car  30.0,  10.0 cm
       4334 ms  G0 X5   G2 X20  G3 X30   car  30.0,  10.0 cm
-      4740 ms  G0 X2   G2 X20  G3 X30   car   0.0,   0.0 cm
+      4740 ms  G0 X1   G2 X20  G3 X30   car   0.0,   0.0 cm
     note: 2831 ms  throw 1 over: 37 rays (A 19, B 18), fit
-    G0 order: 0 1 2 4 5 2 (expected 0 1 2 4 5 2 )
-    end: X2 / X20 / X30 (expected X2 / X20 / X30)
+    G0 order: 0 1 2 4 5 1 (expected 0 1 2 4 5 1 )
+    end: X1 / X20 / X30 (expected X1 / X20 / X30)
 
 PASS  2 seen by one camera only: no fit, G0 keeps catching
       1000 ms  G0 X1   G2 X20  G3 X30   car   0.0,   0.0 cm
@@ -23,7 +23,7 @@ PASS  2 seen by one camera only: no fit, G0 keeps catching
     G0 order: 0 1 2 (expected 0 1 2 )
     end: X2 / X20 / X30 (expected X2 / X20 / X30)
 
-PASS  3 landing beyond 1 m: fit but no goal, the car stays, judge and home at once
+PASS  3 landing beyond 1 m: fit but no goal, the car stays, judge, home at once, IDLE
       1000 ms  G0 X1   G2 X20  G3 X30   car   0.0,   0.0 cm
       1500 ms  G0 X2   G2 X20  G3 X30   car   0.0,   0.0 cm
       2000 ms  G0 X2   G2 X21  G3 X30   car   0.0,   0.0 cm
@@ -33,10 +33,10 @@ PASS  3 landing beyond 1 m: fit but no goal, the car stays, judge and home at on
       2834 ms  G0 X4   G2 X24  G3 X30   car   0.0,   0.0 cm
       2835 ms  G0 X4   G2 X20  G3 X30   car   0.0,   0.0 cm
       4334 ms  G0 X5   G2 X20  G3 X30   car   0.0,   0.0 cm
-      4336 ms  G0 X2   G2 X20  G3 X30   car   0.0,   0.0 cm
+      4336 ms  G0 X1   G2 X20  G3 X30   car   0.0,   0.0 cm
     note: 2831 ms  throw 1 over: 37 rays (A 19, B 18), fit
-    G0 order: 0 1 2 4 5 2 (expected 0 1 2 4 5 2 )
-    end: X2 / X20 / X30 (expected X2 / X20 / X30)
+    G0 order: 0 1 2 4 5 1 (expected 0 1 2 4 5 1 )
+    end: X1 / X20 / X30 (expected X1 / X20 / X30)
 
 PASS  4 a camera lost while catching: STOP; both sub-charts reset; restart when it is back
       1000 ms  G0 X1   G2 X20  G3 X30   car   0.0,   0.0 cm
@@ -108,10 +108,10 @@ PASS  10 the car never settles at the goal: Grafcet3 gives up after 2 s in X31, 
       4052 ms  G0 X4   G2 X24  G3 X30   car  27.2,  10.9 cm
       4053 ms  G0 X4   G2 X20  G3 X30   car  27.1,  10.9 cm
       5552 ms  G0 X5   G2 X20  G3 X30   car  30.0,  10.0 cm
-      5958 ms  G0 X2   G2 X20  G3 X30   car   0.0,   0.0 cm
+      5958 ms  G0 X1   G2 X20  G3 X30   car   0.0,   0.0 cm
     note: 2831 ms  throw 1 over: 37 rays (A 19, B 18), fit
-    G0 order: 0 1 2 4 5 2 (expected 0 1 2 4 5 2 )
-    end: X2 / X20 / X30 (expected X2 / X20 / X30)
+    G0 order: 0 1 2 4 5 1 (expected 0 1 2 4 5 1 )
+    end: X1 / X20 / X30 (expected X1 / X20 / X30)
 
 PASS  11 something moving in view from before the start: ignored; the throw after 300 ms quiet counts
       1000 ms  G0 X1   G2 X20  G3 X30   car   0.0,   0.0 cm
@@ -123,10 +123,10 @@ PASS  11 something moving in view from before the start: ignored; the throw afte
       3334 ms  G0 X4   G2 X24  G3 X30   car  30.0,  10.0 cm
       3335 ms  G0 X4   G2 X20  G3 X30   car  30.0,  10.0 cm
       4834 ms  G0 X5   G2 X20  G3 X30   car  30.0,  10.0 cm
-      5240 ms  G0 X2   G2 X20  G3 X30   car   0.0,   0.0 cm
+      5240 ms  G0 X1   G2 X20  G3 X30   car   0.0,   0.0 cm
     note: 3331 ms  throw 1 over: 37 rays (A 19, B 18), fit
-    G0 order: 0 1 2 4 5 2 (expected 0 1 2 4 5 2 )
-    end: X2 / X20 / X30 (expected X2 / X20 / X30)
+    G0 order: 0 1 2 4 5 1 (expected 0 1 2 4 5 1 )
+    end: X1 / X20 / X30 (expected X1 / X20 / X30)
 
 PASS  12 a wheel stalls while moving to the goal: STOP
       1000 ms  G0 X1   G2 X20  G3 X30   car   0.0,   0.0 cm

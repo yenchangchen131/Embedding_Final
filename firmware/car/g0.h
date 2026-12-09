@@ -17,7 +17,8 @@
 //                  -> X1  short press, 'I'
 //                  -> X4  X24 and X32: the throw is over with a landing point, the car stopped there
 //   X4 JUDGE       -> X5  1.5 s (the can settles; caught or missed is marked by hand)
-//   X5 HOMING      -> X2  at home (next throw)          -> X1  'I'
+//   X5 HOMING      -> X1  at home or 'I' (12-09: wait in IDLE, so picking up the can is not
+//                         taken for a throw; start again for the next throw)
 //   X6 HOMING      -> X1  at home or 'I' (homing from X1)
 //   X7 STOP        -> X2  start when it can start       -> X1  long press or 'R', not on low battery
 //   X1, X2, X4, X5, X6 -> X7 on 'S', a stalled wheel or low battery; also a camera lost in X2, and
@@ -160,10 +161,7 @@ static void grafcet0() {
   } else if (X[X4_JUDGE] && after(X4_JUDGE, JUDGE_MS)) {
     X[X4_JUDGE] = false;
     X[X5_HOMING] = true;
-  } else if (X[X5_HOMING] && atHome()) {
-    X[X5_HOMING] = false;
-    X[X2_CATCH] = true;
-  } else if (X[X5_HOMING] && reqIdle) {
+  } else if (X[X5_HOMING] && (atHome() || reqIdle)) {
     X[X5_HOMING] = false;
     X[X1_IDLE] = true;
   } else if (X[X6_HOMING_IDLE] && (atHome() || reqIdle)) {
