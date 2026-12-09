@@ -8,7 +8,7 @@ Measured on the hardware:
 - About 28 ms from frame capture to the main controller (50 LED trials)
 - Wheel speed loop: 0 to 200 rpm in 55 ms (to 90%, wheel off the ground)
 - A 30 cm move, forward or sideways, reaches 90% in 516 to 532 ms and comes within 1 cm in 551 to 570 ms (wheel odometry, lab floor)
-- Caught 7 of 10 thrown empty soda cans in a floor test
+- Caught 9 of 10 thrown empty soda cans in a lab floor test (7 of 10 in an earlier run the same day, before the bin waited in standby after each return)
 
 ![Software data flow](figures/final_05_dataflow.svg)
 
