@@ -11,5 +11,9 @@
   {"note": "12-09 pm2 (B held in place): front 107, right 70, 75 above floor (assumed, to confirm)", "p": [1.22, -0.7, 0.36], "A": [224, 104], "B": [183, 94]},
   {"note": "12-09 pm2: front 120, center, 48 above floor", "p": [1.35, 0.0, 0.09], "A": [142, 133], "B": [105, 131]},
   {"note": "12-09 pm2: front 120, left 70, 50 above floor", "p": [1.35, 0.7, 0.11], "A": [66, 120], "B": [28, 126]},
-  {"note": "12-09 pm2: front 120, center, 93 above floor (high point)", "p": [1.35, 0.0, 0.54], "A": [143, 93], "B": [108, 91]}
+  {"note": "12-09 pm2: front 120, center, 93 above floor (high point)", "p": [1.35, 0.0, 0.54], "A": [143, 93], "B": [108, 91]},
+  {"note": "12-09 pm3 (after A restarted): front 107, right 70, 75 above floor", "p": [1.22, -0.7, 0.36], "A": [219, 97], "B": [184, 96]},
+  {"note": "12-09 pm3: front 120, center, 48 above floor", "p": [1.35, 0.0, 0.09], "A": [141, 126], "B": [107, 134]},
+  {"note": "12-09 pm3: front 120, left 70, 50 above floor", "p": [1.35, 0.7, 0.11], "A": [64, 114], "B": [29, 130]},
+  {"note": "12-09 pm3: front 120, center, 93 above floor (high point)", "p": [1.35, 0.0, 0.54], "A": [141, 83], "B": [108, 91]}
 ]

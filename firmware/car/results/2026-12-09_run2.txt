@@ -7394,3 +7394,84 @@ kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 1.10 A  R 4.0 ohm  V_bat 12.40 V  a
   RL motor -1 encoder -1
   RR motor +1 encoder +1
 G0: X0 INIT
+Wi-Fi: also on KsLab-2.4G, open http://192.168.10.54/
+phone: q -> INIT  V 12.35  cams A -- B --  x 0.0 y 0.0 cm  throws 0  caught 0 missed 0
+camera A connected
+camera B connected
+G0: X1 IDLE
+phone: q -> IDLE  V 12.35  cams A ok B ok  x 0.0 y 0.0 cm  throws 0  caught 0 missed 0
+phone: L -> 兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次
+phone: L -> A u 217 v 101  B u 185 v 95  → 罐子在 x 156 y -91 z 61 cm（兩條射線差  4 cm）
+phone: L -> A u 218 v 101  B u 185 v 96  → 罐子在 x 152 y -89 z 58 cm（兩條射線差  5 cm）
+phone: L -> A u 218 v 100  B u 185 v 96  → 罐子在 x 151 y -88 z 58 cm（兩條射線差  6 cm）
+camera A lost
+camera A: 0 bytes, 0 BLOBs, 1 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+L check over: cameras back to moving objects only
+phone: L -> 兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次
+phone: L -> A 沒看到  B u 107 v 134  （兩台都要看到罐子）
+phone: L -> A 沒看到  B u 107 v 134  （兩台都要看到罐子）
+camera A: 0 bytes, 0 BLOBs, 1 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+phone: L -> A 沒看到  B u 107 v 134  （兩台都要看到罐子）
+camera A connected
+camera A lost
+camera A connected
+camera A lost
+camera A: 2 bytes, 0 BLOBs, 374 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 2 bytes, 0 BLOBs, 327 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A connected
+camera A lost
+camera A: 0 bytes, 0 BLOBs, 578 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A connected
+camera A lost
+camera A: 1 bytes, 0 BLOBs, 1 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 1 bytes, 0 BLOBs, 1 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+L check over: cameras back to moving objects only
+camera A connected
+camera A lost
+camera A connected
+camera A lost
+camera A: 1 bytes, 0 BLOBs, 487 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A connected
+phone: L -> 兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次
+phone: L -> A u 141 v 126  B u 107 v 134  → 罐子在 x 136 y  1 z 11 cm（兩條射線差  9 cm）
+phone: L -> A u 141 v 125  B u 107 v 134  → 罐子在 x 135 y  1 z 11 cm（兩條射線差  9 cm）
+phone: L -> A u 141 v 126  B u 107 v 134  → 罐子在 x 136 y  1 z 11 cm（兩條射線差  9 cm）
+phone: L -> A u 219 v 97  B u 184 v 96  → 罐子在 x 125 y -72 z 43 cm（兩條射線差  9 cm）
+phone: L -> A u 219 v 97  B u 184 v 96  → 罐子在 x 128 y -74 z 44 cm（兩條射線差  9 cm）
+phone: L -> A u 219 v 96  B u 184 v 96  → 罐子在 x 127 y -73 z 44 cm（兩條射線差  9 cm）
+phone: L -> A u 219 v 97  B u 184 v 96  → 罐子在 x 126 y -72 z 43 cm（兩條射線差  9 cm）
+phone: L -> A u 108 v 156  B u 29 v 130  → 罐子在 x 61 y 17 z -21 cm（兩條射線差  8 cm）
+phone: L -> A 沒看到  B u 29 v 130  （兩台都要看到罐子）
+phone: L -> A u 108 v 156  B u 29 v 130  → 罐子在 x 61 y 17 z -21 cm（兩條射線差  8 cm）
+phone: L -> A u 108 v 156  B u 29 v 130  → 罐子在 x 61 y 17 z -21 cm（兩條射線差  8 cm）
+camera A lost
+phone: L -> A 沒看到  B u 29 v 130  （兩台都要看到罐子）
+camera A connected
+phone: L -> A u 64 v 114  B u 29 v 130  → 罐子在 x 132 y 70 z 13 cm（兩條射線差 10 cm）
+phone: L -> A u 64 v 114  B u 29 v 130  → 罐子在 x 134 y 71 z 13 cm（兩條射線差 10 cm）
+phone: L -> A u 64 v 114  B u 29 v 130  → 罐子在 x 133 y 70 z 13 cm（兩條射線差 10 cm）
+phone: L -> A u 141 v 83  B u 108 v 91  → 罐子在 x 131 y  2 z 55 cm（兩條射線差 11 cm）
+camera A lost
+phone: L -> A 沒看到  B u 108 v 91  （兩台都要看到罐子）
+camera A connected
+camera A lost
+camera A connected
+phone: L -> A 沒看到  B u 108 v 91  （兩台都要看到罐子）
+phone: L -> A u 141 v 83  B u 108 v 91  → 罐子在 x 131 y  2 z 54 cm（兩條射線差 11 cm）
+car: G0 in INIT; Wi-Fi "TrashCatcher", open http://192.168.4.1/
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 1.10 A  R 4.0 ohm  V_bat 12.40 V  a 3.00 m/s2  v_max 1.20 m/s
+  strafe scale 1.000, yaw 0.000 rad/m, heading gain 8.0
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+G0: X0 INIT
+Wi-Fi: also on KsLab-2.4G, open http://192.168.10.54/
+camera A connected
+camera B connected
+phone: q -> INIT  V 12.28  cams A ok B ok  x 0.0 y 0.0 cm  throws 0  caught 0 missed 0
+G0: X1 IDLE
+phone: L -> 兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次
+phone: L -> A u 141 v 83  B u 108 v 91  → 罐子在 x 136 y  1 z 55 cm（兩條射線差  1 cm）
+phone: L -> A u 141 v 83  B u 108 v 91  → 罐子在 x 136 y  1 z 55 cm（兩條射線差  1 cm）
