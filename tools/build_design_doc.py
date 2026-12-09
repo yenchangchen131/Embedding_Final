@@ -163,7 +163,7 @@ def md_to_html(text, prefix='', base='.', keep_title=False):
 
 
 SPEC = """<dl class="spec">
-    <div><dt>接住</dt><dd>丟紅色可樂空罐，連續 10 次接到 7 次（E14）。回原位後先待機，10 次接到 9 次（E15）。丟法沒固定</dd></div>
+    <div><dt>接住</dt><dd>丟紅色可樂空罐，三組各 10 次：改寫後 7 次（E14），回原位後先待機 9 次（E15），再加自動曝光和晚出發 9 次（E16）。丟法沒固定</dd></div>
     <div><dt>鏡頭</dt><dd>240×176、29.6 fps，拍下到主控收到約 28 ms</dd></div>
     <div><dt>移動</dt><dd>30 cm 到 90% 516～532 ms（門檻 550 ms）</dd></div>
     <div><dt>花費</dt><dd>實付 <span class="num">NT$4,689</span>（含運），加桶子和棋盤格約 <span class="num">NT$4,750</span></dd></div>
