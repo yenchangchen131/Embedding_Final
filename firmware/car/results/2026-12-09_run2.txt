@@ -7475,3 +7475,360 @@ G0: X1 IDLE
 phone: L -> 兩台改成靜止的罐子也回報（60 秒），罐子拿著不動，1 秒後再按一次
 phone: L -> A u 141 v 83  B u 108 v 91  → 罐子在 x 136 y  1 z 55 cm（兩條射線差  1 cm）
 phone: L -> A u 141 v 83  B u 108 v 91  → 罐子在 x 136 y  1 z 55 cm（兩條射線差  1 cm）
+# --- throws with start threshold 8 rays / 4 per camera (8493903) and the pm3 refit (A 34.4/+2.8/-6.3, B 39.5/+2.2/+0.1, dac51fb)
+L check over: cameras back to moving objects only
+car: G0 in INIT; Wi-Fi "TrashCatcher", open http://192.168.4.1/
+kp 0.0200 ki 0.600 kv 0.0239 ks 0.020  I_lim 1.10 A  R 4.0 ohm  V_bat 12.40 V  a 3.00 m/s2  v_max 1.20 m/s
+  strafe scale 1.000, yaw 0.000 rad/m, heading gain 8.0
+  cutoff 9.90 V
+  FL motor +1 encoder -1
+  FR motor -1 encoder +1
+  RL motor -1 encoder -1
+  RR motor +1 encoder +1
+G0: X0 INIT
+Wi-Fi: also on KsLab-2.4G, open http://192.168.10.54/
+camera B: 1 bytes, 0 BLOBs, 0 pulses, 0 CRC errors, 0 frame jumps, cam 0 fps
+G0: X1 IDLE
+camera A connected
+camera B connected
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 1 started by camera B
+t  180 ms  n 10  land x   26.1 y   -7.4 cm at  945 ms  rms  5.3 mm  (185 us)
+t  203 ms  n 11  land x   27.2 y   -4.8 cm at  937 ms  rms  5.7 mm  (236 us)
+t  213 ms  n 12  land x   20.8 y   -4.9 cm at  925 ms  rms  5.7 mm  (234 us)
+t  236 ms  n 13  land x   20.0 y   -6.7 cm at  931 ms  rms  6.0 mm  (254 us)
+t  247 ms  n 14  land x   13.0 y   -8.1 cm at  906 ms  rms  6.9 mm  (242 us)
+t  270 ms  n 15  land x   13.2 y   -7.7 cm at  904 ms  rms  6.8 mm  (287 us)
+t  281 ms  n 16  land x   10.6 y   -8.9 cm at  886 ms  rms  7.8 mm  (259 us)
+t  304 ms  n 17  land x   13.3 y   -9.0 cm at  892 ms  rms  7.7 mm  (293 us)
+t  315 ms  n 18  land x   14.0 y   -9.5 cm at  888 ms  rms  7.8 mm  (285 us)
+t  338 ms  n 19  land x   14.0 y  -10.3 cm at  893 ms  rms  7.8 mm  (286 us)
+t  372 ms  n 20  land x   14.8 y  -11.0 cm at  898 ms  rms  7.8 mm  (290 us)
+t  405 ms  n 21  land x   15.3 y  -13.2 cm at  907 ms  rms  9.8 mm  (300 us)
+t  439 ms  n 22  land x   14.9 y  -14.3 cm at  911 ms  rms 10.2 mm  (308 us)
+t  540 ms  n 23  land x   12.8 y  -17.1 cm at  911 ms  rms 12.6 mm  (320 us)
+== throw 1 ended (nothing seen): 23 observations, A 8 B 15, last landing x 12.8 y -17.1 cm
+obs,B,0.00,119.12,92.81
+obs,B,33.76,119.00,84.50
+obs,B,67.53,119.00,77.00
+obs,A,78.21,145.00,67.00
+obs,B,101.29,119.00,70.00
+obs,A,111.98,146.00,60.00
+obs,B,135.06,118.00,64.00
+obs,A,145.75,146.00,54.00
+obs,B,168.84,118.00,58.00
+obs,A,179.51,146.69,48.19
+obs,B,202.60,117.19,52.69
+obs,A,213.28,147.00,42.50
+obs,B,236.37,118.00,47.19
+obs,A,247.06,148.81,37.31
+obs,B,270.14,117.19,42.31
+obs,A,280.81,150.00,32.50
+obs,B,303.89,117.00,38.00
+obs,A,314.58,150.00,28.00
+obs,B,337.67,117.00,33.00
+obs,B,371.50,116.25,28.62
+obs,B,405.19,117.31,24.00
+obs,B,438.96,116.00,19.00
+obs,B,540.26,114.69,2.31
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X1 IDLE
+phone: Y -> caught
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 2 started by camera B
+t  179 ms  n 10  land x    1.3 y   58.0 cm at  981 ms  rms  7.6 mm  (199 us)
+t  203 ms  n 11  land x    2.0 y   58.3 cm at  980 ms  rms  7.2 mm  (234 us)
+t  213 ms  n 12  land x    8.0 y   59.7 cm at  990 ms  rms  7.1 mm  (247 us)  (goal kept within reach)
+t  236 ms  n 13  land x   14.0 y   60.8 cm at  996 ms  rms  7.0 mm  (262 us)  (goal kept within reach)
+t  247 ms  n 14  land x   16.9 y   61.5 cm at 1001 ms  rms  6.8 mm  (624 us)  (goal kept within reach)
+t  270 ms  n 15  land x   17.0 y   61.4 cm at 1004 ms  rms  6.6 mm  (263 us)  (goal kept within reach)
+t  281 ms  n 16  land x   15.0 y   59.2 cm at  995 ms  rms  6.9 mm  (255 us)  (goal kept within reach)
+t  304 ms  n 17  land x   14.4 y   58.9 cm at  998 ms  rms  6.9 mm  (271 us)  (goal kept within reach)
+t  315 ms  n 18  land x   12.8 y   55.9 cm at  985 ms  rms  8.0 mm  (279 us)
+t  338 ms  n 19  land x   16.1 y   56.4 cm at  992 ms  rms  8.0 mm  (352 us)
+t  371 ms  n 20  land x   16.1 y   56.3 cm at  994 ms  rms  7.9 mm  (290 us)
+t  405 ms  n 21  land x   14.4 y   55.8 cm at  993 ms  rms  7.9 mm  (360 us)
+t  416 ms  n 22  land x   11.7 y   54.3 cm at  984 ms  rms  8.2 mm  (989 us)
+t  439 ms  n 23  land x   12.5 y   54.5 cm at  982 ms  rms  8.2 mm  (333 us)
+t  450 ms  n 24  land x   11.6 y   53.6 cm at  977 ms  rms  8.2 mm  (356 us)
+t  473 ms  n 25  land x   10.8 y   53.4 cm at  974 ms  rms  8.2 mm  (389 us)
+t  483 ms  n 26  land x   10.3 y   54.1 cm at  977 ms  rms  8.2 mm  (352 us)
+t  506 ms  n 27  land x   10.7 y   54.2 cm at  977 ms  rms  8.1 mm  (391 us)
+t  517 ms  n 28  land x   12.6 y   54.2 cm at  979 ms  rms  8.8 mm  (369 us)
+t  540 ms  n 29  land x   12.9 y   54.3 cm at  983 ms  rms  8.9 mm  (381 us)
+== throw 2 ended (nothing seen): 29 observations, A 12 B 17, last landing x 12.9 y 54.3 cm
+obs,B,0.00,115.75,106.12
+obs,B,33.76,113.75,96.38
+obs,B,67.53,111.75,88.38
+obs,A,78.18,135.50,78.50
+obs,B,101.30,111.00,81.00
+obs,A,111.94,135.31,71.19
+obs,B,135.08,109.31,73.81
+obs,A,145.72,135.00,63.50
+obs,B,168.84,108.31,67.31
+obs,A,179.49,134.00,57.00
+obs,B,202.59,106.50,61.50
+obs,A,213.24,133.00,51.00
+obs,B,236.36,105.00,56.50
+obs,A,247.01,132.00,45.50
+obs,B,270.20,103.69,51.19
+obs,A,280.86,132.00,40.00
+obs,B,303.89,102.50,46.25
+obs,A,314.54,132.00,35.00
+obs,B,337.66,101.00,42.50
+obs,B,371.44,100.00,37.75
+obs,B,405.19,98.81,33.31
+obs,A,415.84,130.00,20.50
+obs,B,438.95,96.88,29.81
+obs,A,449.60,130.00,16.50
+obs,B,472.74,96.00,25.00
+obs,A,483.39,129.00,12.00
+obs,B,506.49,95.19,21.69
+obs,A,517.14,130.00,10.00
+obs,B,540.26,95.31,18.19
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X1 IDLE
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+phone: I -> 回到待機
+G0: X1 IDLE
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+camera A lost
+STOPPED: a camera was lost
+G0: X7 STOP
+phone: S -> stop
+phone: R -> 已解除，回到待機
+G0: X1 IDLE
+camera A: 1 bytes, 0 BLOBs, 3 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 1 bytes, 0 BLOBs, 49 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 1 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A connected
+camera A lost
+camera A: 3 bytes, 0 BLOBs, 339 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A connected
+camera A: 459 bytes, 27 BLOBs, 29 pulses, 0 CRC errors, 2 frame jumps, cam 28 fps
+camera A: 439 bytes, 26 BLOBs, 30 pulses, 0 CRC errors, 2 frame jumps, cam 30 fps
+camera A lost
+camera A connected
+camera A lost
+camera A connected
+camera A lost
+camera A: 0 bytes, 0 BLOBs, 1 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 1 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 1 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 3 bytes, 0 BLOBs, 285 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 2 bytes, 0 BLOBs, 95 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A: 0 bytes, 0 BLOBs, 1 pulses, 0 CRC errors, 0 frame jumps, cam 30 fps
+camera A connected
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 3 started by camera B
+t  131 ms  n  8  land x   38.3 y  -15.9 cm at  868 ms  rms 15.0 mm  (192 us)
+t  135 ms  n  9  land x   17.3 y  -18.7 cm at  854 ms  rms 15.5 mm  (180 us)
+t  233 ms  n 10  land x   16.2 y  -24.6 cm at  829 ms  rms 15.8 mm  (224 us)
+t  270 ms  n 11  land x    8.6 y  -26.4 cm at  826 ms  rms 15.5 mm  (221 us)
+t  304 ms  n 12  land x    7.7 y  -27.8 cm at  829 ms  rms 15.0 mm  (210 us)
+== throw 3 ended (nothing seen): 12 observations, A 5 B 7, last landing x 7.7 y -27.8 cm
+obs,B,0.00,120.50,102.50
+obs,A,30.19,145.19,89.50
+obs,B,33.80,122.00,94.00
+obs,A,63.93,146.00,82.00
+obs,B,67.54,120.00,86.50
+obs,A,97.70,146.69,74.81
+obs,B,101.30,121.00,79.00
+obs,A,131.48,147.31,68.19
+obs,B,135.08,121.31,72.81
+obs,A,232.81,152.00,50.50
+obs,B,270.17,122.00,50.50
+obs,B,303.90,122.00,45.50
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X1 IDLE
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 4 started by camera B
+t  165 ms  n  9  land x   24.5 y   35.2 cm at  844 ms  rms 20.3 mm  (214 us)
+t  169 ms  n 10  land x   -9.5 y   26.5 cm at  810 ms  rms 21.8 mm  (216 us)
+t  199 ms  n 11  land x   15.4 y   27.8 cm at  839 ms  rms 22.0 mm  (236 us)
+t  203 ms  n 12  land x   -4.8 y   21.8 cm at  824 ms  rms 23.2 mm  (216 us)
+t  233 ms  n 13  land x   13.0 y   24.1 cm at  852 ms  rms 23.0 mm  (262 us)
+t  236 ms  n 14  land x    6.5 y   22.1 cm at  850 ms  rms 22.6 mm  (236 us)
+t  266 ms  n 15  land x   19.1 y   23.8 cm at  870 ms  rms 22.4 mm  (249 us)
+t  270 ms  n 16  land x    7.9 y   20.7 cm at  862 ms  rms 23.2 mm  (258 us)
+== throw 4 ended (nothing seen): 16 observations, A 7 B 9, last landing x 7.9 y 20.7 cm
+obs,B,0.00,109.00,108.00
+obs,B,33.78,107.19,99.31
+obs,A,63.90,131.00,86.50
+obs,B,67.53,107.19,91.31
+obs,A,97.67,131.00,78.81
+obs,B,101.30,106.00,84.00
+obs,A,131.43,130.69,71.81
+obs,B,135.06,105.19,76.69
+obs,A,165.20,131.00,65.50
+obs,B,168.83,105.00,70.50
+obs,A,198.97,132.00,59.50
+obs,B,202.67,105.00,64.50
+obs,A,232.82,132.00,53.50
+obs,B,236.36,104.00,60.00
+obs,A,266.49,132.00,48.50
+obs,B,270.13,104.00,54.00
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X1 IDLE
+phone: S -> stop
+STOPPED: stop pressed
+G0: X7 STOP
+phone: R -> 已解除，回到待機
+G0: X1 IDLE
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 5 started by camera A
+t  105 ms  n  8  land x   70.6 y    5.6 cm at  952 ms  rms 21.8 mm  (190 us)  (goal kept within reach)
+t  135 ms  n  9  land x   95.1 y    1.5 cm at  976 ms  rms 21.0 mm  (186 us)  (goal kept within reach)
+t  139 ms  n 10  land x   47.5 y    3.7 cm at  908 ms  rms 21.5 mm  (216 us)
+t  169 ms  n 11  land x   81.7 y    8.3 cm at  975 ms  rms 21.7 mm  (214 us)  (goal kept within reach)
+t  173 ms  n 12  land x   36.4 y   11.7 cm at  893 ms  rms 22.6 mm  (210 us)
+t  203 ms  n 13  land x   33.8 y    8.5 cm at  874 ms  rms 22.2 mm  (234 us)
+t  206 ms  n 14  land x   21.6 y    7.6 cm at  858 ms  rms 22.4 mm  (221 us)
+t  236 ms  n 15  land x   27.8 y    3.9 cm at  850 ms  rms 23.0 mm  (262 us)
+t  240 ms  n 16  land x   19.5 y    4.3 cm at  833 ms  rms 22.7 mm  (253 us)
+t  274 ms  n 17  land x   11.2 y    3.8 cm at  815 ms  rms 22.5 mm  (254 us)
+t  308 ms  n 18  land x    9.0 y    3.5 cm at  811 ms  rms 22.0 mm  (274 us)
+t  341 ms  n 19  land x    9.9 y    2.8 cm at  816 ms  rms 21.5 mm  (311 us)
+t  375 ms  n 20  land x    8.8 y    3.5 cm at  809 ms  rms 21.1 mm  (305 us)
+t  409 ms  n 21  land x    8.0 y    1.9 cm at  806 ms  rms 21.1 mm  (306 us)
+== throw 5 ended (nothing seen): 21 observations, A 8 B 13, last landing x 8.0 y 1.9 cm
+obs,A,0.00,145.44,92.94
+obs,B,3.73,119.19,94.69
+obs,A,33.77,145.00,83.00
+obs,B,37.51,118.56,86.50
+obs,A,67.48,146.00,75.00
+obs,B,71.25,118.25,78.62
+obs,A,101.25,145.19,67.69
+obs,B,105.00,117.19,71.69
+obs,A,135.03,146.00,61.00
+obs,B,138.78,117.00,65.00
+obs,A,168.78,144.00,54.50
+obs,B,172.52,115.19,58.69
+obs,A,202.55,146.69,47.81
+obs,B,206.30,115.50,52.75
+obs,A,236.33,148.00,43.00
+obs,B,240.10,114.25,47.62
+obs,B,273.83,113.50,41.50
+obs,B,307.60,112.31,36.31
+obs,B,341.37,112.00,31.00
+obs,B,375.13,109.69,24.50
+obs,B,408.89,112.00,17.50
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X1 IDLE
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 6 started by camera A
+t  105 ms  n  8  land x  -66.5 y   33.6 cm at  885 ms  rms 21.3 mm  (180 us)  (goal kept within reach)
+t  135 ms  n  9  land x  -27.4 y   27.4 cm at  937 ms  rms 21.0 mm  (226 us)
+t  139 ms  n 10  land x  -59.3 y   26.3 cm at  891 ms  rms 21.6 mm  (195 us)  (goal kept within reach)
+t  169 ms  n 11  land x  -23.9 y   27.8 cm at  963 ms  rms 21.7 mm  (221 us)
+t  173 ms  n 12  land x  -42.9 y   27.8 cm at  930 ms  rms 21.5 mm  (220 us)
+t  203 ms  n 13  land x  -25.8 y   28.3 cm at  965 ms  rms 21.2 mm  (265 us)
+t  206 ms  n 14  land x  -43.1 y   29.1 cm at  922 ms  rms 21.4 mm  (233 us)
+t  236 ms  n 15  land x  -38.3 y   29.4 cm at  933 ms  rms 20.8 mm  (252 us)
+t  240 ms  n 16  land x  -47.5 y   29.2 cm at  913 ms  rms 20.8 mm  (271 us)
+t  274 ms  n 17  land x  -51.0 y   27.1 cm at  919 ms  rms 21.1 mm  (296 us)
+t  308 ms  n 18  land x  -51.7 y   25.4 cm at  925 ms  rms 21.0 mm  (293 us)
+t  341 ms  n 19  land x  -51.9 y   25.4 cm at  925 ms  rms 20.5 mm  (297 us)
+t  375 ms  n 20  land x  -50.9 y   24.9 cm at  929 ms  rms 20.1 mm  (279 us)
+t  409 ms  n 21  land x  -47.6 y   24.4 cm at  939 ms  rms 20.1 mm  (299 us)
+t  443 ms  n 22  land x  -47.6 y   24.8 cm at  938 ms  rms 19.6 mm  (357 us)
+t  510 ms  n 23  land x  -47.3 y   25.3 cm at  938 ms  rms 19.3 mm  (324 us)
+== throw 6 ended (nothing seen): 23 observations, A 8 B 15, last landing x -47.3 y 25.3 cm
+obs,A,0.00,148.00,95.50
+obs,B,3.78,123.69,97.94
+obs,A,33.77,147.00,85.50
+obs,B,37.56,122.25,89.50
+obs,A,67.62,147.00,76.00
+obs,B,71.37,120.25,78.81
+obs,A,101.30,146.81,67.31
+obs,B,105.13,119.19,70.69
+obs,A,135.08,147.31,58.81
+obs,B,138.86,118.31,62.31
+obs,A,168.83,146.00,51.00
+obs,B,172.61,116.81,55.31
+obs,A,202.63,146.00,43.50
+obs,B,206.38,115.00,48.00
+obs,A,236.38,146.00,35.50
+obs,B,240.14,114.00,41.00
+obs,B,273.91,114.69,34.81
+obs,B,307.68,114.00,29.00
+obs,B,341.44,112.00,23.50
+obs,B,375.21,112.00,18.50
+obs,B,408.98,112.00,15.00
+obs,B,442.74,110.00,9.50
+obs,B,510.28,108.00,1.50
+G0: X4 JUDGE
+G0: X5 HOMING
+G0: X1 IDLE
+phone: N -> missed
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 7 started by camera B
+== throw 7 ended (nothing seen): 13 observations, A 2 B 11, no fit
+obs,B,0.00,116.19,105.25
+obs,B,33.75,113.75,92.38
+obs,B,67.55,113.00,81.50
+obs,B,101.29,112.25,71.62
+obs,A,131.25,139.50,58.50
+obs,B,135.05,111.00,62.50
+obs,A,165.01,139.31,49.19
+obs,B,168.82,109.69,53.69
+obs,B,202.59,108.69,44.81
+obs,B,236.35,108.31,37.31
+obs,B,270.12,107.31,30.19
+obs,B,303.89,107.00,22.50
+obs,B,337.65,106.00,15.50
+phone: I -> 回到待機
+G0: X1 IDLE
+phone: C -> 開始接罐子，這裡設為原位
+G0: X2 CATCHING
+== throw 8 started by camera A
+t  173 ms  n 10  land x  -17.8 y  -18.2 cm at 1154 ms  rms 22.3 mm  (196 us)
+t  206 ms  n 11  land x  -51.9 y   -9.1 cm at 1089 ms  rms 22.2 mm  (191 us)
+t  236 ms  n 12  land x  -17.4 y  -13.7 cm at 1136 ms  rms 22.9 mm  (215 us)
+t  240 ms  n 13  land x  -34.6 y  -10.7 cm at 1105 ms  rms 23.0 mm  (253 us)
+t  274 ms  n 14  land x  -48.7 y  -11.2 cm at 1081 ms  rms 23.3 mm  (252 us)
+t  308 ms  n 15  land x  -59.1 y  -12.1 cm at 1058 ms  rms 23.5 mm  (242 us)  (goal kept within reach)
+t  342 ms  n 16  land x  -57.4 y  -13.6 cm at 1062 ms  rms 22.9 mm  (252 us)
+t  375 ms  n 17  land x  -58.0 y  -14.3 cm at 1060 ms  rms 22.3 mm  (1146 us)
+== throw 8 ended (nothing seen): 17 observations, A 7 B 10, last landing x -58.0 y -14.3 cm
+obs,A,0.00,147.00,95.50
+obs,A,33.78,146.69,84.81
+obs,A,67.54,147.00,74.50
+obs,B,71.38,120.81,77.31
+obs,A,101.30,148.00,65.50
+obs,B,105.14,121.00,68.50
+obs,A,135.06,148.00,56.50
+obs,B,138.91,121.00,60.00
+obs,A,168.84,149.00,48.50
+obs,B,172.68,121.00,52.00
+obs,B,206.44,119.00,45.00
+obs,A,236.36,150.00,34.00
+obs,B,240.21,119.31,38.19
+obs,B,274.01,120.00,31.00
+obs,B,307.74,120.00,24.00
+obs,B,341.50,120.00,19.50
+obs,B,375.28,120.00,13.50
+G0: X4 JUDGE
+G0: X5 HOMING
+phone: S -> stop
+STOPPED: stop pressed
+G0: X7 STOP
+phone: R -> 已解除，回到待機
+G0: X1 IDLE
+STOPPED: battery under 9.9 V (clears at 11.0 V or with the switch off)
+G0: X7 STOP
+battery switch off: low-battery stop cleared
