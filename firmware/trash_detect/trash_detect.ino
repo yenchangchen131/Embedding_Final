@@ -1060,6 +1060,14 @@ static void a13FindCan() {
   findUs = micros() - t0;
 }
 
+// Step 14 after a14Send() (IDEF0 A14 "送出觀測、調曝光", 12-09): one auto exposure step, only
+// once nothing has been tracked for AE_QUIET_MS (autoExposureStep() above).
+static void adjustExposure() {
+  uint32_t now = millis();
+  if (blob.seen) aeLastSeen = now;
+  autoExposureStep(now);
+}
+
 // A14: send the BLOB, then the extras (tuning prints, Wi-Fi view, snapshot), give the frame back,
 // and once a second the status packet and the stats.
 static void a14Send() {
@@ -1089,8 +1097,6 @@ static void a14Send() {
   if (blob.seen) lastSeenBlob = blob;
 
   uint32_t now = millis();
-  if (blob.seen) aeLastSeen = now;
-  autoExposureStep(now);
   if (now - statStart >= 1000) {
     float fps = frames * 1000.0f / (now - statStart);
     sendStatus((uint8_t)(fps + 0.5f));

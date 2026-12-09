@@ -8,13 +8,14 @@
 //   X11 grab a frame   -> X12  a frame came (frameReady())   -> X15  no frame
 //   X12 frame pulse    -> X13  =1
 //   X13 find the can   -> X14  =1
-//   X14 send the BLOB  -> X11  =1
+//   X14 send the BLOB, adjust the exposure -> X11  =1
 //   X15 note the error -> X11  =1
 // Each action is one call that finishes, so =1 is enough after it (chapter 4); the wait for the
 // next frame is inside the grab of X11 (esp_camera_fb_get returns when a frame is ready).
 // Datapath:
 //   conditions  camReady, frameReady()
-//   actions     readCommands(), a11Grab(), a12Pulse(), a13FindCan(), a14Send(), noteGrabError()
+//   actions     readCommands(), a11Grab(), a12Pulse(), a13FindCan(), a14Send(), adjustExposure(),
+//               noteGrabError()
 #pragma once
 
 enum { X10_INIT = 10, X11_GRAB = 11, X12_PULSE = 12, X13_FIND = 13, X14_SEND = 14,
@@ -35,7 +36,10 @@ static void action1() {
   }
   if (X[X12_PULSE]) a12Pulse();
   if (X[X13_FIND]) a13FindCan();
-  if (X[X14_SEND]) a14Send();
+  if (X[X14_SEND]) {
+    a14Send();
+    adjustExposure();   // 12-09: auto exposure, only between throws
+  }
   if (X[X15_ERROR]) noteGrabError();
 }
 
