@@ -1,0 +1,7 @@
+[
+  {"note": "plate front edge is 15 cm in front of the rim center (measured 12-09)"},
+  {"note": "front 120 from plate edge, center, 48 above floor", "p": [1.35, 0.0, 0.09], "A": [142, 132], "B": [108, 130]},
+  {"note": "front 120 from plate edge, left 30 (camera's left, +y), 48 above floor", "p": [1.35, 0.3, 0.09], "A": [112, 130], "B": [77, 131]},
+  {"note": "front 120 from plate edge, right 60 (camera's right, -y), 80 above floor", "p": [1.35, -0.6, 0.41], "A": [178, 89], "B": [144, 86]},
+  {"note": "front 107 from plate edge, right 70 (camera's right, -y), 75 above floor", "p": [1.22, -0.7, 0.36], "A": [222, 102], "B": [183, 95]}
+]
